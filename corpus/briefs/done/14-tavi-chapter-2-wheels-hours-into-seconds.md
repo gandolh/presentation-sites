@@ -86,3 +86,33 @@ with sources in the outcome; anything about Tavi may be invented ([decisions-tav
 
 - Settled 2026-11-24 (planner, the owner can change it): the small seconds sits over the fourth wheel, about 8
   o'clock from the dial, not at 6.
+
+## Outcome (2026-11-28)
+
+Built on `main` on 2026-11-24 by builder-tavi14 as seven commits, then paused by the owner before the closeout; the
+controller closed it on 2026-11-28. Briefs 15-22 were built on top of it, and the owner's rollout of 2026-11-28 put
+it live (tavi at `58033ea`). Board move: `done`.
+
+- **Commits.** `6d734de` the reading line (the controller's ruling, commit 1), `9516be8` the table (`CalibreSpec.dialSide`,
+  the motion works, the dial and the hands; `stateAt().hands`, `motionRatio()`), `a4fd606` the train (`svg/train.ts`,
+  pose "train"), `8790348` the dial (`svg/dial.ts`, the turn-over), `718c59a` chapter 2 in `index.astro` (five steps,
+  the part names, `FigureTray`, the pager), `213226c` the chapter 2 checks in `e2e/tavi.spec.ts`, `bbe20e3` a part name
+  focused across a turn-over follows it.
+- **The reading line.** In one column, `oneColumnLine()` in `lib/chapters.ts` measures the stuck figure's foot; when
+  foot + 8 px is past 64% of the screen, the band starts there, still 14% of the screen tall. A step already active no
+  longer re-poses, in chapter 1 too. At 1000 x 600 the band moved from 384-468 to 419-503, at 667 x 375 from 240-293
+  to 280-333; 390 x 844, 1280 x 800 and 844 x 390 are unchanged. The two sweep tests failed without the fix.
+- **What later briefs build on.** `Geometry` has `motionWorks`, `dial` and `hands`; seven dial-side parts lead
+  `PART_IDS` with z < 0; `stateAt().hands` reads from 12, clockwise, and 10:10:30 at t = 0 gives 180, 63 and 305.25°.
+- **Acceptance.** Five steps, the ratios, the part names, the small seconds over the fourth wheel, the whole-degree
+  seconds and the 1/10 jump, reduced motion and no-JS are all in `tavi.spec.ts`. Checks after `bbe20e3`:
+  `npm run tavi:test` 43/43, `npm run tavi:build` exit 0, `SITES=tavi npx playwright test -c e2e` 96 passed,
+  `npm run check` exit 0, sloplint 0 FAIL (4 REFLEX: 39b `button.part-name` at 31 px is waived in DESIGN.md; 44c, 77 and
+  79 are the baseline). The hero, whole and chapter SVG strings were byte-identical before and after. `bash
+  corpus/lint.sh` ran at the closeout. Shots at 1280 x 800 and 390 x 844 of steps 1 to 5 stayed out of git.
+- **Deviations.** Each of steps 1 to 4 lights one mesh's pair, not all five wheels (focus by subtraction, as in
+  chapter 1). The bridges are off, not ghosted, since their bosses covered the pinions. The motion works are in the
+  table but not drawn, because the dial covers them. Pause returns the hands to 10:10:30, the still frame, so "on a
+  whole degree" holds at 180°. Without scripting the dial never shows. Under reduced motion the turn-over cross-fades,
+  as the brief asks. `chapters.ts` was outside the brief's files (the reading line and the turn-over guard). The minute
+  hand is plain text in step 2 and the fourth wheel in step 5; each is a button where its face shows.

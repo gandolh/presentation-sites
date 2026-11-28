@@ -913,3 +913,12 @@ host. The build exits 0 and a Chromium walk of all eight pages found no broken l
 waits on a `tavi-docs` stack in vps-deploy. Brief 14 stays in `todo/`. Not run: sloplint (not in this container). The
 board was not updated: brief-board was not available in this session. Not pushed. Details in the
 [brief's outcome](briefs/done/21-tavi-a-docs-site.md).
+
+## [2026-11-28] done | 14 tavi, chapter 2, Wheels: hours into seconds, and the hands
+
+Built on 2026-11-24 (`6d734de`..`bbe20e3`) and paused by the owner before the closeout; closed by the controller on
+2026-11-28 from the builder's hand-off. Chapter 2 lights the train one mesh at a time with its ratios, turns the
+movement over to the dial, the blued hands and the small seconds over the fourth wheel, and in one column the reading
+line starts below the stuck figure (chapter 1 too). Briefs 15-22 build on it. The owner's rollout of 2026-11-28 put
+tavi, saloon, auto-service, subcort, tractari, design-study and churchix live at `58033ea`.
+[Brief](briefs/done/14-tavi-chapter-2-wheels-hours-into-seconds.md).
