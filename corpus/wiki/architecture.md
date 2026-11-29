@@ -88,7 +88,9 @@ public/images/real/<name>.jpeg    real photos — GITIGNORED
 
 `img(name)` picks the source from `IMAGE_SOURCE` / `PUBLIC_IMAGE_SOURCE`, and
 falls back to the mock when a logical name has no real photo (the `HAS_REAL` list
-in `images.ts` says which names do). This is why swapping a real photo in is a
+in `images.ts` says which names do). At build time a listed name whose file is
+missing falls back to its mock with a warning, and fails the build when
+`REQUIRE_REAL_PHOTOS=1`, which vps-deploy sets for the sites with real photos. This is why swapping a real photo in is a
 file drop, never a code edit — see [`sites/saloon/docs/ADR.md`](../../sites/saloon/docs/ADR.md).
 
 Mock placeholders are **generated**, not hand-drawn:

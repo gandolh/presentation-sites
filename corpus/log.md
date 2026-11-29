@@ -922,3 +922,13 @@ movement over to the dial, the blued hands and the small seconds over the fourth
 line starts below the stuck figure (chapter 1 too). Briefs 15-22 build on it. The owner's rollout of 2026-11-28 put
 tavi, saloon, auto-service, subcort, tractari, design-study and churchix live at `58033ea`.
 [Brief](briefs/done/14-tavi-chapter-2-wheels-hours-into-seconds.md).
+
+## [2026-11-29] fix | Saloon's photos 404 since the release layout
+
+Every saloon release since 2026-11-04 shipped `<img>` tags for `images/real/*.jpeg` that weren't in it: the photos
+are git-ignored, the checkout was cloned fresh on 2026-11-01, and the deploy now builds each release from that
+checkout. The old flat folder on the box still had them, so they were copied back into the git-ignored folder. The kit
+now checks, at build time, that each `hasReal` name has its file: a missing one falls back to its mock with a warning,
+and with `REQUIRE_REAL_PHOTOS=1` (vps-deploy sets it for stacks with real photos) the build fails instead. tavi's
+tsconfig now excludes `docs-site` like the other sites; its `astro check` ran out of memory on the built docs site.
+Owner step: `node cli.ts saloon deploy` from the vps-deploy checkout.
