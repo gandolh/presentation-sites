@@ -932,3 +932,7 @@ now checks, at build time, that each `hasReal` name has its file: a missing one 
 and with `REQUIRE_REAL_PHOTOS=1` (vps-deploy sets it for stacks with real photos) the build fails instead. tavi's
 tsconfig now excludes `docs-site` like the other sites; its `astro check` ran out of memory on the built docs site.
 Owner step: `node cli.ts saloon deploy` from the vps-deploy checkout.
+
+## [2026-12-01] brief | Task 23: Find the AI tells in the business sites' UI text
+
+Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief per project with an interface. It reads the UI text against the unslop skill's patterns, presents the findings in `wiki/ui-text.md`, and puts the proposed changes in a todo for the owner's go. No code changes. See [briefs/todo/23-find-the-ai-tells-in-the-ui-text.md](briefs/todo/23-find-the-ai-tells-in-the-ui-text.md).
