@@ -1,12 +1,4 @@
 ---
-/**
- * `<Footer>` — white-label site footer (the porch notice, approved 2026-11-13).
- *
- * A `surface-container-high` panel with a full-strength top edge, laid out as a grid of brand and copyright,
- * quick links, contact with the IBANs, and (when set) social links. The IBAN stays on every page. Below 960 px
- * the panel pads its bottom by the `BottomBar`'s height, so the bar never covers the last line. All
- * color/spacing/type via M3 tokens — no church value or hex is hardcoded.
- */
 import Icon from "./Icon.astro";
 import { withBase } from "../lib/base.ts";
 import type { SiteConfig } from "@churchix/schemas";
@@ -44,7 +36,6 @@ const mutedLink =
         : "min-[960px]:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1.2fr)]",
     ]}
   >
-    <!-- Brand + copyright -->
     <div>
       <a class="mb-3 block font-wordmark text-wordmark text-primary no-underline" href={withBase("/")}>
         {wordmark}
