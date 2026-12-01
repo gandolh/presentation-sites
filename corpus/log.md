@@ -943,7 +943,7 @@ READMEs, nothing installed. The trigger to look again is a new site with no phot
 
 ## [2026-12-01] brief | Task 23: Find the AI tells in the business sites' UI text
 
-Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief per project with an interface. It reads the UI text against the unslop skill's patterns, presents the findings in `wiki/ui-text.md`, and puts the proposed changes in a todo for the owner's go. No code changes. See [briefs/todo/23-find-the-ai-tells-in-the-ui-text.md](briefs/todo/23-find-the-ai-tells-in-the-ui-text.md).
+Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief per project with an interface. It reads the UI text against the unslop skill's patterns, presents the findings in `wiki/ui-text.md`, and puts the proposed changes in a todo for the owner's go. No code changes. See [briefs/done/23-find-the-ai-tells-in-the-ui-text.md](briefs/done/23-find-the-ai-tells-in-the-ui-text.md).
 
 ## [2026-12-01] brief | 24 subcort, the four step pictures by anidoodle and sprite-gen
 
@@ -955,4 +955,13 @@ keeps `DEFAULT_MARQUEE`'s numbers. The owner installs anidoodle (a pinned clone)
 
 ## [2026-12-01] brief | Task 23 widened to the look
 
-The owner asked for the look as well as the words. The brief now also runs impeccable's detector over the UI source and reads the main screens against its product slop test; a change to an approved look is an Owner call. Its output moves to `wiki/ai-tells.md` and `todos/unslop-the-ui.md`. See [briefs/todo/23-find-the-ai-tells-in-the-ui-text.md](briefs/todo/23-find-the-ai-tells-in-the-ui-text.md).
+The owner asked for the look as well as the words. The brief now also runs impeccable's detector over the UI source and reads the main screens against its product slop test; a change to an approved look is an Owner call. Its output moves to `wiki/ai-tells.md` and `todos/unslop-the-ui.md`. See [briefs/done/23-find-the-ai-tells-in-the-ui-text.md](briefs/done/23-find-the-ai-tells-in-the-ui-text.md).
+
+## [2026-12-01] done | Task 23: the AI tells in the business sites' text and look
+
+Research only. The five sites and the saloon's WhatsApp bots hold 37 word changes (28 of them dashes, mostly in meta
+descriptions, `aria-label`s and bot replies) and 1 look change, with 8 owner calls: warm filler in auto-service's about
+text, the saloon's unverifiable claims, the bots' emoji, "cu drag" and Meta templates, one name and one voice in the
+bots, tavi's curly apostrophes, four drawn slogans and subcort's type ramp. The board's drawn look has no tell left to
+change. Nothing was built. [Page](wiki/ai-tells.md), [todo](todos/unslop-the-ui.md) waiting for the owner's go,
+[brief](briefs/done/23-find-the-ai-tells-in-the-ui-text.md).

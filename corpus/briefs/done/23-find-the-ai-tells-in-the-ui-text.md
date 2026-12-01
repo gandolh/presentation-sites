@@ -185,3 +185,10 @@ rule. The owner calls stay on the wiki page.
 - Widened 2026-12-01 (owner, choosing "Add the look first"): the briefs cover the look too. The controller made these
   calls: impeccable's detector on the source, its product slop test as the judged half, and the rule that a change to
   the approved look is an Owner call.
+
+## Outcome (2026-12-01)
+
+Done. Research only; nothing outside `corpus/` changed. [wiki/ai-tells.md](../../wiki/ai-tells.md) presents 37 word
+Change rows, 1 look Change row, 8 Owner calls and the Keep list; [todos/unslop-the-ui.md](../../todos/unslop-the-ui.md)
+holds the 38 rows and waits for the owner's go. Detector: 20 hits (7 Keep, 12 in one owner call, 1 Change). The saloon's
+dormant testimonials icon is listed under "Found while reading", not as a change.
