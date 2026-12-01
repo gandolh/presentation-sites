@@ -952,3 +952,7 @@ four questions: the live home page, four step pictures for "Cum funcționează",
 sprite-gen's pixel crew moving in three of them. The One-Model Rule bends there with a dated exception, and the tent
 keeps `DEFAULT_MARQUEE`'s numbers. The owner installs anidoodle (a pinned clone) and runs the three crew drawings first.
 [Brief](briefs/todo/24-subcort-step-pictures-by-anidoodle-and-sprite-gen.md).
+
+## [2026-12-01] brief | Task 23 widened to the look
+
+The owner asked for the look as well as the words. The brief now also runs impeccable's detector over the UI source and reads the main screens against its product slop test; a change to an approved look is an Owner call. Its output moves to `wiki/ai-tells.md` and `todos/unslop-the-ui.md`. See [briefs/todo/23-find-the-ai-tells-in-the-ui-text.md](briefs/todo/23-find-the-ai-tells-in-the-ui-text.md).
