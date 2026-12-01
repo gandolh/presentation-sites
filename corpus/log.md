@@ -933,6 +933,22 @@ and with `REQUIRE_REAL_PHOTOS=1` (vps-deploy sets it for stacks with real photos
 tsconfig now excludes `docs-site` like the other sites; its `astro check` ran out of memory on the built docs site.
 Owner step: `node cli.ts saloon deploy` from the vps-deploy checkout.
 
+## [2026-12-01] research | sprite-gen and anidoodle for the sites
+
+The owner asked whether either tool should make art for some of the sites. Answer: neither today. sprite-gen makes game
+sprites only. Each site's design already names its art source (photographs, one model, one part table, a drawn bay,
+four colour seeds) and rules that anidoodle's raster output would break; tavi is the nearest miss. Read from source and
+READMEs, nothing installed. The trigger to look again is a new site with no photographs and an illustrated look.
+[Page](wiki/research-art-tools.md).
+
 ## [2026-12-01] brief | Task 23: Find the AI tells in the business sites' UI text
 
 Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief per project with an interface. It reads the UI text against the unslop skill's patterns, presents the findings in `wiki/ui-text.md`, and puts the proposed changes in a todo for the owner's go. No code changes. See [briefs/todo/23-find-the-ai-tells-in-the-ui-text.md](briefs/todo/23-find-the-ai-tells-in-the-ui-text.md).
+
+## [2026-12-01] brief | 24 subcort, the four step pictures by anidoodle and sprite-gen
+
+The owner overrode the research's "neither" the same day: a proof of concept on subcort's live home page. Grilled in
+four questions: the live home page, four step pictures for "Cum funcționează", anidoodle's isometric cutaway, and
+sprite-gen's pixel crew moving in three of them. The One-Model Rule bends there with a dated exception, and the tent
+keeps `DEFAULT_MARQUEE`'s numbers. The owner installs anidoodle (a pinned clone) and runs the three crew drawings first.
+[Brief](briefs/todo/24-subcort-step-pictures-by-anidoodle-and-sprite-gen.md).
