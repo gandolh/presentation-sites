@@ -106,7 +106,7 @@ Note how long each part takes you; the Outcome records it.
    sprite-gen pixel-draw --out-dir pixel-draw/measurer --size 32 --palette "$P" --style "$S" --candidates 2 \
      --frames a,b,c,d --motion "crouched at a corner stake, pulls a measuring tape out along the ground, then lets it back" \
      --subject "One tent crew member measuring a yard with a tape, isometric view, facing down-left."
-   sprite-gen pixel-draw --out-dir pixel-draw/carriers --size 48 --palette "$P" --style "$S" --candidates 2 --walk-cycle \
+   sprite-gen pixel-draw --out-dir pixel-draw/carriers --size 48 --palette "$P" --style "$S" --candidates 2 --frames a,b,c,d --walk-cycle \
      --subject "Two tent crew members walking one behind the other, one long aluminium frame beam on their shoulders, isometric view, walking down-left."
    sprite-gen pixel-draw --out-dir pixel-draw/folder --size 32 --palette "$P" --style "$S" --candidates 2 \
      --frames a,b,c,d --motion "kneeling, folds a white membrane panel over on itself in two moves, then smooths it" \
