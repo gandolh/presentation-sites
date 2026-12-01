@@ -1,11 +1,6 @@
 ---
 import { site } from "../content/site";
 
-// Acoperire: one raised panel, the copy and the counties on the left and a
-// stylized (not geographically exact) map on the right, with no frame. The
-// counties are nodes radiating from the Târgu-Jiu hub. Pure SVG, no WebGL.
-// Node positions are hand-placed to roughly echo the real layout:
-//   Mehedinți (SW) · Gorj/hub (NW-center) · Vâlcea (NE) · Dolj (S) · Olt (SE)
 const hub = { x: 230, y: 150 };
 const nodes = [
   { name: "Gorj", x: 230, y: 150, hub: true, label: -26 },

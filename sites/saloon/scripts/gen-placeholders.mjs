@@ -1,6 +1,3 @@
-// Generates SVG placeholders for the gallery, hero, and portrait.
-// Each placeholder is a soft gradient in the brand palette with a small label.
-// Replace these with real photography in a later phase.
 import { writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,20 +33,16 @@ function svg({ width, height, from, to, label }) {
 async function main() {
   await mkdir(outDir, { recursive: true });
 
-  // Hero (wide, light)
   await writeFile(
     join(outDir, "hero.svg"),
     svg({ width: 1200, height: 1400, from: "#F4D6D0", to: "#FBF7F2", label: "Hero photo" }),
   );
 
-  // Portrait (4:5)
   await writeFile(
     join(outDir, "ana-portrait.svg"),
     svg({ width: 800, height: 1000, from: "#FAE4DB", to: "#E8A6A0", label: "Portret Ana" }),
   );
 
-  // Gallery (6 images, mixed aspect ratios for masonry feel) — matches
-  // src/content/gallery.ts, which drives how many the page renders.
   const aspects = [
     [800, 1000],
     [800, 800],

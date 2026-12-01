@@ -12,15 +12,12 @@ import { tents, amenities } from "../content/tents";
 const included = amenities.filter((a) => a.kind === "inclus");
 const optional = amenities.filter((a) => a.kind === "optional");
 
-// "8 × 8 m" → { w, d } so the plan can draw a true footprint and the table can
-// scale its dimension bars against the largest format.
 const parsed = tents.map((t) => {
   const [w, d] = t.size.split("×").map((n) => parseInt(n.trim(), 10));
   return { ...t, w, d, areaNum: parseInt(t.area, 10) };
 });
 const maxArea = Math.max(...parsed.map((p) => p.areaNum));
 
-// "90‒110 persoane": the range in the figure face, the unit as text.
 const seatedParts = (v: string) => {
   const at = v.indexOf(" ");
   return at < 0 ? { range: "", rest: v } : { range: v.slice(0, at), rest: v.slice(at) };
@@ -54,9 +51,6 @@ const formats = parsed.map((p) => ({
       lead="Patru formate care acoperă de la o reuniune restrânsă în curte până la un eveniment cu peste trei sute de invitați. Capacitatea depinde de aranjarea meselor, pe care o stabilim împreună."
     />
 
-    {/* The plan: the one instrument on the site. A table of square metres does
-        not answer "how big is that on my ground?": a footprint drawn to scale
-        against a parked car does. */}
     <Plate no="01.1" name="Plan" scale="Caroiaj 1 m" labelledby="c1">
       <h2 id="c1" class="h-section plan-title">
         Cât ocupă, de fapt, pe teren
@@ -94,8 +88,6 @@ const formats = parsed.map((p) => ({
                 </td>
                 <td data-l="În picioare">{t.standing}</td>
                 <td class="bar">
-                  {/* A dimension bar, not a progress bar: a rule with tick
-                      terminators, sized to the footprint. */}
                   <span class="dimbar" style={`--f:${(t.areaNum / maxArea) * 100}%`} aria-hidden="true">
                     <i></i>
                   </span>
@@ -175,7 +167,6 @@ const formats = parsed.map((p) => ({
     max-width: 20ch;
   }
 
-  /* ---- the table: four formats side by side ----------------------------- */
   .tbl-wrap {
     margin-top: 32px;
   }
@@ -221,7 +212,6 @@ const formats = parsed.map((p) => ({
     width: 30%;
   }
 
-  /* A dimension bar: extension ticks at each end, the measured run between. */
   .dimbar {
     display: block;
     position: relative;
@@ -284,7 +274,6 @@ const formats = parsed.map((p) => ({
     color: var(--color-ink);
   }
 
-  /* ---- the amenities: two columns, the optional band on signal-soft ---- */
   .amenities-lede {
     max-width: 60ch;
     margin-top: 16px;
@@ -363,7 +352,6 @@ const formats = parsed.map((p) => ({
       flex: none;
     }
 
-    /* The table folds per format: the size, then its figures in pairs, then the bar. */
     .tbl-wrap {
       margin-top: 20px;
     }

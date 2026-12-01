@@ -1,31 +1,3 @@
-/*
- * BavAuto Gorj's docs sit in the same dark bezel.
- *
- * `DESIGN.md` carries the token set as machine-readable frontmatter, in OKLCH,
- * with a surface ladder built for a **dark instrument panel** — background and
- * surface are the same value, and depth comes from a five-step
- * `surface-container-*` ramp plus explicit bezel edges rather than from shadow.
- *
- * That ladder is what is reused here. A docs page has no bezel, but it has the
- * same problem the ladder solves: distinguishing a panel from its ground without
- * spending a shadow. Code blocks, tables and diagram frames step up the ramp.
- *
- * Amber (`primary`) is the identity colour across the dark field and is used as
- * the app uses it — for the thing you act on, and the rule that opens a section.
- * It is never a large fill: on a near-black ground a filled amber block is a
- * headlight, and there is nothing here worth pointing one at.
- *
- * Archivo Variable at width 112 is the display face, as specified. Dark-only:
- * the site's base surface tokens ARE the dark, and the inverse tokens exist for
- * the rare light panel rather than for a second theme. docusaurus.config.ts sets
- * colorMode to dark with no switch, and the token block below also covers
- * [data-theme='light'], so a crafted `?docusaurus-data-theme=light` paints the
- * same panel.
- *
- * Ported from the Starlight theme on 2026-10-19: the site's own tokens are
- * unchanged, and the --sl-* mapping became the --ifm-* (Infima) one below.
- */
-
 @import '@fontsource-variable/archivo';
 
 :root,
@@ -55,7 +27,6 @@
   --font-display: 'Archivo Variable', 'Arial Narrow', system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* The accent ramp: amber, its deep step and its lifts. */
   --ifm-color-primary: var(--primary);
   --ifm-color-primary-dark: var(--primary-deep);
   --ifm-color-primary-darker: oklch(62% 0.165 54);
@@ -64,7 +35,6 @@
   --ifm-color-primary-lighter: oklch(81% 0.15 64);
   --ifm-color-primary-lightest: var(--primary-lift);
 
-  /* The grey scale, from the bezel up to the printed legend. */
   --ifm-color-emphasis-0: var(--background);
   --ifm-color-emphasis-100: var(--surface-lowest);
   --ifm-color-emphasis-200: var(--surface);
@@ -102,7 +72,6 @@
   --ifm-heading-font-family: var(--font-display);
   --ifm-font-family-monospace: var(--font-mono);
 
-  /* Admonitions. The rendered-page banner is a note (the secondary alert). */
   --ifm-color-secondary-dark: var(--on-surface-variant);
   --ifm-color-secondary-contrast-background: var(--surface);
   --ifm-color-secondary-contrast-foreground: var(--on-surface);
@@ -131,26 +100,20 @@
   text-transform: uppercase;
 }
 
-/* Amber opens a section — a rule, not a fill. */
 .markdown h2 {
   border-top: 2px solid var(--primary);
   padding-top: 0.9rem;
 }
 
-/* Prose links only: the sidebar, the TOC and the navbar stay plain. */
 .markdown a:not(.hash-link) {
   text-decoration: underline;
   text-underline-offset: 0.16em;
 }
 
-/* "You are here". Not .menu__link--active: Infima puts that on the parent
-   category of the current page as well. */
 .menu__link[aria-current='page'] {
   font-weight: 700;
 }
 
-/* Depth is the surface ladder, never a shadow. Infima makes a table a
-   scrolling block, so the ground goes on the rows. */
 .markdown table {
   border-collapse: collapse;
   font-size: 0.9375rem;
@@ -188,8 +151,6 @@
   font-variant-ligatures: none;
 }
 
-/* The Prism theme paints the block's ground inline, so the override needs
-   !important. */
 .theme-code-block {
   --prism-background-color: var(--surface-lowest) !important;
   border: 1px solid var(--outline-variant);
@@ -201,7 +162,6 @@
   background-color: var(--surface-lowest) !important;
 }
 
-/* --- Diagram frames (Diagram.tsx) ---------------------------------------- */
 .doc-diagram {
   margin: 1.75rem 0;
 }
@@ -221,7 +181,6 @@
   line-height: 1.5;
 }
 
-/* --- Key/value facts ----------------------------------------------------- */
 .doc-facts {
   display: grid;
   grid-template-columns: max-content 1fr;

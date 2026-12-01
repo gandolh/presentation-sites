@@ -1,35 +1,24 @@
 @import "tailwindcss";
 
-/* ==========================================================================
-   Tavi Ceasornicaru: "The workshop explained"
-   A wristwatch movement drawn as a flat technical illustration on warm paper.
-   Every part wears its own metal; blued steel is the only UI colour. Light
-   only, no theme switch. The tokens are the approved sketch's (design/tavi),
-   values copied exactly. DESIGN.md is the locked system.
-   ========================================================================== */
-
 @theme {
-  /* The site's own palette, type scale and radii only: Tailwind's defaults go. */
   --color-*: initial;
   --text-*: initial;
   --radius-*: initial;
 
-  /* ---- Ground and ink ---------------------------------------------------- */
-  --color-paper: oklch(96.6% 0.011 84); /* the page ground */
-  --color-paper-2: oklch(93.4% 0.014 84); /* contents band, tray, footer, hovers */
+  --color-paper: oklch(96.6% 0.011 84);
+  --color-paper-2: oklch(93.4% 0.014 84);
   --color-paper-3: oklch(90.2% 0.016 84);
-  --color-surface: oklch(98.8% 0.005 84); /* the header, the sticky figure's card */
-  --color-rule: oklch(85.5% 0.014 84); /* hairlines */
-  --color-rule-strong: oklch(62% 0.016 84); /* control borders */
-  --color-ink: oklch(23% 0.016 258); /* heads */
-  --color-ink-2: oklch(35% 0.014 258); /* body */
-  --color-muted: oklch(46% 0.014 70); /* captions, readout labels */
-  --color-accent: oklch(43% 0.135 262); /* blued steel: the button, thumbs, the chosen speed, the current chapter */
-  --color-accent-ink: oklch(97.5% 0.008 84); /* text on the accent */
-  --color-accent-soft: oklch(92% 0.028 262); /* the current chapter's ground, the selection */
-  --color-focus: oklch(45% 0.19 262); /* the 2px focus ring */
+  --color-surface: oklch(98.8% 0.005 84);
+  --color-rule: oklch(85.5% 0.014 84);
+  --color-rule-strong: oklch(62% 0.016 84);
+  --color-ink: oklch(23% 0.016 258);
+  --color-ink-2: oklch(35% 0.014 258);
+  --color-muted: oklch(46% 0.014 70);
+  --color-accent: oklch(43% 0.135 262);
+  --color-accent-ink: oklch(97.5% 0.008 84);
+  --color-accent-soft: oklch(92% 0.028 262);
+  --color-focus: oklch(45% 0.19 262);
 
-  /* ---- Type: Newsreader for everything that reads, Plex Mono for figures -- */
   --font-display: "Newsreader Variable", ui-serif, Georgia, serif;
   --font-body: "Newsreader Variable", ui-serif, Georgia, serif;
   --font-figure: "IBM Plex Mono", ui-monospace, monospace;
@@ -38,23 +27,21 @@
 
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
-  --text-md: 1.0625rem; /* body, 17px */
+  --text-md: 1.0625rem;
   --text-md--line-height: 1.6;
   --text-lg: 1.25rem;
   --text-xl: 1.5rem;
-  --text-step: 1.1875rem; /* a chapter step's prose, 19px */
+  --text-step: 1.1875rem;
   --text-step--line-height: 1.62;
   --text-lead: clamp(1.1875rem, 0.4vw + 1.05rem, 1.375rem);
   --text-lead--line-height: 1.45;
-  --text-section: clamp(2.125rem, 2.2vw + 1.25rem, 3.25rem); /* chapter heads, at optical size 72 */
+  --text-section: clamp(2.125rem, 2.2vw + 1.25rem, 3.25rem);
   --text-section--line-height: 1.05;
   --text-section--letter-spacing: -0.02em;
-  --text-display: clamp(2.75rem, 4.2vw + 1rem, 5.25rem); /* the hero's head, at optical size 72 */
+  --text-display: clamp(2.75rem, 4.2vw + 1rem, 5.25rem);
   --text-display--line-height: 1;
   --text-display--letter-spacing: -0.025em;
 
-  /* ---- Spacing, 2 to 144px. Not --spacing-*: in Tailwind 4 those names would
-     also size max-w-lg and the like. Utilities use the 4px scale (p-6 = 24px). */
   --space-3xs: 2px;
   --space-2xs: 4px;
   --space-xs: 8px;
@@ -66,7 +53,6 @@
   --space-3xl: 96px;
   --space-4xl: 144px;
 
-  /* ---- Radii by nesting level -------------------------------------------- */
   --radius-control: 6px;
   --radius-inner: 8px;
   --radius-card: 14px;
@@ -74,7 +60,6 @@
 
   --container-page: 1360px;
 
-  /* ---- Motion: transform and opacity move; colours, grounds and borders fade */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-swing: cubic-bezier(0.37, 0, 0.63, 1);
@@ -82,16 +67,12 @@
   --dur-short: 220ms;
   --dur-long: 420ms;
 
-  /* ---- The z scale -------------------------------------------------------- */
   --z-raised: 10;
   --z-dropdown: 100;
   --z-sticky: 200;
   --z-sticky-nav: 300;
 }
 
-/* The parts' colours: a flat fill, a darker outline of the same hue, and a
-   text-safe shade where the prose names the part. Emitted whether used or not,
-   because the 3D movement reads them from the stylesheet at runtime. */
 @theme static {
   --color-part-plate: oklch(90.5% 0.012 84);
   --color-part-plate-line: oklch(56% 0.016 84);
@@ -121,13 +102,10 @@
   --color-part-ruby-line: oklch(35% 0.11 18);
   --color-part-ruby-glint: oklch(86% 0.05 18);
   --color-part-chaton: oklch(89% 0.055 90);
-  /* Focus by subtraction: a part the prose doesn't name drops to this pair. */
   --color-ghost-fill: oklch(94.6% 0.009 84);
   --color-ghost-line: oklch(80% 0.012 84);
 }
 
-/* The tools' own materials, where the movement has none (chapter 6, the bench): the coloured plastics of Bergeon's
-   colour-coded caps, and the loupe's black body. A flat fill and a darker outline of the same hue, as the parts. */
 @theme {
   --color-tool-black: oklch(33% 0.012 258);
   --color-tool-black-line: oklch(19% 0.01 258);
@@ -141,22 +119,15 @@
   --color-tool-violet-line: oklch(34% 0.1 305);
 }
 
-/* No-script: hide a control that only works with scripting (`no-js:hidden`). The head script sets `js` on <html>. */
 @custom-variant no-js (&:where(:root:not(.js) *));
-
-/* ==========================================================================
-   Base
-   ========================================================================== */
 
 @layer base {
   :root {
     color-scheme: light;
-    /* Layout values that change on a phone (below). */
     --gutter: clamp(16px, 4vw, 56px);
     --gap-columns: 32px;
     --header-h: 64px;
     --section-gap: 144px;
-    /* The drawings' clock: a beat is 1/6 s at 21,600 vph; a figure's speed stretches it. */
     --beat: 166.667ms;
     --slow: 1;
     scroll-padding-top: calc(var(--header-h) + var(--space-lg));
@@ -203,7 +174,6 @@
     text-underline-offset: 0.18em;
   }
 
-  /* Every head is roman and one weight; italic is the wordmark's alone. */
   h1,
   h2,
   h3 {
@@ -218,7 +188,6 @@
     text-wrap: pretty;
   }
 
-  /* Figures and readouts: Plex Mono, tabular, so a ticking number keeps its width. */
   .fig {
     font-family: var(--font-figure);
     font-variant-numeric: tabular-nums;
@@ -226,10 +195,6 @@
     letter-spacing: 0;
   }
 }
-
-/* ==========================================================================
-   The page's frame: the column, the skip link, the header
-   ========================================================================== */
 
 @layer components {
   .wrap {
@@ -260,7 +225,6 @@
     z-index: var(--z-sticky-nav);
     background: var(--color-surface);
     border-bottom: 1px solid var(--color-rule);
-    /* The Chapters drawer is mounted in the header and placed against it, sticky or not. */
     contain: layout;
   }
   .site-head-row {
@@ -270,7 +234,6 @@
     min-height: var(--header-h);
   }
 
-  /* Tavi's signature: the one italic on the page. */
   .wordmark {
     font-family: var(--font-display);
     font-style: italic;
@@ -327,13 +290,11 @@
     color: var(--color-accent);
   }
 
-  /* The phone's Chapters menu takes the links' place below 64rem (the island hydrates there too). */
   .chapters-menu {
     display: none;
     margin-left: auto;
   }
 
-  /* A quiet bordered button: the global Pause, a figure's tray. */
   .quiet {
     display: inline-flex;
     align-items: center;
@@ -371,8 +332,6 @@
     flex-shrink: 0;
   }
 
-  /* The header's Pause is a toggle like a tray's: it keeps its word and glyph, and while the page is paused it shows
-     pressed in blued steel, from the first paint (the head script sets data-playing before it). */
   :root[data-playing="false"] .global-pause,
   .sound-toggle[aria-pressed="true"] {
     border-color: var(--color-accent);
@@ -380,7 +339,6 @@
     color: var(--color-accent);
   }
 
-  /* The primary button: blued steel, the only saturated colour on the first screen. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -410,7 +368,6 @@
     transform: translateY(1px);
   }
 
-  /* The hero: the head, the lede and the button on the left, the ticking drawing on the right at about 520px. */
   .hero {
     padding-block: var(--space-xl) var(--space-2xl);
   }
@@ -444,9 +401,6 @@
     display: grid;
     gap: var(--space-sm);
   }
-  /* The figure's one box, sized by the drawing's viewBox (500 x 430) and capped so the whole drawing, its callouts
-     and the caption fit the first screen. What fills it, the drawing now and the 3D view later, takes the box as it
-     is, so the swap moves nothing on the page. */
   .hero-stage {
     width: 100%;
     aspect-ratio: 500 / 430;
@@ -468,7 +422,6 @@
     color: var(--color-muted);
   }
 
-  /* The contents band: the seven chapters as numbered links on the paper-2 band, seven across. */
   .contents-band {
     background: var(--color-paper-2);
     border-block: 1px solid var(--color-rule);
@@ -517,14 +470,12 @@
     font-size: var(--text-sm);
     line-height: 1.4;
     color: var(--color-muted);
-    /* Balanced, so a narrow cell doesn't end on a lone word. */
     text-wrap: balance;
   }
   .contents-band a[aria-current="true"] .n {
     color: var(--color-accent);
   }
 
-  /* A chapter's head; the chapter briefs add the steps and the figure. */
   .chapter {
     padding-block: var(--section-gap) var(--space-3xl);
   }
@@ -541,7 +492,6 @@
     font-variation-settings: "opsz" 72;
   }
 
-  /* The chapter engine: the prose steps on the left (five columns), the sticky figure on the right (seven). */
   .chapter-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -552,8 +502,6 @@
     grid-column: 1 / span 5;
     display: grid;
   }
-  /* A step is a little under half a screen tall, so the left column isn't mostly empty paper. The last one runs to
-     the foot of the screen from the reading line, so the figure stays whole while it is read. */
   .step {
     min-height: 46svh;
     padding-top: var(--space-lg);
@@ -577,9 +525,6 @@
     color: var(--color-ink);
   }
 
-  /* A hint under a step points at a control in the figure's tray: a small slider in the tray's own blued steel, then
-     the line, the control named in the weight of a label. Body ink at 15px, so it reads as a cue to the tray rather
-     than fading under the step's 19px prose. */
   .try {
     display: flex;
     align-items: center;
@@ -614,8 +559,6 @@
     color: var(--color-ink);
   }
 
-  /* A part named in the prose: its own text shade, underlined in its metal. A button inside a running sentence, so
-     it keeps the sentence's line height. */
   .part-name {
     font: inherit;
     padding: 0 1px;
@@ -633,9 +576,6 @@
   .part-name:hover {
     text-decoration-thickness: 3px;
   }
-  /* The focus ring sits on the box, 2px clear of the word before it: with the usual 2px offset it filled the space
-     between the words. A pixel of padding keeps it off the name's own letters without parting the name from the
-     comma after it. */
   .part-name:focus-visible {
     outline-offset: 0;
   }
@@ -659,13 +599,11 @@
     --k: var(--color-part-balance-ink);
     --k-line: var(--color-part-balance);
   }
-  /* The hands are blued steel, which has no prose shade of its own: its dark line shade, underlined in the blue. */
   .k-screw {
     --k: var(--color-part-screw-line);
     --k-line: var(--color-part-screw);
   }
 
-  /* The figure: a card that sticks under the header, the drawing over its tray. */
   .stage {
     grid-column: 6 / span 7;
     position: sticky;
@@ -679,8 +617,6 @@
     display: grid;
     gap: var(--space-md);
   }
-  /* The chapter's drawing is a close crop: its cut edges fade into the card, so the crop reads as framing (a mask
-     reads only alpha). */
   .stage .movement {
     width: 100%;
     height: min(500px, calc(100svh - var(--header-h) - 260px));
@@ -691,9 +627,6 @@
       linear-gradient(to right, var(--color-ink) 84%, transparent);
     mask-composite: intersect;
   }
-  /* A figure with two faces (chapter 2): the back and the dial side share one box, and turning the figure over swaps
-     them about its vertical axis, as a watch turns over in the hand. Each face is the whole movement, not a crop, so
-     neither fades at its edges. The face turned away is hidden, so a screen reader meets one drawing. */
   .turnover {
     display: grid;
     perspective: 1600px;
@@ -706,7 +639,6 @@
       transform var(--dur-long) var(--ease-in-out),
       visibility var(--dur-long);
   }
-  /* One solid turning: the dial side is always half a turn behind the back. */
   .turnover > .mode-dial {
     transform: rotateY(-180deg);
     visibility: hidden;
@@ -720,10 +652,6 @@
     visibility: visible;
   }
 
-  /* The 3D movement's island (components/together/MovementFigure.tsx): the poster in flow sizes the box, and the canvas
-     lies over it, shown once it has drawn its first frame, the poster's own flat view. Live, the drawing's body goes
-     and its callouts stay over the canvas until the view tilts. Chapter 5's poster is the whole movement, not a crop,
-     so its edges don't fade. */
   .movement-figure {
     position: relative;
     border-radius: var(--radius-inner);
@@ -766,8 +694,6 @@
   .movement-figure[data-tilted] .callout {
     opacity: 0;
   }
-  /* What the island says over the poster: the phone's "Turn it in 3D", the line where there is no WebGL, and the
-     hint once the 3D view is live. Each lies over the drawing's foot, so none moves the page when it comes. */
   .turn-3d,
   .gl-note,
   .gl-hint {
@@ -784,7 +710,6 @@
     color: var(--color-muted);
     pointer-events: none;
   }
-  /* The hint goes once the labels come, which take its corner. */
   .gl-hint {
     transition: opacity var(--dur-short) var(--ease-out);
   }
@@ -792,9 +717,6 @@
     opacity: 0;
   }
 
-  /* Chapter 5's labels (three/labelLayer.ts): HTML over the canvas, placed each frame from the anchors, in two columns
-     on a desktop and one on a phone; the leaders in one SVG under them. Each label is a button that lights its part. A
-     label whose anchor is behind another part fades, and so do the others while one part is lit. */
   .labels,
   .leaders {
     position: absolute;
@@ -851,10 +773,6 @@
     display: none;
   }
 
-  /* Chapter 5's parts list, under the figure: every labelled part as a toggle, in one row that scrolls sideways so the
-     stuck figure stays short, its far edge fading to say there is more; the padding keeps each toggle's focus ring
-     inside the row. A phone always shows it; a desktop only where the drawing stays, which gives up the row's height
-     for it. */
   .parts-list {
     display: none;
     flex-wrap: nowrap;
@@ -876,16 +794,13 @@
       height: min(440px, calc(100svh - var(--header-h) - 320px));
     }
   }
-  /* A part named in the prose lights with its part, however it was lit. */
   .part-name.is-lit {
     background: var(--color-paper-3);
     text-decoration-thickness: 3px;
   }
-  /* Turn turns the 3D view only, and Wind coils its spring: while the drawing shows, their cells keep their place, empty. */
   .stage:not(:has(.movement-figure[data-gl="live"])) :is(.turn-cell, .wind-cell) {
     visibility: hidden;
   }
-  /* Below 50rem (a phone) Wind would add a row to the tray and push the sticky figure taller, so it is left out there. */
   @media (width < 50rem) {
     .wind-cell {
       display: none;
@@ -895,8 +810,6 @@
     margin-left: auto;
   }
 
-  /* The figure's controls on the paper-2 ground: the Pause and the Speed across the top, a chapter's own controls
-     in two cells under them. */
   .tray {
     background: var(--color-paper-2);
     border-radius: var(--radius-inner);
@@ -909,18 +822,15 @@
   .tray-row {
     grid-column: 1 / -1;
   }
-  /* Chapter 5's three sliders share one row where the tray is wide, so the sticky figure keeps its height. */
   @media (width >= 64rem) {
     .tray:has(.wind-cell) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       column-gap: var(--space-lg);
     }
   }
-  /* A figure with nothing that moves (chapter 6) has no control, so no tray. */
   .tray:not(:has(> *)) {
     display: none;
   }
-  /* A figure's readout in its tray, as the sketch's: the label in the body face, muted, the figure in Plex Mono ink. */
   .readout {
     display: flex;
     align-items: baseline;
@@ -934,7 +844,6 @@
     color: var(--color-ink);
   }
 
-  /* Under a chapter: back to the contents, on to the next chapter. */
   .pager {
     display: flex;
     justify-content: space-between;
@@ -971,8 +880,6 @@
     justify-items: end;
   }
 
-  /* The footer, chapter 7, on a quiet band: the name and its meaning on the left, the repair line and Tavi's own line
-     on the right, the drawn-not-photographed note across the foot. */
   .site-foot {
     background: var(--color-paper-2);
     border-top: 1px solid var(--color-rule);
@@ -1011,7 +918,6 @@
   .foot-repairs p {
     max-width: 46ch;
   }
-  /* A slot waiting for material: dashed and bracketed, so nobody takes it for Tavi's words. */
   .fill {
     display: inline-block;
     padding: var(--space-2xs) var(--space-sm);
@@ -1034,7 +940,6 @@
       display: none;
     }
   }
-  /* Range syntax, so the fold and the island's client:media query meet at the same pixel. */
   @media (width < 64rem) {
     .chapters {
       display: none;
@@ -1052,8 +957,6 @@
     .hero-stage {
       max-height: none;
     }
-    /* In one column the figure goes first and sticks to the top at 30% of the screen; the steps scroll under it to a
-       reading line lower down (lib/chapters.ts). */
     .chapter-grid {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -1067,7 +970,6 @@
     .stage .movement {
       height: 30svh;
     }
-    /* Between a phone and a desktop the seven entries keep their row and scroll sideways. */
     .contents-band {
       overflow-x: auto;
     }
@@ -1083,8 +985,6 @@
     }
   }
   @media (max-width: 40rem) {
-    /* The header scrolls away on a phone. Relative, not static, so its z-index still holds the Chapters drawer over
-       the page's positioned pieces (the 3D movement's canvas). */
     .site-head {
       position: relative;
     }
@@ -1107,8 +1007,6 @@
     .hero-fig figcaption {
       padding-inline: 0;
     }
-    /* On a phone the band is two columns, the number beside its title and line, so the map stays under half a
-       screen. Hairlines part the rows and the columns; chapter 7, the footer, takes the last row whole. */
     .contents-band {
       overflow-x: visible;
     }
@@ -1144,7 +1042,6 @@
     .chapter-head {
       margin-bottom: var(--space-lg);
     }
-    /* On a phone the header scrolls away, so the figure sticks at the very top, a little wider than the column. */
     .stage {
       top: 0;
       padding: var(--space-xs);
@@ -1178,9 +1075,6 @@
       margin-left: 0;
     }
   }
-  /* One column on a wide screen (a tablet, a small laptop window, a phone turned sideways): the tray is one row, the
-     Pause and the Speed beside a chapter's own controls, so the sticky figure stays short enough to leave the step on
-     the reading line in view. The buttons sit level with the sliders' tracks. */
   @media (50rem <= width < 64rem) {
     .tray {
       grid-template-columns: auto repeat(2, minmax(0, 1fr));
@@ -1195,9 +1089,6 @@
       grid-column: auto;
     }
   }
-  /* A short screen in one column (a phone turned sideways) has no room for a sticky header above the sticky figure:
-     the header scrolls away as on a phone, and the figure sticks at the very top with the phone's tighter card,
-     clear of the reading line. */
   @media (width < 64rem) and (height < 32rem) {
     .site-head {
       position: relative;
@@ -1227,7 +1118,6 @@
     .labels .label {
       transition: none;
     }
-    /* The turn-over is a cross-fade: nothing turns, one face fades into the other. */
     .turnover > .movement,
     .stage[data-step="5"] .turnover > .mode-train,
     .stage[data-step="5"] .turnover > .mode-dial {
@@ -1245,15 +1135,6 @@
     }
   }
 }
-
-/* ==========================================================================
-   The drawing: the movement from the part table (src/movement), drawn at build
-   time. Each part sets its fill and outline pair (--pf, --po) from the part
-   tokens; a ghosted part drops to the ghost pair. Taken apart, lifted groups
-   travel along one oblique axis (--lift, --e). Ticking: a beat is 1/6 s, a
-   figure's --slow stretches every duration, and nothing turns unless the page
-   is scripted and playing.
-   ========================================================================== */
 
 @layer components {
   .movement {
@@ -1460,8 +1341,6 @@
     font-size: 15px;
     fill: var(--color-ink);
   }
-  /* Chapter 2's train: beside each mesh its ratio in Plex Mono, on a leader from the point the teeth meet. The ratio
-     of the mesh the step reads is in ink; the others step back to muted, still legible. */
   .ratio {
     --rk: var(--color-ink);
     --rl: var(--color-ink-2);
@@ -1480,8 +1359,6 @@
     font-variant-numeric: tabular-nums;
     fill: var(--rk);
   }
-  /* The dial side: the dial in the paper tone with plate-tone lines, steel indices lit along one edge, the small
-     seconds sunk in the plate tone with two turned grooves, and the hands in the blued screws' token. */
   .p-dial {
     --pf: var(--color-paper);
     --po: var(--color-part-plate-line);
@@ -1533,9 +1410,6 @@
     fill: var(--po);
   }
 
-  /* The escapement close up (chapters 3 and 4), drawn four to five times the hero's scale. Its outlines keep the
-     hero's weight on screen whatever the zoom (non-scaling strokes, in CSS pixels). A piece made of overlapping
-     outlines draws every border (`.ol`) under every fill (`.fl`), so it reads as one piece. */
   .closeup :is(.fo, .ol, .stone, .jewel-pin, .hair, .cut, .window path, .index-mark) {
     vector-effect: non-scaling-stroke;
   }
@@ -1555,8 +1429,6 @@
     stroke-width: 1;
     stroke-linejoin: round;
   }
-  /* The pallet stones and the impulse pin are ruby, set in steel. Each declares its own ruby, so it keeps it when it
-     alone is named while the part round it falls to the ghost pair. */
   .p-stones,
   .p-impulse {
     --pr: var(--color-part-ruby);
@@ -1572,7 +1444,6 @@
     --pf: var(--color-part-steel);
     --po: var(--color-part-steel-line);
   }
-  /* The hairspring, a fine wire on top, and its steel stud. */
   .p-hairspring {
     --pf: var(--color-part-steel);
     --po: var(--color-part-steel-line);
@@ -1583,14 +1454,12 @@
     stroke-width: 1;
     stroke-linejoin: round;
   }
-  /* Chapter 3 cuts the balance away round its staff: the cut edge is a dashed line, as an assembly axis is. */
   .closeup .cut {
     fill: none;
     stroke: var(--color-rule-strong);
     stroke-width: 1;
     stroke-dasharray: 3 3;
   }
-  /* Chapter 4's lift window, a thin arc in ink beside the fork, and the mark on the rim that reads against it. */
   .closeup .window path {
     fill: none;
     stroke: var(--color-ink-2);
@@ -1617,12 +1486,6 @@
     --rl: var(--color-ghost-line);
   }
 
-  /* Focus by subtraction: on a figure's step (data-step), every part outside the step falls back to the ghost pair
-     (chapter 5's whole movement, which its step shows entire, keeps every colour);
-     while a part named in the prose is pointed at (data-focus), every part but that one does, whichever step it is
-     named in. The pieces that set their own colour (a pin, the roller, the drum) are listed too, so they ghost with
-     their part. On the bench (chapter 6) the unit is a tool: its materials and, in the holder, every piece of the
-     movement (the barrel's lid too) ghost with it; step 1 shows the whole bench. lib/figure.ts sets the attributes. */
   .stage[data-step="1"]:not([data-focus])
     :not(.mode-whole)
     > .mv
@@ -1696,13 +1559,10 @@
     transition: opacity var(--dur-short) var(--ease-out);
   }
 
-  /* Wound: the arbor turns with the spring's inner end, and the ratchet wheel squared on it turns too. --wind (0 to 1)
-     is chapter 1's Wind; until it moves, the spring is drawn at 0.62 and the arbor meets it there. */
   .mode-chapter :is(.rot-arbor, .rot-ratchet) {
     transform: rotate(calc(var(--wind, 0.62) * 4.1rad));
   }
 
-  /* Taken apart: lifted parts travel along one oblique axis, drawn dashed while anything is lifted. */
   .movement .axes {
     opacity: clamp(0, (var(--e, 0) - 0.02) * 1000, 1);
   }
@@ -1713,9 +1573,6 @@
   .dragging .lift {
     transition: none;
   }
-  /* Chapter 5's poster taken apart: each part rises through its own window of --e (--w0 to --w1), eased in and out as
-     the 3D parts rise, a bridge's screws turning as they come out; the drawing shrinks, about its corner, into the frame
-     that holds the whole lifted stack (--fit-s, --fit-x, --fit-y, worked out at build time). */
   .lift-w {
     --u: clamp(0, (var(--e, 0) - var(--w0)) / (var(--w1) - var(--w0)), 1);
     --k: calc(var(--u) * var(--u) * (3 - 2 * var(--u)));
@@ -1728,8 +1585,6 @@
     transform: rotate(calc(var(--k) * var(--spin, 0) * 360deg));
     transition: transform var(--dur-long) var(--ease-out);
   }
-  /* The drawing has shrunk all the way by --e 0.5, when the highest parts have risen: from then on the stack only
-     fills the frame it has. */
   .mode-whole > .mv {
     --fu: clamp(0, var(--e, 0) / 0.5, 1);
     --fk: calc(var(--fu) * var(--fu) * (3 - 2 * var(--fu)));
@@ -1743,11 +1598,6 @@
     transition: none;
   }
 
-  /* Chapter 6, the bench (src/bench): the tools top-down on the mat in the parts' style, each material setting its
-     fill and outline pair. The tools' outlines keep the drawing's weight on screen whatever the scale (non-scaling,
-     in CSS pixels); the movement in the holder is the hero's drawing at its real size, and stands still. */
-  /* The mat is whole, not a crop, so its edges don't fade; the drawing takes the mat's own shape, so the card holds no
-     empty band, at most the screen's height under the header, and in one column no more than a third of it. */
   .stage .mode-bench {
     mask-image: none;
     height: auto;
@@ -1769,7 +1619,6 @@
     --pf: var(--color-part-steel);
     --po: var(--color-part-steel-line);
   }
-  /* Chrome plate, the holder's and the oil cup's finish, takes the bridges' pair. */
   .m-chrome {
     --pf: var(--color-part-bridge);
     --po: var(--color-part-bridge-line);
@@ -1802,8 +1651,6 @@
   .mode-bench .m :is(.fo, .ln, .knurl, .rim, .glint) {
     vector-effect: non-scaling-stroke;
   }
-  /* At its real size the movement is a fifth of the hero's: its outlines would scale to a quarter of a pixel, so they
-     too keep a set weight on screen, finer than the tools'. */
   .mode-bench .held .fo {
     vector-effect: non-scaling-stroke;
     stroke-width: 0.6;
@@ -1829,7 +1676,6 @@
     stroke-width: 1.6;
     stroke-linecap: round;
   }
-  /* Step 3: the loupe slides from its place on the mat until its lens is over the balance. */
   .mode-bench .slide {
     transition: transform var(--dur-long) var(--ease-out);
   }
@@ -1837,9 +1683,6 @@
     transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px));
   }
 
-  /* Ticking. Each turning group pivots on its own centre (the translate around it). The balance swings once a beat;
-     the escape wheel steps half a tooth a beat, 30 steps to a turn in 5 s; the pallet fork flips each beat; the
-     fourth wheel steps a degree a beat, one turn a minute; the third and centre wheels creep. */
   .rot {
     transform-box: view-box;
     transform-origin: 0 0;
@@ -1863,8 +1706,6 @@
   .js:root[data-playing="true"] .rot-centre {
     animation: turn-back calc(3600s * var(--slow)) linear infinite;
   }
-  /* The hands, seen on the dial, all clockwise: the small seconds a degree a beat as the fourth wheel steps, the minute
-     hand once an hour with the centre wheel, the hour hand once in twelve. */
   .js:root[data-playing="true"] .rot-hand-seconds {
     animation: turn calc(60s * var(--slow)) steps(360, jump-start) infinite;
   }
@@ -1874,11 +1715,9 @@
   .js:root[data-playing="true"] .rot-hand-hour {
     animation: turn calc(43200s * var(--slow)) linear infinite;
   }
-  /* Chapter 2's train turns the barrel too: once in six hours, the way the escape wheel turns. */
   .js:root[data-playing="true"] .mode-train .rot-barrel {
     animation: turn calc(21600s * var(--slow)) linear infinite;
   }
-  /* The movement on the bench is let down, waiting for its service: nothing on the bench ticks or loops. */
   .js:root[data-playing="true"] .mode-bench .rot {
     animation: none;
   }
@@ -1894,8 +1733,6 @@
       font-size: 22px;
     }
   }
-  /* Reduced motion: the head script starts the page paused, so nothing turns until a Pause is released; moves between
-     poses jump. */
   @media (prefers-reduced-motion: reduce) {
     .lift,
     .lift-w,

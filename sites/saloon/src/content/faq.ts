@@ -3,9 +3,6 @@ export type FaqItem = {
   a: string;
 };
 
-// RO-only FAQ. Answers reflect the salon's real posture (WhatsApp booking,
-// premium products, cancellation policy mirrored from /termeni). Used both for
-// the on-page accordion and the FAQPage JSON-LD (SEO).
 export const faq: FaqItem[] = [
   {
     q: "Cum mă programez?",

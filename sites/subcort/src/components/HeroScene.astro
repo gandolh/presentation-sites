@@ -1,10 +1,4 @@
 ---
-// The hero: the marquee assembling itself out of its exploded layers — the
-// same layers, in the same order, as the exploded plate further down the page.
-//
-// Progressive by construction. The still below is a real isometric drawing in
-// the HTML; WebGL is a dynamic import that only happens for a visitor who has
-// not asked for reduced motion, has WebGL, and has the hero near the viewport.
 import { marquee, isometric, pts, toneVar } from "../lib/draft";
 
 const M = marquee();
@@ -33,7 +27,6 @@ for (const p of M.panels.filter((p) => p.part !== "deck")) {
 </div>
 
 <style>
-  /* The tent stands on the plot at 460 px wide on a desktop, 150 px tall on a phone. */
   .stage {
     position: relative;
     width: 460px;
@@ -82,7 +75,6 @@ for (const p of M.panels.filter((p) => p.part !== "deck")) {
 <script>
   import { animate, createTimeline } from "animejs";
 
-  // Three.js is ~127 KB gzipped. It loads only when it will actually be used.
   const stage = document.querySelector<HTMLElement>("[data-stage]");
   const canvas = document.querySelector<HTMLCanvasElement>("[data-canvas]");
 
@@ -114,7 +106,7 @@ for (const p of M.panels.filter((p) => p.part !== "deck")) {
       s = createTentScene(canvas, window.devicePixelRatio || 1);
     } catch {
       return;
-    } // the drawing stays, which is why it ships in the HTML
+    }
 
     stage.setAttribute("data-live", "");
 
@@ -133,8 +125,6 @@ for (const p of M.panels.filter((p) => p.part !== "deck")) {
     };
     loop();
 
-    // The assembly: the frame draws in, then the layers land — deck, walls,
-    // roof — in the order a crew actually builds them.
     createTimeline({ defaults: { ease: "outQuart" } })
       .add(s.state, { frame: 1, duration: 900 }, 260)
       .add(s.state, { explode: 0, duration: 1700, ease: "outExpo" }, "-=380");
@@ -158,7 +148,6 @@ for (const p of M.panels.filter((p) => p.part !== "deck")) {
       }
     }).observe(stage);
 
-    // The scale plan on /corturi drives the same structure.
     let sizeTween: ReturnType<typeof animate> | null = null;
     window.addEventListener("subcort:size", (ev) => {
       const detail = (ev as CustomEvent<{ size: number }>).detail;

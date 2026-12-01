@@ -28,9 +28,6 @@ import { withBase } from "@sites/kit";
     </div>
 
     <div class="reveal">
-      <!-- Primary action: WhatsApp. The page's single success metric, so it
-           gets the strongest affordance: solid green fill, the recognizable
-           glyph, and a "fastest reply" reassurance. -->
       <a href={waLink()} target="_blank" rel="noopener" class="btn-whatsapp wa-card" data-booking-cta>
         <span class="wa-card__icon" aria-hidden="true">
           <Icon name="ph:whatsapp-logo" size={24} aria-hidden="true" />
@@ -43,8 +40,6 @@ import { withBase } from "@sites/kit";
         <Icon name="ph:arrow-right" size={20} aria-hidden="true" />
       </a>
 
-      <!-- Fallback: phone. Deliberately quieter so it reads as the
-           alternative, not a peer of the WhatsApp action. -->
       <p class="book__or label-md muted">sau, dacă preferi</p>
       <a href={`tel:+${site.phoneE164}`} class="call-wide">
         <Icon name="ph:phone" size={20} aria-hidden="true" />

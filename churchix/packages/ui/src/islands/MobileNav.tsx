@@ -9,15 +9,11 @@ interface NavItem {
 
 interface Props {
   nav: NavItem[];
-  /** Current path, for the current-place mark (mirrors Header's isActive). */
   activePath?: string;
-  /** Donează target + label; both present only when `features.giving` is on. */
   givingHref?: string;
   givingLabel?: string;
-  /** Locales the church ships; the language list renders only when >1. */
   locales?: string[];
   defaultLocale?: string;
-  /** Accessible heading for the language group. */
   localeLabel?: string;
 }
 
@@ -45,14 +41,6 @@ const stroke = {
   focusable: false,
 };
 
-/**
- * The `Meniu` place of the phone's bottom bar, and the sheet behind it. Hydrated `client:load` inside
- * `BottomBar`, which hides it from 960 px up. The sheet is `primitives/Drawer.tsx`, a Base UI `Drawer`: it
- * rises from the bar, moves focus into the sheet on open and traps it there, locks the page's scroll, closes
- * on a swipe down, a press outside, the toggle (turned into an X), its own close button or Esc, and hands focus
- * back to the toggle. A nav or locale link closes it without that, since focus goes on to the page it opens.
- * The sheet is portalled into this island's own wrapper. All color via M3 tokens.
- */
 export default function MobileNav({
   nav,
   activePath = "/",

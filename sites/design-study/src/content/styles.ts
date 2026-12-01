@@ -1,16 +1,3 @@
-// The canonical list of design styles this study covers.
-//
-// This is the single source of truth for routing: every page under
-// `/[theme]/` is generated from this array, and `src/themes/registry.ts`
-// must have an entry for each `slug` here or the build fails loudly.
-//
-// Order is deliberate — it walks from the most reductive to the most
-// simulated, so the landing gallery reads as an argument rather than an
-// alphabetical dump.
-//
-// The prose here is editorial (it appears on the landing gallery). The full
-// analysis of each style lives in `docs/styles/<slug>.md`.
-
 export type StyleSlug =
   | "minimalism"
   | "swiss"
@@ -29,11 +16,8 @@ export type StyleSlug =
 
 export type Style = {
   slug: StyleSlug;
-  /** Display name, as written on the gallery card and the switcher. */
   name: string;
-  /** When the style formed, or peaked. Shown as a small caption. */
   era: string;
-  /** One line, for the gallery card. Present tense, no hedging. */
   blurb: string;
 };
 
@@ -138,15 +122,10 @@ export const styles: Style[] = [
   },
 ];
 
-/** Fast lookup used by the routes and the theme switcher. */
 export const styleBySlug = new Map<string, Style>(
   styles.map((s) => [s.slug, s]),
 );
 
-/**
- * The previous/next style in gallery order, wrapping at both ends so the
- * switcher never dead-ends.
- */
 export function neighbours(slug: string): { prev: Style; next: Style } {
   const i = styles.findIndex((s) => s.slug === slug);
   if (i === -1) throw new Error(`Unknown style slug: ${slug}`);

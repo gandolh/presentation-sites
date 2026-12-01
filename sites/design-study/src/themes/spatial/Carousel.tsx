@@ -1,21 +1,3 @@
-// Spatial UI replaces the shared carousel with a real three-dimensional one.
-//
-// Every other theme in this study fakes depth — a shadow, a blur, a transform.
-// Spatial UI's entire premise is that depth is not a metaphor, so faking it
-// here would be the one place the study told a lie. This mounts an actual
-// perspective camera and puts the photographs on planes in a room:
-//
-//   * the selected panel sits at z = 0, facing the viewer;
-//   * neighbours recede along -z and rotate toward the centre, so their
-//     parallax is genuine rather than a scale trick;
-//   * a rim light and a soft ambient give the panels an edge, the way
-//     visionOS lights glass against a room it did not create.
-//
-// Accessibility is deliberately NOT handled in the canvas — WebGL has no
-// accessibility tree. The controls stay ordinary DOM buttons underneath, and
-// a <noscript> fallback in PostCarousel.astro shows the plain images, because
-// `client:only` means nothing at all renders on the server.
-
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import * as THREE from "three";
@@ -45,8 +27,6 @@ function Panel({
     if (!node) return;
 
     const offset = index - active;
-    // Frame-rate independent easing: the fraction of the remaining distance
-    // covered depends on elapsed time, not on how often we were called.
     const k = 1 - Math.pow(0.0015, delta);
 
     node.position.x += (offset * GAP - node.position.x) * k;
@@ -65,7 +45,6 @@ function Panel({
           toneMapped={false}
         />
       </mesh>
-      {/* The panel's own edge — visionOS glass always has a lit rim. */}
       <mesh position={[0, 0, -0.012]}>
         <planeGeometry args={[size[0] + 0.07, size[1] + 0.07]} />
         <meshBasicMaterial color="#9db4ff" transparent opacity={0.28} />
@@ -92,7 +71,6 @@ export default function SpatialCarousel({ images, ratio, label }: CarouselProps)
   const [supported, setSupported] = useState(true);
   const count = images.length;
 
-  // A machine with no WebGL should get the flat images, not an empty box.
   useEffect(() => {
     const canvas = document.createElement("canvas");
     const gl = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
@@ -131,7 +109,6 @@ export default function SpatialCarousel({ images, ratio, label }: CarouselProps)
         </Canvas>
       </div>
 
-      {/* The accessible surface: plain buttons and a live region, outside WebGL. */}
       <p className="sp-live" aria-live="polite">
         {images[active]?.alt ?? ""}
       </p>

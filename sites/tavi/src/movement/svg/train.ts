@@ -1,24 +1,16 @@
-// The going train seen from the back with its bridges off: the barrel, centre, third, fourth and escape wheels on the
-// plate, the pallet fork and the balance beside them, and beside each mesh its ratio. Chapter 2's steps walk down
-// the train one mesh at a time; a part carries `s<n>` for each step that names it, and the ratio of step n's mesh
-// carries `s<n>`, so the stylesheet keeps them in colour while the rest drops to the ghost pair.
-
 import { angleTo, polar, type Pt } from "../geometry.ts";
 import { MOVEMENT, type Calibre } from "../parts.ts";
 import type { Toothed, Wheel } from "../calibre.ts";
 import { at, crossings, escapeOutline, f, gearOutline, P, wheel } from "./draw.ts";
 import { balanceWheel, hairspring, palletFork } from "./pieces.ts";
 
-/** One mesh of the train: a wheel and the pinion it drives, and where its ratio is written in the drawing's frame. */
 interface Mesh {
   readonly driver: (m: Calibre) => Wheel;
   readonly driven: (m: Calibre) => Wheel & { readonly pinion: Toothed };
-  /** Where the leader ends and the ratio starts. */
   readonly end: Pt;
   readonly anchor: "start" | "end";
 }
 
-// The four meshes in the order the chapter's steps take them, each ratio placed in open plate beside its mesh.
 const MESHES: readonly Mesh[] = [
   { driver: (m) => m.barrel, driven: (m) => m.centre, end: [30, -112], anchor: "start" },
   { driver: (m) => m.centre, driven: (m) => m.third, end: [128, -66], anchor: "start" },
@@ -26,12 +18,10 @@ const MESHES: readonly Mesh[] = [
   { driver: (m) => m.fourth, driven: (m) => m.escape, end: [112, 150], anchor: "start" },
 ];
 
-/** Where a wheel's teeth meet the pinion it drives: on the line between their arbors, at the pinion's pitch circle. */
 export function meshPoint(driver: Wheel, driven: Wheel & { readonly pinion: Toothed }): Pt {
   return polar(driven.at, driven.pinion.r, angleTo(driven.at, driver.at));
 }
 
-/** A mesh's ratio as the chapter writes it: the wheel's teeth over the pinion's leaves, `72 / 12`. */
 export function ratioText(driver: Wheel, driven: Wheel & { readonly pinion: Toothed }): string {
   return `${driver.teeth} / ${driven.pinion.teeth}`;
 }
@@ -48,7 +38,6 @@ function ratio(mesh: Mesh, step: number, m: Calibre) {
   );
 }
 
-/** The train's layers, bottom to top. */
 export function trainBody(m: Calibre = MOVEMENT) {
   const { barrel: b, centre: c, third: t, fourth: fo, escape: e, pallet: pa, balance: ba } = m;
 
@@ -62,7 +51,6 @@ export function trainBody(m: Calibre = MOVEMENT) {
     `<rect class="fo" x="-238" y="${f(stemY - 22)}" width="40" height="44" rx="6"/>${flutes.join("")}` +
     `<rect class="fo" x="-200" y="${f(stemY - 9)}" width="6" height="18" rx="1.5"/></g>`;
 
-  // The barrel closed, its arbor's end in the lid: the bridge that holds it is off.
   const barrel = `<g class="part p-barrel s1" data-part="barrel">${at(b.at, `<path class="fo" d="${gearOutline(b.teeth, b.r)}"/><circle class="fo" r="62"/><circle class="hub fo" r="9"/>`, "rot rot-barrel")}</g>`;
   const centre = `<g class="part p-centre s1 s2" data-part="centre">${at(c.at, wheel(c.teeth, c.r, 4, { hub: 9, rim: 4, pinion: c.pinion }), "rot rot-centre")}</g>`;
   const third = `<g class="part p-third s2 s3" data-part="third">${at(t.at, wheel(t.teeth, t.r, 4, { hub: 7, rim: 3.5, pinion: t.pinion }), "rot rot-third")}</g>`;

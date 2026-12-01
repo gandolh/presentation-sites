@@ -17,8 +17,6 @@ interface Props {
 
 const { style, title, description, postSlug } = Astro.props;
 
-// The wordmark is this page's <h1> on a feed; on a post the article
-// title takes that role and the wordmark steps down to a <p>.
 const MarkTag = postSlug ? "p" : "h1";
 ---
 

@@ -1,10 +1,3 @@
-/**
- * Responses bot — unit tests (Phase 2 · Agent B).
- *
- * Runs offline against the frozen core mocks: createMockSenders + createInMemoryDb.
- * No network, no real tokens. `node --test` per package.json.
- */
-
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -20,12 +13,9 @@ import {
 import { createBot, handleInbound } from "./index.ts";
 import { WHATSAPP_BOOKING_URL, detectIntent, isWithinBusinessHours, isStopKeyword } from "./replies.ts";
 
-/** Quiet logger (error-level only) so tests don't spam stdout. */
 const quietLogger = () => createLogger("error", "test");
 
-/** A timestamp that is reliably WITHIN business hours: Wed 2024-06-12, 12:00 Bucharest. */
-const OPEN_TS = Date.parse("2024-06-12T09:00:00Z"); // 12:00 EEST, a Wednesday
-/** A timestamp reliably OUTSIDE hours: Sunday 2024-06-09, ~12:00 Bucharest (closed). */
+const OPEN_TS = Date.parse("2024-06-12T09:00:00Z");
 const CLOSED_TS = Date.parse("2024-06-09T09:00:00Z");
 
 function inbound(partial: Partial<InboundMessage> & Pick<InboundMessage, "text">): InboundMessage {
@@ -59,7 +49,7 @@ test("inbound IG message gets an auto-reply (first-touch greeting)", async () =>
   assert.ok(reply);
   assert.equal(reply.platform, "instagram");
   assert.equal(reply.toId, "IGSID_123456789");
-  assert.equal(reply.kind, "service"); // free-form, inside the 24h window
+  assert.equal(reply.kind, "service");
   assert.ok(reply.text.length > 0);
 });
 
@@ -101,7 +91,7 @@ test("STOP opts the contact out and acknowledges once", async () => {
   await handleInbound(inbound({ text: "STOP" }), deps);
 
   assert.equal(await db.isOptedOut("instagram", "IGSID_123456789"), true);
-  assert.equal(log.metaReplies.length, 1); // a single STOP acknowledgement
+  assert.equal(log.metaReplies.length, 1);
 });
 
 test("after STOP, further messages are suppressed (no replies)", async () => {
@@ -110,7 +100,6 @@ test("after STOP, further messages are suppressed (no replies)", async () => {
   await handleInbound(inbound({ text: "STOP" }), deps);
   assert.equal(log.metaReplies.length, 1);
 
-  // Same contact messages again — must be ignored entirely.
   await handleInbound(inbound({ text: "Salut, mai sunteti?" }), deps);
   assert.equal(log.metaReplies.length, 1, "opted-out contact must not receive further replies");
   assert.equal(await db.isOptedOut("instagram", "IGSID_123456789"), true);
@@ -120,7 +109,6 @@ test("opt-out is scoped per platform+contact", async () => {
   const { log, deps } = setup();
 
   await handleInbound(inbound({ platform: "instagram", fromId: "A", text: "STOP" }), deps);
-  // A different contact on FB is unaffected.
   await handleInbound(inbound({ platform: "facebook", fromId: "B", text: "buna" }), deps);
 
   assert.equal(log.metaReplies.length, 2);
@@ -138,7 +126,6 @@ test("outside business hours sends the away message", async () => {
 
 test("a non-stop inbound captures a minimal, PII-safe lead", async () => {
   const { deps } = setup();
-  // The in-memory db has no lead reader; assert via purge count instead.
   await handleInbound(inbound({ text: "preturi" }), deps);
   const purged = await deps.db.purgeExpired({
     nowIso: new Date(OPEN_TS + 1000 * 60 * 60 * 24 * 400).toISOString(),
@@ -155,14 +142,12 @@ test("registerWebhooks subscribes IG + FB and configures ice-breakers", async ()
 
   bot.registerWebhooks?.(router);
 
-  // Ice-breaker menu configured on both surfaces (reply menu only).
-  await Promise.resolve(); // let the fire-and-forget config settle
+  await Promise.resolve();
   await new Promise((r) => setImmediate(r));
   assert.equal(log.iceBreakers.length, 2);
   const platforms = log.iceBreakers.map((i) => i.platform).sort();
   assert.deepEqual(platforms, ["facebook", "instagram"]);
 
-  // Dispatching an IG message through the router reaches our handler.
   await router.dispatch(inbound({ text: "programare" }));
   assert.equal(log.metaReplies.length, 1);
   assert.ok(log.metaReplies[0]?.text.includes(WHATSAPP_BOOKING_URL));

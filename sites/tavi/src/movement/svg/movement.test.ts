@@ -38,7 +38,6 @@ describe("the movement drawing", () => {
 
   test("the whole pose lifts every part that comes apart, through the part table's own window", () => {
     const whole = draw({ pose: "whole", id: "w" });
-    // The mainspring and the arbor ride in the barrel's group: the three share one lift.
     const lifted = MOVEMENT.parts.filter((p) => p.explode.lift > 0 && p.id !== "mainspring" && p.id !== "arbor");
     assert.equal(count(whole, 'class="lift-w"'), lifted.length);
     for (const p of lifted) {
@@ -46,10 +45,8 @@ describe("the movement drawing", () => {
       const style = `--lift:${+(p.explode.lift * DRAWN_LIFT).toFixed(2)};--w0:${+from.toFixed(2)};--w1:${+to.toFixed(2)}`;
       assert.ok(whole.includes(`style="${style}`), `${p.id}: ${style}`);
     }
-    // Every bridge's screws turn as they come out, two turns as the 3D screws do.
     assert.equal(count(whole, ";--spin:2"), 4);
     assert.equal(count(whole, 'class="spin"'), 6);
-    // The bridges can be lit by name, their screws with them.
     for (const id of ["barrel-bridge", "train-bridge", "pallet-bridge", "balance-cock"])
       assert.equal(count(whole, `data-part="${id}"`), 2, id);
   });
@@ -81,7 +78,6 @@ describe("the movement drawing", () => {
   test("no colour is written into the drawing: the stylesheet colours it", () => {
     for (const pose of ["hero", "whole", "chapter"] as const) {
       const svg = draw({ pose, id: pose });
-      // No hex colour, no fill or stroke attribute, and no CSS function but the transforms.
       assert.ok(!svg.includes("#"), `${pose}: a hex colour`);
       assert.doesNotMatch(svg, / (fill|stroke)="/, pose);
       assert.deepEqual([...new Set(svg.match(/[a-z-]+\(/gi))].sort(), ["rotate(", "translate("], pose);
@@ -89,7 +85,6 @@ describe("the movement drawing", () => {
   });
 
   test("the mainspring coils tighter round the arbor as it winds", () => {
-    // The mean distance of its points from the barrel's centre.
     const spread = (d: string) => {
       const points = d
         .slice(1)

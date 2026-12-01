@@ -1,10 +1,5 @@
 import { defineConfig } from "@playwright/test";
 
-// One dev server per site, each on its own port. Every site runs two projects: `<site>` at 390x844 with touch
-// (the phone menu spec runs there) and `<site>-desktop` at 1280x800 with a mouse. The Floor specs run on both.
-//
-//   SITES=auto-service npx playwright test -c e2e            only the named sites (comma list)
-//   npx playwright test -c e2e --project auto-service        one project
 const sites = [
   { name: "auto-service", port: 4701 },
   { name: "saloon", port: 4702 },

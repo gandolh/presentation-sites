@@ -1,15 +1,3 @@
-/**
- * HTTP webhook server + Meta payload parsing — real-impl glue.
- *
- * Opens an HTTP listener (node:http) that:
- *  - GET  {basePath}/webhook  -> Meta subscription handshake (hub.challenge)
- *  - POST {basePath}/webhook  -> verify X-Hub-Signature-256, parse INBOUND
- *                                `messages` events, dispatch via the router.
- *
- * INBOUND-ONLY: we parse only message events. `comments`/engagement payloads are
- * ignored by construction (COMPLIANCE #3). Runs only outside mock mode.
- */
-
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 
 import type { Logger } from "./logger.ts";
@@ -17,29 +5,12 @@ import type { Config } from "./config.ts";
 import type { InboundMessage, Platform } from "./types.ts";
 import { verifyMetaSignature, verifySubscription } from "./webhook.ts";
 
-/** What the HTTP server needs: a way to dispatch a parsed inbound message. */
 export interface Dispatcher {
   dispatch(msg: InboundMessage): Promise<void>;
 }
 
-/**
- * The largest POST body accepted, in bytes. Meta's webhook payloads are a few
- * kilobytes (non-ASCII arrives escaped as \uXXXX), so 1 MiB is ample.
- *
- * The body has to be read in full before its signature can be checked, so
- * without a cap anyone who can reach the port could make the process buffer a
- * request of any size — a multi-gigabyte POST runs it out of memory and drops
- * every inbound message until it restarts, without ever presenting a valid
- * signature.
- */
 const MAX_BODY_BYTES = 1024 * 1024;
 
-/**
- * Read the request body as a UTF-8 string (needed for the signature check), or
- * `null` the moment it exceeds `limit` — reading stops there and the caller
- * answers 413. Collected as bytes and decoded once, so a multi-byte character
- * split across chunks is not mangled.
- */
 function readBody(req: IncomingMessage, limit: number): Promise<string | null> {
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
@@ -60,17 +31,11 @@ function readBody(req: IncomingMessage, limit: number): Promise<string | null> {
   });
 }
 
-/** 413, then drop the connection rather than drain whatever is still coming. */
 function tooLarge(req: IncomingMessage, res: ServerResponse): void {
   res.writeHead(413, { connection: "close" });
   res.end(() => req.destroy());
 }
 
-/**
- * Parse a Meta webhook payload into InboundMessage[]. Supports WhatsApp Cloud
- * (`object: "whatsapp_business_account"`) and Messenger/Instagram messaging.
- * Returns only user-sent messages (skips echoes, statuses, comments).
- */
 export function parseMetaInbound(payload: unknown): InboundMessage[] {
   const out: InboundMessage[] = [];
   const root = payload as { object?: string; entry?: unknown[] };
@@ -84,7 +49,6 @@ export function parseMetaInbound(payload: unknown): InboundMessage[] {
       changes?: { value?: { messages?: unknown[]; metadata?: unknown } }[];
     };
 
-    // WhatsApp: entry.changes[].value.messages[]
     if (isWhatsApp && Array.isArray(entry.changes)) {
       for (const change of entry.changes) {
         const messages = change.value?.messages;
@@ -97,14 +61,13 @@ export function parseMetaInbound(payload: unknown): InboundMessage[] {
             fromId: m.from,
             text: m.text?.body ?? "",
             timestampMs: m.timestamp ? Number(m.timestamp) * 1000 : Date.now(),
-            withinServiceWindow: true, // an inbound message opens/holds the 24h window
+            withinServiceWindow: true,
             raw: mRaw,
           });
         }
       }
     }
 
-    // Messenger / Instagram: entry.messaging[]
     if (Array.isArray(entry.messaging)) {
       const platform: Platform = root.object === "instagram" ? "instagram" : "facebook";
       for (const evRaw of entry.messaging) {
@@ -113,7 +76,6 @@ export function parseMetaInbound(payload: unknown): InboundMessage[] {
           message?: { text?: string; is_echo?: boolean };
           timestamp?: number;
         };
-        // Skip echoes (our own outbound) and non-text events.
         if (!ev.message || ev.message.is_echo || typeof ev.message.text !== "string") continue;
         if (!ev.sender?.id) continue;
         out.push({
@@ -130,11 +92,6 @@ export function parseMetaInbound(payload: unknown): InboundMessage[] {
   return out;
 }
 
-/**
- * Start the webhook HTTP server. Returns the node http.Server so the caller can
- * close it. Requires META_APP_SECRET + META_VERIFY_TOKEN (validated upstream by
- * assertSecretsForLive).
- */
 export function startWebhookServer(
   config: Config,
   dispatcher: Dispatcher,
@@ -160,7 +117,6 @@ export function startWebhookServer(
       return;
     }
 
-    // GET: subscription handshake.
     if (req.method === "GET") {
       const query: { mode?: string; token?: string; challenge?: string } = {};
       const mode = reqUrl.searchParams.get("hub.mode");
@@ -180,10 +136,7 @@ export function startWebhookServer(
       return;
     }
 
-    // POST: verified inbound events.
     if (req.method === "POST") {
-      // Refuse an oversized body before reading any of it when it says so up
-      // front, and stop reading one that turns out to be when it does not.
       const declared = Number(req.headers["content-length"]);
       if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
         log.warn("webhook body too large — rejected", { declared });
@@ -203,7 +156,6 @@ export function startWebhookServer(
         res.end();
         return;
       }
-      // Always 200 fast so Meta doesn't retry; process after responding.
       res.writeHead(200);
       res.end();
 
@@ -224,8 +176,6 @@ export function startWebhookServer(
     res.end();
   }
 
-  // Node's defaults let a slow-drip request hold a socket for 300 s. A webhook
-  // that Meta answers within milliseconds needs a fraction of that.
   server.headersTimeout = 10_000;
   server.requestTimeout = 15_000;
 

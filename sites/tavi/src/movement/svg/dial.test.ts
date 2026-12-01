@@ -5,7 +5,6 @@ import { dialSvg } from "./dial.ts";
 
 const dial = dialSvg({ id: "wheels-dial", viewBox: "-245 -205 490 410", label: 'The "dial" & <hands>' });
 const count = (s: string, needle: string) => s.split(needle).length - 1;
-/** The rotate on the group around a hand's turning group. */
 const turnedTo = (hand: string) =>
   Number(new RegExp(`rotate\\(([-\\d.]+)\\)"><g class="rot rot-hand-${hand}"`).exec(dial)?.[1]);
 
@@ -30,7 +29,6 @@ describe("the dial side", () => {
     ).exec(dial);
     assert.ok(Math.abs(Number(seconds?.[1]) + x) < 0.01, "x mirrored");
     assert.ok(Math.abs(Number(seconds?.[2]) - y) < 0.01, "y kept");
-    // From twelve, clockwise, on the dial: about eight o'clock is 240 degrees.
     const clock = ((Math.atan2(-x, -y) * 180) / Math.PI + 360) % 360;
     assert.ok(Math.abs(clock - 240) < 15, `${clock} degrees`);
     assert.equal(count(dial, 'class="subdial"'), 1);
@@ -42,7 +40,6 @@ describe("the dial side", () => {
 
   test("every part a step names is a group with its data-part: the hands, the dial, the small seconds", () => {
     for (const part of ["hour-hand", "minute-hand", "dial"]) assert.equal(count(dial, `data-part="${part}"`), 1, part);
-    // The small seconds is its hand and its sunk dial: naming it lights both.
     assert.equal(count(dial, 'data-part="seconds-hand"'), 2);
     for (const hand of ["hour", "minute", "seconds"]) assert.equal(count(dial, `class="rot rot-hand-${hand}"`), 1);
   });

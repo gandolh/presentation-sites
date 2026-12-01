@@ -12,8 +12,6 @@ import { site } from "../content/site";
 )}
 
 <script is:inline>
-  // Publish the banner height as --banner-h so the fixed nav can sit directly
-  // beneath it and stay clear. Kept in sync on resize (text can wrap on mobile).
   (function () {
     const b = document.getElementById("demo-banner");
     if (!b) {

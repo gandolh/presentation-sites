@@ -1,15 +1,3 @@
-// Generates the Open Graph card, the one image this site ships.
-//
-// It is the hero's drawing: the movement from the part table, drawn by the same builder the page uses
-// (src/movement/svg/movement.ts) and coloured by the page's own stylesheet, on paper, with the wordmark and the
-// hero's line. Nothing here is a photograph.
-//
-// Social platforms refuse an SVG og:image, so the drawing is wrapped in scripts/og-card.html with the real
-// self-hosted Newsreader and IBM Plex Mono faces, screenshotted by headless Chrome at 1200x630, and palette-encoded
-// to public/images/og-image.png, well under the 300 KB WhatsApp accepts.
-//
-//   npm run tavi:og            (CHROME=/path/to/chrome to pick the binary)
-
 import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -25,8 +13,6 @@ const outDir = join(siteDir, "public", "images");
 const W = 1200,
   H = 630;
 
-// The card cannot read the stylesheet's variables through Tailwind, so it takes the colour tokens and the drawing's
-// rules from src/styles/global.css itself: a change to a part colour reaches the card on its next run.
 const css = await readFile(join(siteDir, "src", "styles", "global.css"), "utf8");
 const tokens = [...css.matchAll(/^\s*(--color-[a-z0-9-]+:[^;]+;)/gm)].map((m) => m[1]).join("\n");
 const drawingAt = css.indexOf("The drawing: the movement from the part table");
@@ -94,7 +80,6 @@ try {
       "--hide-scrollbars",
       "--force-device-scale-factor=1",
       `--window-size=${W},${H}`,
-      // give the @font-face files time to load before the capture
       "--virtual-time-budget=3000",
       `--screenshot=${shot}`,
       pathToFileURL(cardPath).href,

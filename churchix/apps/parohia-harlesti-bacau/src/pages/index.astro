@@ -11,7 +11,6 @@ import { getSite } from "../lib/site.ts";
 
 const site = await getSite();
 
-// ── Schedule → compact "this week" timeline rows for the hero ─────────────────
 const schedule = (await getCollection("schedule")).map((e) => e.data);
 
 const WEEKDAY_ABBR_RO: Record<string, string> = {
@@ -25,7 +24,6 @@ const WEEKDAY_ABBR_RO: Record<string, string> = {
 };
 const WEEK_ORDER = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
 
-// Weekly services, ordered Mon→Sun then by time, for the hero timeline.
 const weekly = schedule
   .filter((s) => s.weekday)
   .sort((a, b) => {
@@ -42,7 +40,6 @@ const weekRows = weekly.map((s) => ({
   highlight: s.weekday === "sun",
 }));
 
-// ── Hero "next service": soonest weekly service from today onward ─────────────
 const NOW_WEEKDAY = WEEK_ORDER[(new Date().getDay() + 6) % 7] ?? "mon";
 const WEEKDAY_RO: Record<string, string> = {
   mon: "Luni",
@@ -60,7 +57,6 @@ const next = nextSvc
   ? { label: nextSvc.label, day: WEEKDAY_RO[nextSvc.weekday as string] ?? "", time: nextSvc.time }
   : undefined;
 
-// ── Announcements → asymmetric lead + stacked ─────────────────────────────────
 const fmtDate = new Intl.DateTimeFormat("ro-RO", { day: "numeric", month: "short", year: "numeric" });
 const anunturi = (await getCollection("announcements"))
   .map((e) => ({ slug: e.id, ...e.data }))
@@ -88,7 +84,6 @@ const account = site.giving?.ibans?.[0];
     ctaHref="/donatii"
   />
 
-  <!-- ── Anunțuri: the news tray, white cards, the pinned lead first ─────────── -->
   <section class="mt-10 bg-surface-container py-10 min-[960px]:mt-14 min-[960px]:py-14">
     <div class="mx-auto w-full max-w-container-max px-4 min-[960px]:px-6">
       <div class="mb-7 flex items-end justify-between gap-4">
@@ -179,7 +174,6 @@ const account = site.giving?.ibans?.[0];
     </div>
   </section>
 
-  <!-- ── Despre: plain text beside a facts card ──────────────────────────────── -->
   <section class="py-12 min-[960px]:py-16">
     <div class="mx-auto w-full max-w-container-max px-4 min-[960px]:px-6">
       <h2 class="m-0 mb-7 font-headline-lg text-headline-lg-mobile text-primary min-[960px]:text-headline-lg">

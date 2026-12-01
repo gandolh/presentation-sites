@@ -1,16 +1,9 @@
-// The movement's moving pieces drawn from the part table: the springs, the pallet fork, the balance and the barrel
-// opened. Each returns an SVG string with the classes the page's CSS colours.
-
 import { angleTo, DEG, polar, type Pt } from "../geometry.ts";
 import { MOVEMENT, type Calibre } from "../parts.ts";
 import { at, bridge, circ, f, P, type Band } from "./draw.ts";
 
 const O: Pt = [0, 0];
 
-/**
- * The mainspring's path at `wind` (0 let down, 1 fully wound): wound coils hug the arbor, let-down coils hug the
- * drum wall.
- */
 export function springPath(wind: number, c: Pt = MOVEMENT.barrel.at) {
   const turns = 9;
   const n = 520;
@@ -29,7 +22,6 @@ export function springPath(wind: number, c: Pt = MOVEMENT.barrel.at) {
   return d;
 }
 
-/** The hairspring at rest: eleven turns out from the collet, then the curve to its stud. */
 export function hairspring(m: Calibre = MOVEMENT) {
   const c = m.balance.at;
   const turns = 11;
@@ -44,19 +36,10 @@ export function hairspring(m: Calibre = MOVEMENT) {
   return d + ` Q${P(polar(c, 29.5, 120 * DEG))} ${P(stud)}`;
 }
 
-/** How far the hairspring's middle coils move out at the full swing, in plane units. */
 const BREATH = 1.1;
 
-/** Where the hairspring's outer end is pinned: the stud, beside the outer coil. */
 export const STUD = { r: 31, at: 200 * DEG } as const;
 
-/**
- * The hairspring at a balance angle `theta` (radians from rest, clockwise positive), drawn for the close-ups. Its
- * inner end turns with the collet and its outer end stays at the stud. Turned clockwise the spiral loses part of a
- * turn, so its coils open out; turned back it gains one and they close in. That is the spring breathing. Its eleven
- * turns are `hairspring()`'s; past them the outer coil runs on round the outside to the stud, where the hero's small
- * drawing takes a short curve across.
- */
 export function hairspringAt(theta: number, m: Calibre = MOVEMENT) {
   const c = m.balance.at;
   const turns = 11;
@@ -68,7 +51,6 @@ export function hairspringAt(theta: number, m: Calibre = MOVEMENT) {
     const p = polar(c, 6.5 + 20 * u + BREATH * k * Math.sin(Math.PI * u), u * turns * 2 * Math.PI + theta * (1 - u));
     d += `${i ? "L" : "M"}${f(p[0])} ${f(p[1])}`;
   }
-  // The terminal curve: on round from the last turn's end, easing out to the stud's radius.
   const tail = 48;
   for (let i = 1; i <= tail; i++) {
     const w = i / tail;
@@ -78,9 +60,7 @@ export function hairspringAt(theta: number, m: Calibre = MOVEMENT) {
   return d;
 }
 
-/** The pallet fork about its pivot: two arms with their stones, the lever to the balance, the notch and guard pin. */
 export function palletFork(m: Calibre = MOVEMENT) {
-  // Local frame: the pivot at the origin, the balance along +x.
   const toB: Pt = [m.balance.at[0] - m.pallet.at[0], m.balance.at[1] - m.pallet.at[1]];
   const L = Math.hypot(...toB);
   const ang = Math.atan2(toB[1], toB[0]);
@@ -127,7 +107,6 @@ export function palletFork(m: Calibre = MOVEMENT) {
   return `<g transform="rotate(${f(deg)})">${bridge("fork-body", segs)}${stone(s1)}${stone(s2)}<circle class="fork-pin fo" cx="${f(tip - 6)}" cy="0" r="1"/></g>`;
 }
 
-/** The balance about its staff: the rim, three arms, four timing screws, the roller and its impulse pin. */
 export function balanceWheel(m: Calibre = MOVEMENT) {
   const { r } = m.balance;
   let s = `<path class="fo" fill-rule="evenodd" d="${circ(O, r)} ${circ(O, r - 4.6)}"/>`;
@@ -147,7 +126,6 @@ export function balanceWheel(m: Calibre = MOVEMENT) {
   return s;
 }
 
-/** The barrel opened: the drum, the mainspring wound to `wind`, and the arbor with its hook. */
 export function barrelCutaway(m: Calibre = MOVEMENT, wind = 0.62) {
   const c = m.barrel.at;
   return (
@@ -157,7 +135,6 @@ export function barrelCutaway(m: Calibre = MOVEMENT, wind = 0.62) {
   );
 }
 
-/** An assembly axis: a dashed line along the lift direction, drawn to the full lift. */
 export function axis(c: Pt, amt: number) {
   const end: Pt = [c[0] + amt * 0.5, c[1] - amt * 0.866];
   return `<path class="axis" d="M${P(c)} L${P(end)}" style="--lift:${amt}"/>`;

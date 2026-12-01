@@ -1,9 +1,3 @@
-/**
- * Tests for the SQLite-backed Db (real-impl of the frozen Db interface).
- * Runs against an in-memory SQLite (":memory:") — no file, no network. Proves
- * the real store satisfies the same contract the in-memory mock does.
- */
-
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -32,7 +26,6 @@ test("appointment round-trips, including optional idempotency flags", async () =
   assert.equal(got.clientName, "Maria");
   assert.equal(got.reminderSentAt, undefined, "optional flag absent when not set");
 
-  // Upsert with the reminder flag set (idempotency path).
   await db.upsertAppointment(appt({ reminderSentAt: "2026-05-31T08:00:00.000Z" }));
   const updated = await db.getAppointment("a1");
   assert.equal(updated?.reminderSentAt, "2026-05-31T08:00:00.000Z");
@@ -56,7 +49,6 @@ test("opt-out is recorded and read back per platform", async () => {
   assert.equal(await db.isOptedOut("whatsapp", "40755123456"), false);
   await db.setOptIn("whatsapp", "40755123456", "opted_out");
   assert.equal(await db.isOptedOut("whatsapp", "40755123456"), true);
-  // Scoped per platform: same id on another platform is unaffected.
   assert.equal(await db.isOptedOut("instagram", "40755123456"), false);
   await db.close();
 });
@@ -84,7 +76,6 @@ test("scheduled posts: enqueue, list due, update status with JSON results", asyn
 
 test("purgeExpired removes data past the retention windows", async () => {
   const db = createSqliteDb(":memory:");
-  // Old appointment (last interaction > 365d ago) + fresh one.
   await db.upsertAppointment(appt({ id: "old", lastInteractionAt: "2024-01-01T00:00:00.000Z" }));
   await db.upsertAppointment(appt({ id: "fresh", lastInteractionAt: "2026-05-01T00:00:00.000Z" }));
   const oldLead: Lead = {
@@ -108,7 +99,6 @@ test("purgeExpired removes data past the retention windows", async () => {
 
 test("isCalendarFull reflects confirmed bookings vs capacity", async () => {
   const db = createSqliteDb(":memory:");
-  // Far-future window with no bookings -> not full.
   assert.equal(await db.isCalendarFull(3), false);
   await db.close();
 });

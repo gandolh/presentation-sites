@@ -2,13 +2,6 @@
 import { img } from "../content/images";
 ---
 
-{/*
-  Ana's island sits on a band, mirrored: the text left, the portrait right,
-  with the gold rule and the signature. The facts pair (years of experience,
-  "1 la 1") waits until the years figure in site.ts is Ana's real number; to
-  bring it back, render site.stats.years and the "1 la 1" line under the
-  signature in a two-column grid, as the previous layout did.
-*/}
 <section id="despre" class="section band">
   <div class="container-page">
     <div class="card about reveal">
@@ -29,9 +22,6 @@ import { img } from "../content/images";
           <p>Dacă vrei unghii îngrijite și un moment doar pentru tine, te aștept în Iezureni.</p>
         </div>
 
-        <!-- Signature sign-off: the page's warmest moment, signed in Ana's own
-             hand, in the italic Fraunces wordmark face with the gold rule
-             under it. -->
         <p class="signature" aria-label="semnat, Ana">
           <span aria-hidden="true">cu drag, Ana</span>
         </p>
@@ -91,10 +81,6 @@ import { img } from "../content/images";
     }
   }
 
-  /* The sign-off: the italic Fraunces wordmark face, with a gold rule that
-     grows in beneath it once the section reveals, like the flourish under a
-     handwritten name. The rule is decorative only; the readable text carries
-     the meaning. */
   .signature {
     display: block;
     width: fit-content;
@@ -116,8 +102,6 @@ import { img } from "../content/images";
     background-image: linear-gradient(var(--color-gold), var(--color-gold));
     background-repeat: no-repeat;
     background-position: 0 100%;
-    /* Default (no-JS, crawlers): the flourish is fully drawn. Never gate
-       visible content on the animation. */
     background-size: 100% 2px;
   }
 
@@ -130,7 +114,6 @@ import { img } from "../content/images";
     background-size: 100% 2px;
   }
 
-  /* Failsafe force-reveal and reduced-motion both snap to the drawn rule. */
   :global(.js-reveal) .reveal.reveal-now .signature span {
     transition: none;
     background-size: 100% 2px;

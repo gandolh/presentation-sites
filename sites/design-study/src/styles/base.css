@@ -1,17 +1,3 @@
-/*
-  The only global CSS in the study.
-
-  It holds exactly two things: a reset thin enough that Brutalism can still get
-  browser defaults back, and the *structural* carousel rules — the geometry the
-  Embla island needs in order to be a carousel at all. Everything decorative is
-  a theme's business.
-
-  Isolation rule that the whole project depends on: every theme scopes its CSS
-  under `.ds-page`. The neutral switcher lives outside `.ds-page`, as a direct
-  child of <body>, so no theme rule can reach it. Break that rule and the
-  chrome starts wearing the theme it is supposed to be measuring.
-*/
-
 *,
 *::before,
 *::after {
@@ -24,7 +10,6 @@ html {
 
 body {
   margin: 0;
-  /* Room for the fixed switcher bar so no theme's footer hides beneath it. */
   padding-block-end: 4.5rem;
 }
 
@@ -34,7 +19,6 @@ video {
   max-width: 100%;
 }
 
-/* Themes opt back in per element where a decorative outline is wanted. */
 :focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 2px;
@@ -51,12 +35,7 @@ video {
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Carousel — structure only.
 
-   Themes override every one of these with `.ds-page .ds-carousel__…`, which
-   outranks the bare class here without needing !important anywhere.
---------------------------------------------------------------------------- */
 
 .ds-carousel {
   --ds-carousel-ratio: 4 / 5;
@@ -67,10 +46,6 @@ video {
   --ds-carousel-ratio: 1 / 1;
 }
 
-/*
-  Before hydration this is a native scroll-snap carousel, so it swipes on touch
-  with no JavaScript at all. Embla then flips data-ready and takes the wheel.
-*/
 .ds-carousel__viewport {
   overflow-x: auto;
   overflow-y: hidden;
@@ -128,10 +103,6 @@ video {
   cursor: default;
 }
 
-/* ---------------------------------------------------------------------------
-   Feed pager — structure only. `hidden` is set by src/scripts/pager.ts; with
-   no JavaScript nothing is hidden and all twelve posts simply render.
---------------------------------------------------------------------------- */
 
 .ds-pager[hidden],
 .ds-feed__item[hidden] {

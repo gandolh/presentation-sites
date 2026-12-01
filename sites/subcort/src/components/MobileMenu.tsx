@@ -1,9 +1,3 @@
-// The phone menu: the five places as 52 px rows on a paper panel, the current one marked by a signal bar.
-// A React island: the panel is the drawer in ui/Drawer.tsx (the focus trap,
-// Esc, the swipe, the scroll lock and focus back on the button are Base UI's;
-// the entrance is CSS on its state attributes), and each sheet's link rises in
-// turn through `group-data-starting-style:`.
-
 import { useState } from "react";
 import { Drawer } from "./ui/Drawer";
 
@@ -16,7 +10,6 @@ interface Props {
   current?: string;
 }
 
-// Each sheet rises and fades in after the panel, staggered by its index (--i).
 const bar =
   "block h-[2px] bg-current motion-safe:[transition:translate_240ms_cubic-bezier(0.16,1,0.3,1),rotate_240ms_cubic-bezier(0.16,1,0.3,1),opacity_160ms_ease-out]";
 const rise =
@@ -24,9 +17,6 @@ const rise =
 
 export default function MobileMenu({ links, current = "/" }: Props) {
   const [open, setOpen] = useState(false);
-  // The panel hangs under the header and is placed by it: the header is sticky
-  // under the note banner and `contain: layout` makes it the containing block
-  // of a fixed child. So the panel is mounted in the header.
   const [header, setHeader] = useState<HTMLElement | null>(null);
 
   return (
@@ -50,8 +40,6 @@ export default function MobileMenu({ links, current = "/" }: Props) {
       }
       container={header}
       backdropClassName="fixed inset-x-0 top-[var(--nav-h)] z-54 h-dvh"
-      // Placed against the header (its containing block): its bottom edge.
-      // The clip keeps a swipe up from painting over the header.
       viewportClassName="fixed inset-x-0 top-[var(--nav-h)] z-55 [clip-path:inset(0)]"
       popupClassName="bg-paper border-b-[1.5px] border-ink motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]"
     >

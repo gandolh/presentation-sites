@@ -1,6 +1,3 @@
-// The 3D movement's middle layer: the going train, each arbor's wheel, pinion, boss and arbor phased so the teeth
-// mesh; the escape wheel and the pallet fork with its stones; the balance with its roller, impulse pin, rim and arms.
-
 import { forkAngle } from "../movement/clock.ts";
 import { angleTo, DEG, distance, lerp, polar, type Pt } from "../movement/geometry.ts";
 import { crossings, escapeOutline, gearOutline } from "../movement/svg/draw.ts";
@@ -8,11 +5,9 @@ import { O, pinStart, shapeOf, type Kit } from "./kit.ts";
 import { turned } from "./path.ts";
 import { bands, circle, discs, HALF_LINE, outlined, solid } from "./shapes.ts";
 
-/** Builds the train, the escapement and the balance. */
 export function buildTrain({ m, paint, pivot, z }: Kit): void {
   const T = m.plate.thickness;
   const { barrel: b, centre: c, third: t, fourth: fo, escape: e, pallet: pa, balance: ba } = m;
-  // Each wheel's teeth point along the line to the pinion it drives; each pinion's gap faces its driver.
   const beta = {
     bc: angleTo(b.at, c.at),
     ct: angleTo(c.at, t.at),
@@ -20,8 +15,6 @@ export function buildTrain({ m, paint, pivot, z }: Kit): void {
     fe: angleTo(fo.at, e.at),
   };
 
-  // The train. Each arbor: its pinion from just under the teeth that drive it, its wheel above, a boss on the wheel,
-  // and the arbor itself up to the train bridge's jewel.
   const bridgeZ = z("train-bridge");
   const arbor = (
     id: "centre" | "third" | "fourth",
@@ -79,8 +72,6 @@ export function buildTrain({ m, paint, pivot, z }: Kit): void {
     pinion: pinStart(beta.tf, fo.pinion.teeth),
   });
 
-  // The escapement. The stones sit either side of the line to the fork; with the fork on its banking, the escape
-  // wheel starts with a tooth locked on whichever stone is in.
   const { stones: stoneAngle, liftAngle, impulsePin } = m.spec.escapement;
   const eAng = angleTo(e.at, pa.at);
   const stoneAt = (sign: number): Pt[] => {
@@ -162,7 +153,6 @@ export function buildTrain({ m, paint, pivot, z }: Kit): void {
   );
   solid(fork, [{ outer: circle(O, 1.6, 20) }], forkZ - 8, 13, paint.steel);
 
-  // The balance: the roller and its impulse pin at the fork's level, the rim and arms above, the staff up to the cock.
   const bal = pivot("balance", "balance");
   const rimZ = z("balance");
   const rollerZ = rimZ - 6;

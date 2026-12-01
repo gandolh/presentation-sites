@@ -2,9 +2,6 @@
 import PhoneIcon from "./PhoneIcon.astro";
 import { primaryPhone, telLink } from "../content/site";
 
-// Servicii: what we actually do. The one job (tractări pe platformă) is a
-// full-width lead row with a large pictogram; four tiles sit under it, each
-// with its own pictogram. Not an equal-box grid of one repeated icon.
 const lead = {
   title: "Tractări pe platformă",
   body: "Platformă omologată pentru orice autoturism: defect, accidentat sau fără roți. Ridicăm și transportăm fără să atingem asfaltul.",
@@ -167,7 +164,6 @@ const tiles = [
     border: 1px solid var(--color-outline-variant);
     border-radius: var(--radius-xl);
   }
-  /* The pictograms stay orange: they are the page's only icons. */
   .well {
     display: grid;
     place-items: center;

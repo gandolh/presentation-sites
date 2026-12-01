@@ -2,10 +2,6 @@
 import Contact from "./Contact.astro";
 import { site } from "../content/site";
 
-// The opening screen is type on the ground: a plain status line, the headline,
-// the lede, a lit lane, then the board of three named phone lines (Contact).
-// The 3D scene lives in "Cum funcționează"; nothing here waits on it, so the
-// number is on screen and one tap away from the first paint.
 const counties = site.counties;
 ---
 
@@ -69,7 +65,6 @@ const counties = site.counties;
     color: var(--color-on-surface-variant);
     text-wrap: pretty;
   }
-  /* A text link under the paragraph; inline at the end of the lede on a phone. */
   .hero__more {
     display: flex;
     width: max-content;

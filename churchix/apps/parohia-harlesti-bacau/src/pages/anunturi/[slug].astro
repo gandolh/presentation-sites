@@ -49,8 +49,6 @@ const fmt = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", yea
   </PageShell>
 </BaseLayout>
 <style>
-  /* Readable, diacritic-safe prose using body tokens. Generous line-height keeps
-     stacked diacritics (ă â î ș ț) legible; spacing comes from the rhythm tokens. */
   .cx-prose {
     line-height: 1.75;
   }
@@ -93,7 +91,6 @@ const fmt = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", yea
     color: var(--on-surface-variant);
     font-style: italic;
   }
-  /* Decorative gold opening-quote glyph — the brand glint, not a colored side-stripe. */
   .cx-prose :global(blockquote)::before {
     content: "\201C";
     position: absolute;

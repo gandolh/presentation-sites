@@ -1,13 +1,3 @@
-// The 3D movement, posed by the clock. Its parts are built once per page (build.ts) into a template; each view that
-// shows the movement (the hero, chapter 5) takes its own copy, sharing the geometry and the materials, so a second view
-// costs neither another build nor another upload of the shapes. A pose sets every turning part from one `stateAt(t)`,
-// breathes the hairspring, and lifts each part through its own window of the "apart" control, top parts first.
-//
-// Lighting a part drops every other to the ghost pair, as focus by subtraction does in the drawings: each solid swaps
-// to a copy of its geometry painted in the ghost pair (fills to the ghost fill, lines to the ghost line), each line and
-// flat to a ghost material, and the screws and jewels move to a twin of their instanced mesh painted the same way. The
-// copies are made once per page and shared, so lighting costs no upload after the first time.
-
 import {
   Box3,
   BufferAttribute,
@@ -37,12 +27,9 @@ import { liftOf, smooth } from "./labelled.ts";
 import { pathPoints } from "./path.ts";
 import { flatMaterial, lineMaterial, ribbon, setCurtain, setRibbon, SOLID } from "./shapes.ts";
 
-/** How far the mainspring's wind must move, 0 to 1, before its coils are drawn again. */
 const WIND_EPS = 0.002;
-/** How far the arbor, and the ratchet wheel squared on it, turns from a let-down spring to a full one, in radians. */
 const WIND_TURN = 4.1;
 
-/** A part's footprint: the circle round it in the plane and the heights it spans, assembled. */
 interface Bounds {
   readonly cx: number;
   readonly cy: number;
@@ -59,27 +46,15 @@ interface Template {
 
 export interface Movement {
   readonly root: Group;
-  /**
-   * Turns every part to the clock's state and lifts each by `apart` (0 assembled, 1 apart). `wind` (0 let down, 1
-   * fully wound) coils the mainspring to match and steps the ratchet wheel round to it a tooth at a time; left out, the
-   * spring stays as it was built and the ratchet wheel where it sits.
-   */
   pose(state: ClockState, apart: number, wind?: number): void;
-  /** Where the winding stands: the spring's wind as drawn (0 to 1) and the teeth the ratchet wheel has turned back. */
   winding(): { readonly wind: number; readonly teeth: number };
-  /** Hides the parts named (by their table ids) and shows the rest. */
   hide(ids: readonly string[]): void;
-  /** Points round every shown part at its current lift, for framing the tilted view; `only` narrows it to those parts. */
   footprint(only?: readonly PartId[]): Vec3[];
-  /** Keeps the parts named in colour and drops every other to the ghost pair; null puts every colour back. */
   light(ids: readonly PartId[] | null): void;
-  /** The meshes a ray can hit: every shown solid, not the lines. */
   solids(): Object3D[];
-  /** The part a ray's hit belongs to. */
   partHit(hit: Intersection): PartId | null;
 }
 
-/** The ghost pair's copies of the page's geometry and materials, made as they are first asked for. */
 interface Ghost {
   geometry(geo: BufferGeometry): BufferGeometry;
   material(material: Material): Material;
@@ -88,12 +63,10 @@ interface Ghost {
 const colourKey = (r: number, g: number, b: number) =>
   `${Math.round(r * 1e4)} ${Math.round(g * 1e4)} ${Math.round(b * 1e4)}`;
 
-/** Maps every colour the palette paints with to its place in the ghost pair: fills and walls light, lines dark. */
 function createGhost(palette: Palette): Ghost {
   const { ghost } = palette;
   const to = new Map<string, Color>();
   const paints = Object.entries<Paint>(palette).flatMap(([name, p]) => (name === "ghost" ? [] : [p]));
-  // Lines last, so a paint whose fill is its line (the hairspring) ghosts as a line.
   for (const p of paints) to.set(colourKey(p.fill.r, p.fill.g, p.fill.b), ghost.fill);
   for (const p of paints) to.set(colourKey(p.side.r, p.side.g, p.side.b), ghost.side);
   for (const p of paints) to.set(colourKey(p.line.r, p.line.g, p.line.b), ghost.line);
@@ -138,7 +111,6 @@ function createGhost(palette: Palette): Ghost {
   };
 }
 
-/** The footprint of everything in `group`, from its vertices (every third, as the prototype samples them). */
 function boundsOf(group: Object3D): Bounds | null {
   const box = new Box3().setFromObject(group);
   if (box.isEmpty()) return null;
@@ -170,7 +142,6 @@ function buildTemplate(palette: Palette, m: Calibre): Template {
     hair.mesh.name = "hair-ribbon";
     hair.set(rest);
   }
-  // Each instanced set has a twin in the ghost pair: a ghosted part's screws and jewels are drawn by the twin.
   const instanced = (name: string, geo: ReturnType<typeof screwGeometry>, sites: readonly Site[]) => {
     for (const [suffix, g] of [
       ["", geo],
@@ -195,7 +166,6 @@ function buildTemplate(palette: Palette, m: Calibre): Template {
   return { root, bounds, ghost };
 }
 
-/** What turns a pivot: a wheel of the train, the pallet fork or the balance. */
 type Turn = TrainId | "pallet" | "balance";
 
 function angleOf(turn: Turn, state: ClockState): number {
@@ -204,7 +174,6 @@ function angleOf(turn: Turn, state: ClockState): number {
   return state.train[turn];
 }
 
-/** A view's own copy of the movement, built from the page's one template. */
 export function createMovement(palette: Palette, m: Calibre = MOVEMENT): Movement {
   template ??= buildTemplate(palette, m);
   const { bounds, ghost } = template;
@@ -222,7 +191,6 @@ export function createMovement(palette: Palette, m: Calibre = MOVEMENT): Movemen
   const hair = root.getObjectByName("hair-ribbon");
   if (hair instanceof Mesh) hair.geometry = hair.geometry.clone();
   const hairZ = partOf(m, "hairspring").z;
-  // The mainspring and the ratchet wheel, wound by `pose`'s third argument.
   const spring = root.getObjectByName("mainspring");
   const springZ = [partOf(m, "mainspring").z, partOf(m, "lid").z - 0.5] as const;
   const ratchets: Object3D[] = [];
@@ -245,7 +213,6 @@ export function createMovement(palette: Palette, m: Calibre = MOVEMENT): Movemen
       : [];
   });
 
-  // What each part swaps to in the ghost pair and back: its solids' geometry, its lines' and flats' materials.
   const owner = new Map<Object3D, PartId>();
   const swaps = new Map<PartId, ((ghosted: boolean) => void)[]>();
   for (const { id, group } of parts) {
@@ -291,7 +258,6 @@ export function createMovement(palette: Palette, m: Calibre = MOVEMENT): Movemen
         mesh.setMatrixAt(i, matrix);
       });
       mesh.instanceMatrix.needsUpdate = true;
-      // The bounds a ray tests first follow the instances: worked out again when a ray next asks.
       mesh.boundingSphere = null;
       mesh.boundingBox = null;
     }
@@ -303,14 +269,11 @@ export function createMovement(palette: Palette, m: Calibre = MOVEMENT): Movemen
     pose(state, apart, wind) {
       for (const [name, pivot] of pivots) pivot.rotation.z = -angleOf(name, state);
       if (wind !== undefined) {
-        // The coils are drawn again once the spring has moved a visible amount, however it got there.
         if (spring && Math.abs(wind - wound) >= WIND_EPS) {
           const [pts] = pathPoints(springPath(wind, m.barrel.at));
           if (pts) setCurtain(spring, pts, ...springZ);
           wound = wind;
         }
-        // The arbor turns 4.1 radians between let down and fully wound (chapter 1's drawing); the ratchet wheel keeps to
-        // whole teeth, and stands where the full spring leaves it.
         const tooth = (2 * Math.PI) / m.ratchet.teeth;
         const turned = Math.floor((wind * WIND_TURN) / tooth + 1e-9) - Math.floor(WIND_TURN / tooth + 1e-9);
         if (turned !== stepped) {

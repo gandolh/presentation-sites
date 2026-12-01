@@ -23,7 +23,6 @@ const wordmark = site.shortName ?? site.name;
 
 const hasSocial = Boolean(c.facebook || c.youtube);
 
-// Quick links — gated so we never surface a route a church didn't enable.
 const links = [
   site.features.giving && { href: "/donatii", label: "IBAN Donații" },
   { href: "/contact", label: "Contact Preot" },
@@ -59,7 +58,6 @@ const mutedLink =
       </p>
     </div>
 
-    <!-- Quick links -->
     <nav class="flex flex-col gap-1" aria-label="Linkuri footer">
       <h2 class={headingClass}>Navigare</h2>
       {links.map((l) => (
@@ -69,7 +67,6 @@ const mutedLink =
       ))}
     </nav>
 
-    <!-- Contact + IBANs -->
     <div class="flex flex-col gap-1">
       <h2 class={headingClass}>Contact</h2>
       <address class="not-italic font-label-md text-label-md font-normal text-on-surface-variant">

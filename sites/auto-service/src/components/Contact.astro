@@ -3,15 +3,7 @@ import Icon from "./Icon.astro";
 import MapConsent from "./MapConsent.tsx";
 import { hoursTable, site, telLink, waLink } from "../content/site";
 
-/*
-  The conversion moment, on the ground: the call in red, WhatsApp beside it,
-  the details on a panel and the consent-gated map placeholder beside them.
-  No form: for a three-person workshop the call, and WhatsApp where the owner
-  can ask for a photo of the warning light, are the honest immediate paths. No
-  form means no silently lost lead and no inbox to babysit.
-*/
 interface Props {
-  /** Leave out the heading and lede, for a page whose header already says them. */
   bare?: boolean;
 }
 const { bare = false } = Astro.props;

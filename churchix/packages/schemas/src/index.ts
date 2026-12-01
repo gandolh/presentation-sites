@@ -1,19 +1,9 @@
 import { z } from "zod";
 
-/**
- * Shared content-collection schemas for every Churchix church app.
- * Defined once here, imported by each church's `content.config.ts`,
- * so frontmatter stays consistent across independent sites.
- *
- * Plain `zod` (not `astro:content`'s re-export) so the package is usable
- * outside an Astro context. Image/file paths are strings under `public/`.
- */
 
 export const Locale = z.enum(["ro", "en", "it", "es", "de"]);
 export type Locale = z.infer<typeof Locale>;
 
-// Churches routinely leave optional fields blank ("") in JSON. Treat empty
-// strings as "unset" so an empty email/URL doesn't fail validation.
 const emptyToUndefined = (v: unknown) => (v === "" ? undefined : v);
 const optionalEmail = z.preprocess(emptyToUndefined, z.string().email().optional());
 const optionalUrl = z.preprocess(emptyToUndefined, z.string().url().optional());
@@ -29,15 +19,10 @@ const Iban = z.object({
   label: z.string(),
   iban: z.string(),
   currency: z.string().default("RON"),
-  // Account holder, exactly as it appears at the bank — shown prominently on the
-  // giving page so a donor can verify the beneficiary before sending (the highest-
-  // stakes "is this the real parish account?" moment). Optional; when present the
-  // giving surface renders a verification band.
   holder: z.string().optional(),
-  bic: z.string().optional(), // BIC/SWIFT, for diaspora transfers from abroad.
+  bic: z.string().optional(),
 });
 
-/** Single entry (`site` collection, id `config`): identity + branding + features. */
 export const siteSchema = z.object({
   name: z.string(),
   shortName: z.string().optional(),
@@ -47,22 +32,14 @@ export const siteSchema = z.object({
   defaultLocale: Locale.default("ro"),
   url: optionalUrl,
 
-  // Material-3 seed tokens. A church sets the *seeds* (primary, secondary,
-  // optionally surface/error); BaseLayout derives the full M3 role
-  // set as CSS custom properties. `accent` is the legacy name for `secondary`
-  // (the gold) — kept as a deprecated optional alias so older `site.json`
-  // files keep validating and `BaseLayout`'s existing `b.accent` read still
-  // resolves. The refine below backfills whichever of the two is missing, so
-  // both `brand.secondary` and `brand.accent` are always present together.
   brand: z
     .object({
-      primary: z.string(), // burgundy seed (required)
-      /** Gold seed (required). Was `accent`. */
+      primary: z.string(),
       secondary: z.string().optional(),
       /** @deprecated Legacy alias of `secondary`. Use `secondary`. */
       accent: z.string().optional(),
-      surface: z.string().optional(), // cream page background
-      error: z.string().optional(), // optional override; defaults to M3 error
+      surface: z.string().optional(),
+      error: z.string().optional(),
       onPrimary: z.string().optional(),
       fontHeading: z.string().optional(),
       fontBody: z.string().optional(),
@@ -76,7 +53,6 @@ export const siteSchema = z.object({
       path: ["secondary"],
     })
     .transform((b) => {
-      // Keep `secondary` and `accent` mirrored so both old and new readers work.
       const secondary = b.secondary ?? b.accent;
       const accent = b.accent ?? b.secondary;
       return { ...b, secondary, accent } as typeof b & {
@@ -114,13 +90,13 @@ export const siteSchema = z.object({
     .object({
       currency: z.string().default("RON"),
       ibans: z.array(Iban).default([]),
-      cardUrl: optionalUrl, // hosted Stripe Payment Link / Netopia page
+      cardUrl: optionalUrl,
       form230: z.boolean().default(false),
       form230Url: z.string().optional(),
       smsKeyword: z.string().optional(),
       smsNumber: z.string().optional(),
       smsAmount: z.string().optional(),
-      pomelniceEndpoint: z.string().optional(), // where the pomelnice form POSTs
+      pomelniceEndpoint: z.string().optional(),
     })
     .prefault({}),
 });

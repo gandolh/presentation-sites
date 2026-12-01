@@ -10,16 +10,12 @@ import { getSite } from "../lib/site.ts";
 const site = await getSite();
 const c = site.contact;
 
-// Static, server-light prayer-request form. With no backend, we fall back to a
-// `mailto:` submit so the page works on a pure SSG host (PCI/independence-safe).
-// The church email seeds the recipient; if absent the form is omitted gracefully.
 const prayerMailto = c.email ? `mailto:${c.email}?subject=${encodeURIComponent("Cerere de rugăciune")}` : undefined;
 ---
 
 <BaseLayout site={site} title="Contact" path="/contact">
   <PageShell title="Contact" lede="Vă așteptăm la biserică și vă stăm la dispoziție pentru orice întrebare.">
     <div class="grid grid-cols-1 items-stretch gap-4 min-[960px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[960px]:gap-6">
-      <!-- Coordonate parohie -->
       <Card padding="none" radius="lg" elevation="board" class="p-5 min-[960px]:px-8 min-[960px]:py-7">
         <h2 class="m-0 mb-5 font-headline-md text-headline-md text-primary">Datele parohiei</h2>
         <dl class="m-0 flex flex-col gap-5 font-body-md text-body-md text-on-surface">
@@ -69,7 +65,6 @@ const prayerMailto = c.email ? `mailto:${c.email}?subject=${encodeURIComponent("
         </dl>
       </Card>
 
-      <!-- Hartă -->
       {c.mapEmbedUrl && (
         <Card padding="none" radius="lg" elevation="board" class="min-h-[320px]">
           <iframe
@@ -83,7 +78,6 @@ const prayerMailto = c.email ? `mailto:${c.email}?subject=${encodeURIComponent("
       )}
     </div>
 
-    <!-- Cerere de rugăciune -->
     <div class="mt-10 max-w-2xl min-[960px]:mt-12">
       <h2 class="m-0 mb-2 flex items-center gap-3 font-headline-md text-[28px] font-bold leading-9 text-primary">
         <Icon name="candle" class="text-secondary-strong" size={26} />
@@ -139,8 +133,6 @@ const prayerMailto = c.email ? `mailto:${c.email}?subject=${encodeURIComponent("
           const confirmation = document.getElementById("cx-contact-sent");
           if (!form || !confirmation) return;
           form.addEventListener("submit", function () {
-            // mailto: opens the mail client; after a brief delay show the confirmation
-            // so the user knows what happened (especially important for older users).
             setTimeout(function () {
               confirmation.classList.remove("hidden");
               form.setAttribute("aria-hidden", "true");

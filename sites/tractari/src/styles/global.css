@@ -1,102 +1,74 @@
 @import "tailwindcss";
 
-/*
-  AXA Tractări: design tokens.
-
-  Direction "Lines first". The site stays dark with no theme switch: cold
-  asphalt, one safety orange for the call, amber for marks only (never text),
-  near-black ink on every orange. Big Shoulders Display in sentence case over
-  Archivo. The page is type on the ground, one raised board of three named
-  phone lines, and a 3D scene plate in "Cum funcționează".
-
-  Colours are authored in OKLCH (the hex of each is in the comment). Token
-  names mirror the sibling projects (Material-ish roles).
-*/
-
 @theme {
-  /* ---- Surfaces: cold asphalt, the raised board lighter than the ground -- */
-  --color-background: oklch(16% 0.012 242); /* #090e12, page ground */
+  --color-background: oklch(16% 0.012 242);
   --color-surface: oklch(16% 0.012 242);
   --color-surface-container-lowest: oklch(16% 0.012 242);
-  --color-surface-container-low: oklch(23.5% 0.015 244); /* alias of the raised surface */
-  --color-surface-container: oklch(23.5% 0.015 244); /* #181f25: header, board, tiles, panel, steps strip */
-  --color-surface-container-high: oklch(29% 0.018 252); /* #252c34: line cells, pictogram wells, menu button */
+  --color-surface-container-low: oklch(23.5% 0.015 244);
+  --color-surface-container: oklch(23.5% 0.015 244);
+  --color-surface-container-high: oklch(29% 0.018 252);
   --color-surface-container-highest: oklch(29% 0.018 252);
 
-  /* ---- Ink ---------------------------------------------------------------- */
-  --color-on-surface: oklch(94.9% 0.007 89); /* #f0eee9 */
-  --color-on-surface-variant: oklch(75% 0.012 244); /* #a8afb5: lede, nav, copy, footer text */
-  --color-outline: oklch(52.1% 0.014 248); /* #636a71: outline controls */
-  --color-outline-variant: oklch(33% 0.013 248); /* #30363c: a panel's edge, rules inside panels */
+  --color-on-surface: oklch(94.9% 0.007 89);
+  --color-on-surface-variant: oklch(75% 0.012 244);
+  --color-outline: oklch(52.1% 0.014 248);
+  --color-outline-variant: oklch(33% 0.013 248);
 
-  /* ---- Primary: the amber beacon. Marks only: the beacon, the lane start,
-     the map hub, the step nodes, the focus ring. Never text. -------------- */
-  --color-primary: oklch(80% 0.16 80); /* #f3b01d */
+  --color-primary: oklch(80% 0.16 80);
   --color-primary-hover: oklch(80% 0.16 80);
-  --color-on-primary: oklch(18.1% 0.021 85); /* #161107 */
-  --color-primary-container: oklch(30.1% 0.05 80); /* #3b2b0d: the demo banner */
-  --color-on-primary-container: oklch(85.9% 0.13 82); /* #fbc865 */
+  --color-on-primary: oklch(18.1% 0.021 85);
+  --color-primary-container: oklch(30.1% 0.05 80);
+  --color-on-primary-container: oklch(85.9% 0.13 82);
   --color-primary-bright: oklch(80% 0.16 80);
 
-  /* ---- Accent: safety orange, the one call. Near-black ink on it, never
-     white (white was 3.02:1; this is 6.20:1). ------------------------------ */
-  --color-accent: oklch(68.1% 0.198 44); /* #f76400 */
-  --color-accent-hover: oklch(71.9% 0.185 50); /* #fc7a14 */
-  --color-on-accent: oklch(17% 0.03 45); /* #1a0b05 */
+  --color-accent: oklch(68.1% 0.198 44);
+  --color-accent-hover: oklch(71.9% 0.185 50);
+  --color-on-accent: oklch(17% 0.03 45);
 
-  /* ---- The scene plate in "Cum funcționează" (also the backdrop when the
-     scene is off). Its gradient and scrim end on the background. ----------- */
   --color-plate-top: oklch(10% 0.012 255);
   --color-plate-mid: oklch(15% 0.013 250);
   --color-plate-beacon: oklch(80% 0.16 80 / 0.2);
   --color-plate-moon: oklch(95% 0.03 230 / 0.12);
   --color-plate-road: oklch(45% 0.014 250 / 0.3);
   --color-scrim: oklch(11% 0.012 255);
-  /* The lane's fade mask in the steps strip. */
   --color-mask-on: #000;
   --color-mask-half: rgb(0 0 0 / 0.45);
 
-  /* ---- Typography: a condensed display over a neutral grotesque ---------- */
   --font-display: "Big Shoulders Display Variable", "Arial Narrow", system-ui, sans-serif;
   --font-body: "Archivo Variable", system-ui, sans-serif;
-  --text-display: 5rem; /* h1 */
+  --text-display: 5rem;
   --text-display--line-height: 1;
   --text-display--font-weight: 800;
-  --text-h2: 3rem; /* section heads, the board head, the plate number */
+  --text-h2: 3rem;
   --text-h2--line-height: 1;
   --text-h2--font-weight: 800;
-  --text-h3: 1.75rem; /* line numbers, tile and step titles */
+  --text-h3: 1.75rem;
   --text-h3--line-height: 1.0715;
   --text-h3--font-weight: 800;
   --text-lede: 1.25rem;
   --text-lede--line-height: 1.5;
   --text-body: 1rem;
   --text-body--line-height: 1.625;
-  --text-label: 0.875rem; /* status, line names, legal */
+  --text-label: 0.875rem;
   --text-label--line-height: 1.4286;
   --text-label--font-weight: 600;
 
-  /* ---- Radius: controls 4, wells 8, panels 12 ----------------------------- */
   --radius-sm: 0.1875rem;
   --radius-md: 0.25rem;
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
   --radius-full: 9999px;
 
-  /* ---- Elevation: the board alone ---------------------------------------- */
   --shadow-board: 0 24px 48px -24px rgb(0 0 0 / 0.7);
 
-  /* ---- Container ---------------------------------------------------------- */
   --container-max-width: 1200px;
 
-  /* ---- Z-index scale ------------------------------------------------------ */
   --z-canvas: 0;
   --z-sticky: 100;
   --z-nav: 200;
   --z-overlay: 300;
 }
 
-/* Phone: the heads step down. `@theme` cannot hold a media query. */
 @media (max-width: 760px) {
   :root {
     --text-display: 2.75rem;
@@ -171,8 +143,6 @@
     }
   }
 
-  /* The page starts under the fixed demo banner and header (36 + 65 px; the
-     banner can wrap on a phone, so its height is measured into --banner-h). */
   .page-main {
     padding-top: calc(var(--banner-h, 0px) + 65px);
   }
@@ -181,7 +151,6 @@
       padding-top: calc(var(--banner-h, 0px) + 57px);
     }
   }
-  /* Anchors clear the banner and the header. */
   [id] {
     scroll-margin-top: 101px;
   }
@@ -195,7 +164,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* ---- Headings: condensed, heavy, sentence case -------------------------- */
   .heading-xl {
     font-family: var(--font-display);
     font-weight: var(--text-display--font-weight);
@@ -218,7 +186,6 @@
     letter-spacing: 0;
   }
 
-  /* ---- Wordmark ----------------------------------------------------------- */
   .wordmark {
     font-family: var(--font-display);
     font-weight: 800;
@@ -227,9 +194,6 @@
     line-height: 1;
   }
 
-  /* ---- Buttons -------------------------------------------------------------
-     Two kinds only: the filled orange call (near-black ink) and an outline call
-     with the phone glyph in orange. One orange call per frame. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -273,9 +237,6 @@
     background-color: var(--color-surface-container-high);
   }
 
-  /* ---- Call dock (phone only, CallDock.tsx) -------------------------------
-     The orange band: visible by default (no script keeps it), hidden while the
-     dispatcher's plate is on screen, shown from the moment it leaves. */
   .call-dock {
     display: none;
     position: fixed;
@@ -295,12 +256,10 @@
     html[data-plate="in"] .call-dock {
       display: none;
     }
-    /* The page keeps clearance for the dock. */
     body {
       padding-bottom: 4.5rem;
     }
   }
-  /* The amber ring would vanish on orange: the dock rings in the dark ink. */
   .call-dock :focus-visible {
     outline-color: var(--color-on-accent);
   }
@@ -391,7 +350,6 @@
   }
 }
 
-/* Utility: hide visually but keep for screen readers (skip link). */
 .sr-only {
   position: absolute;
   width: 1px;

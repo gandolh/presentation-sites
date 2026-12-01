@@ -1,12 +1,3 @@
-// The whole movement as one SVG, seen from the back, in one of four poses:
-// - `hero`: assembled, with callouts;
-// - `whole`: chapter 5's poster, assembled, every part in a lift group that `--e` raises through the part table's own
-//   lift window, as the 3D movement's parts rise, the screws unscrewing on the way; the drawing shrinks to keep the
-//   whole stack in its frame;
-// - `chapter`: the barrel opened, its bridge, ratchet wheel, crown wheel and click in lift groups that `--e` raises;
-// - `train`: the bridges off, the going train with each mesh's ratio (chapter 2, train.ts).
-// Groups whose class names a `rot-*` animation turn about their own centre when the page's CSS plays them.
-
 import { DEG, lerp, polar, type Pt } from "../geometry.ts";
 import { MOVEMENT, partOf, type Calibre, type PartId } from "../parts.ts";
 import {
@@ -28,7 +19,6 @@ import { trainBody } from "./train.ts";
 
 export type Pose = "hero" | "whole" | "chapter" | "train";
 
-/** The parts a callout can name. */
 export type CalloutKey = "barrel" | "train" | "balance" | "escape";
 
 interface CalloutSpec {
@@ -40,7 +30,6 @@ interface CalloutSpec {
   readonly ty: number;
 }
 
-// Where each callout's dot sits on its part, and where its leader and label go in the hero's frame.
 const CALLOUTS: Record<CalloutKey, CalloutSpec> = {
   barrel: {
     at: (m) => polar(m.barrel.at, 69, 232 * DEG),
@@ -82,15 +71,9 @@ function callout(key: CalloutKey, m: Calibre) {
   return `<g class="callout"><circle class="dot" cx="${f(a[0])}" cy="${f(a[1])}" r="2.8"/><path class="leader" d="M${P(a)} L${P(c.end)}"/><text x="${c.tx}" y="${c.ty}" text-anchor="${c.anchor}">${c.text}</text></g>`;
 }
 
-/**
- * How far the drawing lifts a part for each unit the 3D movement lifts it: the drawing's lift runs along one oblique
- * axis, up and to the right, and at the table's full lift the stack would leave the frame.
- */
 export const DRAWN_LIFT = 1.4;
-/** The lift's direction in the drawing: up and to the right, as chapter 1's. */
 const AXIS: Pt = [0.5, -0.866];
 
-/** The circles each part covers, for the frame the whole pose shrinks into once every part has lifted. */
 function extentsOf(m: Calibre): Partial<Record<PartId, readonly (readonly [Pt, number])[]>> {
   const { barrel: b, centre: c, third: t, fourth: fo, escape: e, pallet: pa, balance: ba, crownWheel: cw } = m;
   const [bFoot0, bFoot1] = m.feet.barrelBridge;
@@ -141,10 +124,6 @@ function extentsOf(m: Calibre): Partial<Record<PartId, readonly (readonly [Pt, n
   };
 }
 
-/**
- * The whole pose's frame once every part has lifted: the scale and the shift that fit the lifted stack, the plate and
- * the crown into the viewBox, applied in proportion to `--e`.
- */
 export function apartFit(viewBox: string, m: Calibre = MOVEMENT) {
   const [vx = 0, vy = 0, vw = 1, vh = 1] = viewBox
     .trim()
@@ -154,7 +133,6 @@ export function apartFit(viewBox: string, m: Calibre = MOVEMENT) {
   let x1 = m.plate.R;
   let y0 = -m.plate.R;
   let y1 = m.plate.R;
-  // The crown, out to the left of the plate.
   x0 = Math.min(x0, -238);
   for (const [id, circles] of Object.entries(extentsOf(m)) as [PartId, readonly (readonly [Pt, number])[]][]) {
     const lift = partOf(m, id).explode.lift * DRAWN_LIFT;
@@ -171,7 +149,6 @@ export function apartFit(viewBox: string, m: Calibre = MOVEMENT) {
   return { s, x: vx + vw / 2 - s * ((x0 + x1) / 2), y: vy + vh / 2 - s * ((y0 + y1) / 2) };
 }
 
-/** The drawing's layers, bottom to top, for a pose. */
 export function movementBody(pose: Pose, m: Calibre = MOVEMENT) {
   if (pose === "train") return trainBody(m);
   if (pose === "whole") return wholeBody(m);
@@ -203,7 +180,6 @@ export function movementBody(pose: Pose, m: Calibre = MOVEMENT) {
   const fork = `<g class="part p-pallet" data-part="pallet">${at(pa.at, palletFork(m), "rot rot-pallet")}</g>`;
   const bal = `<g class="part p-balance" data-part="balance">${at(ba.at, balanceWheel(m), "rot rot-balance")}<path class="hair" d="${hairspring(m)}"/></g>`;
 
-  // The bridges and cocks, each screwed to the plate at its feet.
   const [bFoot0, bFoot1] = m.feet.barrelBridge;
   const [tFoot0, tFoot1] = m.feet.trainBridge;
   const pFoot = m.feet.palletBridge;
@@ -254,7 +230,6 @@ export function movementBody(pose: Pose, m: Calibre = MOVEMENT) {
     `<g class="shock">${jewel(ba.at, 3.4)}${lyre}</g>`;
   const screwsOf = (feet: readonly Pt[], from: number) => feet.map((p, i) => screw(p, 5.2, from + i * 37)).join("");
 
-  // The winding parts on top of the barrel bridge.
   const ratchet = `<g class="part p-ratchet s2" data-part="ratchet">${at(b.at, `<path class="fo" d="${ratchetOutline(m.ratchet.teeth, m.ratchet.r)}"/><circle class="ring" r="22"/>`, "rot rot-ratchet")}${screw(b.at, 9, 60)}</g>`;
   const crownWheel = `<g class="part p-crownwheel s2" data-part="crownwheel">${at(cw.at, `<path class="fo" d="${gearOutline(cw.teeth, cw.r, { tipW: 0.22 })}"/>`, "rot rot-crownwheel")}${screw(cw.at, 5.4, 110)}</g>`;
   const clickPivot = polar(b.at, 50, -14 * DEG);
@@ -298,12 +273,6 @@ export function movementBody(pose: Pose, m: Calibre = MOVEMENT) {
   );
 }
 
-/**
- * Chapter 5's poster: the movement assembled as the hero draws it, every part in a lift group with the part table's
- * lift, window and spin, so `--e` takes it apart in the order the 3D movement comes apart. Each bridge carries its
- * jewels, and its screws lift a little before it, unscrewing; the screws share their bridge's name, so they light
- * with it.
- */
 function wholeBody(m: Calibre) {
   const { barrel: b, centre: c, third: t, fourth: fo, escape: e, pallet: pa, balance: ba, crownWheel: cw } = m;
   const lifted = (id: PartId, inner: string) => {
@@ -313,7 +282,6 @@ function wholeBody(m: Calibre) {
     return `<g class="lift-w" style="${style}">${inner}</g>`;
   };
   const named = (id: PartId, cls: string, inner: string) => `<g class="part ${cls}" data-part="${id}">${inner}</g>`;
-  /** A bridge's screws, each turning about its own centre as it lifts. */
   const screws = (id: PartId, bridgeId: PartId, feet: readonly Pt[], from: number) =>
     lifted(
       id,
@@ -335,7 +303,6 @@ function wholeBody(m: Calibre) {
       `<rect class="fo" x="-238" y="${f(stemY - 22)}" width="40" height="44" rx="6"/>${flutes.join("")}` +
       `<rect class="fo" x="-200" y="${f(stemY - 9)}" width="6" height="18" rx="1.5"/>`,
   );
-  // The barrel with its mainspring and arbor inside, under the lid, which lifts off first.
   const barrel = lifted(
     "barrel",
     named("barrel", "p-barrel", at(b.at, `<path class="fo" d="${gearOutline(b.teeth, b.r)}"/>`, "rot rot-barrel")) +
@@ -511,21 +478,15 @@ const escapeAttr = (s: string) =>
 
 export interface MovementOptions {
   readonly pose: Pose;
-  /** The drawing's id, unique on the page: the figure's scripts and the dev hook find it by this. */
   readonly id: string;
   readonly viewBox: string;
-  /** What the drawing shows, for a screen reader. */
   readonly label: string;
-  /** The parts named on the drawing, in the hero's frame. Ignored by the other poses. */
   readonly callouts?: readonly CalloutKey[];
   readonly calibre?: Calibre;
 }
 
-/** The movement as a complete `<svg role="img">`. */
 export function movementSvg({ pose, id, viewBox, label, callouts = [], calibre = MOVEMENT }: MovementOptions) {
   const named = pose === "hero" ? callouts.map((k) => callout(k, calibre)).join("") : "";
-  // The opened barrel starts half lifted, as the sketch's chapter 1 opens. The whole pose carries the frame it shrinks
-  // into as it comes apart.
   const fit = pose === "whole" ? apartFit(viewBox, calibre) : null;
   const style =
     pose === "chapter"

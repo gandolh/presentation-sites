@@ -1,9 +1,4 @@
 ---
-// Self-hosted fonts (no Google Fonts CDN: GDPR, it avoids transmitting visitor
-// IPs to Google; see docs/LEGAL.md). Encode Sans is imported on its `wdth` axis
-// file, which carries wght too: the wordmark is set at width 125. The file
-// bundles the latin and latin-ext subsets (latin-ext carries ă â î ș ț) as
-// separate @font-face blocks gated by unicode-range.
 import "@fontsource-variable/encode-sans/wdth.css";
 import "../styles/global.css";
 import { openingHoursSpecification, site } from "../content/site";
@@ -12,8 +7,6 @@ import { absoluteUrl, pagePath, withBase } from "@sites/kit";
 interface Props {
   title?: string;
   description?: string;
-  // Root-relative path of this page (e.g. "/servicii/"). Used to build the
-  // per-page canonical + og:url. Defaults to the page being rendered.
   path?: string;
 }
 
@@ -23,19 +16,12 @@ const {
   path = pagePath(Astro.url.pathname),
 } = Astro.props;
 
-// Absolute on the configured `site` origin: scrapers and X need full URLs.
 const canonical = absoluteUrl(path);
 
-// Social platforms refuse SVG for og:image, so the card ships as a PNG built
-// from scripts/og-card.html with the site's real self-hosted faces. The SVG
-// beside it is the vector source, not the shared asset.
 const ogImage = absoluteUrl("/images/og-image.png");
 
-// The hours come from the single source in site.ts (`openingHoursSpecification`
-// is derived there, with the table and the readouts) — nothing is retyped here.
 const openingHours = openingHoursSpecification;
 
-// The same hours for the open-now script, as plain days and times.
 const openDays = site.hours.flatMap((h) => (h.closed ? [] : [{ days: h.days, opens: h.opens, closes: h.closes }]));
 ---
 
@@ -51,7 +37,6 @@ const openDays = site.hours.flatMap((h) => (h.closed ? [] : [{ days: h.days, ope
     <title>{title}</title>
     <meta name="description" content={description} />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ro_RO" />
     <meta property="og:site_name" content={site.name} />
@@ -66,9 +51,6 @@ const openDays = site.hours.flatMap((h) => (h.closed ? [] : [{ days: h.days, ope
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Fonts are self-hosted via @fontsource (imported in the frontmatter) -->
-
-    <!-- JSON-LD: LocalBusiness / AutoRepair -->
     <script
       is:inline
       type="application/ld+json"

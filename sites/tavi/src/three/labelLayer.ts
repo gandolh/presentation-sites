@@ -1,6 +1,3 @@
-// The labels over chapter 5's 3D view: HTML buttons laid over the canvas and their leaders in one SVG, written each
-// frame from the pure layout (labels.ts). Nothing here measures the scene; the view passes in where each anchor is.
-
 import type { PartId } from "../movement/parts.ts";
 import type { LabelOut } from "./labels.ts";
 
@@ -16,16 +13,9 @@ interface Label {
 }
 
 export interface LabelLayer {
-  /** The labels' ids, in the layer's order. */
   readonly ids: readonly PartId[];
-  /** Every label's width in CSS pixels, measured again after a font loads. */
   width(id: PartId): number;
-  /** Measures the labels again (their text has changed size). */
   measure(): void;
-  /**
-   * Shows the laid-out labels at `on` (0 to 1) and hides the rest. `dim` says how far each shown label fades: behind
-   * another part, or while another is lit.
-   */
   place(out: readonly LabelOut[], on: number, dim: (id: PartId) => number, lit: PartId | null): void;
   hide(): void;
 }
@@ -69,7 +59,6 @@ export function createLabelLayer(layer: HTMLElement, leaders: SVGSVGElement): La
     layerOn = on;
     layer.style.opacity = f(on);
     leaders.style.opacity = f(on);
-    // A hidden layer's buttons leave the tab order.
     layer.style.visibility = on > 0.01 ? "" : "hidden";
   };
   for (const l of labels) {

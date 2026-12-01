@@ -1,12 +1,3 @@
-/**
- * Campaigns bot tests — Phase 2 · Agent D.
- *
- * Runs offline against `createMockSenders` + `createInMemoryDb` (frozen core).
- * Asserts the money-safety contract: drafts are PAUSED + within budget + a human
- * is notified; an over-budget preset is clamped (never silently sent at the
- * requested amount); nothing is prepared when the spend kill-switch is off.
- */
-
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -23,10 +14,8 @@ import { createBot, prepareDrafts, autoPauseIfFull, buildPausedDraft } from "./i
 import { clampDailyBudget } from "./budget.ts";
 import { PRESETS, getPreset } from "./presets.ts";
 
-/** A silent logger so test output stays clean. */
 const quietLog = createLogger("error", "test");
 
-/** Build a config with the campaign bot + spend switch ON, low daily cap. */
 function liveConfig(overrides: Partial<Config["budget"]> = {}): Config {
   const base = loadConfig({
     BOT_CAMPAIGNS_ENABLED: "true",
@@ -42,38 +31,31 @@ test("prepared drafts are PAUSED, within budget, and notify a human", async () =
 
   await prepareDrafts({ config, log: quietLog, db, senders });
 
-  // One draft per preset reached the MarketingClient.
   assert.equal(log.campaignDrafts.length, PRESETS.length);
   assert.ok(log.campaignDrafts.length > 0, "expected at least one preset");
 
   for (const draft of log.campaignDrafts) {
-    // Money safety: never anything but PAUSED, never awaiting approval skipped.
     assert.equal(draft.status, "PAUSED");
     assert.equal(draft.approvalState, "awaiting_review");
     assert.equal(draft.currency, "RON");
-    // Within the configured daily ceiling.
     assert.ok(
       draft.dailyBudgetMinor <= config.budget.dailyMinor,
       `daily ${draft.dailyBudgetMinor} must be <= cap ${config.budget.dailyMinor}`,
     );
-    // RO copy present + local geo.
     assert.ok(draft.copyRo.length > 0);
     assert.equal(draft.audience.city, "Târgu-Jiu");
   }
 
-  // A human got an approval notification per prepared draft.
   assert.equal(log.notifications.length, PRESETS.length);
   for (const n of log.notifications) {
     assert.match(n.subject, /PAUSED/);
-    assert.match(n.body, /aprobare umană/); // human-in-the-loop wording
+    assert.match(n.body, /aprobare umană/);
   }
 
-  // Nothing went live: no campaigns were paused (auto-pause job not run here).
   assert.equal(log.pausedCampaigns.length, 0);
 });
 
 test("a preset above the daily cap is clamped, not silently sent at requested amount", async () => {
-  // Pick the highest-budget preset and set the cap below it.
   const maxRequested = Math.max(...PRESETS.map((p) => p.requestedDailyMinor));
   const tinyCap = Math.floor(maxRequested / 2);
   const config = liveConfig({ dailyMinor: tinyCap });
@@ -83,7 +65,6 @@ test("a preset above the daily cap is clamped, not silently sent at requested am
 
   await prepareDrafts({ config, log: quietLog, db, senders });
 
-  // Every prepared draft respects the (now tiny) cap — none at the requested amount.
   assert.ok(log.campaignDrafts.length > 0);
   for (const draft of log.campaignDrafts) {
     assert.ok(
@@ -92,11 +73,9 @@ test("a preset above the daily cap is clamped, not silently sent at requested am
     );
   }
 
-  // At least one preset was actually over-cap and got clamped down to the cap.
   const clampedToCap = log.campaignDrafts.filter((d) => d.dailyBudgetMinor === tinyCap);
   assert.ok(clampedToCap.length > 0, "expected at least one preset clamped to the cap");
 
-  // The over-budget request was NOT sent as-is.
   const sentAtRequested = log.campaignDrafts.some((d) => d.dailyBudgetMinor === maxRequested);
   assert.equal(sentAtRequested, false, "an over-cap budget must never be sent at the requested amount");
 });
@@ -137,12 +116,10 @@ test("registerJobs registers the prepare + auto-pause jobs", () => {
 test("auto-pause pauses lead campaigns only when the calendar is full (no approval needed)", async () => {
   const { senders, log } = createMockSenders();
 
-  // Calendar NOT full -> no pause.
   const notFull = createInMemoryDb();
   await autoPauseIfFull({ log: quietLog, db: notFull, senders });
   assert.equal(log.pausedCampaigns.length, 0);
 
-  // Calendar full -> pause exactly the lead presets, and inform (not ask) a human.
   const fullDb: Db = {
     ...createInMemoryDb(),
     async isCalendarFull() {
@@ -155,7 +132,6 @@ test("auto-pause pauses lead campaigns only when the calendar is full (no approv
     .map((p) => p.key)
     .sort();
   assert.deepEqual([...log.pausedCampaigns].sort(), leadKeys);
-  // Pausing stops spend -> it's informational, never an approval request.
   assert.ok(leadKeys.length > 0, "expected at least one lead preset");
   assert.equal(log.notifications.length, 1);
   assert.match(log.notifications[0]!.subject, /pauză/);
@@ -173,7 +149,6 @@ test("clampDailyBudget clamps over-cap and passes within-cap unchanged", () => {
   assert.equal(within.effectiveDailyMinor, 3000);
   assert.equal(within.clamped, false);
 
-  // Defensive: non-positive / non-finite => 0 (nothing to spend).
   assert.equal(clampDailyBudget(-1, caps).effectiveDailyMinor, 0);
   assert.equal(clampDailyBudget(Number.NaN, caps).effectiveDailyMinor, 0);
 });
@@ -188,7 +163,6 @@ test("buildPausedDraft always produces status PAUSED for every preset", () => {
     assert.equal(draft.objective, preset.objective);
     assert.equal(draft.createdAt, fixed.toISOString());
   }
-  // getPreset sanity (used by ops/tests).
   assert.equal(getPreset("click-to-whatsapp")?.objective, "OUTCOME_LEADS");
   assert.equal(getPreset("nope"), undefined);
 });

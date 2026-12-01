@@ -6,31 +6,18 @@ type PopupProps = ComponentProps<typeof BaseDrawer.Popup>;
 export interface DrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** The panel's name. A screen reader hears it; it shows only when `titleClassName` gives it a look. */
   title: string;
-  /** The title's look, when the panel shows it. */
   titleClassName?: string;
-  /** The menu button, passed through `render`. */
   trigger: ReactElement;
   initialFocus?: PopupProps["initialFocus"];
   finalFocus?: PopupProps["finalFocus"];
-  /** Where the panel is mounted; the page's body when left out. */
   container?: ComponentProps<typeof BaseDrawer.Portal>["container"];
-  /** An invisible layer behind the panel that catches a tap outside it. Only a panel that leaves part of the page uncovered needs one. */
   backdropClassName?: string;
-  /** Where the panel sits on the screen: its box and its z-index. */
   viewportClassName: string;
-  /** The panel's own look: background, shadow, layout of its content. */
   popupClassName: string;
   children: ReactNode;
 }
 
-/**
- * The phone menu's panel. It hangs from the top edge and closes on a swipe
- * up, a tap outside, its X (`DrawerClose`) or Esc. It fades in and drifts
- * down a few pixels, and its links (a `group-data-starting-style:` child)
- * can rise in turn. Controlled, so a link can close it as it navigates.
- */
 export function Drawer({
   open,
   onOpenChange,

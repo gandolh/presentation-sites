@@ -3,9 +3,6 @@ export type FaqItem = {
   a: string;
 };
 
-// RO-only FAQ. Answers reflect the workshop's posture (phone-first contact,
-// quote-before-repair, warranty, family business). Used both for the on-page
-// accordion and the FAQPage JSON-LD (SEO).
 export const faq: FaqItem[] = [
   {
     q: "Reparați doar BMW?",

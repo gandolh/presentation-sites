@@ -1,18 +1,8 @@
-// Tent configurations shown on /corturi. Sizes/capacities are realistic
-// placeholders modelled on what RO event-tent rentals typically offer
-// (8×8 … 15×20m). Capacities are given as ranges because they depend on the
-// layout (mese rotunde vs. bufet vs. scaune în rânduri).
-
 export interface Tent {
-  /** Display size, e.g. "10 × 15 m". */
   size: string;
-  /** Footprint in m², for the spec line. */
   area: string;
-  /** Seated capacity range (mese + scaune). */
   seated: string;
-  /** Standing / reception capacity range. */
   standing: string;
-  /** One short, neutral line about where this size fits. */
   note: string;
 }
 
@@ -47,12 +37,9 @@ export const tents: Tent[] = [
   },
 ];
 
-// Dotări — what comes with the tent. Split into "incluse" (part of the mount)
-// and "opționale" (configured per event). Neutral, occasion-agnostic.
 export interface Amenity {
   title: string;
   description: string;
-  /** "inclus" | "optional" — drives the small label on the card. */
   kind: "inclus" | "optional";
 }
 

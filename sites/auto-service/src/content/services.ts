@@ -5,9 +5,6 @@ export type Service = {
   description: string;
 };
 
-// Mechanics-focused, BMW-specialist taxonomy. Authentic Romanian terminology,
-// with the BMW-specific angle (coding, INPA/ISTA-style diagnosis, common BMW
-// jobs like distribuție N47, VANOS, racire) woven into the copy.
 export const services: Service[] = [
   {
     id: "diagnoza",

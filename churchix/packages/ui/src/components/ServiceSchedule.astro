@@ -1,32 +1,4 @@
 ---
-/**
- * `<ServiceSchedule>` — the parish service programme (the porch notice, approved 2026-11-13).
- *
- * Two layouts, selected by `variant`:
- *
- *  - `grouped` (default) — one white card per weekday on a two-column grid (one column below 960 px), Monday to
- *    Sunday, over the page band's edge. Each card has a head (the day in Cardo, a hairline under it) and one
- *    row per service: the time at 32/40 in Inter 600, the service in Cardo 24/32, an optional muted note under
- *    it, and a cadence line for anything that is not weekly. Sunday's row sits on `surface-highlight`, its head
- *    carries the church mark in `secondary-strong` and the "Ziua Domnului" badge. Services with no weekday
- *    (movable feasts) collect into a wide trailing card, "Sărbători și rânduieli speciale". A long list grows
- *    the card downward and never scrolls inside it.
- *
- *  - `table` — the legacy flat three-column table, kept for compact inline use. Same data, no grid.
- *
- * White-label: every color/spacing/type value is an M3 token, so the component re-skins per church by token swap
- * alone.
- *
- * @prop {Service[]} items                 The schedule entries (from `serviceScheduleSchema`).
- * @prop {'grouped'|'table'} [variant='grouped']  Layout. `table` = legacy compact table.
- *
- * @example
- *   ---
- *   import ServiceSchedule from '@churchix/ui/components/ServiceSchedule.astro';
- *   ---
- *   <ServiceSchedule items={schedule} />
- *   <ServiceSchedule items={schedule} variant="table" />
- */
 import type { serviceScheduleSchema } from "@churchix/schemas";
 import type { z } from "zod";
 import Badge from "./Badge.astro";
@@ -59,12 +31,10 @@ const CADENCE_RO: Record<Service["cadence"], string> = {
   special: "Ocazional",
 };
 
-// Liturgical week ordering (Mon→Sun) for deterministic grouping.
 const WEEK_ORDER: Weekday[] = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 
 const byOrder = (a: Service, b: Service) => (a.order ?? 0) - (b.order ?? 0);
 
-// --- Grouped layout: bucket by weekday, plus a trailing "special" bucket ---
 const dayBuckets: { weekday: Weekday; services: Service[] }[] = WEEK_ORDER.map((weekday) => ({
   weekday,
   services: items.filter((s) => s.weekday === weekday).sort(byOrder),
@@ -83,7 +53,6 @@ const nameClass =
   "m-0 break-words font-headline-md text-[22px] font-bold leading-7 text-on-surface min-[960px]:text-headline-md min-[960px]:leading-8";
 const noteClass = "m-0 col-start-2 break-words font-body-md text-body-md text-on-surface-variant";
 
-// Sort the legacy table flat by order for stable output.
 const tableSorted = [...items].sort(byOrder);
 ---
 
@@ -169,7 +138,6 @@ const tableSorted = [...items].sort(byOrder);
     border-bottom: 1px solid var(--outline-variant);
     vertical-align: top;
   }
-  /* Alternating row tints for scanning ease (DESIGN.md §Lists). */
   .cx-schedule tbody tr:nth-child(odd) {
     background: var(--surface-container-low);
   }

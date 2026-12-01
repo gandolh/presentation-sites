@@ -1,17 +1,3 @@
-// Generates the Open Graph card — the one image this site ships.
-//
-// It is the same drawing as the pages: the marquee in true isometric, with a
-// dimension line and the sheet's title block. Nothing here is a photograph,
-// because the site does not use photography.
-//
-// Social platforms refuse an SVG og:image, so the drawing is wrapped in
-// scripts/og-card.html with the real self-hosted Commissioner and IBM Plex Mono faces (a rasterizer's
-// fallback font would also guess at ș and ț), screenshotted by headless Chrome
-// at 1200x630, and palette-encoded to public/images/og-image.png, well under
-// the 300 KB WhatsApp accepts.
-//
-//   npm run subcort:og            (CHROME=/path/to/chrome to pick the binary)
-
 import { execFileSync } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -28,7 +14,6 @@ const W = 1200,
 const M = marquee();
 const P = isometric({ scale: 14, cx: 950, cy: 300 });
 
-// The site's tokens as hex (src/styles/global.css): the card cannot read a CSS variable.
 const FIELD = "#dfe8de";
 const GRID = "#d4ded3";
 const EDGE = "#b5bdb5";
@@ -45,11 +30,9 @@ for (const [a, b] of M.members) {
 for (const p of M.panels.filter((p) => p.part !== "deck")) {
   g += `<polygon points="${pts(p.quad, P)}" fill="${tone(p.quad)}" fill-opacity="0.92" stroke="${LINE}" stroke-width="1" stroke-linejoin="round"/>`;
 }
-// the ridge, in the annotation colour
 const r0 = P([0, M.spec.ridge, -M.hd]);
 const r1 = P([0, M.spec.ridge, M.hd]);
 g += `<line x1="${r0[0].toFixed(1)}" y1="${r0[1].toFixed(1)}" x2="${r1[0].toFixed(1)}" y2="${r1[1].toFixed(1)}" stroke="${SIGNAL}" stroke-width="1.8"/>`;
-// the span, dimensioned
 const d0 = P([-M.hw, 0, M.hd]);
 const d1 = P([M.hw, 0, M.hd]);
 g += dimension([d0[0], d0[1]], [d1[0], d1[1]], "15,0 m", { offset: -46, bg: FIELD });
@@ -89,7 +72,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
 </svg>
 `;
 
-// Fonts resolve from the repo-root node_modules; latin-ext carries ă â î ș ț.
 const FONTS = "../../../node_modules/@fontsource";
 const LATIN_EXT =
   "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329," +
@@ -131,7 +113,6 @@ try {
       "--hide-scrollbars",
       "--force-device-scale-factor=1",
       `--window-size=${W},${H}`,
-      // give the @font-face files time to load before the capture
       "--virtual-time-budget=3000",
       `--screenshot=${shot}`,
       pathToFileURL(cardPath).href,

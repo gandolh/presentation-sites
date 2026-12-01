@@ -1,90 +1,15 @@
-/*
- * Churchix — Material-3 token contract (the white-label color/typography/shape system).
- * "Ecclesia Digitalis" Orthodox burgundy/gold/cream defaults from docs/design/DESIGN.md.
- *
- * HOW THEMING WORKS
- *   - theme.css maps every Tailwind utility to `var(--<token>)`
- *     (e.g. `bg-primary` -> `var(--primary)`, `text-on-surface-variant` ->
- *     `var(--on-surface-variant)`). This file declares the CANONICAL default
- *     value of every one of those variables under `:where(:root)`.
- *   - tokens.css is imported by BaseLayout, so these defaults are present on
- *     every church page. theme.css contributes ONLY the @theme mapping + the
- *     anti-purge @source glob; it no longer carries a duplicate palette.
- *   - A church re-skins by setting a small handful of SEED colors in its
- *     `site.brand` content entry. BaseLayout emits ONLY those seeds as a tiny
- *     `:root{…}` block. The DERIVED roles below recompute from the seeds via
- *     `color-mix()`, so the whole palette shifts from ~4 inputs — no church
- *     ever hand-sets the full M3 role set.
- *   - The defaults sit in `:where(:root)`, which has zero specificity, so any
- *     plain `:root` rule beats them whatever the stylesheet order. In a built
- *     page the seed block comes BEFORE the stylesheet that carries this file,
- *     so a plain `:root` here would win by coming later and every church would
- *     render the default palette. Both blocks are unlayered, so specificity
- *     alone decides. The derived roles are computed on the root element from
- *     whichever seed wins there, so they follow the church's seeds.
- *
- * ───────────────────────────── SEED vs DERIVED ─────────────────────────────
- *  Church-settable SEEDS (in site.brand, emitted by BaseLayout):
- *    --primary      brand-primary       (burgundy)         brand.primary    [required]
- *    --secondary    brand-secondary     (gold accent)      brand.secondary  [required]
- *    --surface      page background      (warm cream)      brand.surface    [optional]
- *    --error        error/danger color                     brand.error      [optional]
- *    --on-primary   text/icon on primary                   brand.onPrimary  [optional]
- *    --font-heading / --font-body / --radius                also overridable [optional]
- *
- *  DERIVED roles (computed here from the seeds via color-mix — NOT settable):
- *    primary family:   --primary-container, --on-primary-container,
- *                      --inverse-primary, --primary-fixed(+dim),
- *                      --on-primary-fixed(+variant), --surface-tint
- *    secondary family: --on-secondary, --secondary-container,
- *                      --on-secondary-container, --secondary-fixed(+dim),
- *                      --on-secondary-fixed(+variant)
- *    surface family:   --surface-dim, --surface-bright, --background,
- *                      --surface-container-lowest..highest, --surface-variant,
- *                      --on-surface, --on-surface-variant, --on-background,
- *                      --inverse-surface, --inverse-on-surface,
- *                      --outline, --outline-variant
- *    error family:     --on-error, --error-container, --on-error-container
- *    tertiary family:  fixed neutral set (DESIGN.md), not seed-driven
- *
- *  color-mix() is supported by all evergreen browsers (Chrome/Edge 111+,
- *  Safari 16.2+, Firefox 113+ — shipped 2023). Each derived role also resolves
- *  to a literal hex via the last `color-mix` argument's base; older engines that
- *  ignore the property simply fall back to the inherited/initial value. If a
- *  church needs guaranteed pixel-exact fallbacks they can set the seed to the
- *  desired tone — derivation never blocks a build.
- * ────────────────────────────────────────────────────────────────────────────
- */
-
-/* Self-hosted Cardo (headings, 400+700; headline tokens use 700) + Inter (body).
- * Source Serif 4 is kept as a fallback and valid per-church fontHeading override.
- * tokens.css is the single app-wide entry (via BaseLayout), so we wire fonts here. */
 @import "./fonts.css";
 
-/* Zero specificity on purpose: the church's `:root` seed block must win (see above). */
 :where(:root) {
-  /* ───────────── SEEDS (church-settable; BaseLayout overrides these) ───────────── */
-  --primary: #4e0816; /* burgundy */
-  --secondary: #c8a24b; /* gold (decorative accent only — never body text on light).
-                         * Matches the DESIGN.md prose gold (#c8a24b). The previous
-                         * seed (#785a02, a dark olive) desaturated every derived gold
-                         * tint to a muddy tan once mixed toward white. The dark "on-*"
-                         * derivations below still clear AA on the gold tints (~9.6–11.3:1). */
-  --surface: #fcf9f4; /* warm cream */
+  --primary: #4e0816;
+  --secondary: #c8a24b;
+  --surface: #fcf9f4;
   --error: #ba1a1a;
   --on-primary: #ffffff;
 
-  /* ───────────── DERIVED — Primary family (from --primary) ───────────── */
   --primary-container: color-mix(in srgb, var(--primary) 80%, #ffffff);
-  /* Hover, pressed and the arch fill: darker than the primary. */
   --primary-strong: color-mix(in srgb, var(--primary) 80%, #000000);
-  /* The lede on the primary name band. */
   --on-primary-variant: color-mix(in srgb, var(--on-primary) 80%, var(--primary));
-  /* DARK "on" tone for the primary-container tonal tint (M3 semantics: on-*-container
-   * is the dark readable color over a light container). The previous value was a
-   * LIGHT primary tint (35% primary) which gave ~1.2:1 on the /30 Alert tint and
-   * ~3.2:1 on the Badge chip — both fail AA. A near-primary-black (30% seed into
-   * black) reaches ~9.6–11.3:1 on the /30–/40 tints actually used. */
   --on-primary-container: color-mix(in srgb, var(--primary) 30%, #000000);
   --inverse-primary: color-mix(in srgb, var(--primary) 40%, #ffffff);
   --primary-fixed: color-mix(in srgb, var(--primary) 14%, #ffffff);
@@ -93,30 +18,17 @@
   --on-primary-fixed-variant: color-mix(in srgb, var(--primary) 65%, #ffffff);
   --surface-tint: color-mix(in srgb, var(--primary) 70%, #ffffff);
 
-  /* ───────────── DERIVED — Secondary family (from --secondary) ───────────── */
   --on-secondary: #ffffff;
-  /* 30 % (not 35): the badge text keeps its 10:1 on every seed set. */
   --secondary-container: color-mix(in srgb, var(--secondary) 30%, #ffffff);
-  /* Dark warm-neutral "on" tone for the pale gold container. Must be a DARK
-   * tone (not the gold seed itself): gold-on-gold is ~2:1 and fails AA. Mixing
-   * the seed 30% into black keeps a faint warm hue while reaching ~9.5:1 on
-   * `secondary-container` (and on the /30–/40 tonal tints used by Badge/Alert/
-   * PomelnicForm). Fixed at the derived-token level so every gold chip passes. */
   --on-secondary-container: color-mix(in srgb, var(--secondary) 30%, #000000);
-  /* Icons and marks on light surfaces (bank, church, download, the current-place underline): secondary 55 %
-   * with primary, at least 3:1 on white and on the Sunday row for both seed sets. Pure --secondary stays for
-   * rules, the arch line and the logo cross on the primary, never an icon on light. */
   --secondary-strong: color-mix(in srgb, var(--secondary) 55%, var(--primary));
-  /* The Sunday row. */
   --surface-highlight: color-mix(in srgb, var(--secondary-strong) 18%, #ffffff);
   --secondary-fixed: color-mix(in srgb, var(--secondary) 25%, #ffffff);
   --secondary-fixed-dim: color-mix(in srgb, var(--secondary) 55%, #ffffff);
   --on-secondary-fixed: color-mix(in srgb, var(--secondary) 85%, #000000);
   --on-secondary-fixed-variant: color-mix(in srgb, var(--secondary) 80%, #000000);
 
-  /* ───────────── DERIVED — Surface / neutral family (from --surface) ───────────── */
   --background: var(--surface);
-  /* Text is derived from the primary, so a blue parish gets blue-black text. */
   --on-background: var(--on-surface);
   --on-surface: color-mix(in srgb, var(--primary) 12%, #161412);
   --on-surface-variant: color-mix(in srgb, var(--primary) 22%, #5b5552);
@@ -125,7 +37,6 @@
   --surface-variant: color-mix(in srgb, var(--surface) 90%, #000000);
   --surface-container-lowest: #ffffff;
   --surface-container-low: color-mix(in srgb, var(--surface) 96%, #000000);
-  /* The news tray and the Pomelnice name-card heads: tinted by the primary, not darkened. */
   --surface-container: color-mix(in srgb, var(--primary) 7%, var(--surface));
   --surface-container-high: color-mix(in srgb, var(--surface) 90%, #000000);
   --surface-container-highest: color-mix(in srgb, var(--surface) 87%, #000000);
@@ -134,12 +45,10 @@
   --outline: color-mix(in srgb, var(--on-surface) 50%, var(--surface));
   --outline-variant: color-mix(in srgb, var(--primary) 18%, var(--surface));
 
-  /* ───────────── DERIVED — Error family (from --error) ───────────── */
   --on-error: #ffffff;
   --error-container: color-mix(in srgb, var(--error) 16%, #ffffff);
   --on-error-container: color-mix(in srgb, var(--error) 78%, #000000);
 
-  /* ───────────── Tertiary — fixed neutral set (DESIGN.md; not seed-driven) ─────── */
   --tertiary: #29241c;
   --on-tertiary: #ffffff;
   --tertiary-container: #403930;
@@ -149,23 +58,12 @@
   --on-tertiary-fixed: #201b13;
   --on-tertiary-fixed-variant: #4d463d;
 
-  /* ───────────── Typography (families; type scale lives in theme.css) ───────────── */
   --font-heading: "Cardo", "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 
-  /* ───────────── Shape (church may override --radius) ───────────── */
   --radius: 0.5rem;
 }
 
-/* ───────────────────── Minimal element baseline ─────────────────────
- * Component styling lives in components (tier B). These are page-level
- * resets only, all routed through M3 tokens (no raw hex).
- *
- * IMPORTANT: these element rules live in `@layer base`. Tailwind v4 emits its
- * utilities in the `utilities` layer, and an UNLAYERED rule beats ANY layered
- * rule regardless of specificity. Without this layer, the bare `h1`/`a` color
- * defaults would override `text-on-primary` etc., making headings and
- * link-buttons render burgundy-on-burgundy (invisible) on dark surfaces. */
 @layer base {
   * {
     box-sizing: border-box;
@@ -178,12 +76,12 @@
     line-height: 1.6;
     -webkit-text-size-adjust: 100%;
     font-kerning: normal;
-    font-optical-sizing: auto; /* Uses Cardo's opsz axis: small headings get text master, large ones display master */
+    font-optical-sizing: auto;
   }
 
   body {
     margin: 0;
-    text-wrap: pretty; /* Reduce orphans in prose across the whole app */
+    text-wrap: pretty;
   }
 
   h1,
@@ -194,7 +92,7 @@
     line-height: 1.2;
     color: var(--primary);
     margin: 0 0 0.5em;
-    text-wrap: balance; /* Even line lengths on all headings */
+    text-wrap: balance;
   }
 
   a {

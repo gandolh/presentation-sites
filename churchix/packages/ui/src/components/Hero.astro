@@ -1,38 +1,4 @@
 ---
-/**
- * `<Hero>` — the Home door (the porch notice, approved 2026-11-13).
- *
- * A full-width `primary` band holds the parish's name and its picture in an arch. Two white cards rise out of
- * the band's lower edge: the program board (the next service, then the week) and the giving card.
- *
- *   BAND   — the name (`h1`, Cardo 52/60 from 960 px, 32/40 from 600, 28/34 below; wraps, never cut), the
- *            lede under it, and the arch: 246 x 298 in the band's middle (210 x 252 on screens 780 px tall or
- *            less, 96 x 116 on phones). A photo fills the arch (cover); without one the arch is the primary
- *            strong fill with the church glyph in light gold, so the template stays designed with no picture.
- *   BOARD  — "Următoarea slujbă": the service's name, then its day and the time at display size (the loudest
- *            fact after the name, `flex-wrap` so 17:00 never crosses the divider), then "Săptămâna aceasta"
- *            with the week's rows (Sunday on `surface-highlight`) and the one route to /program.
- *   GIVING — the account lines and Copiază, and `Sprijinește parohia`, the one filled action beside the board.
- *            The account lines hide while the IBAN fails its checksum (a placeholder); the route stays.
- *
- * Graceful degradation: no schedule drops the board's week and next service; no giving feature drops the card.
- *
- * @prop {string}  title              Church name → `<h1>`.
- * @prop {string}  [subtitle]         Lede under the name.
- * @prop {string}  [image]            The picture for the arch (a URL). Optional.
- * @prop {string}  [imageAlt]         Alt text (decorative if omitted).
- * @prop {{label: string; day: string; time: string}} [next]  The next service. Hidden when absent.
- * @prop {string}  [nextServiceLabel='Următoarea slujbă']
- * @prop {Array<{day: string; time: string; label: string; highlight?: boolean}>} [week=[]]
- * @prop {string}  [weekLabel='Săptămâna aceasta']
- * @prop {string}  [weekHref]         "Programul complet" link target (e.g. /program).
- * @prop {string}  [weekHrefLabel='Programul complet']
- * @prop {boolean} [giving=true]      Honors `features.giving`. Gates the giving card.
- * @prop {{label: string; currency: string; iban: string}} [account]  The first IBAN, for the account lines.
- * @prop {string}  [accountHeading='Donații prin transfer']
- * @prop {string}  [ctaLabel='Donează']  @prop {string} [ctaHref]
- * @prop {string}  [class]
- */
 import Icon from "./Icon.astro";
 import CopyIban from "../islands/CopyIban.tsx";
 import { withBase } from "../lib/base.ts";
@@ -86,7 +52,6 @@ const {
 const hasWeek = week.length > 0;
 const hasBoard = Boolean(next) || hasWeek;
 const showGiving = giving && Boolean(ctaHref);
-// A placeholder account is never printed on the card (the footer and /donatii still carry it).
 const showAccount = Boolean(account && isValidIban(account.iban));
 const lnk =
   "inline-flex min-h-11 items-center rounded font-body-md text-body-md font-semibold text-primary underline decoration-1 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-lowest";

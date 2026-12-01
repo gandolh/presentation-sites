@@ -1,29 +1,4 @@
 ---
-/**
- * `<Alert>` — inline status message (Ecclesia Digitalis).
- *
- * Tonal surface + leading icon + message. `error` uses the M3 error roles;
- * `info`/`success` use tonal primary/tertiary surfaces with AA-safe text.
- * Re-skins via tokens.
- *
- * @prop {'info'|'success'|'error'} [tone='info']
- *        info    = `primary-container`-tint surface + `on-primary-container` text.
- *        success = `secondary-container`-tint surface + dark `on-secondary-container` text.
- *        error   = `error-container` surface + `on-error-container` text.
- * @prop {string} [title]   Optional bold heading line (`text-label-md`).
- * @prop {IconName} [icon]  Override the default per-tone icon.
- * @prop {string} [role]    ARIA role — defaults to `alert` for error, `status` otherwise.
- * @prop {string} [class]   Extra classes appended last.
- *
- * @slot default — the message body.
- *
- * @example
- *   ---
- *   import Alert from '@churchix/ui/components/Alert.astro';
- *   ---
- *   <Alert tone="success" title="Pomelnic trimis">Vă mulțumim.</Alert>
- *   <Alert tone="error">Câmpul este obligatoriu.</Alert>
- */
 import Icon from "./Icon.astro";
 import type { IconName } from "./icons.ts";
 

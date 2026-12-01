@@ -24,8 +24,6 @@ async function openMenu(page: Page) {
   return { trigger, dialog };
 }
 
-// A finger drag along the vertical axis (down, for the sheet that rises from the bottom bar). A mouse drag does not swipe a Base UI Drawer, only touch does, so
-// the touch events go through the protocol.
 async function swipe(page: Page, x: number, fromY: number, toY: number) {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y: fromY }] });
@@ -53,8 +51,6 @@ test.describe("the phone menu", () => {
 
   test("closes on its X and gives focus back to the menu button", async ({ page }) => {
     const { trigger, dialog } = await openMenu(page);
-    // The Meniu place of the bottom bar turns into the X. The drawer makes the page behind it inert, so a press
-    // on it is a press outside, and the button is no longer in the accessibility tree.
     await page.locator('nav[aria-label="Locuri principale"] button[data-base-ui-click-trigger]').click({ force: true });
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();
@@ -87,7 +83,6 @@ test.describe("the phone menu", () => {
 
   test("a link inside the menu closes it, and focus goes on with the link", async ({ page }) => {
     const { trigger, dialog } = await openMenu(page);
-    // Stay on the page: the link's navigation is not what is under test.
     await dialog
       .getByRole("link")
       .first()

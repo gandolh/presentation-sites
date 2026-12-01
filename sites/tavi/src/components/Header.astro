@@ -1,10 +1,6 @@
 ---
 import ChaptersMenu, { type ChapterLink } from "./ChaptersMenu.tsx";
 
-// The header: the wordmark, the seven chapters in page order, a Sound toggle for the synthesised tick (off on every
-// visit, nothing stored) and one Pause for every moving drawing. Below 64rem
-// the links fold into the Chapters menu, whose island hydrates only there. Without scripting the menu's button and
-// the Pause are hidden; the contents band carries every chapter link.
 const links: ChapterLink[] = [
   { href: "#energy", n: 1, label: "Energy" },
   { href: "#wheels", n: 2, label: "Wheels" },
@@ -69,9 +65,6 @@ const links: ChapterLink[] = [
 <script>
   import type { Sound } from "../lib/sound";
 
-  // The Sound toggle. The AudioContext is made and resumed here, inside the click, because a browser opens audio only
-  // for a visitor's own gesture; the module that schedules the ticks loads on the first press. Without an
-  // AudioContext the button isn't offered.
   const soundButton = document.querySelector<HTMLButtonElement>("[data-toggle-sound]");
   if (soundButton && typeof window.AudioContext === "undefined") soundButton.hidden = true;
   else if (soundButton) {
@@ -106,8 +99,6 @@ const links: ChapterLink[] = [
 <script>
   import { isPlaying, setPlaying, subscribe } from "../lib/playback";
 
-  // A toggle, like each figure's tray Pause: its name and its word stay "Pause", and pressed means paused. The
-  // pressed look follows `data-playing` in CSS from the first paint; `aria-pressed` follows it here.
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-toggle-play]");
   const show = (playing: boolean) => {
     for (const button of buttons) button.setAttribute("aria-pressed", String(!playing));

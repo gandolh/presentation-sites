@@ -10,20 +10,14 @@ const links = [
   { href: "/contact/", label: "Contact" },
 ];
 
-// Pictograms from the closed set (Icon.astro cannot cross into an island, so
-// the two glyphs this island needs are inlined at the same 1.75 stroke).
 const BURGER = "M3.6 7.2h16.8 M3.6 12h16.8 M3.6 16.8h16.8";
 const CLOSE = "M5.6 5.6l12.8 12.8 M18.4 5.6 5.6 18.4";
 
-// Each link rises and fades in after the panel, staggered by its index (--i).
 const rise =
   "motion-safe:[transition:opacity_400ms_var(--ease-out)_calc(60ms+var(--i)*42ms),translate_400ms_var(--ease-out)_calc(60ms+var(--i)*42ms)] group-data-starting-style:translate-y-[9px] group-data-starting-style:opacity-0";
 
 export default function MobileMenu({ current = "/" }: { current?: string }) {
   const [open, setOpen] = useState(false);
-  // The drawer traps focus, locks the page's scroll, closes on Esc and hands
-  // focus back to the button. A navigation link does not get focus back: it
-  // moves focus on its own, to wherever it went.
   const leftByLink = useRef(false);
   const follow = () => {
     leftByLink.current = true;

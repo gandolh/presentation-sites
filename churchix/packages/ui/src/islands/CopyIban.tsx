@@ -1,28 +1,13 @@
 import { useState } from "react";
 
 interface Props {
-  /** The IBAN string to copy to the clipboard. */
   iban: string;
-  /** Accessible label for the copy button (e.g. "Copiază IBAN Cont RON"). */
   label?: string;
-  /** Tailwind classes appended to the button (token-driven; never raw hex). */
   className?: string;
-  /** `outline` (the default, a grey-edged secondary button) or `fill` (the one filled action of the page). */
   variant?: "outline" | "fill";
-  /** Hide the glyph (the Home giving card does on a phone, where its buttons share one row). */
   iconClassName?: string;
 }
 
-/**
- * `<CopyIban>` — tiny clipboard island for the Donează / IBAN block.
- *
- * Single keyboard-accessible button (`content_copy` glyph) that writes the IBAN to
- * the clipboard via `navigator.clipboard.writeText` and shows a transient "Copiat!"
- * confirmation (announced via `aria-live`). No per-church value lives here — the IBAN
- * arrives as a prop from the church's `site.giving.ibans`. Styling is token-driven.
- *
- * Mount with `client:visible`. React is a peerDependency of `@churchix/ui`.
- */
 export default function CopyIban({
   iban,
   label = "Copiază IBAN",
@@ -36,7 +21,6 @@ export default function CopyIban({
     try {
       await navigator.clipboard.writeText(iban);
     } catch {
-      // Older browsers / insecure contexts: fall back to a hidden textarea.
       const ta = document.createElement("textarea");
       ta.value = iban;
       ta.setAttribute("readonly", "");
@@ -73,7 +57,6 @@ export default function CopyIban({
         className
       }
     >
-      {/* Material Symbol path, inlined to keep the island self-contained. */}
       <svg
         width={20}
         height={20}

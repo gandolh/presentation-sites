@@ -1,15 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 import { isPhone, siteOf } from "./floor.js";
 
-// The job card's own behaviour: the open-now window, and the phone call bar that appears once the card's call has
-// left the view. auto-service only.
 test.beforeEach(({ browserName: _browser }, info) => {
   test.skip(siteOf(info) !== "auto-service", "the job card is auto-service's");
 });
 
-const WED_NOON = new Date("2026-11-11T12:00:00+02:00"); // inside Luni-Vineri 08:00-18:00
-const SUN_NOON = new Date("2026-11-15T12:00:00+02:00"); // Duminica: closed
-const WED_NIGHT = new Date("2026-11-11T21:00:00+02:00"); // after closing
+const WED_NOON = new Date("2026-11-11T12:00:00+02:00");
+const SUN_NOON = new Date("2026-11-15T12:00:00+02:00");
+const WED_NIGHT = new Date("2026-11-11T21:00:00+02:00");
 
 async function windowAt(page: Page, time: Date) {
   await page.clock.install({ time });

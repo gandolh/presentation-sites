@@ -1,19 +1,4 @@
 ---
-/**
- * `<CampaignCard>` — a fundraising campaign (the porch notice, approved 2026-11-13).
- *
- * A white card with a full-strength edge. The `project` variant opens on a 144 px head: the cover picture, or a
- * `surface-container` panel with the church glyph and the "Proiect parohial" label, and the category badge laid
- * over its top-left corner. The body holds the title, the summary, the progress meter and, while the campaign is
- * active and has a hosted card link, an outlined button to it. The meter fills in `primary`, never gold.
- *
- * Money is integer minor units with an explicit currency. Progress is the last known value at build time: text and
- * bar both carry it, never color alone.
- *
- * @prop {Campaign} campaign   A campaigns entry's `.data`.
- * @prop {'card'|'project'} [variant='card']  `project` is the featured one, with the head.
- * @prop {string} [class]
- */
 import type { campaignSchema } from "@churchix/schemas";
 import type { z } from "zod";
 import Card from "./Card.astro";
@@ -32,7 +17,6 @@ interface Props {
 
 const { campaign, variant = "card", class: className, ...rest } = Astro.props;
 
-// Money: integer minor units + EXPLICIT currency, always. No floats retained.
 const money = (minor: number) =>
   new Intl.NumberFormat("ro-RO", {
     style: "currency",

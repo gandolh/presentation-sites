@@ -16,7 +16,6 @@ import {
   toolOf,
 } from "./tools.ts";
 
-/** Whether two convex outlines overlap: they don't when some edge's normal separates their projections. */
 function overlap(a: readonly Pt[], b: readonly Pt[]): boolean {
   for (const shape of [a, b]) {
     for (let i = 0; i < shape.length; i++) {
@@ -59,7 +58,6 @@ describe("the bench's tools", () => {
     ];
     assert.ok(overlap(square(0, 0), square(1, 1)));
     assert.ok(!overlap(square(0, 0), square(2, 0)));
-    // Turned, the diamond's corner misses the square, though their boxes overlap.
     const diamond: Pt[] = [
       [4, 1],
       [5.5, 2.5],
@@ -139,7 +137,6 @@ describe("the bench drawing", () => {
   test("holds the movement, and takes every colour from the stylesheet", () => {
     assert.match(svg, /<g class="held" transform="rotate\(90\) scale\(/);
     assert.match(svg, /data-part="balance"/);
-    // No fill, stroke or colour of its own: the classes carry them, from the tokens. The one style is the slide's.
     assert.doesNotMatch(svg, /\s(fill|stroke|color)="/);
     assert.equal(svg.match(/style="/g)?.length, 1);
   });

@@ -1,21 +1,8 @@
-/**
- * Webhook signature verification + inbound event router — FROZEN (Phase 1).
- *
- * COMPLIANCE: dispatches INBOUND `messages` events only (#3). There is
- * deliberately no `comments` / engagement dispatch — bots react only to
- * user-initiated messages.
- */
-
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { InboundMessage, Platform } from "./types.ts";
 
 export type MessageHandler = (msg: InboundMessage) => Promise<void>;
 
-/**
- * Registry bots use in `registerWebhooks(router)`. A bot subscribes a handler
- * for the platform(s) it owns. Multiple handlers per platform are allowed
- * (e.g. whatsapp booking + a generic responder), invoked in registration order.
- */
 export interface WebhookRouter {
   onMessage(platform: Platform, handler: MessageHandler): void;
 }
@@ -38,10 +25,6 @@ export function createWebhookRouter(): WebhookRouter & {
   };
 }
 
-/**
- * Verify Meta's `X-Hub-Signature-256` header against the raw request body.
- * Returns false on any mismatch / missing input (never throws on bad input).
- */
 export function verifyMetaSignature(rawBody: string, signatureHeader: string | undefined, appSecret: string): boolean {
   if (!signatureHeader?.startsWith("sha256=")) return false;
   const expected = createHmac("sha256", appSecret).update(rawBody).digest("hex");
@@ -52,10 +35,6 @@ export function verifyMetaSignature(rawBody: string, signatureHeader: string | u
   return timingSafeEqual(a, b);
 }
 
-/**
- * Verify the GET webhook subscription handshake (Meta hub.challenge).
- * Returns the challenge string to echo back, or null if the token is wrong.
- */
 export function verifySubscription(
   query: { mode?: string; token?: string; challenge?: string },
   verifyToken: string,

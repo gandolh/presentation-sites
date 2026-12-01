@@ -1,10 +1,3 @@
-// The movement built in 3D from the part table, part by part, as the prototype builds it: every position, tooth count,
-// radius and height comes from movement/parts.ts, every outline from the drawing's own builders (movement/svg/), so
-// the flat view is the poster. Each part is a group named by its table id; a turning part keeps a pivot with
-// `userData.turn` naming the angle of the clock it follows. This file builds the bottom layer (the plate, the crown
-// and the barrel); train.ts the wheels, the escapement and the balance; bridges.ts the bridges, the winding parts and
-// the sites of the screws and jewels.
-
 import { BufferAttribute, CylinderGeometry, type Object3D } from "three";
 import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
@@ -19,10 +12,8 @@ import { pathPoints } from "./path.ts";
 import { circle, curtain, discs, edges, extrude, HALF_LINE, lineMaterial, outlined, place, solid } from "./shapes.ts";
 import { buildTrain } from "./train.ts";
 
-/** How far the mainspring is wound as it is built, 0 to 1: the drawing's (`barrelCutaway`). */
 export const BUILT_WIND = 0.62;
 
-/** Builds every part into `root`; returns the screw and jewel sites for the instanced meshes. */
 export function buildParts(root: Object3D, m: Calibre, paint: Palette): { screws: Site[]; jewels: Site[] } {
   const kit = createKit(root, m, paint);
   const { group, pivot, z } = kit;
@@ -33,9 +24,7 @@ export function buildParts(root: Object3D, m: Calibre, paint: Palette): { screws
   const pFoot = m.feet.palletBridge;
   const cockFoot = m.feet.balanceCock;
 
-  // The plate, its pillars under each bridge, and the crown on its stem.
   const plate = group("plate");
-  // The plate's screw holes go through it, a rim of the line colour round each as the drawing strokes them.
   const holes = (dr: number) => m.plate.holes.map((q) => circle(q, 3.2 + dr, 20));
   outlined(
     plate,
@@ -72,8 +61,6 @@ export function buildParts(root: Object3D, m: Calibre, paint: Palette): { screws
   const crown = group("crown");
   const cylinder = (r: number, length: number, x0: number, segments: number) => {
     const geo = new CylinderGeometry(r, r, length, segments, 1).toNonIndexed();
-    // The tube is the cylinder's first group, its two caps the others. Seen from the back the tube is what shows, so
-    // it takes the fill; every facet's edge is drawn, so the crown's knurling reads as the drawing's flutes.
     const colours = new Float32Array(geo.getAttribute("position").count * 3);
     for (const g of geo.groups) {
       const k = g.materialIndex === 0 ? paint.steel.fill : paint.steel.side;
@@ -93,7 +80,6 @@ export function buildParts(root: Object3D, m: Calibre, paint: Palette): { screws
   cylinder(22, 40, -238, 28);
   cylinder(9, 6, -200, 20);
 
-  // The barrel: its toothed drum turns; the mainspring, the arbor and the lid ride with it when it comes apart.
   const lidZ = z("lid");
   const drum = pivot("barrel", "barrel");
   solid(drum, [shapeOf(gearOutline(b.teeth, b.r, { start: angleTo(b.at, c.at) }))], z("barrel"), 2.5, paint.brass);

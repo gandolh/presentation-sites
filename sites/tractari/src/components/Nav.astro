@@ -4,10 +4,6 @@ import PhoneIcon from "./PhoneIcon.astro";
 import { site, primaryPhone, telLink } from "../content/site";
 import { withBase } from "@sites/kit";
 
-// The header: the wordmark, four places in page order, the call. The call is an
-// outline while the dispatcher's plate is on screen and fills once it leaves
-// (the observer in Contact.astro sets `data-plate` on the page). On a phone the
-// call is the bottom dock's job, so the header keeps only the burger.
 const links = [
   { href: "#servicii", label: "Servicii" },
   { href: "#acoperire", label: "Acoperire" },
@@ -94,7 +90,6 @@ const links = [
     width: 1.5rem;
     height: 1.5rem;
   }
-  /* The fill: the plate has left the viewport. */
   :global(html[data-plate="out"]) .site-nav__call {
     background: var(--color-accent);
     border-color: var(--color-accent);

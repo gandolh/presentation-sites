@@ -2,22 +2,12 @@
 import type { Speed } from "../../lib/figure.ts";
 import Pager from "./Pager.astro";
 
-// A chapter: its head, the prose steps on the left beside the sticky figure on the right, and the pager under them.
-// On a phone the figure sticks to the top at 30% of the screen and the steps scroll under it. The slots:
-// - the default slot holds the steps (Step.astro);
-// - `figure` holds the drawing; the figure element around it holds the state (lib/figure.ts);
-// - `tray` holds the figure's control island (FigureTray.tsx), hidden without scripting.
-// lib/chapters.ts runs the steps, the part names and the current-chapter mark.
 interface Props {
   id: string;
-  /** The chapter's number. */
   n: number;
   head: string;
-  /** What the figure shows, for a screen reader. */
   caption: string;
-  /** The first step's pose, which the figure opens in. */
   opening: { e: number };
-  /** The speed the figure opens at. */
   speed?: Speed;
   next?: { href: string; head: string };
 }

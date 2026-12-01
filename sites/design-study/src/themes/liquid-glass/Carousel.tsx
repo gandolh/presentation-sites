@@ -1,27 +1,3 @@
-// Liquid Glass replaces the shared carousel outright, because the difference
-// is mechanical rather than cosmetic.
-//
-// Three things stack here that plain CSS cannot do on its own:
-//
-//   1. REFRACTION. An SVG `feDisplacementMap`, driven by a very low-frequency
-//      `feTurbulence`, bends the image the way a thick pane of glass bends
-//      what is behind it. This is the same primitive every liquid-glass npm
-//      package uses; the difference is that they generate a signed-distance
-//      field for the lens shape, while this generates a smooth noise field —
-//      cheaper, and closer to "liquid" than "lens".
-//
-//   2. SPECULAR HIGHLIGHT THAT TRACKS MOTION. Apple's version reads device
-//      tilt. A web page has no tilt, so the honest analogue is scroll: the
-//      highlight sweeps as the element moves through the viewport, which is
-//      the same causal story (the light stays put, the glass moves).
-//
-//   3. EDGE LENSING. A second copy of the image, offset and hue-shifted, is
-//      masked to the rim — chromatic dispersion, which is what stops a glass
-//      effect reading as a plain blur.
-//
-// Everything degrades: no JS and it is a scroll-snap carousel with a static
-// highlight; `prefers-reduced-motion` freezes the sweep.
-
 import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import type { CarouselProps } from "../../components/Carousel";
@@ -48,8 +24,6 @@ export default function LiquidGlassCarousel({ images, ratio, label }: CarouselPr
     };
   }, [emblaApi]);
 
-  // The sweep. `--lg-sweep` runs 0 -> 1 as the element crosses the viewport,
-  // and the CSS uses it to slide the specular band across the glass.
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -92,11 +66,6 @@ export default function LiquidGlassCarousel({ images, ratio, label }: CarouselPr
       aria-label={label}
       ref={rootRef}
     >
-      {/*
-        The refraction filter. Scoped per component instance is unnecessary —
-        filter ids are document-global and the parameters never vary — so it is
-        declared once here and every carousel on the page references it.
-      */}
       <svg className="lg-defs" aria-hidden="true" focusable="false">
         <filter id="lg-refract" x="-8%" y="-8%" width="116%" height="116%" colorInterpolationFilters="sRGB">
           <feTurbulence
@@ -135,9 +104,7 @@ export default function LiquidGlassCarousel({ images, ratio, label }: CarouselPr
                 loading={i === 0 ? "eager" : "lazy"}
                 decoding="async"
               />
-              {/* Chromatic dispersion, masked to the rim only. */}
               <img className="lg-fringe" src={image.src} alt="" aria-hidden="true" />
-              {/* The travelling specular band. */}
               <span className="lg-specular" aria-hidden="true" />
               <span className="lg-rim" aria-hidden="true" />
             </figure>

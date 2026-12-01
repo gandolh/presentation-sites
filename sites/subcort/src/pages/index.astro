@@ -11,9 +11,6 @@ import { withBase } from "@sites/kit";
 import { steps } from "../content/zone";
 import { amenities } from "../content/tents";
 
-// The key to the exploded plate. Each entry is one callout on the drawing, in
-// callout order — the numbers on the page and the numbers on the drawing are
-// the same numbers, which is the whole point of a key.
 const byTitle = (t: string) => amenities.find((a) => a.title === t)?.description ?? "";
 const KEY = [
   {
@@ -45,9 +42,6 @@ const KEY = [
   <Nav current="/" />
 
   <main id="main">
-    {/* ===================== THE FIELD =====================
-        The structure assembles itself out of the same layers the exploded
-        plate draws further down. The copy card and the title block lie on the plot. */}
     <section class="field" aria-label="Subcort — corturi pentru evenimente">
       <div class="sheet">
         <div class="card hero-copy">
@@ -78,7 +72,6 @@ const KEY = [
           <div class="hero-plate">
             <HeroScene />
           </div>
-          {/* The title block: the key dimensions, with the place first on a phone. */}
           <div class="card tb">
             <dl>
               <div>
@@ -109,7 +102,6 @@ const KEY = [
       </div>
     </section>
 
-    {/* ===================== PANEL 01: the exploded view ===================== */}
     <Plate no="01" name="Alcătuire" scale="Axonometrie 1:100" labelledby="p1">
       <div class="intro">
         <h2 id="p1" class="h-section">
@@ -123,7 +115,6 @@ const KEY = [
 
       <div class="draw">
         <ExplodedPlate />
-        {/* This list is the drawing's key: the numbers here are the numbers on the plate beside it. */}
         <ol class="parts">
           {KEY.map((k) => (
             <li class="reveal">
@@ -140,8 +131,6 @@ const KEY = [
       </div>
     </Plate>
 
-    {/* ===================== PANEL 02: the sequence =====================
-        The numbers carry information here: the order is the content. */}
     <Plate no="02" name="Execuție" scale="Succesiunea lucrărilor" labelledby="p2">
       <div class="intro">
         <h2 id="p2" class="h-section">
@@ -170,7 +159,6 @@ const KEY = [
 </Base>
 
 <style>
-  /* ---- the hero ------------------------------------------------------- */
   .hero-copy {
     display: flex;
     flex-direction: column;
@@ -216,7 +204,6 @@ const KEY = [
     font-size: var(--text-figure);
   }
 
-  /* ---- the key beside the drawing --------------------------------------- */
   .draw {
     display: grid;
     grid-template-columns: 7fr 5fr;
@@ -245,7 +232,6 @@ const KEY = [
     color: var(--color-ink-2);
   }
 
-  /* ---- the sequence ----------------------------------------------------- */
   .steps {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -323,7 +309,6 @@ const KEY = [
       border: 1px solid var(--color-edge);
       border-top: 1.5px solid var(--color-ink);
     }
-    /* The drawing sits on its own gridded plate at the head of the spec card. */
     .hero-plate {
       display: flex;
       align-items: center;
@@ -356,7 +341,6 @@ const KEY = [
       border-left: 0;
       border-top: 1px solid var(--color-hair);
     }
-    /* The place leads the list, so it is on the first screen. */
     .tb dl > div:last-child {
       order: -1;
       border-top: 0;

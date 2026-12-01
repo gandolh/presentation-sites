@@ -2,7 +2,6 @@ import { defineCollection } from "astro:content";
 import { glob, file } from "astro/loaders";
 import { siteSchema, announcementSchema, serviceScheduleSchema, campaignSchema, staffSchema } from "@churchix/schemas";
 
-// Same shared schemas every Churchix church imports — only the data differs.
 export const collections = {
   site: defineCollection({ loader: file("src/content/site.json"), schema: siteSchema }),
   schedule: defineCollection({ loader: file("src/content/schedule.json"), schema: serviceScheduleSchema }),
@@ -22,7 +21,6 @@ export const collections = {
     }),
     schema: campaignSchema,
   }),
-  // Optional leadership listing for /despre. Empty/absent → page renders prose only.
   staff: defineCollection({
     loader: glob({
       pattern: "**/*.md",

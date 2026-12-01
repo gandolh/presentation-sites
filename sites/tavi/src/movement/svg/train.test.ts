@@ -7,7 +7,6 @@ import { meshPoint, ratioText } from "./train.ts";
 
 const train = movementSvg({ pose: "train", id: "wheels-train", viewBox: "-245 -205 490 410", label: "The train" });
 const count = (s: string, needle: string) => s.split(needle).length - 1;
-/** The class list of the group that carries `data-part="<part>"`. */
 const classOf = (part: string) => new RegExp(`<g class="([^"]*)" data-part="${part}"`).exec(train)?.[1];
 
 describe("chapter 2's train", () => {
@@ -25,7 +24,6 @@ describe("chapter 2's train", () => {
     assert.equal(classOf("third"), "part p-third s2 s3");
     assert.equal(classOf("fourth"), "part p-fourth s3 s4");
     assert.equal(classOf("escape"), "part p-escape s4");
-    // Everything else stays out of every step, so it is ghosted throughout.
     for (const part of ["plate", "crown", "pallet", "balance"]) assert.doesNotMatch(classOf(part) ?? "", /\bs\d/, part);
   });
 

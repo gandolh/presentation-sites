@@ -1,7 +1,3 @@
-// What every part of the 3D movement is built with: the part table's ids and heights, a group per part, a pivot per
-// turning part, the outlines sampled from the drawing's own builders, and the sites of the screws and jewels, which
-// movement.ts sets as two instanced meshes. build.ts, train.ts and bridges.ts each build one layer of the movement.
-
 import { Group, type Object3D } from "three";
 import type { Pt } from "../movement/geometry.ts";
 import { partOf, type Calibre, type PartId } from "../movement/parts.ts";
@@ -20,7 +16,6 @@ import {
   type Outline,
 } from "./shapes.ts";
 
-/** A screw or a jewel set in a part: where, how high, how big, and for a screw the angle of its slot (degrees). */
 export interface Site {
   readonly part: PartId;
   readonly at: Pt;
@@ -29,7 +24,6 @@ export interface Site {
   readonly slot: number;
 }
 
-/** The parts the 3D movement builds: the back of the watch. The dial side stays under the plate, out of sight. */
 export const BUILT: readonly PartId[] = [
   "plate",
   "crown",
@@ -57,21 +51,17 @@ export const BUILT: readonly PartId[] = [
   "cock-screws",
 ];
 
-/** The hairspring's ribbon width, in plane units. */
 export const HAIR_WIDTH = 0.8;
-/** The jewels' and the bridge screws' sizes, which their instanced meshes are built at. */
 export const JEWEL_R = 2.8;
 export const SCREW_R = 5.2;
 
 export const O: Pt = [0, 0];
 
-/** A path's first subpath as an outline, the rest as its holes (the drawing cuts them with even-odd fill). */
 export function shapeOf(d: string, turn = 0): Outline {
   const [outer = [], ...holes] = pathPoints(d).map((pts) => turned(pts, turn));
   return { outer, holes };
 }
 
-/** A drawn hull (`.fo`, its outline centred on the edge) as a fill and a shell. */
 export function hullPair(circles: readonly Disc[]): { fill: Outline; shell: Outline } {
   const grown = (dr: number) =>
     shapeOf(
@@ -85,7 +75,6 @@ export function hullPair(circles: readonly Disc[]): { fill: Outline; shell: Outl
   return { fill: grown(-HALF_LINE), shell: grown(HALF_LINE) };
 }
 
-/** Bands' fills and shells, to merge with another shape into one mesh. */
 export function bandPair(list: readonly Band[], round: readonly Disc[] = []): { fills: Outline[]; shells: Outline[] } {
   const fills: Outline[] = [];
   const shells: Outline[] = [];
@@ -103,7 +92,6 @@ export function bandPair(list: readonly Band[], round: readonly Disc[] = []): { 
   return { fills, shells };
 }
 
-/** The geometry of a screw of radius `r` about its own centre, its slot along x: one instanced or placed mesh. */
 export function screwGeometry(r: number, paint: Palette) {
   const { screw, slot } = paint;
   return concat([
@@ -113,7 +101,6 @@ export function screwGeometry(r: number, paint: Palette) {
   ]);
 }
 
-/** The geometry of a jewel of radius `r` in its chaton, with its glint. */
 export function jewelGeometry(r: number, paint: Palette) {
   const { chaton, ruby, glint } = paint;
   return concat([
@@ -125,21 +112,16 @@ export function jewelGeometry(r: number, paint: Palette) {
   ]);
 }
 
-/** The building context: the calibre, its paint, its parts' groups and pivots, and the sites found so far. */
 export interface Kit {
   readonly m: Calibre;
   readonly paint: Palette;
-  /** A part's group, named by its table id. */
   group(id: PartId): Group;
-  /** A pivot at the part's place, turned by the clock's `turn` angle when one is named. */
   pivot(id: PartId, turn?: string): Group;
-  /** The height a part's main body starts at. */
   z(id: PartId): number;
   readonly screws: Site[];
   readonly jewels: Site[];
 }
 
-/** A kit building into `root`, with every part's group made up front, bottom of the stack first. */
 export function createKit(root: Object3D, m: Calibre, paint: Palette): Kit {
   const groups = new Map<PartId, Group>();
   const group = (id: PartId) => {
@@ -152,7 +134,6 @@ export function createKit(root: Object3D, m: Calibre, paint: Palette): Kit {
     }
     return g;
   };
-  // Whether or not a part is drawn by the builders (the hairspring's ribbon is added by movement.ts).
   for (const id of BUILT) group(id);
   return {
     m,
@@ -172,5 +153,4 @@ export function createKit(root: Object3D, m: Calibre, paint: Palette): Kit {
   };
 }
 
-/** A pinion's start angle: a gap faces the wheel that drives it, so the teeth mesh. */
 export const pinStart = (towards: number, leaves: number) => towards + Math.PI + Math.PI / leaves;

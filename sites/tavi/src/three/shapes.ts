@@ -1,11 +1,3 @@
-// The 3D movement's building blocks, as the prototype made them: flat shapes extruded with their holes, one
-// vertex-coloured material for every solid (a part is one draw call), a shell in the line colour under a part the
-// drawing outlines, edges drawn as lines, a wall standing along a spiral (the mainspring) and a flat ribbon whose
-// points change every frame (the hairspring). Shapes are drawn in the drawing's plane (y down) and flipped once.
-//
-// Outlines follow the drawing's strokes, so the flat view prints them where the poster does: a `.fo` outline is a
-// line 1.1 units wide centred on the edge, a band (a bridge's arm) has its outline 1.3 units outside it.
-
 import {
   BufferAttribute,
   BufferGeometry,
@@ -26,34 +18,26 @@ import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js
 import { angleTo, polar, type Pt } from "../movement/geometry.ts";
 import type { Paint } from "./colours.ts";
 
-/** A closed outline and its holes, in the drawing's plane. */
 export interface Outline {
   readonly outer: readonly Pt[];
   readonly holes?: readonly (readonly Pt[])[];
 }
 
-/** A round-capped band through `pts`, `w` wide: a bridge's arm, a fork's lever. */
 export interface Band {
   readonly pts: readonly Pt[];
   readonly w: number;
 }
 
-/** A disc: its centre and radius. */
 export type Disc = readonly [Pt, number];
 
-/** Half the width of a `.fo` outline, in plane units: the drawing's stroke of 1.1, centred on the edge. */
 export const HALF_LINE = 0.55;
-/** How far a band's outline reaches outside the band: the drawing's outline stroke is 2.6 wider. */
 export const BAND_LINE = 1.3;
-/** The drawing's outline width, in plane units: the lines' width on screen follows it. */
 export const LINE_UNITS = 1.1;
 
-/** `n` points round a circle. */
 export function circle(c: Pt, r: number, n = 48): Pt[] {
   return Array.from({ length: n }, (_, i) => polar(c, r, (i / n) * 2 * Math.PI));
 }
 
-/** A stadium round two points, `h` either side of the line between them. */
 export function capsule(p0: Pt, p1: Pt, h: number, n = 10): Pt[] {
   const a = angleTo(p0, p1);
   const out: Pt[] = [];
@@ -64,7 +48,6 @@ export function capsule(p0: Pt, p1: Pt, h: number, n = 10): Pt[] {
 
 const V = (p: Pt) => new Vector2(p[0], -p[1]);
 
-/** Paints a geometry by its groups (an extrusion's caps are group 0, its walls group 1), then drops the groups. */
 function painted(geo: BufferGeometry, cap: Color, wall: Color): BufferGeometry {
   const col = new Float32Array(geo.getAttribute("position").count * 3);
   for (const group of geo.groups) {
@@ -76,7 +59,6 @@ function painted(geo: BufferGeometry, cap: Color, wall: Color): BufferGeometry {
   return geo;
 }
 
-/** One geometry from several unindexed ones with the same attributes. */
 export function concat(geos: readonly BufferGeometry[]): BufferGeometry {
   const out = new BufferGeometry();
   const [first] = geos;
@@ -96,7 +78,6 @@ export function concat(geos: readonly BufferGeometry[]): BufferGeometry {
   return out;
 }
 
-/** Outlines extruded `depth` up from 0, the caps in `cap` and the walls in `wall`. */
 export function extrude(list: readonly Outline[], depth: number, cap: Color, wall: Color): BufferGeometry {
   const shapes = list.map(({ outer, holes = [] }) => {
     const shape = new Shape(outer.map(V));
@@ -106,7 +87,6 @@ export function extrude(list: readonly Outline[], depth: number, cap: Color, wal
   return painted(new ExtrudeGeometry(shapes, { depth, bevelEnabled: false, curveSegments: 1 }), cap, wall);
 }
 
-/** The material every solid shares: each vertex carries its colour, pushed back a hair so lines on it show. */
 export const SOLID = new MeshBasicMaterial({
   vertexColors: true,
   polygonOffset: true,
@@ -114,7 +94,6 @@ export const SOLID = new MeshBasicMaterial({
   polygonOffsetUnits: 1,
 });
 
-/** A flat material in one colour, both faces (the mainspring's wall, the hairspring). */
 const flats = new Map<string, MeshBasicMaterial>();
 export function flatMaterial(colour: Color): MeshBasicMaterial {
   const key = colour.getHexString();
@@ -126,7 +105,6 @@ export function flatMaterial(colour: Color): MeshBasicMaterial {
   return m;
 }
 
-/** Every line material, each with its width in plane units; `setLineScale` turns those into CSS pixels. */
 const lineMaterials = new Map<string, LineMaterial>();
 export function lineMaterial(colour: Color, units = LINE_UNITS, dashed = false): LineMaterial {
   const key = `${colour.getHexString()} ${units} ${dashed}`;
@@ -139,10 +117,6 @@ export function lineMaterial(colour: Color, units = LINE_UNITS, dashed = false):
   return m;
 }
 
-/**
- * Sizes every line for a view: a box of `width` by `height` CSS pixels showing `pxPerUnit` pixels for each plane
- * unit, so a line is as wide on screen as the drawing's stroke at that scale, whatever the device's pixel ratio.
- */
 export function setLineScale(pxPerUnit: number, width: number, height: number): void {
   for (const m of lineMaterials.values()) {
     m.linewidth = Number(m.userData["units"]) * pxPerUnit;
@@ -152,7 +126,6 @@ export function setLineScale(pxPerUnit: number, width: number, height: number): 
 
 const edgeCache = new WeakMap<BufferGeometry, LineSegmentsGeometry>();
 
-/** A geometry's hard edges (more than `angle` degrees between faces), as screen-width lines. */
 export function edges(geo: BufferGeometry, colour: Color, angle = 25): LineSegments2 {
   let lines = edgeCache.get(geo);
   if (!lines) {
@@ -162,7 +135,6 @@ export function edges(geo: BufferGeometry, colour: Color, angle = 25): LineSegme
   return new LineSegments2(lines, lineMaterial(colour));
 }
 
-/** A mesh of `geo` in the shared material, `z` up in `parent`. */
 export function place(parent: Object3D, geo: BufferGeometry, z: number): Mesh {
   const mesh = new Mesh(geo, SOLID);
   mesh.position.z = z;
@@ -170,7 +142,6 @@ export function place(parent: Object3D, geo: BufferGeometry, z: number): Mesh {
   return mesh;
 }
 
-/** A solid part: outlines extruded and painted, with its edges drawn as lines in the paint's line colour. */
 export function solid(parent: Object3D, list: readonly Outline[], z: number, depth: number, paint: Paint): Mesh {
   const geo = extrude(list, depth, paint.fill, paint.side);
   const mesh = place(parent, geo, z);
@@ -180,7 +151,6 @@ export function solid(parent: Object3D, list: readonly Outline[], z: number, dep
   return mesh;
 }
 
-/** A part with a drawn outline: a shell in the line colour under the fill, as the drawing strokes under its fills. */
 export function outlined(
   parent: Object3D,
   fills: readonly Outline[],
@@ -196,7 +166,6 @@ export function outlined(
   return place(parent, geo, z);
 }
 
-/** Discs outlined as the drawing outlines a circle: a line 1.1 wide centred on the edge. */
 export function discs(parent: Object3D, list: readonly Disc[], z: number, depth: number, paint: Paint): Mesh {
   return outlined(
     parent,
@@ -208,7 +177,6 @@ export function discs(parent: Object3D, list: readonly Disc[], z: number, depth:
   );
 }
 
-/** Round-capped bands and discs with their outline outside them, as the drawing's bridges. */
 export function bands(
   parent: Object3D,
   list: readonly Band[],
@@ -234,7 +202,6 @@ export function bands(
   return outlined(parent, fills, shells, z, depth, paint);
 }
 
-/** A wall standing along a spiral from `z0` to `z1`, its top edge drawn: the mainspring is a tall steel strip. */
 export function curtain(parent: Object3D, pts: readonly Pt[], z0: number, z1: number, paint: Paint): void {
   const position = new Float32Array(pts.length * 6);
   const index: number[] = [];
@@ -268,10 +235,6 @@ function topOf(pts: readonly Pt[], z1: number) {
   );
 }
 
-/**
- * Moves a curtain made by `curtain` to a new spiral of as many points. The first call on a copy of the curtain gives
- * it geometry of its own, so a view that winds its spring leaves the template's, and every other view's, alone.
- */
 export function setCurtain(parent: Object3D, pts: readonly Pt[], z0: number, z1: number): void {
   const wall = parent.getObjectByName(CURTAIN_WALL);
   if (wall instanceof Mesh) {
@@ -293,13 +256,11 @@ export function setCurtain(parent: Object3D, pts: readonly Pt[], z0: number, z1:
   if (top instanceof LineSegments2) {
     const was = top.geometry;
     top.geometry = topOf(pts, z1);
-    // The template's geometry is shared with other views: only one this view made is freed.
     if (top.userData["own"]) was.dispose();
     top.userData["own"] = true;
   }
 }
 
-/** A flat ribbon `width` wide along `n` points at height `z`; the returned function moves it to new points. */
 export function ribbon(
   parent: Object3D,
   n: number,
@@ -321,7 +282,6 @@ export function ribbon(
   return { mesh, set: (pts) => setRibbon(mesh, pts, width, z) };
 }
 
-/** Moves a ribbon made by `ribbon` to new points. */
 export function setRibbon(mesh: Mesh, pts: readonly Pt[], width: number, z: number): void {
   const attr = mesh.geometry.getAttribute("position");
   const pos = attr.array as Float32Array;

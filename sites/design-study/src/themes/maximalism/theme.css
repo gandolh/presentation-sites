@@ -1,22 +1,3 @@
-/*
-  MAXIMALISM — abundance run as a system.
-
-  The failure mode of maximalism is noise: everything loud, nothing legible.
-  What separates the good version is that the excess is *governed*. This theme
-  keeps four rules and then breaks every other convention it can find:
-
-    1. Two typefaces that disagree on purpose — a high-contrast display serif
-       against a heavy grotesque — and they never do the same job.
-    2. A deep ground so the saturated colours have something to sit on. On
-       white, maximalism reads as a broken stylesheet; on aubergine it reads
-       as deliberate.
-    3. Layering over spacing. Things overlap, tilt, and bleed past their
-       containers. Nothing is centred in its box.
-    4. Reading measure stays honest anyway. The body column never exceeds
-       ~64ch and never drops below 1.6 line-height — that is the discipline
-       that keeps this from being a poster instead of a blog.
-*/
-
 [data-theme="maximalism"] {
   background: #1b0f2e;
 }
@@ -45,7 +26,7 @@
     ),
     var(--mx-void);
   padding: clamp(0.75rem, 3vw, 2rem);
-  overflow-x: clip; /* tilted blocks bleed; the page must not scroll sideways */
+  overflow-x: clip;
 }
 
 .mx-wrap {
@@ -53,7 +34,6 @@
   margin-inline: auto;
 }
 
-/* --- masthead ------------------------------------------------------------ */
 
 .mx-head {
   position: relative;
@@ -120,9 +100,6 @@
   rotate: -1deg;
 }
 
-/* --- feed ----------------------------------------------------------------
-   A deliberately uneven masonry: cards differ in span, rotation and ground so
-   the eye never settles into a rhythm. */
 
 .mx-feed {
   list-style: none;
@@ -222,7 +199,6 @@
   color: var(--mx-jade);
 }
 
-/* --- article ------------------------------------------------------------- */
 
 .mx-article {
   display: grid;
@@ -278,7 +254,6 @@
   color: var(--mx-jade);
 }
 
-/* The one quiet room in the building — see the note at the top of the file. */
 .mx-article__body {
   max-inline-size: 64ch;
   padding: clamp(1.25rem, 4vw, 2.25rem);
@@ -368,10 +343,6 @@
   font-size: 0.9375rem;
 }
 
-/* --- carousel ------------------------------------------------------------
-   A duotone clash: the image is pushed to a hot magenta/acid pair and then a
-   second, differently-hued layer is blended over it. Deliberately too much,
-   which is the brief. */
 
 .ds-page .ds-carousel__slide {
   position: relative;
@@ -437,7 +408,6 @@
   color: var(--mx-acid);
 }
 
-/* --- pager --------------------------------------------------------------- */
 
 .ds-page .ds-pager {
   margin-block-start: clamp(2rem, 5vw, 3.5rem);
@@ -481,7 +451,6 @@
   rotate: -3deg;
 }
 
-/* --- footer -------------------------------------------------------------- */
 
 .mx-foot {
   margin-block-start: clamp(2.5rem, 6vw, 4rem);

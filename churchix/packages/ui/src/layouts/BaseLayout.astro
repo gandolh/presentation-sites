@@ -12,8 +12,6 @@ interface Props {
   title?: string;
   description?: string;
   path?: string;
-  /** Skip-to-content link text. Externalization point: defaults to RO (the
-   * chrome's base language); pass the localized string on non-RO pages. */
   skipToContentLabel?: string;
 }
 
@@ -22,27 +20,15 @@ const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const lang = site.defaultLocale ?? "ro";
 const b = site.brand;
 
-// "Site in lucru" (work-in-progress) banner. Off by default; enable per build by
-// setting PUBLIC_SITE_WIP (e.g. PUBLIC_SITE_WIP=1 npm run build). Any non-empty,
-// non-"false"/"0" value turns it on. Shared across all churches via the layout.
 const wipFlag = import.meta.env.PUBLIC_SITE_WIP;
 const showWip = !!wipFlag && wipFlag !== "false" && wipFlag !== "0";
 
-// Per-church brand tokens, emitted from content (no per-church code).
-// We emit ONLY the M3 SEEDS — the derived roles (containers, on-*, variants,
-// surface tints, outlines, …) recompute from these seeds via color-mix() in
-// tokens.css. Never emit the full palette per church (white-label discipline).
-// The block stays a plain `:root`: tokens.css keeps its defaults in
-// `:where(:root)` (zero specificity), so these seeds win even though this
-// inline style lands in the head before the layout's stylesheet.
 const brandVars = [
-  // M3 seeds
   `--primary:${b.primary}`,
   `--secondary:${b.secondary}`,
   b.surface && `--surface:${b.surface}`,
   b.error && `--error:${b.error}`,
   b.onPrimary && `--on-primary:${b.onPrimary}`,
-  // Typography / shape overrides
   b.fontHeading && `--font-heading:${b.fontHeading}`,
   b.fontBody && `--font-body:${b.fontBody}`,
   b.radius && `--radius:${b.radius}`,

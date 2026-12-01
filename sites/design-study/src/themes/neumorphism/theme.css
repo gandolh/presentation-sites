@@ -1,26 +1,3 @@
-/*
-  NEUMORPHISM — 2019. One surface, extruded.
-
-  The premise: the whole interface is a single sheet of soft plastic. Nothing
-  sits *on* the background; things are pushed out of it or pressed into it. A
-  component therefore has no border and no fill of its own — only two shadows,
-  a light one where the light hits and a dark one where it does not.
-
-    raised:   -8px -8px 16px light,  8px  8px 16px dark
-    pressed:  inset versions of the same pair
-
-  That is the entire system. Everything else follows from it, including the
-  problem: with no border and no fill, edges are carried by shadow alone, and
-  shadow contrast is by definition low. Neumorphism is the least accessible
-  style in this study and it is not close.
-
-  This theme does not pretend otherwise, but it does refuse to ship an actually
-  unusable page. Two deliberate departures, both recorded in the dossier:
-  body text runs at 7:1 rather than the era's typical 2:1, and every
-  interactive control keeps a visible focus ring. Purists would call both
-  cheating. The alternative is a page a partially-sighted reader cannot use.
-*/
-
 [data-theme="neumorphism"] {
   background: #e4e9f2;
 }
@@ -29,8 +6,8 @@
   --nu-surface: #e4e9f2;
   --nu-light: #ffffff;
   --nu-dark: #b9c2d4;
-  --nu-ink: #3d4457; /* 7.2:1 — deliberately darker than the style wants */
-  --nu-quiet: #656d82; /* 4.6:1 */
+  --nu-ink: #3d4457;
+  --nu-quiet: #656d82;
   --nu-accent: #5b6b9c;
 
   --nu-raised:
@@ -56,13 +33,11 @@
   margin-inline: auto;
 }
 
-/* The one focus treatment, kept visible on purpose. */
 .ds-page :focus-visible {
   outline: 2px solid var(--nu-accent);
   outline-offset: 3px;
 }
 
-/* --- masthead ------------------------------------------------------------ */
 
 .nu-head {
   padding: clamp(1.5rem, 5vw, 2.5rem);
@@ -79,7 +54,6 @@
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--nu-ink);
-  /* The soft-emboss text treatment, at a depth that still reads. */
   text-shadow:
     -1px -1px 1px var(--nu-light),
     1px 1px 2px var(--nu-dark);
@@ -116,7 +90,6 @@
   box-shadow: var(--nu-pressed);
 }
 
-/* --- feed ---------------------------------------------------------------- */
 
 .nu-feed {
   list-style: none;
@@ -136,7 +109,6 @@
   flex-direction: column;
 }
 
-/* The image sits in a pressed well — the only way this style frames anything. */
 .nu-card__figure {
   padding: 10px;
   margin-block-end: 1rem;
@@ -176,7 +148,6 @@
   color: var(--nu-quiet);
 }
 
-/* --- article ------------------------------------------------------------- */
 
 .nu-article {
   padding: clamp(1.25rem, 5vw, 2.5rem);
@@ -290,9 +261,6 @@
   color: var(--nu-quiet);
 }
 
-/* --- carousel ------------------------------------------------------------
-   Desaturated and flattened so the photograph joins the single surface rather
-   than sitting on top of it. Anything vivid would break the illusion. */
 
 .ds-page .ds-carousel__image {
   filter: saturate(0.55) contrast(0.86) brightness(1.05);
@@ -362,7 +330,6 @@
   color: var(--nu-quiet);
 }
 
-/* --- pager --------------------------------------------------------------- */
 
 .ds-page .ds-pager {
   margin-block-start: 2.5rem;
@@ -425,7 +392,6 @@
   color: var(--nu-accent);
 }
 
-/* --- footer -------------------------------------------------------------- */
 
 .nu-foot {
   margin-block-start: 2rem;

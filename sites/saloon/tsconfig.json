@@ -5,7 +5,6 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react",
-    // The house flags Astro's strict preset doesn't set (house-style).
     "erasableSyntaxOnly": true,
     "noImplicitOverride": true,
     "noUncheckedIndexedAccess": true,

@@ -3,19 +3,6 @@ import { Icon } from "astro-icon/components";
 import { site, waLink } from "../content/site";
 ---
 
-{/*
-  The phone's docked booking bar: the WhatsApp pill and a round call button,
-  from the first paint. The audience books almost entirely from phones, and the
-  header's booking pill is hidden there, so this is the one-tap path to the
-  success action at every scroll position.
-
-  No-JS / crawler default: visible (it is core functionality, never gated on
-  JS). The inline script only *refines* when to hide it: while the full-screen
-  menu is open, and while the Programează-te or Unde mă găsești button is on
-  screen (where a full WhatsApp button already sits, so the bar would double
-  it). Over the footer it stays, since the footer's WhatsApp link is a small
-  social icon.
-*/}
 <div id="mobile-booking-bar" data-state="shown">
   <div class="mbb__inner">
     <a
@@ -48,7 +35,6 @@ import { site, waLink } from "../content/site";
       z-index: var(--z-index-dock);
       min-height: 4.5rem;
       padding: 0.625rem 1.25rem;
-      /* Clear the home indicator / rounded corners on notched phones. */
       padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
       background-color: var(--color-surface-container-lowest);
       border-top: 1px solid var(--color-outline-variant);
@@ -90,8 +76,6 @@ import { site, waLink } from "../content/site";
     text-decoration: none;
   }
 
-  /* JS-refined behaviour: once the script adds .js-fab, the bar can slide out
-     of view. Without JS this rule never applies, so the bar stays visible. */
   :global(.js-fab) #mobile-booking-bar {
     transition:
       transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -121,12 +105,8 @@ import { site, waLink } from "../content/site";
     const bar = document.getElementById("mobile-booking-bar");
     if (!bar) return;
 
-    // Opt into the JS-refined hide behaviour. Until this runs, CSS keeps the
-    // bar visible (no-JS / crawler safe), and it is never hidden at first paint.
     document.documentElement.classList.add("js-fab");
 
-    // The buttons that make the bar redundant: the Programează-te card and the
-    // Unde mă găsești WhatsApp button.
     const buttons = Array.prototype.slice.call(document.querySelectorAll("[data-booking-cta]"));
 
     let buttonOnScreen = false;
@@ -152,8 +132,6 @@ import { site, waLink } from "../content/site";
       buttons.forEach((el) => io.observe(el));
     }
 
-    // Hide while the full-screen mobile menu is open. The menu locks body
-    // scroll via overflow:hidden, so watch that as the signal.
     const mo = new MutationObserver(() => {
       const open = document.body.style.overflow === "hidden";
       if (open !== menuOpen) {

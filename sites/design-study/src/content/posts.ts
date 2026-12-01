@@ -1,16 +1,3 @@
-// The shared root data. Every one of the 14 themes renders exactly this — the
-// same twelve posts, the same words, the same photographs. Nothing here knows
-// which theme is asking.
-//
-// The body is a list of *blocks*, not a markdown string, and that is the whole
-// point: full per-theme rendering means Brutalism can slam a pull-quote across
-// the full bleed while Ethereal lets the same quote float in thin serif. A
-// pre-rendered HTML string would make that impossible.
-//
-// Images are logical names resolved through `images.ts` (the repo's standard
-// mock/real pipeline), and they are drawn from one shared pool so the same
-// photograph appears in several themes and can be compared directly.
-
 export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
@@ -18,19 +5,15 @@ export type Block =
   | { type: "list"; items: string[] }
   | { type: "aside"; text: string };
 
-/** Instagram post ratios. `4:5` is the portrait default; `1:1` is the square. */
 export type Ratio = "4:5" | "1:1";
 
 export type Post = {
   slug: string;
   title: string;
-  /** The standfirst. One sentence, used on the feed card and under the title. */
   dek: string;
-  /** ISO date — themes format it however they like. */
   date: string;
   author: string;
   tags: string[];
-  /** Logical image names for the carousel, in order. Three to five each. */
   images: string[];
   ratio: Ratio;
   body: Block[];
@@ -398,7 +381,6 @@ export const posts: Post[] = [
   },
 ];
 
-/** The shared image pool, in the order the placeholder generator emits it. */
 export const IMAGE_POOL = Array.from(
   { length: 18 },
   (_, i) => `photo-${String(i + 1).padStart(2, "0")}`,
@@ -406,5 +388,4 @@ export const IMAGE_POOL = Array.from(
 
 export const postBySlug = new Map<string, Post>(posts.map((p) => [p.slug, p]));
 
-/** How many posts a feed shows per page before the pager takes over. */
 export const POSTS_PER_PAGE = 4;

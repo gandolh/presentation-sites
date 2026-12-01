@@ -1,61 +1,34 @@
-/**
- * Typed env/config loader + kill-switches + budget caps — FROZEN (Phase 1).
- *
- * Defines EVERY secret and flag the service uses. Mirror any change here into
- * .env.example. Throws on a missing REQUIRED secret at boot (fail fast).
- *
- * COMPLIANCE: per-bot kill-switches (#13/#5), spend kill-switch + budget
- * ceilings (#6-#8), EU region + retention windows (#9-#11).
- */
-
 import type { BotName } from "./types.ts";
 import type { LogLevel } from "./logger.ts";
 
 export interface RetentionConfig {
-  /** Days after last appointment before client data is purged. */
   appointmentDays: number;
-  /** Days to keep an enquiry that never converted. */
   enquiryDays: number;
 }
 
 export interface BudgetCaps {
-  /** Hard ceiling per campaign per day, in bani (RON minor units). */
   dailyMinor: number;
-  /** Hard ceiling for a campaign's lifetime budget, in bani. */
   lifetimeMinor: number;
 }
 
 export interface Config {
-  /** Mock mode: no real API calls. The scaffold ALWAYS runs in mock mode. */
   mockMode: boolean;
   logLevel: LogLevel;
-  /** HTTP port for the webhook server. */
   port: number;
-  /** Public base path behind nginx/Caddy (e.g. "/bots"). */
   basePath: string;
 
-  /** Per-bot kill-switches. A disabled bot registers nothing. */
   enabled: Record<BotName, boolean>;
-  /** Master spend kill-switch: false => campaign bot prepares nothing live. */
   adsSpendEnabled: boolean;
 
   budget: BudgetCaps;
   retention: RetentionConfig;
 
-  /** SQLite file path on the VPS. */
   dbPath: string;
 
-  /** Salon WhatsApp number (E.164 without '+'), the single booking path. */
   salonWhatsAppE164: string;
 
-  /**
-   * Minimum gap between two post publishes in one run (ms) — human-spaced
-   * cadence (COMPLIANCE #5). Defaults to 0 in mock mode so tests run instantly;
-   * a real value (e.g. 90000) is used in production via env.
-   */
   publishSpacingMs: number;
 
-  /** Secrets — only required when mockMode is false. */
   secrets: {
     metaAppSecret: string | undefined;
     metaVerifyToken: string | undefined;
@@ -66,7 +39,6 @@ export interface Config {
     adsAccessToken: string | undefined;
     adsAccountId: string | undefined;
     tiktokAccessToken: string | undefined;
-    /** Where human-approval notifications go (campaign drafts). */
     notifyTo: string | undefined;
   };
 }
@@ -81,11 +53,6 @@ function int(v: string | undefined, dflt: number): number {
   return Number.isFinite(n) ? n : dflt;
 }
 
-/**
- * Load config from `env` (defaults to process.env). In mock mode no secret is
- * required; outside mock mode, required secrets are validated by
- * `assertSecretsForLive()` which the real-impl wiring (later) calls.
- */
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   return {
     mockMode: bool(env.BOTS_MOCK_MODE, true),
@@ -102,8 +69,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     adsSpendEnabled: bool(env.ADS_SPEND_ENABLED, false),
 
     budget: {
-      dailyMinor: int(env.ADS_DAILY_CAP_MINOR, 5000), // 50.00 RON
-      lifetimeMinor: int(env.ADS_LIFETIME_CAP_MINOR, 150000), // 1500.00 RON
+      dailyMinor: int(env.ADS_DAILY_CAP_MINOR, 5000),
+      lifetimeMinor: int(env.ADS_LIFETIME_CAP_MINOR, 150000),
     },
     retention: {
       appointmentDays: int(env.RETENTION_APPOINTMENT_DAYS, 365),
@@ -112,10 +79,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
 
     dbPath: env.DB_PATH ?? "./data/bots.sqlite",
 
-    // Mirrors the site's whatsappE164; placeholder until the owner provides it.
     salonWhatsAppE164: env.SALON_WHATSAPP_E164 ?? "40700000000",
 
-    // 0 in mock mode (instant tests); 90s default live. Override via env.
     publishSpacingMs: int(env.PUBLISH_SPACING_MS, bool(env.BOTS_MOCK_MODE, true) ? 0 : 90_000),
 
     secrets: {
@@ -133,10 +98,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   };
 }
 
-/**
- * Validate that secrets needed for live (non-mock) operation are present.
- * Called by the real-API wiring task (Phase: post-scaffold), NOT in mock mode.
- */
 export function assertSecretsForLive(config: Config): void {
   if (config.mockMode) return;
   const required: (keyof Config["secrets"])[] = ["metaAppSecret", "metaVerifyToken"];

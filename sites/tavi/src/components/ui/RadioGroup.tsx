@@ -8,20 +8,13 @@ export interface RadioOption<Value extends string> {
 }
 
 export interface RadioGroupProps<Value extends string> {
-  /** The group's name, shown beside the row. */
   label: string;
-  /** Extra classes for the name: `max-sm:sr-only` keeps it for a screen reader only on a phone. */
   labelClassName?: string;
   options: readonly RadioOption<Value>[];
   value: Value;
   onValueChange: (value: Value) => void;
 }
 
-/**
- * One choice from a few, drawn as a segmented row: bordered segments, the chosen one in blued steel. Tab enters the
- * group and the arrow keys move and choose (base-ui rule 16): for a setting kept on the device, like a figure's
- * speed.
- */
 export function RadioGroup<Value extends string>({
   label,
   labelClassName = "",

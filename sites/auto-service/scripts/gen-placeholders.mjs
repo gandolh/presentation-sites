@@ -1,15 +1,3 @@
-// Generates this site's two brand rasters-as-vectors: the social card and the
-// favicon. Both are drawn in the "Bordcomputer" world — a near-black binnacle
-// bezel, one amber illumination, the M tri-color as coded segments.
-//
-// The site ships NO photography (the owner confirmed none is coming), so there
-// are no hero/gallery placeholders any more: the workshop is drawn in
-// src/components/BayScene.astro and the gallery section was removed rather than
-// filled with stock. If real photos ever arrive, drop them in
-// public/images/real/ and add their logical names to src/content/images.ts.
-//
-//   node scripts/gen-placeholders.mjs
-
 import { writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,9 +5,6 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const outDir = join(__dirname, "..", "public", "images");
 
-// Hex mirrors of the OKLCH tokens in src/styles/global.css. SVG files are read
-// by crawlers and mail clients with no CSS custom properties, so they are
-// literal here on purpose.
 const C = {
   ground: "#07090c",
   well: "#0e1116",
@@ -44,7 +29,6 @@ const arc = (cx, cy, r, a0, a1) => {
   return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
 };
 
-/** The dial, drawn once and reused at both sizes. */
 function dial(cx, cy, r, { ticks = true } = {}) {
   const A0 = -125,
     A1 = 125,
@@ -83,7 +67,6 @@ function dial(cx, cy, r, { ticks = true } = {}) {
   return out;
 }
 
-/** Three coded segments in the canonical M order, hairline-separated. */
 function mSegments(x, y, w, h) {
   const seg = (w - 2 * (h * 0.5)) / 3;
   const gap = h * 0.5;
@@ -118,8 +101,6 @@ ${dial(w * 0.79, h * 0.52, 218)}
 }
 
 function favicon() {
-  // At 16px only two things survive: the amber arc and the red needle. The M
-  // segments are deliberately absent here — they smear at tab size.
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BavAuto Gorj">
   <rect width="64" height="64" rx="13" fill="${C.ground}"/>
   <circle cx="32" cy="32" r="25" fill="${C.bezel}"/>

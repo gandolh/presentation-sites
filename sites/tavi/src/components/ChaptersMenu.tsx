@@ -1,8 +1,3 @@
-// The phone's Chapters menu: the seven chapters as rows on a paper panel that hangs under the header. A React
-// island, hydrated only below 64rem; the panel is the drawer in ui/Drawer.tsx (Base UI does the focus trap, Esc,
-// the swipe up, the scroll lock and focus back on the button), and each row rises in turn through
-// `group-data-starting-style:`.
-
 import { useRef, useState, type CSSProperties } from "react";
 import { Drawer, DrawerClose } from "./ui/Drawer";
 
@@ -12,20 +7,16 @@ export interface ChapterLink {
   label: string;
 }
 
-// Each row rises and fades in after the panel, staggered by its index (--i).
 const rise =
   "motion-safe:[transition:opacity_var(--dur-long)_var(--ease-out)_calc(60ms+var(--i)*35ms),translate_var(--dur-long)_var(--ease-out)_calc(60ms+var(--i)*35ms),background-color_var(--dur-short)_var(--ease-out)] group-data-starting-style:translate-y-2 group-data-starting-style:opacity-0";
 
 export default function ChaptersMenu({ links }: { links: ChapterLink[] }) {
   const [open, setOpen] = useState(false);
-  // A chapter link does not get focus back on the button: it moves focus on its own, to the chapter it went to.
   const leftByLink = useRef(false);
   const follow = () => {
     leftByLink.current = true;
     setOpen(false);
   };
-  // The panel hangs under the header and is placed by it: the header is sticky on wider screens and scrolls away on
-  // a phone, and `contain: layout` makes it the containing block of a fixed child. So the panel is mounted in it.
   const [header, setHeader] = useState<HTMLElement | null>(null);
 
   return (
@@ -50,8 +41,6 @@ export default function ChaptersMenu({ links }: { links: ChapterLink[] }) {
         </button>
       }
       container={header}
-      // Placed against the header (its containing block), under its bottom rule. The clip keeps a swipe up from
-      // painting over the header; the transparent backdrop below catches a tap outside.
       backdropClassName="fixed inset-x-0 top-[calc(100%+1px)] z-(--z-raised) h-dvh"
       viewportClassName="fixed inset-x-0 top-[calc(100%+1px)] z-(--z-dropdown) [clip-path:inset(0)]"
       popupClassName="grid grid-cols-[minmax(0,1fr)_auto] border-b border-rule-strong bg-surface px-(--gutter) pt-1 pb-3 text-ink motion-safe:ease-(--ease-out)"

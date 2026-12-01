@@ -1,15 +1,4 @@
 ---
-/**
- * `<BottomBar>` — the phone's bar of five places, fixed to the bottom edge below 960 px (the porch notice,
- * approved 2026-11-13): Acasă, Program, Pomelnice, Donează and `Meniu`. The four links are plain anchors; the
- * fifth place is the `MobileNav` island, whose Drawer holds the rest of the nav (Despre, Anunțuri, Contact).
- * Pomelnice and Donează follow `features.pomelnice` and `features.giving`, as the header does. The bar is
- * 64 px plus the gesture inset (`viewport-fit=cover`), and the Footer pads its bottom by the same height, so the
- * bar never covers the last content.
- *
- * @prop {SiteConfig} site
- * @prop {string} [path]  The current path, with the Astro base, for `aria-current`.
- */
 import MobileNav from "../islands/MobileNav.tsx";
 import { withBase, stripBase } from "../lib/base.ts";
 import type { SiteConfig } from "@churchix/schemas";

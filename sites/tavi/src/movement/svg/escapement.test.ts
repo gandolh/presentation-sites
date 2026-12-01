@@ -30,7 +30,6 @@ const turn = (a: Pt, angle: number): Pt => [
   a[0] * Math.cos(angle) - a[1] * Math.sin(angle),
   a[0] * Math.sin(angle) + a[1] * Math.cos(angle),
 ];
-/** A point of the plane in the fork's frame, the fork turned to `fork` radians. */
 const inFork = (q: Pt, fork: number) => turn([q[0] - P[0], q[1] - P[1]], -(line + fork));
 
 function inside(q: Pt, polygon: readonly Pt[]) {
@@ -48,7 +47,6 @@ function toEdge(q: Pt, a: Pt, b: Pt) {
   const u = Math.max(0, Math.min(1, (aq[0] * ab[0] + aq[1] * ab[1]) / (ab[0] ** 2 + ab[1] ** 2)));
   return Math.hypot(aq[0] - u * ab[0], aq[1] - u * ab[1]);
 }
-/** How far `q` is inside `polygon`: 0 outside, else its distance to the nearest edge. */
 function depth(q: Pt, polygon: readonly Pt[]) {
   if (!inside(q, polygon)) return 0;
   let d = Infinity;
@@ -57,14 +55,12 @@ function depth(q: Pt, polygon: readonly Pt[]) {
   }
   return d;
 }
-/** The outline's edges, cut into short pieces, so a check finds an edge passing through a shape. */
 function dense(points: readonly Pt[]) {
   return points.flatMap((a, i) => {
     const b = points[(i + 1) % points.length] ?? a;
     return Array.from({ length: 10 }, (_, k): Pt => [a[0] + ((b[0] - a[0]) * k) / 10, a[1] + ((b[1] - a[1]) * k) / 10]);
   });
 }
-/** The escape wheel's teeth at `t` that come within reach of the fork, in the fork's frame. */
 function teethAt(t: number) {
   const s = stateAt(t);
   const first = palletStones().find((stone) => stone.beat === 0)?.tooth ?? 0;
@@ -74,7 +70,6 @@ function teethAt(t: number) {
     ),
   ).filter((tooth) => tooth.some(([x, y]) => Math.hypot(x, y) < 22));
 }
-/** Moments through two beats, one stone unlocking in each. */
 const twoBeats = Array.from({ length: 801 }, (_, i) => (i / 800) * 2 * beat + 1e-6);
 
 describe("the escapement close up", () => {
@@ -177,7 +172,6 @@ describe("the escapement close up", () => {
     };
     assert.ok(spread(hairspringAt(200 * DEG)) > spread(hairspringAt(0)) + 0.5);
     assert.ok(spread(hairspringAt(-200 * DEG)) < spread(hairspringAt(0)) - 0.5);
-    // The outer end stays at the stud whatever the swing.
     assert.equal(
       hairspringAt(150 * DEG)
         .split("L")

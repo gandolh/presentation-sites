@@ -1,38 +1,3 @@
-/*
- * Fourteen Renderings' docs wear the CHROME, not any of the fourteen.
- *
- * `DESIGN.md` opens with the constraint that makes this site's docs unusual:
- * **"This site has no single visual system. It has fourteen, plus one piece of
- * neutral chrome that must not look like any of them."**
- *
- * So there is exactly one honest answer for a documentation surface here, and it
- * is the one the site already worked out for its own switcher. That component is
- * "the instrument, not the specimen", and it:
- *
- *   • lives outside `.ds-page`, where no theme rule can select into it;
- *   • states every property outright rather than inheriting anything;
- *   • keeps ONE fixed palette across all fourteen themes — `#1c1c1e`,
- *     `#f2f2f7`, `#8e8e93` — "so it reads as browser furniture".
- *
- * These docs are the same kind of object. They describe fourteen design
- * languages and must not appear to endorse one, so they use the switcher's
- * palette verbatim and nothing else. Anything more expressive here would be the
- * documentation taking a side in the study it is documenting.
- *
- * Inter is used deliberately and is the one place in this estate where that is
- * the right call: it is the most neutral, least authored UI face available, and
- * neutrality is the entire requirement. Elsewhere it would be a reflex; here it
- * is the point.
- *
- * Dark only, because the switcher's palette is one fixed dark. docusaurus.config.ts
- * sets colorMode to dark with no switch, and the token block below also covers
- * [data-theme='light'], so a crafted `?docusaurus-data-theme=light` paints the
- * same chrome.
- *
- * Ported from the Starlight theme on 2026-10-19: the palette is unchanged, and
- * the --sl-* mapping became the --ifm-* (Infima) one below.
- */
-
 @import '@fontsource-variable/inter';
 
 :root,
@@ -40,7 +5,6 @@
 :root[data-theme='light'] {
   color-scheme: dark;
 
-  /* The switcher's fixed palette, verbatim. */
   --chrome-bg: #1c1c1e;
   --chrome-fg: #f2f2f7;
   --chrome-dim: #8e8e93;
@@ -52,8 +16,6 @@
   --font-ui: 'Inter Variable', system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* No accent hue. Emphasis is weight and value, because a hue here would be a
-     fifteenth design language competing with the fourteen on display. */
   --ifm-color-primary: var(--chrome-fg);
   --ifm-color-primary-dark: #dadade;
   --ifm-color-primary-darker: #c7c7cc;
@@ -99,7 +61,6 @@
   --ifm-heading-font-family: var(--font-ui);
   --ifm-font-family-monospace: var(--font-mono);
 
-  /* Admonitions are value steps, not colours. */
   --ifm-color-secondary-dark: var(--chrome-dim);
   --ifm-color-secondary-contrast-background: var(--chrome-surface);
   --ifm-color-secondary-contrast-foreground: var(--chrome-fg);
@@ -117,7 +78,6 @@
   --ifm-color-danger-contrast-foreground: #ffffff;
 }
 
-/* Browser furniture: understated, consistent, forgettable — on purpose. */
 .markdown h1,
 .markdown h2,
 .markdown h3,
@@ -132,16 +92,12 @@
   padding-top: 1rem;
 }
 
-/* With no accent hue, a prose link is told apart by its underline alone. The
-   sidebar, the TOC and the navbar stay plain. */
 .markdown a:not(.hash-link) {
   text-decoration: underline;
   text-decoration-color: var(--chrome-dim);
   text-underline-offset: 0.16em;
 }
 
-/* "You are here". Not .menu__link--active: Infima puts that on the parent
-   category of the current page as well. */
 .menu__link[aria-current='page'] {
   font-weight: 600;
 }
@@ -181,8 +137,6 @@
   font-variant-ligatures: none;
 }
 
-/* The Prism theme paints the block's ground inline, so the override needs
-   !important. */
 .theme-code-block {
   --prism-background-color: var(--chrome-surface) !important;
   border: 1px solid var(--chrome-line);
@@ -194,7 +148,6 @@
   background-color: var(--chrome-surface) !important;
 }
 
-/* --- Diagram frames (Diagram.tsx) ---------------------------------------- */
 .doc-diagram {
   margin: 1.75rem 0;
 }
@@ -214,7 +167,6 @@
   line-height: 1.5;
 }
 
-/* --- Key/value facts ----------------------------------------------------- */
 .doc-facts {
   display: grid;
   grid-template-columns: max-content 1fr;

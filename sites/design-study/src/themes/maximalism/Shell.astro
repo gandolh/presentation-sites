@@ -5,7 +5,6 @@ import { withBase } from "@sites/kit";
 import type { Style } from "../../content/styles";
 import { meta } from "./meta";
 
-// Two typefaces that disagree — the disagreement is the design.
 import "@fontsource-variable/playfair-display/wght.css";
 import "@fontsource-variable/archivo/wght.css";
 import "./theme.css";
@@ -19,8 +18,6 @@ interface Props {
 
 const { style, title, description, postSlug } = Astro.props;
 
-// The wordmark is this page's <h1> on a feed; on a post the article
-// title takes that role and the wordmark steps down to a <p>.
 const MarkTag = postSlug ? "p" : "h1";
 ---
 

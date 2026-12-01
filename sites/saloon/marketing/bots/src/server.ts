@@ -1,14 +1,3 @@
-/**
- * Service entrypoint — FROZEN-ish (Phase 1; Phase 3 finalizes wiring).
- *
- * Boots config -> logger -> db -> senders, builds every bot via its
- * `createBot`, registers the ENABLED ones' webhooks + jobs. `buildApp` is
- * exported (no side effects) so the shared-tests harness can boot the whole
- * thing in mock mode.
- *
- * Scaffold ALWAYS runs in mock mode: no real HTTP server, no live API calls.
- */
-
 import {
   loadConfig,
   createLogger,
@@ -33,7 +22,6 @@ import { createBot as createResponses } from "./bots/responses/index.ts";
 import { createBot as createScheduling } from "./bots/scheduler/index.ts";
 import { createBot as createCampaigns } from "./bots/campaigns/index.ts";
 
-/** Factories for every bot. Phase 3 keeps this the single registration point. */
 const BOT_FACTORIES = [createWhatsApp, createResponses, createScheduling, createCampaigns];
 
 export interface App {
@@ -41,18 +29,10 @@ export interface App {
   bots: BotModule[];
   router: ReturnType<typeof createWebhookRouter>;
   scheduler: ReturnType<typeof createScheduler>;
-  /** Present only in mock mode — the recorded mock sends, for tests. */
   sentLog?: SentLog;
   deps: CoreDeps;
 }
 
-/**
- * Build the app graph without starting any server.
- *
- * In **mock mode** (the scaffold + all tests) it uses the in-memory db + mock
- * senders and exposes `sentLog`. Outside mock mode it uses the SQLite db + live
- * API senders (constructed only here, so the mock path never touches real I/O).
- */
 export function buildApp(config: Config = loadConfig()): App {
   const logger = createLogger(config.logLevel, "bots");
 
@@ -87,16 +67,9 @@ export function buildApp(config: Config = loadConfig()): App {
     logger.info("bot registered", { bot: bot.name });
   }
 
-  // sentLog is present in mock mode, absent (undefined) in live mode. With
-  // exactOptionalPropertyTypes we include the key only when it has a value.
   return sentLog ? { config, bots, router, scheduler, sentLog, deps } : { config, bots, router, scheduler, deps };
 }
 
-/**
- * Entrypoint.
- *  - mock mode: build the graph and report (no port, no timers, no I/O).
- *  - live mode: open the webhook server + start timer-driven jobs.
- */
 async function main(): Promise<void> {
   const app = buildApp();
   const { logger } = app.deps;
@@ -110,7 +83,6 @@ async function main(): Promise<void> {
     return;
   }
 
-  // Live: webhook server (inbound messages) + timer-driven scheduler.
   const server = startWebhookServer(app.config, app.router, logger.child("webhook"));
   const stopScheduler = app.scheduler.start((name, err) =>
     logger.error("scheduled job failed", { job: name, err: String(err) }),
@@ -120,7 +92,6 @@ async function main(): Promise<void> {
     jobs: app.scheduler.jobNames(),
   });
 
-  // Graceful shutdown: stop timers, close the server + db.
   const shutdown = (): void => {
     logger.info("shutting down");
     stopScheduler();
@@ -132,7 +103,6 @@ async function main(): Promise<void> {
   process.on("SIGTERM", shutdown);
 }
 
-// Run only when executed directly (not when imported by tests).
 if (import.meta.url === `file://${process.argv[1]}`) {
   main().catch((err) => {
     console.error(JSON.stringify({ level: "error", msg: "boot failed", err: String(err) }));

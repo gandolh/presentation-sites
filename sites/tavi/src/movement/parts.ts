@@ -1,23 +1,10 @@
-// The movement as one part table. The SVG builders (svg/) and the 3D scene read it; neither keeps a copy. The spec
-// below holds the numbers; `buildCalibre` derives the positions (calibre.ts) and adds what each part is made of, how
-// high it sits, how it comes apart and what it is called.
-
 import { buildGeometry, type CalibreSpec, type Geometry, type Toothed, type Wheel } from "./calibre.ts";
 import { DEG, lerp, polar, type Pt } from "./geometry.ts";
 
-/** Which token pair colours a part: `--color-part-<material>` and `--color-part-<material>-line`. */
 export type Material = "plate" | "bridge" | "brass" | "gilt" | "steel" | "spring" | "balance" | "screw" | "hair";
 
-/**
- * The shade the prose names a part in, `--color-part-<ink>-ink`; null for the page's own ink. Blued steel (`screw`,
- * the hands) has no `-ink` token: its prose shade is `--color-part-screw-line`, underlined in `--color-part-screw`.
- */
 export type Ink = "brass" | "gilt" | "steel" | "spring" | "balance" | "screw" | null;
 
-/**
- * Every part, bottom of the stack first. The ids are the drawing's `data-part` names. The first seven are the dial
- * side, under the plate (a `z` below 0): the hands, the dial and the motion works.
- */
 export const PART_IDS = [
   "minute-hand",
   "seconds-hand",
@@ -54,17 +41,12 @@ export const PART_IDS = [
 
 export type PartId = (typeof PART_IDS)[number];
 
-/**
- * How a part comes apart: it rises `lift` units while the 0-to-1 "apart" control crosses its `window`, turning
- * `spin` times on the way (a bridge's screws unscrew).
- */
 export interface Explode {
   readonly lift: number;
   readonly window: readonly [number, number];
   readonly spin: number;
 }
 
-/** Where a part's label leader lands in the 3D view, and whether a phone labels it too. */
 export interface Anchor {
   readonly at: Pt;
   readonly z: number;
@@ -73,35 +55,21 @@ export interface Anchor {
 
 export interface Part {
   readonly id: PartId;
-  /** Its name on a label or in a parts list; null for a group the page never names (a bridge's screws). */
   readonly label: string | null;
   readonly material: Material;
   readonly ink: Ink;
-  /** Its pivot, or the centre of its main body. */
   readonly at: Pt;
-  /** Teeth and pitch radius, for the parts that have them. */
   readonly gear: Toothed | null;
   readonly pinion: Toothed | null;
-  /**
-   * Its layer: the height its main body starts at, in plane units above the plate's underside. Below 0 is the dial
-   * side, under the plate.
-   */
   readonly z: number;
   readonly explode: Explode;
   readonly anchor: Anchor | null;
 }
 
-/** A movement: its geometry and its parts. */
 export interface Calibre extends Geometry {
   readonly parts: readonly Part[];
 }
 
-/**
- * The movement drawn on the site: a 21,600 vph train of the NH35 class (six beats a second), with a barrel of 72
- * teeth, a centre wheel of 80 on a 12-leaf pinion, a third of 75 on 10, a fourth of 84 on 10, and a 15-tooth escape
- * wheel on a 7-leaf pinion. The tooth counts are this drawing's, chosen so the centre wheel turns once an hour and
- * the fourth once a minute; they are not copied from any one maker's calibre.
- */
 export const NH35_CLASS: CalibreSpec = {
   name: "21,600 vph, NH35 class",
   vph: 21_600,
@@ -128,7 +96,6 @@ export const NH35_CLASS: CalibreSpec = {
     balanceR: 42,
     liftAngle: 50,
     impulsePin: 11,
-    // Drawn at 200 degrees by eye: a fully wound balance swings wider than that.
     amplitude: 200,
   },
   winding: {
@@ -149,16 +116,11 @@ export const NH35_CLASS: CalibreSpec = {
     balanceCock: [-98, 146],
   },
   dialSide: {
-    // Ten leaves into thirty, then eight into thirty-two: three times four, twelve to one. The drawing's numbers.
     motionWorks: { module: 1.5, cannon: 10, minuteWheel: { teeth: 30, leaves: 8, at: 300 }, hourWheel: 32 },
     dial: { R: 194, smallSeconds: 34 },
     hands: { hour: 112, minute: 172, seconds: 30 },
   },
 };
-
-// ---------------------------------------------------------------------------------------------------------------
-// What each part is: its name, its metal, and the shade the prose names it in
-// ---------------------------------------------------------------------------------------------------------------
 
 const KINDS: Record<PartId, readonly [label: string | null, material: Material, ink: Ink]> = {
   "minute-hand": ["Minute hand", "screw", "screw"],
@@ -194,11 +156,6 @@ const KINDS: Record<PartId, readonly [label: string | null, material: Material, 
   "cock-screws": [null, "screw", null],
 };
 
-// ---------------------------------------------------------------------------------------------------------------
-// Taking it apart: each part rises by whole ranks, top parts first, so nothing passes through what it covers
-// ---------------------------------------------------------------------------------------------------------------
-
-/** The height of one rank of the lift. */
 export const LIFT_RANK = 36;
 
 const lift = (rank: number, from: number, to: number, spin = 0): Explode => ({
@@ -206,12 +163,10 @@ const lift = (rank: number, from: number, to: number, spin = 0): Explode => ({
   window: [from, to],
   spin,
 });
-/** A bridge's screws leave a little before it, unscrewing two turns on the way. */
 const screws = (rank: number, from: number, to: number): Explode =>
   lift(rank + 0.9, Math.max(0, from - 0.06), to - 0.08, 2);
 
 const EXPLODE: Record<PartId, Explode> = {
-  // The dial side stays with the plate: taking the movement apart lifts what is above it.
   "minute-hand": lift(0, 0, 1),
   "seconds-hand": lift(0, 0, 1),
   "hour-hand": lift(0, 0, 1),
@@ -245,16 +200,11 @@ const EXPLODE: Record<PartId, Explode> = {
   "cock-screws": screws(9, 0.04, 0.4),
 };
 
-// ---------------------------------------------------------------------------------------------------------------
-// Where each part sits, how high, and where its label lands
-// ---------------------------------------------------------------------------------------------------------------
-
 function placesOf(g: Geometry) {
   const { barrel: b, centre: c, third: t, fourth: fo, escape: e, pallet: pa, balance: ba, crownWheel: cw } = g;
   const { barrelBridge, trainBridge, palletBridge, balanceCock } = g.feet;
   const { cannon, minuteWheel, hourWheel } = g.motionWorks;
   const T = g.plate.thickness;
-  /** The barrel bridge's top face, which carries the ratchet wheel, the crown wheel and the click. */
   const BB = T + 20.2;
   const click = polar(b.at, 50, -14 * DEG);
 
@@ -292,9 +242,6 @@ function placesOf(g: Geometry) {
     "cock-screws": balanceCock,
   };
 
-  // Each wheel clears the one it overlaps, and each pinion reaches up to the wheel that drives it. Under the plate, the
-  // minute wheel and the cannon pinion sit nearest it, the hour wheel over the cannon pinion's tube, then the dial and
-  // the hands, the minute hand furthest out.
   const z: Record<PartId, number> = {
     "minute-hand": -11,
     "seconds-hand": -10,
@@ -363,13 +310,11 @@ function placesOf(g: Geometry) {
     "minute-wheel": minuteWheel,
     "hour-wheel": hourWheel,
   };
-  /** A part that is a pinion alone, with no wheel of its own. */
   const pinion: Partial<Record<PartId, Toothed>> = { cannon: { teeth: cannon.teeth, r: cannon.r } };
 
   return { at, z, anchor, gear, pinion };
 }
 
-/** The movement from its spec: the geometry from the meshing rules, then every part. */
 export function buildCalibre(spec: CalibreSpec): Calibre {
   const geometry = buildGeometry(spec);
   const places = placesOf(geometry);
@@ -392,10 +337,8 @@ export function buildCalibre(spec: CalibreSpec): Calibre {
   return { ...geometry, parts };
 }
 
-/** The movement on the site. */
 export const MOVEMENT: Calibre = buildCalibre(NH35_CLASS);
 
-/** A part of a calibre, by its id. */
 export function partOf(calibre: Calibre, id: PartId): Part {
   const found = calibre.parts.find((p) => p.id === id);
   if (!found) throw new Error(`No part "${id}" in ${calibre.spec.name}`);

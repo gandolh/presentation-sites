@@ -1,8 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
 import { testimonials } from "../content/testimonials";
-// Only render when there are real reviews to show. Empty = render nothing, so
-// the section never reappears as an empty shell if it's re-enabled too early.
 ---
 
 {testimonials.length > 0 && (

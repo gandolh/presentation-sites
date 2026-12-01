@@ -1,21 +1,3 @@
-// Generates the 18-image shared pool as SVG placeholders.
-//
-//   node scripts/gen-placeholders.mjs   ->  public/images/photo-01.svg … photo-18.svg
-//
-// These are stand-ins for photography, so they are built to survive the thing
-// this study does to them: every theme runs its own filter over the same file.
-// A flat two-stop gradient turns to mud under a 1-bit threshold and vanishes
-// under a duotone. So each placeholder carries
-//
-//   * a full tonal range — a light ground and a subject well down the scale,
-//     so `threshold` and `halftone` find an actual edge to work with;
-//   * a legible subject shape off the centre, so cropping 4:5 -> 1:1 still
-//     composes;
-//   * film grain, so `sepia` and `contrast` have texture to bite on.
-//
-// Authored at 1080x1350 (Instagram 4:5). Posts that want 1:1 crop with
-// `object-fit: cover`, exactly as they would with a real photograph.
-
 import { writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,9 +8,6 @@ const outDir = join(__dirname, "..", "public", "images");
 const WIDTH = 1080;
 const HEIGHT = 1350;
 
-// Eighteen grounds, walked around the wheel and across the value scale so that
-// no two themes' filters produce the same result twice. `ground` is the light
-// end, `subject` the dark end — the pair a threshold filter will split on.
 const palettes = [
   { ground: "#EDE7DE", subject: "#3B3129", accent: "#B4704A" },
   { ground: "#E4E7E9", subject: "#26313A", accent: "#5B7C8D" },
@@ -50,38 +29,29 @@ const palettes = [
   { ground: "#F0E9E6", subject: "#3D3029", accent: "#A67A5E" },
 ];
 
-// Six subject arrangements, cycled across the pool. Each one puts real form in
-// the frame — an edge, a curve, a horizon — so the filters have something to
-// describe. Coordinates are in the 1080x1350 user space.
 const compositions = [
-  // A large sphere, low and left, with a cast shadow.
   (c) => `
     <ellipse cx="330" cy="1130" rx="300" ry="46" fill="${c.subject}" opacity="0.22"/>
     <circle cx="380" cy="880" r="270" fill="url(#sphere)"/>
     <rect x="0" y="0" width="${WIDTH}" height="470" fill="${c.accent}" opacity="0.16"/>`,
-  // A horizon with a standing rectangle — the most photograph-like of the set.
   (c) => `
     <rect x="0" y="760" width="${WIDTH}" height="${HEIGHT - 760}" fill="${c.subject}" opacity="0.82"/>
     <rect x="620" y="330" width="250" height="640" fill="${c.accent}" opacity="0.85"/>
     <circle cx="290" cy="360" r="130" fill="${c.accent}" opacity="0.5"/>`,
-  // An arc cropped by the top edge, with a horizontal band.
   (c) => `
     <path d="M -60 620 A 640 640 0 0 1 1140 620 Z" fill="${c.subject}" opacity="0.9"/>
     <rect x="0" y="900" width="${WIDTH}" height="160" fill="${c.accent}" opacity="0.7"/>
     <circle cx="820" cy="1160" r="120" fill="${c.subject}" opacity="0.45"/>`,
-  // Stacked bars, off-centre — reads as structure under a halftone.
   (c) => `
     <rect x="140" y="260" width="800" height="150" fill="${c.subject}" opacity="0.88"/>
     <rect x="140" y="470" width="560" height="150" fill="${c.accent}" opacity="0.9"/>
     <rect x="140" y="680" width="800" height="150" fill="${c.subject}" opacity="0.55"/>
     <rect x="140" y="890" width="380" height="150" fill="${c.accent}" opacity="0.7"/>`,
-  // A soft vertical gradient wall with a punched circular aperture.
   (c) => `
     <rect x="0" y="0" width="${WIDTH}" height="${HEIGHT}" fill="url(#wall)"/>
     <circle cx="700" cy="640" r="240" fill="${c.ground}"/>
     <circle cx="700" cy="640" r="240" fill="none" stroke="${c.subject}" stroke-width="8" opacity="0.6"/>
     <rect x="0" y="1080" width="${WIDTH}" height="270" fill="${c.subject}" opacity="0.75"/>`,
-  // Two overlapping planes at an angle — deep shadow in the overlap.
   (c) => `
     <polygon points="0,340 780,140 780,900 0,1120" fill="${c.subject}" opacity="0.8"/>
     <polygon points="380,520 1080,300 1080,1080 380,1260" fill="${c.accent}" opacity="0.75"/>

@@ -4,15 +4,11 @@ import { Drawer, DrawerClose } from "./ui/Drawer";
 
 type Link = { href: string; label: string };
 
-// Each link rises and fades in after the panel, staggered by its index (--i).
 const rise =
   "motion-safe:[transition:opacity_420ms_cubic-bezier(0.16,1,0.3,1)_calc(70ms+var(--i)*45ms),translate_420ms_cubic-bezier(0.16,1,0.3,1)_calc(70ms+var(--i)*45ms),color_150ms] group-data-starting-style:translate-y-[10px] group-data-starting-style:opacity-0";
 
 export default function MobileMenu({ links }: { links: Link[] }) {
   const [open, setOpen] = useState(false);
-  // The drawer traps focus, locks the page's scroll, closes on Esc and hands
-  // focus back to the button. A navigation link does not get focus back: it
-  // moves focus on its own, to wherever it went.
   const leftByLink = useRef(false);
   const follow = () => {
     leftByLink.current = true;
@@ -86,7 +82,6 @@ export default function MobileMenu({ links }: { links: Link[] }) {
         ))}
       </nav>
 
-      {/* All three numbers: the point of the site. */}
       <div className="mt-auto px-4 pb-8 pt-2 flex flex-col">
         {phones.map((p) => (
           <a

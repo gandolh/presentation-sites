@@ -1,10 +1,5 @@
 import { defineConfig } from "@playwright/test";
 
-// One dev server for the parish site, on a port of its own. Two projects: `churchix` at 390x844 with touch (the
-// phone menu spec runs there) and `churchix-desktop` at 1280x800 with a mouse. The Floor specs run on both.
-//
-//   npx playwright test -c e2e                      everything
-//   npx playwright test -c e2e --project churchix   the phone project only
 const port = 4731;
 const baseURL = `http://localhost:${port}`;
 

@@ -1,9 +1,4 @@
-// The "cum funcționează" flow shown on /zona, plus the coverage statement.
-// Subcort is a logistics service: the value is that everything arrives and is
-// set up at the client's own location.
-
 export interface Step {
-  /** Step number, shown large. */
   n: string;
   title: string;
   description: string;
@@ -36,8 +31,6 @@ export const steps: Step[] = [
   },
 ];
 
-// Coverage — text only (no live map, by design). Gorj as the home county,
-// extended across Oltenia. Localities are illustrative placeholders.
 export const coverage = {
   primary: "Gorj",
   region: "Oltenia",

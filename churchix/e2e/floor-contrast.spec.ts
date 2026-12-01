@@ -5,10 +5,6 @@ import { extname, join, normalize } from "node:path";
 import { COLOR_MATHS } from "./floor.js";
 import { applyVariant, type Variant } from "./shapes.js";
 
-// Floor: text contrast of at least 4.5:1 (3:1 for large text), and 3:1 for icons, measured over the BUILT pages.
-// Build the parish site first (`npm run build -w apps/parohia-harlesti-bacau`), then run this spec. The check
-// serves its `dist` itself, so the numbers are those of the shipped CSS. It runs once for the parish's seeds and
-// once with the second parish's (blue and silver) laid over them.
 const types: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",

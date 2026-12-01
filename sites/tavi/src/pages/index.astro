@@ -17,28 +17,15 @@ import TogetherTray from "../components/together/TogetherTray.tsx";
 import { dialSvg } from "../movement/svg/dial.ts";
 import { BALANCE_START, closeUpSvg, ESCAPEMENT_HOLDS, poseAt, readoutsAt } from "../movement/svg/escapement.ts";
 
-// One long page: the hero, the contents band, then the chapters in order, each on the chapter engine
-// (components/chapter); chapter 7 is the footer.
-
-// Chapter 1's figure opens half apart, as its first step stands; the tray's Take apart starts there too.
 const energyOpening = { e: 0.55 };
-// Chapter 2 lifts nothing: its steps walk down the train, then turn the figure over to the dial.
 const wheelsPose = { e: 0 };
-// Both of chapter 2's faces frame the same stretch of the movement, mirrored about the centre arbor, so turning the
-// figure over keeps every part where it was.
 const wheelsFrame = "-245 -205 490 410";
 
-// Chapters 3 and 4 are drawn by the clock (lib/clockFigure.ts): their figures lift nothing. Chapter 3's steps each hold
-// one phase of a beat, so its drawing is built at step 1's moment, locked; chapter 4 runs from the start.
 const still = { e: 0 };
 const escapementStart = ESCAPEMENT_HOLDS["1"] ?? 0;
 const escapementReadouts = readoutsAt(poseAt(escapementStart));
 const balanceReadouts = readoutsAt(poseAt(BALANCE_START));
 
-// Chapter 5's poster is the whole movement assembled, framed with room round it; the 3D island opens on exactly this
-// frame and replaces the drawing in the same box. Its steps take the movement apart in the order a watchmaker does,
-// which is the order of the part table's lift windows: each step's Take apart is where its parts have just come off,
-// and the 3D view frames those parts (the rest of the steps frame the whole movement).
 const together = {
   assembled: { e: 0 },
   balance: { e: 0.45 },

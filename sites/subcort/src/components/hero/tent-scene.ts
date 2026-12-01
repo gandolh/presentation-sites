@@ -1,27 +1,10 @@
-// The hero scene: the same marquee as the exploded plate, in WebGL, built
-// entirely from Three.js primitives — no downloaded model, no image texture.
-//
-// The one authored moment is an ASSEMBLY: the layers start separated in the
-// vertical, exactly as the plate draws them, and settle into the finished
-// structure. That is literally the service — we bring it and we mount it.
-//
-// Panels are built from explicit corner points rather than rotated planes: a
-// roof slope is a quad between four known vertices, and saying so directly is
-// both exact and immune to Euler-order surprises. Fills are flat (MeshBasic,
-// shaded in JS by the same `tone()` the SVG plate uses), so the 3D hero and the
-// drawing below it are recognisably the same object rendered twice.
-
 import * as THREE from "three";
 import { DEFAULT_MARQUEE, tone, type MarqueeSpec, type P3 } from "../../lib/draft";
 
 export interface TentSceneState {
-  /** 1 → 0: how far apart the layers sit. 1 is fully exploded. */
   explode: number;
-  /** 0 → 1: structural members grow along their length. */
   frame: number;
-  /** Footprint interpolation across the four formats, 0 → 1. */
   size: number;
-  /** Slow idle orbit, radians. */
   spin: number;
 }
 
@@ -37,7 +20,6 @@ const INK = 0x22303a;
 const LINE = 0x5e7180;
 const SIGNAL = 0xc2481e;
 
-/** The four real formats, span × length in metres. */
 const FORMATS: Array<[number, number]> = [
   [8, 8],
   [15, 10],
@@ -54,7 +36,6 @@ function footprint(t: number) {
   return { w: a[0] + (b[0] - a[0]) * f, d: a[1] + (b[1] - a[1]) * f };
 }
 
-/** A flat polygon whose vertices are rewritten every frame, plus its outline. */
 class Facet {
   mesh: THREE.Mesh;
   outline: THREE.LineSegments;
@@ -67,7 +48,7 @@ class Facet {
     this.pos = new THREE.BufferAttribute(new Float32Array(n * 3), 3);
     geo.setAttribute("position", this.pos);
     const idx: number[] = [];
-    for (let i = 1; i < n - 1; i++) idx.push(0, i, i + 1); // triangle fan
+    for (let i = 1; i < n - 1; i++) idx.push(0, i, i + 1);
     geo.setIndex(idx);
     this.mat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
     this.mesh = new THREE.Mesh(geo, this.mat);
@@ -123,7 +104,6 @@ export function createTentScene(
   const root = new THREE.Group();
   scene.add(root);
 
-  // Layer groups mirror the exploded plate exactly.
   const gRoof = new THREE.Group();
   const gWalls = new THREE.Group();
   const gFrame = new THREE.Group();
@@ -148,8 +128,6 @@ export function createTentScene(
     gFrame.add(m);
   }
 
-  // The ridge, picked out in signal orange — the one annotated line in the 3D,
-  // matching the drawing's annotation layer.
   const ridgeGeo = new THREE.BufferGeometry();
   const ridgePos = new THREE.BufferAttribute(new Float32Array(6), 3);
   ridgeGeo.setAttribute("position", ridgePos);
@@ -178,7 +156,6 @@ export function createTentScene(
     gWalls.position.y = e * SEP;
     gDeck.position.y = -e * SEP * 0.9;
 
-    // ---- envelope, from explicit corner points ----------------------------
     const qRoofL: P3[] = [
       [-hw, eave, -hd],
       [0, ridge, -hd],
@@ -232,13 +209,11 @@ export function createTentScene(
     gableB.set(qGableB, tone(qGableB));
     deck.set(qDeck, "rgb(237,239,241)");
 
-    // a hair above the panel edge, or it z-fights with the roof outlines
     ridgePos.setXYZ(0, 0, ridge + 0.02, -hd);
     ridgePos.setXYZ(1, 0, ridge + 0.02, hd);
     ridgePos.needsUpdate = true;
     ridgeGeo.computeBoundingSphere();
 
-    // ---- frame ------------------------------------------------------------
     let mi = 0;
     const put = (ax: number, ay: number, az: number, bx: number, by: number, bz: number) => {
       if (mi >= members.length) return;
@@ -273,7 +248,6 @@ export function createTentScene(
     }
     for (let k = mi; k < members.length; k++) members[k].visible = false;
 
-    // ---- camera: frame the whole assembly, exploded or not ----------------
     root.rotation.y = -0.72 + state.spin;
     const vFov = (camera.fov * Math.PI) / 180;
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);

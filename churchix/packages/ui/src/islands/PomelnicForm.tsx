@@ -1,38 +1,14 @@
 import { useState } from "react";
 
 interface Props {
-  /** Where to POST the pomelnic (a form service, or the church's own endpoint).
-   *  If omitted, the form runs in demo mode and just shows a confirmation. */
   endpoint?: string;
-  /** ISO currency for the offering (money is integer minor units + explicit currency). */
   currency?: string;
 }
 
 type Status = "idle" | "sending" | "done" | "error";
 
-/** Preset offering amounts, in MAJOR units of `currency` (rendered as minor units on submit). */
 const PRESETS = [20, 50, 100] as const;
 
-/**
- * Orthodox pomelnice submission: names of the living (`pomelnic de vii`) and the
- * departed (`pentru cei adormiți`) for prayer at the Holy Liturgy — both lists are
- * filled together. An optional offering (ofrandă) and contact details (for receipts)
- * may accompany them.
- *
- * Submission contract (unchanged shape of behavior):
- *   - no `endpoint`  → demo mode: show the styled confirmation, never fetch.
- *   - with `endpoint`→ POST JSON; `res.ok` → success, otherwise error.
- *
- * The form is valid as long as there is at least one name in EITHER list. The offering
- * is entirely optional. Money is carried as integer minor units + an explicit currency.
- *
- * Look (the porch notice, approved 2026-11-13): raised white cards over the page band's edge. With no endpoint set
- * the page opens on a note, word for word, that sending is off, and there is no submit button (in the dev server the
- * demo path keeps its submit, so the errors and the sent state can be seen). The two name cards have tinted heads
- * (`surface-container`, and `surface-highlight` for the departed), then the offering chips beside the optional
- * contact card. The primitives (Card / Field / Button) are .astro and cannot be imported into a React island, so
- * their class patterns are replicated here.
- */
 export default function PomelnicForm({ endpoint, currency = "RON" }: Props) {
   const [numeVii, setNumeVii] = useState("");
   const [numeAdormiti, setNumeAdormiti] = useState("");
@@ -45,7 +21,6 @@ export default function PomelnicForm({ endpoint, currency = "RON" }: Props) {
 
   const money = new Intl.NumberFormat("ro-RO", { style: "currency", currency });
 
-  // Selected offering in MAJOR units, or null if none chosen / invalid.
   const offeringMajor = (() => {
     if (preset === "custom") {
       const n = Number.parseFloat(customAmount.replace(",", "."));
@@ -85,9 +60,6 @@ export default function PomelnicForm({ endpoint, currency = "RON" }: Props) {
     };
 
     if (!endpoint) {
-      // No online submission configured. In dev, show the styled confirmation so the
-      // flow can be previewed; in production, never pretend the button worked — the
-      // submit is disabled and a warm fallback notice is shown instead (see render).
       if (import.meta.env.DEV) setStatus("done");
       return;
     }
@@ -136,7 +108,6 @@ export default function PomelnicForm({ endpoint, currency = "RON" }: Props) {
 
   return (
     <form className="grid w-full gap-4 min-[960px]:gap-6" onSubmit={(event) => void onSubmit(event)} noValidate>
-      {/* ── The note: online sending is off. It comes first, before anyone types a name. ─────────── */}
       {noEndpoint && (
         <div
           className={`${card} flex items-start gap-3 px-5 py-4 font-body-md text-body-md text-on-surface min-[960px]:px-7 min-[960px]:py-5`}
@@ -150,7 +121,6 @@ export default function PomelnicForm({ endpoint, currency = "RON" }: Props) {
         </div>
       )}
 
-      {/* ── Lists: vii + adormiți ─────────────────────────────────────────── */}
       <div className="grid grid-cols-1 gap-4 min-[960px]:grid-cols-2 min-[960px]:gap-6">
         <NameCard
           tone="vii"
@@ -177,7 +147,6 @@ export default function PomelnicForm({ endpoint, currency = "RON" }: Props) {
         />
       </div>
 
-      {/* ── Ofrandă + contact ──────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 gap-4 min-[960px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] min-[960px]:gap-6">
         <section className={`${card} p-5 min-[960px]:px-8 min-[960px]:py-7`}>
           <h2 className="m-0 font-headline-md text-headline-md text-primary">Ofrandă (Donație)</h2>
@@ -263,13 +232,11 @@ export default function PomelnicForm({ endpoint, currency = "RON" }: Props) {
         </section>
       </div>
 
-      {/* ── Errors ─────────────────────────────────────────────────────────── */}
       <div aria-live="assertive" className="grid gap-4 empty:hidden">
         {validationError && <ErrorAlert>{validationError}</ErrorAlert>}
         {status === "error" && <ErrorAlert>A apărut o eroare la trimitere. Vă rugăm încercați din nou.</ErrorAlert>}
       </div>
 
-      {/* ── Submit: only with an endpoint (or the dev server's demo path) ───── */}
       {showSubmit && (
         <div className="flex flex-col items-center gap-3">
           <button
@@ -309,7 +276,6 @@ function ErrorAlert({ children }: { children: React.ReactNode }) {
   );
 }
 
-/* ─────────────────────────── Sub-components ─────────────────────────── */
 
 interface NameCardProps {
   tone: "vii" | "adormiti";
@@ -324,7 +290,6 @@ interface NameCardProps {
   card: string;
 }
 
-/** One name card: a tinted head (`surface-container`; `surface-highlight` for the departed) over its textarea. */
 function NameCard({
   tone,
   icon,
@@ -378,7 +343,6 @@ interface TextFieldProps {
   inputClass: string;
 }
 
-/** Labeled input mirroring the .astro `<Field>` look. */
 function TextField({
   id,
   label,
@@ -415,7 +379,6 @@ function TextField({
   );
 }
 
-/** The stroke glyphs of the porch notice (info, alert, check), drawn on a 24 px grid. */
 const STROKE = {
   info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.01",
   alert: "M12 3l10 18H2zM12 10v5M12 18v.01",
@@ -453,11 +416,6 @@ function Stroke({
   );
 }
 
-/* ─────────────────────────── Inline icons ───────────────────────────
- * The shared <Icon> primitive is .astro and cannot render inside a React island,
- * so the few glyphs used here are inlined as SVG path data (same Material Symbols
- * geometry, Apache-2.0). Color inherits via currentColor → re-skins by token.
- */
 const ICON = {
   person: {
     o: "M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42ZM160-160v-94q0-38 19-65t49-41q67-30 128.5-45T480-420q62 0 123 15.5T731-360q31 14 50 41t19 65v94H160Z",

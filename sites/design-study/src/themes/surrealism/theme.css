@@ -1,24 +1,3 @@
-/*
-  SURREALISM — the layout dreams.
-
-  Surrealism is not "weird decoration". It is a specific move: take something
-  ordinary and change exactly one rule about it, then render the result with
-  complete sincerity. Magritte's sky is painted properly; it is just in the
-  wrong place.
-
-  So the grammar here is deliberately calm — a dusty sky-blue ground, a quiet
-  serif, generous air — and the dislocations are few and committed:
-
-    * elements escape their containers instead of fitting them;
-    * scale is wrong on purpose (a title larger than the photograph it titles);
-    * one image per carousel is inverted, as if lit from inside;
-    * shadows fall in a direction no light in the page could explain;
-    * shapes are masked into apertures — circles, arches, keyholes — so the
-      photograph is always seen *through* something.
-
-  The type never becomes hard to read. The dream is in the arrangement.
-*/
-
 [data-theme="surrealism"] {
   background: #dfe6ea;
 }
@@ -49,9 +28,6 @@
   margin-inline: auto;
 }
 
-/* --- masthead ------------------------------------------------------------
-   The wordmark floats, and casts its shadow upward. Nothing in the page could
-   produce that light. */
 
 .sr-head {
   position: relative;
@@ -84,7 +60,6 @@
   color: var(--sr-quiet);
 }
 
-/* A cloud that is also a hole. */
 .sr-head::after {
   content: "";
   position: absolute;
@@ -98,8 +73,6 @@
   pointer-events: none;
 }
 
-/* --- feed ----------------------------------------------------------------
-   Alternating offsets and apertures, so no two entries sit the same way. */
 
 .sr-feed {
   list-style: none;
@@ -129,7 +102,6 @@
   }
 }
 
-/* The aperture: a photograph is never shown plainly, always through a shape. */
 .sr-card__figure {
   position: relative;
 }
@@ -151,7 +123,6 @@
   z-index: 2;
 }
 
-/* The title is bigger than it has any right to be, and overlaps the picture. */
 .sr-card__title {
   margin: 0 0 0.75rem;
   font-size: clamp(2rem, 6vw, 3.25rem);
@@ -197,7 +168,6 @@
   color: var(--sr-quiet);
 }
 
-/* --- article ------------------------------------------------------------- */
 
 .sr-article {
   position: relative;
@@ -215,7 +185,6 @@
   border-radius: 50% 50% 46% 46% / 30% 30% 12% 12%;
 }
 
-/* The title lands on top of the photograph, at the wrong scale. */
 .sr-article__head {
   position: relative;
   z-index: 2;
@@ -267,7 +236,6 @@
   color: var(--sr-clay);
 }
 
-/* A quote that has fallen out of the column, and kept its own shadow. */
 .sr-article__body blockquote {
   position: relative;
   margin-block: 3rem;
@@ -316,7 +284,6 @@
   margin-block-end: 0.75rem;
 }
 
-/* Bullets as small suns, each casting light upward. */
 .sr-article__body li::before {
   content: "";
   position: absolute;
@@ -340,9 +307,6 @@
   text-align: center;
 }
 
-/* --- carousel ------------------------------------------------------------
-   Every slide is hue-shifted toward dusk, and the third one is inverted — lit
-   from inside, by nothing. */
 
 .ds-page .ds-carousel__image {
   filter: saturate(0.85) hue-rotate(-18deg) contrast(1.05);
@@ -398,7 +362,6 @@
   display: none;
 }
 
-/* --- pager --------------------------------------------------------------- */
 
 .ds-page .ds-pager {
   display: flex;
@@ -442,7 +405,6 @@
   box-shadow: 0 -8px 16px rgb(226 114 91 / 0.5);
 }
 
-/* --- footer -------------------------------------------------------------- */
 
 .sr-foot {
   padding-block: clamp(2.5rem, 8vw, 4rem);

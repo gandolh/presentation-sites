@@ -1,37 +1,3 @@
-/*
- * AXA Tractări's docs are on the same wet road.
- *
- * `DESIGN.md`'s north star: **"Headlights on a wet road at 3am."** Dark by
- * default — asphalt at night, not a white brochure — and the light comes from
- * the things that rescue you: headlights, the rotating amber beacon, lit lane
- * markings.
- *
- * Three of its calls are carried over, and two of them are the interesting ones:
- *
- *   • **No red.** Every competitor in the category uses red; amber is the actual
- *     colour of a tow truck's warning light and is what makes this distinctive.
- *     So there is no red on this site either — the error tone is the safety
- *     orange, which is the same decision the app made.
- *   • **Amber is identity; the safety orange is the ONE call action.** In the app
- *     that means exactly one CTA wears it. Here there is nothing to call, so the
- *     orange appears only on a genuine warning and the amber does the
- *     navigational work.
- *   • **Never pure black.** The ground is cold asphalt at 16% lightness.
- *
- * Big Shoulders Display (industrial signage, flat terminals) for headings,
- * uppercase, as the site uses it; Archivo for body. Both self-hosted via
- * Fontsource — DESIGN.md notes the Google CDN was rejected on GDPR grounds, and
- * that constraint carries here unchanged.
- *
- * Dark only, because the road is at night. docusaurus.config.ts sets colorMode
- * to dark with no switch, and the token block below also covers
- * [data-theme='light'], so a crafted `?docusaurus-data-theme=light` paints the
- * same asphalt.
- *
- * Ported from the Starlight theme on 2026-10-19: the site's own tokens are
- * unchanged, and the --sl-* mapping became the --ifm-* (Infima) one below.
- */
-
 @import '@fontsource-variable/big-shoulders-display';
 @import '@fontsource-variable/archivo';
 
@@ -56,7 +22,6 @@
   --font-body: 'Archivo Variable', system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* The beacon amber, and its steps. */
   --ifm-color-primary: var(--primary);
   --ifm-color-primary-dark: oklch(74% 0.16 78);
   --ifm-color-primary-darker: oklch(70% 0.155 77);
@@ -65,7 +30,6 @@
   --ifm-color-primary-lighter: oklch(88% 0.14 80);
   --ifm-color-primary-lightest: oklch(93% 0.09 82);
 
-  /* The grey scale, from the asphalt up to the lane markings. */
   --ifm-color-emphasis-0: var(--background);
   --ifm-color-emphasis-100: oklch(19% 0.013 250);
   --ifm-color-emphasis-200: var(--surface-container);
@@ -103,7 +67,6 @@
   --ifm-heading-font-family: var(--font-display);
   --ifm-font-family-monospace: var(--font-mono);
 
-  /* Admonitions. The rendered-page banner is a note (the secondary alert). */
   --ifm-color-secondary-dark: var(--headlight);
   --ifm-color-secondary-contrast-background: oklch(26% 0.02 230);
   --ifm-color-secondary-contrast-foreground: var(--on-surface);
@@ -116,7 +79,6 @@
   --ifm-color-warning-dark: var(--primary);
   --ifm-color-warning-contrast-background: oklch(26% 0.06 80);
   --ifm-color-warning-contrast-foreground: oklch(88% 0.14 80);
-  /* No red anywhere — the safety orange is the strongest tone this site has. */
   --ifm-color-danger: var(--accent);
   --ifm-color-danger-dark: var(--accent);
   --ifm-color-danger-contrast-background: oklch(26% 0.08 45);
@@ -134,25 +96,20 @@
   line-height: 1.05;
 }
 
-/* The beacon opens a section. */
 .markdown h2 {
   border-top: 2px solid var(--primary);
   padding-top: 0.9rem;
 }
 
-/* Prose links only: the sidebar, the TOC and the navbar stay plain. */
 .markdown a:not(.hash-link) {
   text-decoration: underline;
   text-underline-offset: 0.16em;
 }
 
-/* "You are here". Not .menu__link--active: Infima puts that on the parent
-   category of the current page as well. */
 .menu__link[aria-current='page'] {
   font-weight: 700;
 }
 
-/* Infima makes a table a scrolling block, so the ground goes on the rows. */
 .markdown table {
   border-collapse: collapse;
   font-size: 0.9375rem;
@@ -191,8 +148,6 @@
   font-variant-ligatures: none;
 }
 
-/* The Prism theme paints the block's ground inline, so the override needs
-   !important. */
 .theme-code-block {
   --prism-background-color: var(--surface-container) !important;
   border: 1px solid var(--outline-variant);
@@ -204,7 +159,6 @@
   background-color: var(--surface-container) !important;
 }
 
-/* --- Diagram frames (Diagram.tsx) ---------------------------------------- */
 .doc-diagram {
   margin: 1.75rem 0;
 }
@@ -224,7 +178,6 @@
   line-height: 1.5;
 }
 
-/* --- Key/value facts ----------------------------------------------------- */
 .doc-facts {
   display: grid;
   grid-template-columns: max-content 1fr;

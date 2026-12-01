@@ -1,40 +1,8 @@
-/*
- * Churchix shared Tailwind v4 theme — the Ecclesia Digitalis (Material-3) design system.
- *
- * This file is the SINGLE source of the Tailwind theme shared by @churchix/ui and every
- * church app. Apps import it from their global stylesheet:
- *
- *     @import "tailwindcss";
- *     @import "@churchix/ui/styles/theme.css";
- *
- * Theming is CSS-variable-native: every M3 color maps to a `var(--<token>)` so a church
- * rebrands by overriding those variables (tokens.css / BaseLayout) WITHOUT touching components.
- *
- * --------------------------------------------------------------------------------------
- * TOKEN CONTRACT OWNERSHIP (tokens.css):
- *   The CANONICAL default value of every `--<token>` referenced below lives in
- *   `tokens.css` (the M3 contract: seeds + color-mix-derived roles). tokens.css is
- *   imported by BaseLayout, so those defaults are present on every church page, and
- *   BaseLayout emits a tiny per-church `:root{…}` of SEEDS that the derived roles
- *   recompute from. This file intentionally carries NO `:root` palette anymore — it is
- *   ONLY the `@theme` -> var() mapping + the anti-purge `@source` glob. Keep both intact.
- * --------------------------------------------------------------------------------------
- */
-
-/*
- * Tell Tailwind to scan the @churchix/ui source so library-only utility classes are NOT
- * purged in app builds. The @source path is resolved relative to THIS file
- * (packages/ui/src/styles/), so `../../` reaches up to the repo root — this scans the
- * full monorepo, which is intentionally broad. App files are also auto-scanned by Tailwind v4.
- */
 @source "../../**/*.{astro,ts,tsx,js,jsx,mdx,md,html}";
 
-/* ----- The shared Tailwind theme. Utilities map to the CSS variables above. ----- */
 @theme {
-  /* Disable the Tailwind default palette so only M3 tokens exist (white-label discipline). */
   --color-*: initial;
 
-  /* Colors -> CSS variables (brand-driven; var() lets churches override at :root). */
   --color-surface: var(--surface);
   --color-surface-dim: var(--surface-dim);
   --color-surface-bright: var(--surface-bright);
@@ -92,7 +60,6 @@
   --color-error-container: var(--error-container);
   --color-on-error-container: var(--on-error-container);
 
-  /* Border radius (DESIGN.md `rounded`). */
   --radius-sm: 0.25rem;
   --radius: 0.5rem;
   --radius-md: 0.75rem;
@@ -100,20 +67,10 @@
   --radius-xl: 1.5rem;
   --radius-full: 9999px;
 
-  /* Elevation: two levels. Every card also keeps its 1 px outline-variant edge. */
   --shadow-sm: 0 1px 2px color-mix(in srgb, var(--on-surface) 6%, transparent);
   --shadow-board: 0 4px 12px color-mix(in srgb, var(--on-surface) 10%, transparent);
 
-  /* NOTE — `max-w-{sm,md,lg,xl}` are UNSAFE in this theme.
-   * Tailwind v4 resolves `max-w-<key>` against a namespace where the SPACING
-   * scale wins for any key that also exists in spacing. Because this theme
-   * defines `--spacing-{sm,md,lg,xl}`, `max-w-xl` binds to `--spacing-xl` (4rem)
-   * — NOT the 36rem container width — and collapses layouts. The `2xl/3xl/4xl`
-   * container keys have no spacing twin, so they resolve correctly.
-   * Rule of thumb: for content max-widths use `max-w-{2xl,3xl,4xl,...}` or an
-   * arbitrary value like `max-w-[36rem]`. Avoid bare `max-w-{sm,md,lg,xl}`. */
 
-  /* Spacing scale (DESIGN.md `spacing`). 4px base rhythm + named layout tokens. */
   --spacing-base: 0.25rem;
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
@@ -123,11 +80,6 @@
   --spacing-gutter: 1.5rem;
   --spacing-container-max: 1200px;
 
-  /* Font families (DESIGN.md `typography`).
-   * Heading utilities point at --font-heading (default Cardo, set in tokens.css) and
-   * body utilities at --font-body (Inter), so a church's `site.brand.fontHeading` /
-   * `fontBody` override flows through to every M3 type-scale utility, not just the
-   * bare h1-h4 element rules. */
   --font-headline-lg: var(--font-heading);
   --font-headline-lg-mobile: var(--font-heading);
   --font-headline-md: var(--font-heading);
@@ -136,7 +88,6 @@
   --font-label-md: var(--font-body);
   --font-caption: var(--font-body);
 
-  /* Type scale (DESIGN.md `typography`): size + line-height + tracking + weight. */
 
   --text-headline-lg: 32px;
   --text-headline-lg--line-height: 40px;
@@ -160,21 +111,17 @@
 
   --text-label-md: 14px;
   --text-label-md--line-height: 20px;
-  /* Labels are sentence case at weight 600, with no tracking (the porch notice, 2026-11-13). */
   --text-label-md--letter-spacing: 0;
   --text-label-md--font-weight: 600;
 
-  /* The porch notice: the parish name on the Home band from 960 px (page heads use headline-lg + 8, 40/48). */
   --font-display-md: var(--font-heading);
   --text-display-md: 52px;
   --text-display-md--line-height: 60px;
   --text-display-md--font-weight: 700;
-  /* The next service's name. */
   --font-display-sm: var(--font-heading);
   --text-display-sm: 36px;
   --text-display-sm--line-height: 44px;
   --text-display-sm--font-weight: 700;
-  /* 17:00, the loudest fact after the name. */
   --font-time: var(--font-body);
   --text-time: 48px;
   --text-time--line-height: 52px;
@@ -182,7 +129,6 @@
   --text-time-mobile: 40px;
   --text-time-mobile--line-height: 44px;
   --text-time-mobile--font-weight: 600;
-  /* The Header and Footer wordmark. */
   --font-wordmark: var(--font-heading);
   --text-wordmark: 22px;
   --text-wordmark--line-height: 28px;

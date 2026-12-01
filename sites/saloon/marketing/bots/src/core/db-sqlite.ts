@@ -1,15 +1,3 @@
-/**
- * SQLite-backed `Db` — real-impl of the FROZEN `Db` interface (core/db.ts).
- *
- * Uses Node's built-in `node:sqlite` (zero external deps, matches the project's
- * dependency-light ethos). Swapped in for the in-memory store outside mock mode
- * (see server.ts). The in-memory impl remains the test/scaffold default.
- *
- * Same contract, same method shapes — so every bot and every test that runs
- * against `Db` works unchanged. COMPLIANCE: data minimisation (#12), retention
- * purge (#10), opt-out suppression (messaging bots).
- */
-
 import { DatabaseSync } from "node:sqlite";
 
 import type { Db, OptOutRecord } from "./db.ts";
@@ -75,7 +63,6 @@ CREATE TABLE IF NOT EXISTS opt_status (
 );
 `;
 
-/** Map a DB row to an Appointment, dropping NULL optional columns. */
 function rowToAppointment(r: Record<string, unknown>): Appointment {
   const a: Appointment = {
     id: String(r.id),
@@ -108,10 +95,6 @@ function rowToPost(r: Record<string, unknown>): ScheduledPost {
   return p;
 }
 
-/**
- * Open a SQLite-backed Db at `path` (use ":memory:" for ephemeral). Creates the
- * schema if absent. Returns the same `Db` interface the rest of the app uses.
- */
 export function createSqliteDb(path: string): Db {
   const sql = new DatabaseSync(path);
   sql.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
@@ -160,8 +143,6 @@ export function createSqliteDb(path: string): Db {
     },
 
     async isCalendarFull(days: number) {
-      // Real capacity check for a one-chair salon: count CONFIRMED appointments
-      // in the look-ahead window and compare to the number of working slots.
       const now = new Date();
       const toIso = new Date(now.getTime() + days * 24 * 60 * 60 * 1000).toISOString();
       const row = sql
@@ -170,8 +151,6 @@ export function createSqliteDb(path: string): Db {
             WHERE status = 'confirmed' AND startsAt >= ? AND startsAt < ?`,
         )
         .get(now.toISOString(), toIso) as { n: number };
-      // One chair: assume up to SLOTS_PER_DAY bookable slots/day. "Full" = the
-      // window's confirmed bookings reach that capacity. Conservative default.
       const SLOTS_PER_DAY = 6;
       return row.n >= days * SLOTS_PER_DAY;
     },
@@ -295,6 +274,4 @@ export function createSqliteDb(path: string): Db {
   };
 }
 
-// Keep the OptOutRecord type referenced so the import stays meaningful for
-// downstream tooling/readers of this module.
 export type { OptOutRecord };

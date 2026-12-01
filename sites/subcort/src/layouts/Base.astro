@@ -1,9 +1,4 @@
 ---
-// Commissioner for language, IBM Plex Mono for figures, both self-hosted (no
-// Google Fonts CDN — GDPR: avoids transmitting visitor IPs to Google). The
-// numerals have to align down a column, so measurements are mono. Commissioner's
-// latin-ext file maps ș and ț to the comma-below glyphs Romanian needs. `wght.css`
-// bundles latin + latin-ext as @font-face blocks gated by unicode-range.
 import "@fontsource-variable/commissioner/wght.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
@@ -15,8 +10,6 @@ import { absoluteUrl, pagePath, withBase } from "@sites/kit";
 interface Props {
   title?: string;
   description?: string;
-  // Root-relative path of this page (e.g. "/corturi/"). Used to build the
-  // per-page canonical + og:url. Defaults to the page being rendered.
   path?: string;
 }
 
@@ -26,9 +19,7 @@ const {
   path = pagePath(Astro.url.pathname),
 } = Astro.props;
 
-// Absolute on the configured `site` origin: scrapers and X need full URLs.
 const canonical = absoluteUrl(path);
-// The PNG card from scripts/gen-og.mjs: social platforms refuse SVG.
 const ogImage = absoluteUrl("/images/og-image.png");
 ---
 
@@ -44,7 +35,6 @@ const ogImage = absoluteUrl("/images/og-image.png");
     <title>{title}</title>
     <meta name="description" content={description} />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ro_RO" />
     <meta property="og:site_name" content={site.name} />
@@ -59,9 +49,6 @@ const ogImage = absoluteUrl("/images/og-image.png");
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Fonts are self-hosted via @fontsource (imported in the frontmatter) -->
-
-    <!-- JSON-LD: a generic local service business (no booking action exposed) -->
     <script
       is:inline
       type="application/ld+json"

@@ -1,35 +1,23 @@
-// The drawing's primitives: number formatting, wheel outlines, crossings, bridges, screws and jewels, each an SVG
-// string. Every element carries a class; the colours come from the page's CSS tokens, never from here.
-
 import { DEG, polar, type Pt } from "../geometry.ts";
 
 const O: Pt = [0, 0];
 
-/** A number at two decimals, as short as it prints. */
 export const f = (n: number) => +n.toFixed(2);
-/** A point as "x y". */
 export const P = (p: Pt) => `${f(p[0])} ${f(p[1])}`;
 
-/** A full circle as a path, for cutting rings with even-odd fill. */
 export const circ = (c: Pt, r: number) =>
   `M${f(c[0] - r)} ${f(c[1])} a${f(r)} ${f(r)} 0 1 0 ${f(2 * r)} 0 a${f(r)} ${f(r)} 0 1 0 ${f(-2 * r)} 0 Z`;
 
-/** `inner` drawn about its own origin, placed at `c`: the inner group is the one that turns. */
 export const at = (c: Pt, inner: string, cls = "") =>
   `<g transform="translate(${P(c)})"><g class="${cls}">${inner}</g></g>`;
 
 interface GearShape {
-  /** Addendum, in modules. */
   readonly add?: number;
-  /** Dedendum, in modules. */
   readonly ded?: number;
-  /** Half a tooth's width at the pitch circle, as a share of the pitch. */
   readonly tipW?: number;
-  /** Radians: where the first tooth points. */
   readonly start?: number;
 }
 
-/** A wheel's outline, as watch wheels are cut: rounded (ogival) tips on radial flanks. */
 export function gearOutline(N: number, r: number, { add = 1.0, ded = 1.25, tipW = 0.25, start = 0 }: GearShape = {}) {
   const m = (2 * r) / N;
   const p = (2 * Math.PI) / N;
@@ -51,7 +39,6 @@ export function gearOutline(N: number, r: number, { add = 1.0, ded = 1.25, tipW 
   return d + `A${f(rf)} ${f(rf)} 0 0 1 ${P(end)} Z`;
 }
 
-/** A wheel's crossings: the holes between curved spokes, cut with even-odd fill. */
 export function crossings(n: number, rOut: number, rIn: number, spokeW: number, twist = 14) {
   let d = "";
   for (let j = 0; j < n; j++) {
@@ -72,7 +59,6 @@ export function crossings(n: number, rOut: number, rIn: number, spokeW: number, 
   return d;
 }
 
-/** The escape wheel's club teeth, leaning the way the wheel turns. `r` is the tips' radius. */
 export function escapeOutline(N: number, r: number) {
   const root = r * 0.66;
   let d = "";
@@ -89,7 +75,6 @@ export function escapeOutline(N: number, r: number) {
   return d + "Z";
 }
 
-/** The ratchet wheel's saw teeth. */
 export function ratchetOutline(N: number, r: number) {
   const rf = r - 2.6;
   let d = "";
@@ -101,16 +86,13 @@ export function ratchetOutline(N: number, r: number) {
   return d + "Z";
 }
 
-/** A band of a bridge or a fork: round-capped strokes through `pts`, `w` wide. */
 export interface Band {
   readonly pts: readonly Pt[];
   readonly w: number;
 }
 
-/** A disc on a bridge: its centre and radius. */
 export type Disc = readonly [Pt, number];
 
-/** A bridge as the union of round-capped bands and discs: the outline strokes first, the fills on top. */
 export function bridge(cls: string, segs: readonly Band[], discs: readonly Disc[] = []) {
   const line = (s: Band) => `M${s.pts.map(P).join(" L")}`;
   let out = `<g class="${cls}">`;
@@ -121,7 +103,6 @@ export function bridge(cls: string, segs: readonly Band[], discs: readonly Disc[
   return out + "</g>";
 }
 
-/** The rounded hull of circles: the calm outline of a real bridge or cock. */
 export function hull(circles: readonly Disc[], cls: string) {
   const pts: Pt[] = [];
   for (const [c, r] of circles) for (let i = 0; i < 64; i++) pts.push(polar(c, r, (i / 64) * 2 * Math.PI));
@@ -130,7 +111,6 @@ export function hull(circles: readonly Disc[], cls: string) {
   const half = (list: Pt[]) => {
     const out: Pt[] = [];
     for (const p of list) {
-      // Drop the last point while it makes no left turn towards p.
       while (out.length >= 2) {
         const a = out.at(-2);
         const b = out.at(-1);
@@ -145,14 +125,12 @@ export function hull(circles: readonly Disc[], cls: string) {
   return `<path class="${cls} fo" d="M${h.map(P).join(" L")} Z"/>`;
 }
 
-/** A slotted screw, its slot at `a` degrees. */
 export const screw = (c: Pt, r = 5, a = 30) => {
   const s0 = polar(c, r * 0.8, a * DEG);
   const s1 = polar(c, r * 0.8, (a + 180) * DEG);
   return `<g class="screw"><circle class="fo" cx="${f(c[0])}" cy="${f(c[1])}" r="${r}"/><path class="slot" d="M${P(s0)} L${P(s1)}"/></g>`;
 };
 
-/** A jewel in its chaton, with a glint. */
 export const jewel = (c: Pt, r = 3) =>
   `<g class="jewel"><circle class="chaton" cx="${f(c[0])}" cy="${f(c[1])}" r="${f(r + 1.8)}"/><circle class="fo" cx="${f(c[0])}" cy="${f(c[1])}" r="${r}"/><circle class="glint" cx="${f(c[0] - r * 0.35)}" cy="${f(c[1] - r * 0.35)}" r="${f(r * 0.3)}"/></g>`;
 
@@ -162,7 +140,6 @@ interface WheelOptions {
   readonly pinion?: { readonly teeth: number; readonly r: number } | null;
 }
 
-/** A train wheel about its own centre: the toothed rim with its crossings, the pinion below, the hub. */
 export function wheel(N: number, r: number, spokes: number, { hub = 6, rim = 3.5, pinion = null }: WheelOptions = {}) {
   const m = (2 * r) / N;
   const rf = r - 1.25 * m;

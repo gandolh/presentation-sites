@@ -1,80 +1,61 @@
 @import "tailwindcss";
 
-/* ==========================================================================
-   SUBCORT — On your ground
-   The tent stands on a measured plot: a sage field with a 32 px grid, and the
-   facts laid on it as cards and panels. The object is drawn in ink; everything
-   the draughtsman added (callouts, leaders, dimensions, the current place) is
-   orange. See DESIGN.md.
-   ========================================================================== */
-
 @theme {
-  /* ---- ink ---- */
   --color-ink: #1d2e37;
   --color-ink-2: #516069;
   --color-line: #5b6c76;
   --color-line-soft: #a7b3ba;
   --color-hair: #dde1dd;
 
-  /* ---- the annotation layer ---- */
   --color-signal: #af4316;
   --color-signal-hover: #9a3409;
   --color-signal-soft: #fceae3;
   --color-on-signal-soft: #8f2d01;
 
-  /* ---- ground, field, surfaces ---- */
-  --color-sheet: #f0f4f0; /* the page ground */
-  --color-field: #dfe8de; /* the plot behind the hero and the page heads */
-  --color-grid: #d4ded3; /* the plot's 32 px grid lines, 1.10:1 on the field */
+  --color-sheet: #f0f4f0;
+  --color-field: #dfe8de;
+  --color-grid: #d4ded3;
   --color-paper: #fcfdfc;
   --color-fill-2: #eef1ee;
-  --color-edge: #b5bdb5; /* the 1 px edge of a card, panel or button */
+  --color-edge: #b5bdb5;
 
-  /* ---- the marquee drawing ---- (HeroScene and ExplodedPlate) */
   --color-deck: #eceff1;
   --color-membrane: #fafaf8;
   --color-membrane-shade: #eeeeec;
 
-  --color-success: oklch(52% 0.1 155); /* kept, unused: the site has no form */
-  --color-error: oklch(52% 0.17 28); /* kept, unused: the site has no form */
+  --color-success: oklch(52% 0.1 155);
+  --color-error: oklch(52% 0.17 28);
 
-  /* ---- type ---- */
   --font-sans: "Commissioner Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace; /* figures and sheet numbers only */
-  /* Size with its line height and weight, in the Tailwind 4 pattern. */
-  --text-display: clamp(2.125rem, 1.63rem + 2.02vw, 3.25rem); /* 34/38 at 390, 52/56 at 1280, 650, -0.02em */
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --text-display: clamp(2.125rem, 1.63rem + 2.02vw, 3.25rem);
   --text-display--line-height: 1.08;
   --text-display--font-weight: 650;
   --text-display--letter-spacing: -0.02em;
-  --text-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem); /* 28/32 to 36/40, 650, -0.01em */
+  --text-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
   --text-h2--line-height: 1.11;
   --text-h2--font-weight: 650;
   --text-h2--letter-spacing: -0.01em;
-  --text-title: 1.25rem; /* 20/26, 600 */
+  --text-title: 1.25rem;
   --text-title--line-height: 1.3;
   --text-title--font-weight: 600;
-  --text-lede: 1.125rem; /* 18/28; 17/26 on a phone (see :root below) */
+  --text-lede: 1.125rem;
   --text-lede--line-height: 1.5556;
-  --text-body: 1rem; /* 16/26 */
+  --text-body: 1rem;
   --text-body--line-height: 1.625;
-  --text-label: 0.875rem; /* 14/20, 500, sentence case, untracked */
+  --text-label: 0.875rem;
   --text-label--line-height: 1.43;
   --text-label--font-weight: 500;
-  --text-figure: 1.0625rem; /* 17/24, Plex Mono 600 */
+  --text-figure: 1.0625rem;
   --text-figure--line-height: 1.41;
   --text-figure--font-weight: 600;
 
-  /* ---- shape ---- */
-  --radius-sm: 0px; /* cards, panels, bands */
-  --radius-md: 2px; /* link button, menu button, size picker */
-  --radius-full: 9999px; /* the numbered callout circles */
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --radius-full: 9999px;
 
   --sheet-pad: clamp(0.75rem, 4vw, 1.5rem);
 }
-
-/* ==========================================================================
-   Base
-   ========================================================================== */
 
 :root {
   --nav-h: 4rem;
@@ -83,7 +64,6 @@
   :root {
     --nav-h: 3.5rem;
     --sheet-pad: 0.75rem;
-    /* The phone sizes of the type ladder: line heights of 38, 32 and 26 px. */
     --text-lede: 1.0625rem;
     --text-lede--line-height: 1.5294;
     --text-display--line-height: 1.1176;
@@ -121,7 +101,6 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Browser surfaces belong to the drawing too. */
   ::selection {
     background: var(--color-signal);
     color: #fff;
@@ -154,10 +133,6 @@
   }
 }
 
-/* ==========================================================================
-   Type, the sheet, surfaces
-   ========================================================================== */
-
 @layer components {
   .sheet {
     width: 100%;
@@ -166,7 +141,6 @@
     padding-inline: var(--sheet-pad);
   }
 
-  /* ---- type ladder: the --text-* tokens ------------------------------- */
   .h-display {
     font-size: var(--text-display);
     line-height: var(--text-display--line-height);
@@ -200,8 +174,6 @@
     font-weight: var(--text-label--font-weight);
     color: var(--color-ink-2);
   }
-  /* Measurements and sheet numbers are set in the mono face: the numerals
-     have to align down a column. */
   .fig {
     font-family: var(--font-mono);
     font-size: var(--text-figure);
@@ -209,7 +181,6 @@
     font-weight: var(--text-figure--font-weight);
     font-variant-numeric: tabular-nums;
   }
-  /* A range inside a sentence: the separator is the figure dash. */
   .rg {
     font-family: var(--font-mono);
     font-weight: 600;
@@ -217,7 +188,6 @@
     color: var(--color-ink);
   }
 
-  /* ---- the field: the plot behind the hero and the page heads --------- */
   .field {
     background-color: var(--color-field);
     background-image:
@@ -242,14 +212,12 @@
     }
   }
 
-  /* ---- a card lies on the plot: tone, a 1 px edge, a 1.5 px ink top rule - */
   .card {
     background: var(--color-paper);
     border: 1px solid var(--color-edge);
     border-top: 1.5px solid var(--color-ink);
   }
 
-  /* ---- a panel lies on the ground, with a head band: number, name, scale -- */
   .panel {
     position: relative;
     width: calc(100% - 48px);
@@ -322,7 +290,6 @@
     }
   }
 
-  /* ---- annotation: a numbered circle ---------------------------------- */
   .dot {
     display: inline-flex;
     align-items: center;
@@ -339,7 +306,6 @@
     color: var(--color-signal);
   }
 
-  /* ---- a neutral link-button: never a filled call --------------------- */
   .link-btn {
     display: inline-flex;
     align-items: center;
@@ -364,10 +330,6 @@
     background: var(--color-fill-2);
   }
 }
-
-/* ==========================================================================
-   Motion
-   ========================================================================== */
 
 @layer utilities {
   .js-reveal .reveal {
@@ -404,10 +366,6 @@
   }
 }
 
-/* ==========================================================================
-   Navigation
-   ========================================================================== */
-
 @layer components {
   .nav {
     position: sticky;
@@ -415,7 +373,6 @@
     z-index: 50;
     background: var(--color-paper);
     border-bottom: 1.5px solid var(--color-ink);
-    /* The phone menu's panel is fixed inside the header and is placed by it. */
     contain: layout;
   }
   .nav__inner {
@@ -472,10 +429,6 @@
   }
 }
 
-/* ==========================================================================
-   Definition lists, and the scale plan (React island)
-   ========================================================================== */
-
 @layer components {
   dt {
     font-size: var(--text-label);
@@ -513,7 +466,6 @@
     font-family: var(--font-mono);
   }
 
-  /* The sizes: four 48 px targets. The selected one is ink-filled, never orange. */
   .pick {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -590,7 +542,6 @@
     .plan__box {
       padding: 4px;
     }
-    /* Labels stay readable at 390 and 360: 12 px or more for dimensions, 11 px or more for the car. */
     .plan__dim {
       font-size: 1.4px;
     }

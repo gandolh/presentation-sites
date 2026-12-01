@@ -1,40 +1,4 @@
 ---
-/**
- * `<Button>` — the white-label action primitive (Ecclesia Digitalis).
- *
- * Renders an `<a>` when `href` is given, else a `<button>`. All color goes through
- * M3 tokens so it re-skins per church by token swap alone. Generous horizontal
- * padding accommodates long Romanian verbs (e.g. "Trimite pomelnicul").
- *
- * @prop {'primary'|'secondary'|'ghost'} [variant='primary']
- *        primary   = solid `bg-primary` + `text-on-primary`; hover and pressed go to `primary-strong`.
- *        secondary = outlined: the grey `outline` edge (3:1; a gold edge fails it) with a `text-primary` label.
- *        ghost     = transparent, `text-primary`, subtle hover surface.
- * @prop {'pill'|'rounded'} [shape='rounded']  `rounded` = `rounded` (0.5rem, the
- *        DESIGN.md standard); `pill` = `rounded-full` (chip-like CTAs, e.g. header).
- * @prop {'sm'|'md'|'lg'} [size='md']  Vertical/horizontal padding + type scale.
- * @prop {string} [href]   When set, renders `<a href>` (with rel/target passthrough).
- * @prop {string} [type='button']  Button type when rendered as `<button>`.
- * @prop {IconName} [icon]            Optional leading icon (Material Symbol).
- * @prop {IconName} [trailingIcon]    Optional trailing icon (e.g. `arrow_forward`, `send`).
- * @prop {boolean} [iconFill=false]   Use the filled glyph variant for `icon`/`trailingIcon`.
- * @prop {boolean} [block=false]      Full-width (`w-full`).
- * @prop {boolean} [disabled=false]   Disabled (button only; links get aria-disabled).
- * @prop {string} [class]             Extra classes appended last (override-friendly).
- * @prop {string} [target] [rel] [name] [value] [aria-label] ...  Passthrough.
- *
- * @slot default — the button label (text/markup).
- *
- * Targets are 48 px (44 for `sm`). Focus: a 2 px `primary` ring with a 2 px offset. Labels are sentence case.
- *
- * @example
- *   ---
- *   import Button from '@churchix/ui/components/Button.astro';
- *   ---
- *   <Button variant="primary" href="/doneaza" trailingIcon="arrow_forward">Donează</Button>
- *   <Button variant="secondary" shape="rounded">Copiază</Button>
- *   <Button variant="ghost" size="sm" icon="content_copy">Copiază</Button>
- */
 import Icon from "./Icon.astro";
 import type { IconName } from "./icons.ts";
 
@@ -75,13 +39,11 @@ const base =
   "disabled:pointer-events-none disabled:border-surface-container-high disabled:bg-surface-container-high disabled:text-on-surface-variant " +
   "aria-disabled:pointer-events-none aria-disabled:border-surface-container-high aria-disabled:bg-surface-container-high aria-disabled:text-on-surface-variant";
 
-// `rounded` = the DESIGN.md standard 0.5rem; `pill` for chip-like CTAs.
 const shapes = {
   pill: "rounded-full",
   rounded: "rounded",
 } as const;
 
-// Generous horizontal padding for long Romanian verbs.
 const sizes = {
   sm: "min-h-11 px-6",
   md: "min-h-12 px-5",

@@ -1,9 +1,3 @@
-/**
- * Tests for parseMetaInbound — the Meta webhook payload -> InboundMessage[]
- * parser. Pure function, no network. Verifies WhatsApp + Messenger/IG shapes
- * and that non-message / echo / comment events are ignored (INBOUND-ONLY).
- */
-
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -71,17 +65,11 @@ test("returns empty for malformed / comment / unrelated payloads", () => {
   assert.deepEqual(parseMetaInbound(null), []);
   assert.deepEqual(parseMetaInbound({}), []);
   assert.deepEqual(parseMetaInbound({ object: "page", entry: [{}] }), []);
-  // A comment-change payload has no `messages` / `messaging` -> nothing parsed.
   assert.deepEqual(
     parseMetaInbound({ object: "instagram", entry: [{ changes: [{ value: { comments: [{}] } }] }] }),
     [],
   );
 });
-
-// ── The HTTP server itself ───────────────────────────────────────────────────
-//
-// Started for real on port 0 with a stub dispatcher, so these exercise the body
-// cap, the signature check and the dispatch in the order the server runs them.
 
 import { createHmac } from "node:crypto";
 import { request } from "node:http";
@@ -107,14 +95,12 @@ async function withServer(run: (port: number, dispatched: InboundMessage[]) => P
   }
 }
 
-/** POST a body, optionally streamed in chunks without a content-length. */
 function post(port: number, body: string | Buffer[], headers: Record<string, string> = {}): Promise<number> {
   return new Promise((resolve, reject) => {
     const req = request({ port, method: "POST", path: "/bots/webhook", headers }, (res) => {
       res.resume();
       resolve(res.statusCode ?? 0);
     });
-    // The server drops the connection after a 413; a write racing that is fine.
     req.on("error", (err) => (req.writableEnded ? undefined : reject(err)));
     if (typeof body === "string") {
       req.end(body);
@@ -145,7 +131,7 @@ test("server: a correctly signed small body gets 200 and is dispatched", async (
   await withServer(async (port, dispatched) => {
     const status = await post(port, signedMessage, { "x-hub-signature-256": sign(signedMessage) });
     assert.equal(status, 200);
-    await new Promise((r) => setTimeout(r, 50)); // dispatch runs after the 200
+    await new Promise((r) => setTimeout(r, 50));
     assert.equal(dispatched.length, 1);
     assert.equal(dispatched[0]?.text, "Programare");
   });

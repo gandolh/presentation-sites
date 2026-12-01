@@ -1,20 +1,4 @@
 ---
-/**
- * `<PageShell>` — the inner-page frame (the porch notice, approved 2026-11-13).
- *
- * Every non-home page composes this. A slim `primary` band opens the page with its title (`h1`, Cardo 40/48 from
- * 960 px, 28/34 below) and its lede in `on-primary-variant`; the page's first cards rise out of the band's lower
- * edge (a negative margin of 56 px, 28 on phones), so the slotted body starts over the band. There is no kicker
- * and no rail: the title says where you are.
- *
- * @prop {string}  title              Page title → the `as` heading.
- * @prop {string}  [lede]             Optional sentence under the title.
- * @prop {'h1'|'h2'} [as='h1']        Heading level for the title.
- * @prop {string}  [class]
- *
- * @slot default — page body; its first block is drawn over the band's edge.
- * @slot actions — optional controls in the band, right-aligned on desktop (e.g. a PDF download).
- */
 interface Props {
   title: string;
   lede?: string;

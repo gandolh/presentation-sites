@@ -1,13 +1,3 @@
-/**
- * State store interface + migrations + retention purge — FROZEN (Phase 1).
- *
- * The scaffold ships an in-memory implementation so the whole package runs and
- * tests with zero native deps. A SQLite-backed impl (node:sqlite or
- * better-sqlite3) is a later task; it must satisfy this same `Db` interface.
- *
- * COMPLIANCE: data minimisation (#12) + retention purge (#10).
- */
-
 import type { Appointment, Lead, ScheduledPost, CampaignDraft, OptInStatus } from "./types.ts";
 
 export interface OptOutRecord {
@@ -16,39 +6,23 @@ export interface OptOutRecord {
   optedOutAt: string;
 }
 
-/**
- * Minimal persistence surface every bot uses. Kept intentionally small —
- * add a method only via the Phase 1/3 owner (frozen contract).
- */
 export interface Db {
-  // Appointments (whatsapp bot)
   upsertAppointment(a: Appointment): Promise<void>;
   getAppointment(id: string): Promise<Appointment | undefined>;
-  /** Appointments starting within [fromIso, toIso); used by the reminder job. */
   listAppointmentsBetween(fromIso: string, toIso: string): Promise<Appointment[]>;
-  /** True if the calendar is full for the next `days` (capacity guardrail). */
   isCalendarFull(days: number): Promise<boolean>;
 
-  // Leads (responses / campaigns)
   insertLead(l: Lead): Promise<void>;
 
-  // Scheduled posts (scheduler bot)
   enqueuePost(p: ScheduledPost): Promise<void>;
-  /** Posts due to publish at or before `nowIso`, still in "queued". */
   listDuePosts(nowIso: string): Promise<ScheduledPost[]>;
   updatePost(p: ScheduledPost): Promise<void>;
 
-  // Campaign drafts (campaigns bot)
   insertCampaignDraft(c: CampaignDraft): Promise<void>;
 
-  // Opt-out / suppression (all messaging bots)
   setOptIn(platform: string, contactId: string, status: OptInStatus): Promise<void>;
   isOptedOut(platform: string, contactId: string): Promise<boolean>;
 
-  /**
-   * Purge data past the retention windows. Returns count removed per table.
-   * Run nightly by the scheduler. `nowIso` injected so tests use a fake clock.
-   */
   purgeExpired(opts: { nowIso: string; appointmentDays: number; enquiryDays: number }): Promise<{
     appointments: number;
     leads: number;
@@ -57,16 +31,12 @@ export interface Db {
   close(): Promise<void>;
 }
 
-/**
- * In-memory Db for the scaffold + tests. Not for production — the SQLite impl
- * replaces it later behind the same interface.
- */
 export function createInMemoryDb(): Db {
   const appointments = new Map<string, Appointment>();
   const leads: Lead[] = [];
   const posts = new Map<string, ScheduledPost>();
   const drafts: CampaignDraft[] = [];
-  const optStatus = new Map<string, OptInStatus>(); // key: `${platform}:${contactId}`
+  const optStatus = new Map<string, OptInStatus>();
 
   const key = (p: string, c: string) => `${p}:${c}`;
 
@@ -81,7 +51,6 @@ export function createInMemoryDb(): Db {
       return [...appointments.values()].filter((a) => a.startsAt >= fromIso && a.startsAt < toIso);
     },
     async isCalendarFull(_days) {
-      // Stub: scaffold has no real calendar. Real impl checks free slots.
       return false;
     },
 

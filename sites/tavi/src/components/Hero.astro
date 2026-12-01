@@ -1,12 +1,6 @@
 ---
 import Movement from "./drawing/Movement.astro";
 import MovementFigure from "./together/MovementFigure.tsx";
-
-// The first screen: the head, the lede and the one blue button on the left; on the right the movement drawn from the
-// part table, ticking in CSS at the watch's own rate (six beats a second), stopped by the header's Pause. The drawing
-// sits in one sized box, `.hero-stage`. The 3D movement's island hydrates there once the page is idle, after the first
-// paint, and on a device with WebGL 2 replaces the drawing in the same box, opening on its flat view, so nothing on the
-// page moves. The repair line stays off this screen: it lives in the footer.
 ---
 
 <section class="hero" aria-labelledby="hero-head">

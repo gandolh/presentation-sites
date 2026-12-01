@@ -1,14 +1,9 @@
-// The 3D movement's top layer: the barrel bridge with the ratchet wheel, the crown wheel and the click on it, the train
-// bridge, the pallet bridge and the balance cock, each with its jewels, and the screws that hold them, slotted as the
-// drawing slots them. The bridge screws and most jewels are listed as sites for movement.ts's instanced meshes.
-
 import { DEG, polar, type Pt } from "../movement/geometry.ts";
 import type { PartId } from "../movement/parts.ts";
 import { gearOutline, ratchetOutline } from "../movement/svg/draw.ts";
 import { bandPair, hullPair, JEWEL_R, jewelGeometry, SCREW_R, screwGeometry, shapeOf, type Kit } from "./kit.ts";
 import { bands, outlined, place, solid } from "./shapes.ts";
 
-/** Builds the bridges and the winding parts, and lists the screws' and jewels' sites. */
 export function buildBridges({ m, paint, group, pivot, z, screws, jewels }: Kit): void {
   const { barrel: b, centre: c, third: t, fourth: fo, escape: e, pallet: pa, balance: ba, crownWheel: cw } = m;
   const [bFoot0, bFoot1] = m.feet.barrelBridge;
@@ -18,7 +13,6 @@ export function buildBridges({ m, paint, group, pivot, z, screws, jewels }: Kit)
   const bridgeZ = z("train-bridge");
   const cockZ = z("balance-cock");
 
-  // The bridges, each on its pillars, with its jewels and screws.
   const bbZ = z("barrel-bridge");
   const bbHull = hullPair([
     [b.at, 40],
@@ -37,7 +31,6 @@ export function buildBridges({ m, paint, group, pivot, z, screws, jewels }: Kit)
 
   const winding = z("ratchet");
   const ratchet = pivot("ratchet");
-  // The ratchet wheel turns with the winding, a tooth at a time (movement.ts).
   ratchet.userData["wind"] = true;
   solid(ratchet, [shapeOf(ratchetOutline(m.ratchet.teeth, m.ratchet.r))], winding, 2.5, paint.steel);
   place(ratchet, screwGeometry(9, paint), winding + 2.5).rotation.z = -60 * DEG;
@@ -103,7 +96,6 @@ export function buildBridges({ m, paint, group, pivot, z, screws, jewels }: Kit)
   shock.position.x = ba.at[0];
   shock.position.y = -ba.at[1];
 
-  // The bridge screws, slotted as the drawing slots them: 37 degrees on from one to the next.
   const feet: [Pt, PartId][] = [
     [bFoot0, "barrel-screws"],
     [bFoot1, "barrel-screws"],

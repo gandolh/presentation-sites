@@ -45,7 +45,6 @@ describe("the clock", () => {
       const { fork } = stateAt(i / 10_000);
       assert.ok(fork >= low - 1e-12 && fork <= high + 1e-12, `fork at ${degrees(fork)} degrees, t = ${i / 10_000}`);
     }
-    // It rests on each banking in turn while the balance swings out.
     near(stateAt(0).fork, stateAt(0.01).fork, "resting through the swing out");
   });
 
@@ -119,7 +118,6 @@ describe("the clock", () => {
     near(degrees(stateAt(60).hands.seconds - start.seconds), 360, "seconds");
     assert.ok(stateAt(1).hands.seconds > start.seconds, "the seconds hand goes clockwise");
     assert.ok(stateAt(10).hands.minute > start.minute, "the minute hand goes clockwise");
-    // The hands are the back's wheels seen in a mirror: they turn the other way to the centre and fourth wheels.
     near(stateAt(60).hands.seconds - start.seconds, -stateAt(60).train.fourth, "the fourth wheel's turn");
   });
 
@@ -129,7 +127,6 @@ describe("the clock", () => {
       near(seconds(beat / 6), beat, `at beat ${beat}`);
       near(seconds((beat + 0.3) / 6), beat, `locked after beat ${beat}`);
     }
-    // It moves inside a beat, as the escape wheel takes its impulse.
     const mid = seconds(3.5 / 6);
     assert.ok(mid > 3 && mid < 4, `mid-beat at ${mid}`);
   });

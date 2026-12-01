@@ -1,6 +1,4 @@
 ---
-// The gallery. Neutral by design — it wears the same dark system chrome as the
-// switcher, so nothing here competes with the fourteen specimens it indexes.
 import { withBase } from "@sites/kit";
 import { styles } from "../content/styles";
 import { posts } from "../content/posts";
@@ -165,8 +163,6 @@ const swatchFor = (slug: string) =>
         background: #2c2c2e;
       }
 
-      /* A flat three-value reduction of the style, not a live preview — the
-         index must not start looking like the thing it indexes. */
       .card__swatch {
         grid-row: 1 / span 3;
         inline-size: 3.25rem;

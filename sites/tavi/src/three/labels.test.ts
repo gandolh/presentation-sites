@@ -22,17 +22,14 @@ import { createMovement } from "./movement.ts";
 
 const DEG = Math.PI / 180;
 
-/** Chapter 5's figure, the box the 3D view fills, at the page's 1280 x 800 and 1440 x 900 (measured in Chromium). */
 const BOXES = [
   { page: "1280 x 800", width: 640, height: 476 },
   { page: "1440 x 900", width: 681, height: 500 },
 ] as const;
 const TURNS = [0, 30, -30];
 
-/** A label's width at 15 px of Newsreader, near enough: 7.4 px a letter and its 2 px of padding each side. */
 const widthOf = (text: string) => Math.round(text.length * 7.4 + 4);
 
-/** Any palette will do for the shapes: the layout reads none of its colours. */
 function palette(): Palette {
   const paint = () => ({
     fill: new Color(0.9, 0.9, 0.9),
@@ -59,7 +56,6 @@ function palette(): Palette {
   return Object.fromEntries(names.map((n) => [n, paint()])) as unknown as Palette;
 }
 
-/** Every pair of leaders that meet, by their labels' ids. */
 function meetings(out: readonly LabelOut[]): string[] {
   const found: string[] = [];
   for (let i = 0; i < out.length; i++)
@@ -71,7 +67,6 @@ function meetings(out: readonly LabelOut[]): string[] {
   return found;
 }
 
-/** The view's labels for the movement fully apart, as chapter 5 draws them on a desktop. */
 function apartAt(width: number, height: number, turn: number) {
   const movement = createMovement(palette());
   movement.pose(stateAt(0.5 / 6), 1);
@@ -103,15 +98,12 @@ describe("chapter 5's labels", () => {
         for (const l of out) {
           const it = items.find((i) => i.id === l.id);
           assert.ok(it, l.id);
-          // The label stands in its column, inside the box, and its leader starts at its anchor.
           assert.ok(l.x >= options.pad - 0.01 && l.x + it.w <= box.width - options.pad + 0.01, `${l.id} at ${l.x}`);
           assert.ok(l.y >= options.pad && l.y <= box.height - options.pad, `${l.id} at row ${l.y}`);
           assert.deepEqual(l.leader[0], [it.x, it.y]);
           assert.equal(l.side, it.x < box.width / 2 ? "left" : "right", `${l.id}: the side its anchor is on`);
-          // The anchors lie between the columns, so the labels never cover the movement.
           assert.ok(it.x > span && it.x < box.width - span, `${l.id}'s anchor at ${it.x.toFixed(1)}`);
         }
-        // No two labels in a column share a row.
         for (const side of ["left", "right"] as const) {
           const ys = out
             .filter((l) => l.side === side)
@@ -126,7 +118,6 @@ describe("chapter 5's labels", () => {
   }
 
   test("however the anchors fall between the columns, no two leaders meet", () => {
-    // A small seeded generator, so a failure can be replayed.
     let seed = 17;
     const random = () => {
       seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648;

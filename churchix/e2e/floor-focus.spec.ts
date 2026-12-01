@@ -1,8 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { COLOR_MATHS, open, pagesOf } from "./floor.js";
 
-// Floor: a visible focus ring on every interactive element, from a keyboard pass, and the ring must stand out from
-// what is behind it (3:1, the non-text minimum).
 test("every tab stop shows a focus ring of at least 3:1", async ({ page }) => {
   test.setTimeout(240_000);
   for (const path of await pagesOf(page)) {
@@ -12,7 +10,6 @@ test("every tab stop shows a focus ring of at least 3:1", async ({ page }) => {
     const seen = new Set<string>();
     for (let i = 0; i < 150; i++) {
       await page.keyboard.press("Tab");
-      // A card's shadow eases over 200 ms and its ring comes with it: read the ring once it has settled.
       await page.waitForTimeout(250);
       const stop = await page.evaluate(`(() => {
         ${COLOR_MATHS}

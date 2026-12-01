@@ -1,8 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { COLOR_MATHS, pagesOf } from "./floor.js";
 
-// Floor: a visible focus ring on every interactive element, from a keyboard pass, and the ring must stand out from
-// what is behind it (3:1, the non-text minimum).
 test("every tab stop shows a focus ring of at least 3:1", async ({ page }) => {
   for (const path of await pagesOf(page)) {
     await page.goto(path);

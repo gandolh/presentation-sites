@@ -36,9 +36,7 @@ test("a wheel's outline: its tips reach the addendum, its roots the dedendum, on
   assert.ok(outline);
   const m = (2 * r) / teeth;
   const radii = outline.map((p) => radius(p));
-  // The builders print two decimals, so the points sit within 0.01 of their circles.
   assert.ok(Math.abs(Math.min(...radii) - (r - 1.25 * m)) < 0.01, "the root circle");
-  // The tips round off inside their control points, which stand 2% past the addendum.
   assert.ok(Math.max(...radii) > r + 0.6 * m && Math.max(...radii) < (r + m) * 1.02, "the rounded tips");
   const tips = radii.filter((x, i) => x > r && (radii[i - 1] ?? 0) <= r);
   assert.equal(tips.length, teeth);

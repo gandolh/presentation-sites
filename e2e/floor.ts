@@ -1,7 +1,5 @@
 import type { Page, TestInfo } from "@playwright/test";
 
-// What every Floor spec shares: which site a project belongs to, which pages to walk, and the page-side colour maths.
-
 export function siteOf(info: TestInfo): string {
   return String(info.project.metadata["site"]);
 }
@@ -10,7 +8,6 @@ export function isPhone(info: TestInfo): boolean {
   return info.project.metadata["device"] === "phone";
 }
 
-/** The home page plus every same-site page its links reach, with no fragment, at most `limit` of them. */
 export async function pagesOf(page: Page, limit = 12): Promise<string[]> {
   await page.goto("/");
   const origin = new URL(page.url()).origin;
@@ -27,7 +24,6 @@ export async function pagesOf(page: Page, limit = 12): Promise<string[]> {
   return [new URL(page.url()).pathname, ...hrefs.filter((h) => h !== new URL(page.url()).pathname)].slice(0, limit);
 }
 
-/** Page-side helpers as one string, for `page.evaluate` bodies that cannot import. */
 export const COLOR_MATHS = `
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1;

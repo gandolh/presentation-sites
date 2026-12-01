@@ -1,34 +1,4 @@
 ---
-/**
- * `<Card>` — the white-label content surface (Ecclesia Digitalis).
- *
- * White `surface-container-lowest` panel, rounded, with a full-strength 1 px `outline-variant` edge and no
- * shadow unless `elevation` asks for one. Slot-based: drop any content inside. Re-skins via tokens.
- *
- * @prop {boolean} [featured=false]  Gold accent: a `border-b-2 border-secondary` gold
- *        BOTTOM border (DESIGN.md §Components). The system has no left/right side-stripe
- *        variant — colored side-stripes are a banned pattern (DESIGN.md Don'ts).
- * @prop {'sm'|'md'|'lg'} [radius='sm']  `rounded` (0.5rem, the DESIGN.md standard) /
- *        `rounded-md` (0.75rem) / `rounded-lg` (1rem).
- * @prop {'none'|'sm'|'md'|'lg'} [padding='md']  Inner padding (`none` for media/edge-to-edge).
- * @prop {'none'|'sm'|'board'} [elevation='none']  `shadow-sm` for the news cards, `shadow-board` for the
- *        cards that rise out of the name band.
- * @prop {boolean} [interactive=false]  Hover lift + cursor + focus ring (for clickable cards).
- * @prop {string} [href]   When set, the whole card becomes an `<a>` (implies interactive).
- * @prop {'div'|'article'|'section'|'li'} [as='div']  Wrapper element when not a link.
- * @prop {string} [class]  Extra classes appended last.
- *
- * @slot default — card body.
- *
- * @example
- *   ---
- *   import Card from '@churchix/ui/components/Card.astro';
- *   ---
- *   <Card featured>
- *     <h3 class="text-headline-md text-primary">Restaurarea picturii</h3>
- *     <p class="text-body-md text-on-surface-variant">Campanie specială…</p>
- *   </Card>
- */
 interface Props {
   featured?: boolean;
   radius?: "sm" | "md" | "lg";
@@ -53,7 +23,6 @@ const {
   ...rest
 } = Astro.props;
 
-// Standard element radius is 0.5rem (`rounded`) per DESIGN.md §Shapes.
 const radii = {
   sm: "rounded",
   md: "rounded-md",
@@ -90,11 +59,6 @@ const classes = [
   className,
 ];
 
-// A linked card normally renders as `<a>`. But when the caller also asks for a
-// list item (`as="li"`, e.g. inside a `<ul>` grid), emitting `<a>` directly under
-// `<ul>` is invalid list markup (axe: "list"). In that case wrap the `<a>` in an
-// `<li>` so the list keeps valid `ul > li > a` structure; the visual card styling
-// stays on the `<a>` (the clickable surface).
 const wrapInListItem = isLink && as === "li";
 const Tag = isLink ? "a" : as;
 const tagProps = isLink ? { href } : {};

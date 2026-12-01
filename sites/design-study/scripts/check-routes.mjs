@@ -1,11 +1,3 @@
-// Fails the build if a style in src/content/styles.ts has no theme directory or
-// no route files of its own.
-//
-// The 28 route files under src/pages/<slug>/ are deliberately repetitive (see
-// src/lib/routes.ts for why). This is the guard that keeps that repetition
-// honest: add a style to the list and forget the files, and the build stops
-// here rather than 404ing at runtime.
-
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +5,6 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const source = readFileSync(join(root, "src/content/styles.ts"), "utf8");
 
-// Only the slugs inside the exported array, not the ones in the union type.
 const array = source.match(/export const styles: Style\[\] = \[([\s\S]*?)\n\];/);
 if (!array) {
   console.error("check-routes: could not find the styles array in styles.ts");

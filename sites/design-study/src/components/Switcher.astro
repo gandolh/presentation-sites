@@ -1,21 +1,9 @@
 ---
-// The neutral chrome. Identical on all 183 pages.
-//
-// This is the one piece of the site that must NOT wear a theme — it is the
-// instrument, not the specimen. It therefore lives outside `.ds-page` (so no
-// theme rule can select into it), states every property explicitly rather than
-// inheriting, and keeps one fixed dark palette across all fourteen themes so it
-// reads as browser furniture.
-//
-// Switching preserves your position: from /swiss/borrowed-light/ the next
-// theme is /brutalism/borrowed-light/, not /brutalism/.
 import { withBase } from "@sites/kit";
 import { styles, neighbours, styleBySlug } from "../content/styles";
 
 interface Props {
-  /** The theme currently being shown. */
   slug: string;
-  /** The post being read, if any. Kept when switching theme. */
   postSlug?: string;
 }
 
@@ -80,11 +68,6 @@ const index = styles.findIndex((s) => s.slug === slug) + 1;
 </div>
 
 <style>
-  /*
-    Everything here is stated outright — no inherited font, colour or size —
-    because this component renders inside fourteen wildly different documents
-    and must look identical in all of them.
-  */
   .sw {
     font-family:
       ui-sans-serif,
@@ -187,7 +170,6 @@ const index = styles.findIndex((s) => s.slug === slug) + 1;
     background: #8e8e93;
   }
 
-  /* --- the picker ------------------------------------------------------- */
 
   .sw__sheet {
     inline-size: min(34rem, calc(100vw - 2rem));
@@ -310,13 +292,11 @@ const index = styles.findIndex((s) => s.slug === slug) + 1;
   open?.addEventListener("click", () => sheet?.showModal());
   close?.addEventListener("click", () => sheet?.close());
 
-  // Click the backdrop to dismiss — <dialog> reports those as clicks on itself.
   sheet?.addEventListener("click", (event) => {
     if (event.target === sheet) sheet.close();
   });
 
   document.addEventListener("keydown", (event) => {
-    // Never steal keys from a field, and never from a modifier chord.
     const target = event.target as HTMLElement | null;
     if (target?.closest("input, textarea, select, [contenteditable]")) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
@@ -327,13 +307,8 @@ const index = styles.findIndex((s) => s.slug === slug) + 1;
       return;
     }
 
-    // Arrow stepping only makes sense while the picker is shut.
     if (sheet?.open) return;
 
-    // Nor when the key was handled already, or is aimed at something
-    // interactive: a carousel's dots are ARIA tabs, and an arrow on a focused
-    // tab means "next image", not "next design style" — it used to navigate
-    // away from the post being read. `G` above stays global on purpose.
     if (event.defaultPrevented) return;
     if (target?.closest('a, button, summary, [role="tab"], .ds-carousel')) return;
 

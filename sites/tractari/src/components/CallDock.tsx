@@ -1,11 +1,6 @@
 import { useState } from "react";
 import { phones, primaryPhone, telLink } from "../content/site";
 
-// Phone-only bottom dock: the call, one tap from any scroll position once the
-// dispatcher's plate has left the screen (the observer in Contact.astro sets
-// `data-plate`; with no script the dock stays visible). Tapping the main bar
-// calls the dispatcher; the toggle opens the other two lines. The stylesheet
-// shows it at 760 px and under.
 function Phone({ size = 24 }: { size?: number }) {
   return (
     <svg

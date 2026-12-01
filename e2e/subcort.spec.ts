@@ -3,15 +3,12 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { siteOf } from "./floor.js";
 
-// subcort's own checks: the first screens, the hero's still frame and its off-screen pause, the size picker, the
-// clip, text-in-column and label-gap checks, and the screenshots. The Floor specs are shared (floor-*.spec.ts).
 test.beforeEach(({ browserName: _browser }, info) => {
   test.skip(siteOf(info) !== "subcort", "subcort's own spec");
 });
 
 const REDUCED = { reducedMotion: "reduce" } as const;
 
-/** The dev toolbar is off in the config; the style is a belt for a run against another server. */
 async function ready(page: Page, path = "/") {
   await page.goto(path);
   await page.addStyleTag({ content: "astro-dev-toolbar{display:none !important}" });
@@ -51,7 +48,6 @@ test.describe("first screens", () => {
       await ready(page);
       const rows = page.locator(".tb dl > div");
       const first = (await rows.first().boundingBox())!;
-      // DOM order keeps Zonă last (the five cells read in the comp's order on a desktop); on a phone it is placed first.
       const zona = (await page.locator(".tb dl > div", { hasText: "Zonă" }).boundingBox())!;
       for (const [i] of [0, 1, 2, 3, 4].entries()) {
         const b = (await rows.nth(i).boundingBox())!;
@@ -215,7 +211,6 @@ test.describe("layout checks", () => {
             range.selectNodeContents(n);
             const r = range.getBoundingClientRect();
             if (r.width === 0 || r.height === 0) continue;
-            // clipped by an overflow-hidden ancestor
             for (let a: HTMLElement | null = el; a && a !== document.documentElement; a = a.parentElement) {
               const cs = getComputedStyle(a);
               if (!/hidden|clip/.test(cs.overflowX + cs.overflowY) || a === document.body) continue;
@@ -229,7 +224,6 @@ test.describe("layout checks", () => {
                 out.push(`clip: "${text.slice(0, 24)}" in <${a.tagName.toLowerCase()} class="${a.className}">`);
               }
             }
-            // outside its own block's content box
             let blk: HTMLElement | null = el;
             while (blk && getComputedStyle(blk).display.startsWith("inline")) blk = blk.parentElement;
             if (blk) {
@@ -242,7 +236,6 @@ test.describe("layout checks", () => {
               }
             }
           }
-          // a label and its note stay together
           for (const [parent, a, b, max] of [
             [".notes li", "b", "span", 12],
             [".parts li", "h3", "p", 12],
@@ -268,7 +261,6 @@ test.describe("layout checks", () => {
   }
 });
 
-// SHOTS_DIR=<dir> SITES=subcort npx playwright test -c e2e --project subcort-desktop subcort.spec.ts -g shots
 test("shots: every screen once per width", async ({ browser, baseURL }) => {
   const dir = process.env["SHOTS_DIR"];
   test.skip(!dir, "set SHOTS_DIR to take the screenshots");
@@ -299,7 +291,6 @@ test("shots: every screen once per width", async ({ browser, baseURL }) => {
       ["termeni", "/termeni/"],
     ] as const) {
       await ready(page, path);
-      // let the lazily hydrated plan draw
       await page.evaluate(async () => {
         for (let y = 0; y < document.body.scrollHeight; y += 500) {
           window.scrollTo(0, y);
@@ -322,7 +313,6 @@ test("shots: every screen once per width", async ({ browser, baseURL }) => {
     }
     await context.close();
   }
-  // the plan before it runs, and the picker with no script
   const nojs = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });
   const np = await nojs.newPage();
   await np.goto("/corturi/");

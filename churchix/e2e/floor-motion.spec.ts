@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { open, pagesOf } from "./floor.js";
 
-// Floor: with prefers-reduced-motion on, nothing loops and nothing large moves.
 test.use({ reducedMotion: "reduce" });
 
 test("reduced motion leaves no looping animation and no smooth scrolling", async ({ page }) => {

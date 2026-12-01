@@ -3,7 +3,6 @@ import { Icon } from "astro-icon/components";
 import { faq } from "../content/faq";
 import { waLink } from "../content/site";
 
-// FAQPage structured data: helps the FAQ surface as rich results in search.
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -19,10 +18,6 @@ const faqJsonLd = {
   <div class="container-page">
     <h2 class="reveal heading-lg">Întrebări frecvente</h2>
 
-    {/*
-      One raised card with ruled rows. The "still stuck?" prompt sits beside it,
-      so the whitespace next to a readable measure does a job.
-    */}
     <div class="faq">
       <div class="card faq__list reveal">
         {faq.map((item) => (

@@ -3,10 +3,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { open } from "./floor.js";
 
-// /donatii shows every IBAN, the Form 230 note and the SMS line the content holds, and the copy-IBAN control works
-// from the keyboard. Pomelnice's labels, errors and sent state have names a screen reader reads, and every control
-// is reachable with Tab. The parish's content is read, never written to. The dev server has no endpoint, so the form
-// runs its demo path and never fetches.
 const site = JSON.parse(
   readFileSync(
     join(import.meta.dirname, "..", "apps", "parohia-harlesti-bacau", "src", "content", "site.json"),
@@ -77,7 +73,6 @@ test.describe("Pomelnice", () => {
       for (const [idx, f] of fields.entries())
         if (await f.evaluate((el) => el === document.activeElement)) reached.add(String(idx));
     }
-    // A radio group takes one tab stop; the others are reached with the arrow keys.
     for (const idx of [0, 1, 5, 6, 7]) expect(reached.has(String(idx)), `field ${idx} is reached with Tab`).toBe(true);
     expect(
       [...reached].some((i) => ["2", "3", "4"].includes(i)),
@@ -90,8 +85,6 @@ test.describe("Pomelnice", () => {
     const submit = page.getByRole("button", { name: "Trimite Pomelnicul" });
     await expect(submit).toBeDisabled();
     await expect(page.getByText("Adăugați cel puțin un nume pentru a putea trimite pomelnicul.")).toBeVisible();
-    // The button is disabled with no name, so the validation error is reached only by a submit that does not
-    // come from the button (a script, an assistive tool).
     await page.locator("form").evaluate((f) => (f as HTMLFormElement).requestSubmit());
     await expect(page.getByRole("alert")).toContainText("Adăugați cel puțin un nume în pomelnicul de vii");
     await page.getByRole("textbox", { name: /Scrieți numele de botez ale celor vii/ }).fill("Ioan");

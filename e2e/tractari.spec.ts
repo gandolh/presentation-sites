@@ -3,16 +3,12 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { siteOf } from "./floor.js";
 
-// tractari's own checks: the first screens, the call dock and the header call driven by one observer, the scene's
-// pause off-screen, "no phone number wraps", clip, text-in-column and label-gap checks, and the screenshots.
-// The Floor specs are shared (floor-*.spec.ts).
 test.beforeEach(({ browserName: _browser }, info) => {
   test.skip(siteOf(info) !== "tractari", "tractari's own spec");
 });
 
 const REDUCED = { reducedMotion: "reduce" } as const;
 
-/** The dev toolbar is off in the config; the style is a belt for a run against another server. */
 async function ready(page: Page, path = "/") {
   await page.goto(path);
   await page.addStyleTag({ content: "astro-dev-toolbar{display:none !important}" });
@@ -58,7 +54,6 @@ test.describe("first screens", () => {
       await ready(page);
       const main = await box(page, ".line--main");
       expect(main.y + main.height, "the plate ends above the fold").toBeLessThanOrEqual(h);
-      // the board and its three lines read as one block, Andrei whole where the screen is 690 tall
       if (h === 690) {
         const a = await box(page, ".line--a");
         expect(a.y + a.height, "Andrei is whole on the first screen").toBeLessThanOrEqual(h);
@@ -90,10 +85,8 @@ test.describe("one call per frame", () => {
       return c;
     });
     expect(await fill('[data-call="nav"]'), "filled once the plate left").toBe(accent);
-    // exactly one orange call in the frame: the Servicii call stays an outline
     const orange = await page.evaluate((a) => {
       let n = 0;
-      // what is under the fixed header is not in the frame
       const under = document.getElementById("site-nav")!.getBoundingClientRect().bottom;
       for (const el of document.querySelectorAll<HTMLElement>('a[href^="tel:"]')) {
         const r = el.getBoundingClientRect();
@@ -211,7 +204,6 @@ test.describe("the scene plate", () => {
     await page.addInitScript(COUNT_DRAWS);
     await ready(page);
     const draws = () => page.evaluate(() => (window as unknown as { __draws: number }).__draws);
-    // off-screen at the top: after its first frame it stops
     await page.waitForTimeout(800);
     const idle = await draws();
     await page.waitForTimeout(500);
@@ -242,7 +234,6 @@ test.describe("layout checks", () => {
       await ready(page);
       const found = await page.evaluate(() => {
         const out: string[] = [];
-        // a phone number sits on one line box
         for (const a of document.querySelectorAll('a[href^="tel:"]')) {
           const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
           for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -283,7 +274,6 @@ test.describe("layout checks", () => {
             }
           }
         }
-        // a label and its note stay together
         for (const [parent, a, b, max] of [
           [".tile", "h3", "p", 12],
           [".strip li", "h3", "p", 16],
@@ -304,7 +294,6 @@ test.describe("layout checks", () => {
   }
 });
 
-// SHOTS_DIR=<dir> SITES=tractari npx playwright test -c e2e --project tractari-desktop tractari.spec.ts -g shots --workers=2
 test("shots: every screen once per width", async ({ browser, baseURL }) => {
   const dir = process.env["SHOTS_DIR"];
   test.skip(!dir, "set SHOTS_DIR to take the screenshots");
@@ -326,7 +315,6 @@ test("shots: every screen once per width", async ({ browser, baseURL }) => {
     if (height === 800 || height === 1024 || (width === 390 && height === 844)) {
       await page.screenshot({ path: join(dir!, `home-dark-${width}.png`), fullPage: true });
     }
-    // scrolled frames: the plate has left, so the header call fills (and on a phone the dock shows)
     if (height !== 690) {
       await page.evaluate(() => document.getElementById("servicii")?.scrollIntoView({ behavior: "instant" }));
       await page.waitForTimeout(400);
@@ -353,7 +341,6 @@ test("shots: every screen once per width", async ({ browser, baseURL }) => {
     }
     await context.close();
   }
-  // the scene running (software WebGL in headless Chromium): the plate with the truck
   for (const [width, height] of [
     [1280, 800],
     [390, 844],
@@ -366,7 +353,6 @@ test("shots: every screen once per width", async ({ browser, baseURL }) => {
     await page.screenshot({ path: join(dir!, `home-cum-scene-dark-${width}.png`) });
     await context.close();
   }
-  // the page without script: the dock stays visible
   const nojs = await browser.newContext({
     baseURL,
     javaScriptEnabled: false,

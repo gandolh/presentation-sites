@@ -18,7 +18,6 @@ const near = (actual: number, expected: number, within: number, what: string) =>
   assert.ok(Math.abs(actual - expected) <= within, `${what}: ${actual} is not within ${within} of ${expected}`);
 };
 
-/** Where an SVG point (y down) lands in the box, as the SVG's own `xMidYMid meet` puts it. */
 function meet(vb: ViewBox, width: number, height: number, [x, y]: readonly [number, number]) {
   const s = Math.min(width / vb.w, height / vb.h);
   return [(width - vb.w * s) / 2 + (x - vb.x) * s, (height - vb.h * s) / 2 + (y - vb.y) * s] as const;
@@ -36,9 +35,7 @@ test("the flat frame centres the viewBox and shows its height, or more where the
     frame.target.every((v, i) => v === [0, 0, 10][i]),
     `${frame.target.join(",")}`,
   );
-  // A wider box: the height binds, as SVG's meet fits it.
   assert.equal(flatFrame(HERO, 1200, 860, 10).half, 215);
-  // A taller box: the width binds, so the view shows more than the viewBox's height.
   near(flatFrame(HERO, 500, 860, 10).half, 430, 1e-9, "half");
   const off = flatFrame(parseViewBox("-245 -200 440 400"), 440, 400, 0);
   assert.ok(
@@ -65,7 +62,6 @@ test("the flat camera puts every corner and the plate's edge where the poster dr
       [0, -190],
     ];
     for (const p of points) {
-      // The plate's edge is drawn on its top face, ten units up; a bridge forty units up lands no further off.
       for (const z of [10, 45]) {
         const [x, y] = project([p[0], -p[1], z], camera, w, h);
         const [ex, ey] = meet(HERO, w, h, p);
@@ -100,7 +96,6 @@ test("the tilted camera is the prototype's: 34 degrees off the axis, at 22 degre
   const tilted = fitFrame(plate, (TILT * Math.PI) / 180, 0, 22, 646 / 556);
   const camera = cameraAt(flat, tilted, 1, 0);
   near(camera.fov, 22, 1e-12, "fov");
-  // Every point of the plate fits inside the box, with the margin the prototype keeps.
   for (const p of plate) {
     const [x, y] = project(p, camera, 646, 556);
     assert.ok(x > 0 && x < 646 && y > 0 && y < 556, `${p.join(",")} lands at ${x}, ${y}`);
@@ -120,7 +115,6 @@ test("halfway, the camera sits between the two frames, and turning it moves the 
 test("the tilt eases out as the stylesheet's --ease-out does: fast at first, settled at the end", () => {
   assert.equal(easeOut(0), 0);
   assert.equal(easeOut(1), 1);
-  // cubic-bezier(0.16, 1, 0.3, 1): about 90% of the way at a third of the time.
   assert.ok(easeOut(1 / 3) > 0.8 && easeOut(1 / 3) < 0.92, `${easeOut(1 / 3)}`);
   for (let u = 0.05; u < 1; u += 0.05) assert.ok(easeOut(u) >= easeOut(u - 0.05), "it never goes back");
 });

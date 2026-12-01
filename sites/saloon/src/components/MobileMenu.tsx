@@ -11,16 +11,11 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
-// Each link rises and fades in after the panel, staggered by its index (--i):
-// the site's reveal language (opacity + 10px translateY, ease-out-quint).
 const rise =
   "motion-safe:[transition:opacity_420ms_cubic-bezier(0.22,1,0.36,1)_calc(80ms+var(--i)*45ms),translate_420ms_cubic-bezier(0.22,1,0.36,1)_calc(80ms+var(--i)*45ms),color_150ms] group-data-starting-style:translate-y-[10px] group-data-starting-style:opacity-0";
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
-  // The drawer traps focus, locks the page's scroll, closes on Esc and hands
-  // focus back to the button. A navigation link does not get focus back: it
-  // moves focus on its own, to wherever it went.
   const leftByLink = useRef(false);
   const follow = () => {
     leftByLink.current = true;
@@ -46,8 +41,6 @@ export default function MobileMenu() {
         </button>
       }
       viewportClassName="fixed inset-0 z-50"
-      // A warm blush panel: the deeper surface-container-high, not low (the
-      // latter is ~1.05:1 against the page and reads as transparent).
       popupClassName="flex h-full flex-col bg-surface-container-high shadow-(--shadow-card) motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]"
     >
       <div className="flex items-center justify-between px-5 py-3 border-b border-outline-variant">

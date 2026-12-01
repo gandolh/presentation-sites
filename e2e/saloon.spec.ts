@@ -3,15 +3,12 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { isPhone, siteOf } from "./floor.js";
 
-// saloon's own checks: the first screens, the docked booking bar, the clip check and the screenshots. The Floor specs
-// (contrast, focus, motion, overflow) are shared and live in floor-*.spec.ts.
 test.beforeEach(({ browserName: _browser }, info) => {
   test.skip(siteOf(info) !== "saloon", "saloon's own spec");
 });
 
 const REDUCED = { reducedMotion: "reduce" } as const;
 
-/** The dev toolbar is not part of the page. */
 async function ready(page: Page, path = "/") {
   await page.goto(path);
   await page.addStyleTag({ content: "astro-dev-toolbar{display:none !important}" });
@@ -126,7 +123,6 @@ test.describe("the clip check", () => {
       const page = await context.newPage();
       for (const path of ["/", "/termeni/"]) {
         await ready(page, path);
-        // Open every FAQ row so its answer counts too.
         await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
         const clipped = await page.evaluate(() => {
           const out: string[] = [];
@@ -162,7 +158,6 @@ test.describe("the clip check", () => {
   }
 });
 
-// SHOTS_DIR=<dir> SITES=saloon npx playwright test -c e2e --project saloon-desktop saloon.spec.ts -g shots
 test("shots: every screen once per width", async ({ browser, baseURL }) => {
   const dir = process.env["SHOTS_DIR"];
   test.skip(!dir, "set SHOTS_DIR to take the screenshots");

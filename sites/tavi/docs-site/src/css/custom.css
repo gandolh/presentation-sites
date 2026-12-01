@@ -1,10 +1,3 @@
-/*
- * The docs wear the site's own world: warm paper, blued steel, Newsreader for text and IBM Plex Mono for labels, light
- * only (docusaurus.config.ts sets the mode with no switch; the token block also covers [data-theme='dark'], so a
- * crafted ?docusaurus-data-theme=dark paints the same paper). The values are the site's tokens from
- * src/styles/global.css, copied here because the two builds share no stylesheet.
- */
-
 @import '@fontsource-variable/newsreader';
 @import '@fontsource/ibm-plex-mono/400.css';
 

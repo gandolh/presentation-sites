@@ -4,9 +4,6 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { COLOR_MATHS, siteOf } from "./floor.js";
 
-// Floor: text contrast of at least 4.5:1 (3:1 for large text), and 3:1 for icons, measured over the BUILT pages.
-// Build the site first (`npm run <site>:build`, or `:build:mock` where photos are missing), then run this spec.
-// The check serves `sites/<site>/dist` itself, so the numbers are those of the shipped CSS.
 const types: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",

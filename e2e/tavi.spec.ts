@@ -1,18 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 import { isPhone, siteOf } from "./floor.js";
 
-// tavi's own checks: every header link lands on its chapter, the global Pause drives the page's play state, reduced
-// motion starts paused, the hero's drawing ticks at the movement's rate only while the page plays, the first screen
-// holds the hero and keeps the repair line off it, the contents band's links land and fold to two columns on a phone,
-// the footer shows Tavi's line as a placeholder, nothing works only with scripting, and no request leaves the origin.
-// The chapters' checks follow, then the 3D movement's on its fallback ladder (the hero and chapter 5). The Floor specs are shared (floor-*.spec.ts); the phone menu's behaviour is in mobile-menu.spec.ts.
 test.beforeEach(({ browserName: _browser }, info) => {
   test.skip(siteOf(info) !== "tavi", "tavi's own spec");
 });
 
 const CHAPTERS = ["energy", "wheels", "escapement", "balance", "together", "bench", "repairs"];
 
-/** The page with the Chapters menu's island hydrated where it hydrates (below 64rem). */
 async function ready(page: Page, phone: boolean) {
   await page.goto("/");
   if (phone) {
@@ -62,11 +56,9 @@ test.describe("the header's chapter links", () => {
   });
 });
 
-/** The header's Pause: one name whatever the page's play state. */
 const globalPause = (page: Page) =>
   page.locator("header").getByRole("button", { name: "Pause every moving drawing", exact: true });
 
-/** A colour token as the page computes it, read through a probe element's background. */
 async function tokenColour(page: Page, token: string) {
   return page.evaluate((t) => {
     const probe = document.createElement("div");
@@ -88,7 +80,6 @@ test.describe("the global Pause", () => {
     const pause = globalPause(page);
     await expect(pause).toBeVisible();
     await expect(pause).toHaveAttribute("aria-pressed", "false");
-    // Below 40rem the button shows its icon only; its name still says what it does.
     if (!isPhone(info)) await expect(pause).toHaveText("Pause", { useInnerText: true });
 
     await pause.click();
@@ -96,7 +87,6 @@ test.describe("the global Pause", () => {
     await expect(pause).toHaveAttribute("aria-pressed", "true");
     await expect(pause).toHaveAttribute("aria-label", "Pause every moving drawing");
     if (!isPhone(info)) await expect(pause).toHaveText("Pause", { useInnerText: true });
-    // Pressed, it wears the tray's pressed look (after the colour fade); no Play button appears anywhere.
     const soft = await tokenColour(page, "--color-accent-soft");
     const accent = await tokenColour(page, "--color-accent");
     await expect.poll(() => pause.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(soft);
@@ -141,7 +131,6 @@ test.describe("the global Pause", () => {
   });
 });
 
-/** Each running animation on the hero drawing's turning groups: the group, the duration, the keyframes' timing. */
 async function heroAnimations(page: Page) {
   return page.evaluate(() =>
     [...document.querySelectorAll("#hero-movement .rot")].flatMap((group) =>
@@ -158,7 +147,6 @@ async function heroAnimations(page: Page) {
   );
 }
 
-/** Whether the hero moves: its 3D view's clock runs on, or, where the drawing shows, its balance swings in CSS. */
 async function heroRuns(page: Page) {
   const gl = await page.locator(".hero-stage .movement-figure").getAttribute("data-gl");
   if (gl !== "live") return (await heroAnimations(page)).some((a) => a.group === "rot-balance");
@@ -167,7 +155,6 @@ async function heroRuns(page: Page) {
   return (await glStats(page, "hero")).t > before;
 }
 
-/** Makes every canvas on the page find no WebGL, before the page's scripts run: the fallback ladder's third rung. */
 async function withoutWebGL(page: Page) {
   await page.addInitScript(() => {
     const get = HTMLCanvasElement.prototype.getContext;
@@ -178,8 +165,6 @@ async function withoutWebGL(page: Page) {
   });
 }
 
-// Where WebGL works, the 3D movement takes the drawing's place once the page is idle; these check the drawing itself,
-// so they run where it stays.
 test.describe("the hero's drawing", () => {
   test.beforeEach(async ({ page }) => {
     await withoutWebGL(page);
@@ -219,7 +204,6 @@ test.describe("the hero's drawing", () => {
   });
 });
 
-/** The visible text on the first screen that matches `pattern`, leaving out the header's chapter list. */
 async function firstScreenText(page: Page, pattern: RegExp) {
   return page.evaluate(
     ({ source, flags }) => {
@@ -229,7 +213,6 @@ async function firstScreenText(page: Page, pattern: RegExp) {
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
         const parent = node.parentElement;
         const text = node.textContent ?? "";
-        // The header's chapter list names chapter 7, Repairs: it is the page's navigation, not the repair line.
         if (!parent || !match.test(text) || parent.closest("header nav") || !parent.checkVisibility()) continue;
         const range = document.createRange();
         range.selectNodeContents(node);
@@ -264,7 +247,6 @@ test.describe("the hero", () => {
     await expect(hero.getByRole("link", { name: "Start with the mainspring" })).toBeInViewport({ ratio: 1 });
     const drawing = page.locator("#hero-movement");
     if (isPhone(info)) {
-      // The top of the drawing shows, and its callouts stay at 14 px or more on screen.
       await expect(drawing).toBeInViewport();
       const sizes = await drawing
         .locator(".callout text")
@@ -333,7 +315,6 @@ test.describe("the footer", () => {
     const slot = footer.locator('[data-fill="tavi-line"]');
     await expect(slot).toHaveText("[Tavi’s line, in his own words]");
     await expect(slot).toHaveCSS("border-top-style", "dashed");
-    // No contact line of any kind, and no promise of one.
     await expect(page.locator('a[href^="mailto:"], a[href^="tel:"], form')).toHaveCount(0);
     await expect(footer).not.toContainText(/contact|e-?mail|phone|reach|write to/i);
   });
@@ -346,8 +327,6 @@ test.describe("the footer", () => {
   });
 });
 
-// Chapter 1 on the chapter engine: the steps beside the sticky figure, the part names, the current-chapter mark and
-// the figure's tray.
 const POSES = [
   { step: "1", e: "0.55" },
   { step: "2", e: "0.55" },
@@ -355,7 +334,6 @@ const POSES = [
   { step: "4", e: "0" },
 ];
 
-/** Scrolls a step of chapter 1 onto the reading line (lib/chapters.ts): mid-screen in two columns, lower in one. */
 async function readStep(page: Page, step: string, phone: boolean) {
   await page.evaluate(
     ({ step, line }) => {
@@ -366,14 +344,12 @@ async function readStep(page: Page, step: string, phone: boolean) {
   );
 }
 
-/** The page with chapter 1's tray in view and its island hydrated: from step 2 the figure is stuck whole on screen. */
 async function trayReady(page: Page, phone: boolean) {
   await page.goto("/");
   await readStep(page, "2", phone);
   await page.waitForFunction(() => document.querySelector('astro-island[component-url*="EnergyTray"]:not([ssr])'));
 }
 
-/** An element's own `--slow`, as the stylesheet resolves it. */
 async function slowOf(page: Page, selector: string) {
   return page.evaluate(
     (s) =>
@@ -384,7 +360,6 @@ async function slowOf(page: Page, selector: string) {
   );
 }
 
-/** Each running animation on chapter 1's figure, by its turning group, with its duration. */
 async function figureAnimations(page: Page) {
   return page.evaluate(() =>
     [...document.querySelectorAll("#energy-figure .rot")].flatMap((group) =>
@@ -411,7 +386,6 @@ test.describe("chapter 1, on the chapter engine", () => {
       await expect(figure).toHaveAttribute("data-step", step);
       await expect(page.locator("#energy .step.is-active")).toHaveAttribute("data-step", step);
       expect(await figure.evaluate((el) => el.style.getPropertyValue("--e"))).toBe(e);
-      // The drawing takes the figure's pose: the barrel bridge rises with --e.
       await expect
         .poll(() =>
           lifted.evaluate((el) =>
@@ -435,7 +409,6 @@ test.describe("chapter 1, on the chapter engine", () => {
     await readStep(page, "1", phone);
     const figure = page.locator("#energy-figure");
     const mainspring = page.locator("#energy").getByRole("button", { name: "mainspring", exact: true });
-    // Computed colours, read the way the drawing's own are: through an element filled and stroked with each token.
     const colours = () =>
       page.evaluate(() => {
         const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -477,7 +450,6 @@ test.describe("chapter 1, on the chapter engine", () => {
     await mainspring.blur();
     await expect(figure).not.toHaveAttribute("data-focus");
 
-    // A part named in another step lights alone too, not the whole drawing ghosted.
     await page.locator("#energy").getByRole("button", { name: "crown", exact: true }).focus();
     await expect(figure).toHaveAttribute("data-focus", "crown");
     expect(
@@ -502,7 +474,6 @@ test.describe("chapter 1, on the chapter engine", () => {
     await page.goto("/");
     const marked = page.locator('[aria-current="true"]');
     const energy = page.locator('.chapters a[href="#energy"], .contents-band a[href="#energy"]');
-    // In the hero nothing is marked.
     await page.waitForTimeout(300);
     await expect(marked).toHaveCount(0);
 
@@ -511,7 +482,6 @@ test.describe("chapter 1, on the chapter engine", () => {
     await expect(energy.nth(1)).toHaveAttribute("aria-current", "true");
     await expect(marked).toHaveCount(2);
 
-    // Past the chapter's end, it is no longer current.
     await page.evaluate(() => {
       const end = document.querySelector("#energy")?.getBoundingClientRect().bottom ?? 0;
       window.scrollBy(0, end - innerHeight * 0.3);
@@ -519,7 +489,6 @@ test.describe("chapter 1, on the chapter engine", () => {
     await expect(energy.nth(0)).not.toHaveAttribute("aria-current");
     await expect(energy.nth(1)).not.toHaveAttribute("aria-current");
 
-    // Back up in the hero, nothing.
     await page.evaluate(() => {
       window.scrollTo(0, 0);
     });
@@ -567,7 +536,6 @@ test.describe("chapter 1, on the chapter engine", () => {
       expect(slowed.map((a) => a.group)).toEqual(at1.map((a) => a.group));
       for (const [i, a] of slowed.entries()) expect(a.duration).toBeCloseTo((at1[i]?.duration ?? NaN) * factor, 1);
     }
-    // The hero keeps its own speed.
     expect(await slowOf(page, ".hero-stage")).toBe("1");
   });
 
@@ -620,7 +588,6 @@ test.describe("chapter 1, on the chapter engine", () => {
       await expect(lifted).toHaveCSS("transition-duration", "0s");
       await readStep(page, "4", phone);
       await expect(page.locator("#energy-figure")).toHaveAttribute("data-step", "4");
-      // No transition: the bridge is down at once.
       expect(await lifted.evaluate((el) => getComputedStyle(el).transform)).toMatch(
         /^(none|matrix\(1, 0, 0, 1, 0, 0\))$/,
       );
@@ -628,8 +595,6 @@ test.describe("chapter 1, on the chapter engine", () => {
   });
 });
 
-// Chapter 1's own controls in its tray: Wind coils the mainspring, Take apart lifts the barrel's parts off.
-/** The figure's lift groups: each one's --lift and its translate now, in the drawing's units. */
 async function lifts(page: Page) {
   return page.locator("#energy-movement .lift").evaluateAll((groups) =>
     groups.map((g) => {
@@ -659,7 +624,6 @@ test.describe("chapter 1's Wind and Take apart", () => {
   test("Wind at 0 and at 100 draws two springs, two readouts and two spoken values", async ({ page }, info) => {
     await trayReady(page, isPhone(info));
     const { wind, readouts } = sliders(page);
-    // It opens where the drawing is built: 62, a quarter of a day left.
     await expect(wind).toHaveValue("62");
     await expect(readouts.nth(0)).toHaveText("25 of 41 h");
     await expect(wind).toHaveAttribute("aria-valuetext", "Wound to 25 of 41 hours");
@@ -682,9 +646,7 @@ test.describe("chapter 1's Wind and Take apart", () => {
     expect(letDown).not.toBe(wound);
     expect(letDown).not.toBe(built);
     expect(wound).not.toBe(built);
-    // Both outlines of the spring are redrawn together.
     expect(await page.locator("#energy-movement .p-spring .spring-o").getAttribute("d")).toBe(wound);
-    // The arbor turns with the spring: still at 0, a turn of 4.1 radians at 100.
     expect(arborDown).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
     expect(arborUp).not.toBe(arborDown);
   });
@@ -700,7 +662,6 @@ test.describe("chapter 1's Wind and Take apart", () => {
     await page.keyboard.press("End");
     await expect(readouts.nth(1)).toHaveText("100%");
     expect(await page.locator("#energy-figure").evaluate((el) => el.style.getPropertyValue("--e"))).toBe("1");
-    // Every lift group ends up its full lift along the one oblique axis: up and to the right, 30 degrees off vertical.
     await expect
       .poll(async () => (await lifts(page)).map((l) => [Math.round(l.x * 10) / 10, Math.round(l.y * 10) / 10]))
       .toEqual(
@@ -714,12 +675,10 @@ test.describe("chapter 1's Wind and Take apart", () => {
     ]);
     await expect(page.locator("#energy-movement .axes")).toHaveCSS("opacity", "1");
 
-    // Back to 0: everything down, the dashed axes gone.
     await page.keyboard.press("Home");
     await expect(page.locator("#energy-movement .axes")).toHaveCSS("opacity", "0");
     await expect.poll(async () => (await lifts(page)).every((l) => Math.abs(l.x) + Math.abs(l.y) < 0.01)).toBe(true);
 
-    // The visitor's setting holds until the next step arrives, which takes the figure to its own pose.
     await readStep(page, "3", phone);
     await expect(page.locator("#energy-figure")).toHaveAttribute("data-step", "3");
     await expect(apart).toHaveValue("20");
@@ -749,7 +708,6 @@ test.describe("chapter 1's Wind and Take apart", () => {
         await expect(slider, `${key}`).toHaveValue(String(value));
       }
     }
-    // Take apart's value is the figure's --e.
     expect(await page.locator("#energy-figure").evaluate((el) => el.style.getPropertyValue("--e"))).toBe("1");
   });
 
@@ -818,7 +776,6 @@ test.describe("chapter 1's Wind and Take apart", () => {
   });
 });
 
-// Chapter 2: the train's meshes one step at a time on the back, then the figure turned over to the dial side.
 const WHEELS = ["barrel", "centre", "third", "fourth", "escape"];
 const WHEEL_STEPS = [
   { step: "1", lit: ["barrel", "centre"], ratio: "72 / 12" },
@@ -827,7 +784,6 @@ const WHEEL_STEPS = [
   { step: "4", lit: ["fourth", "escape"], ratio: "84 / 7" },
 ];
 
-/** Scrolls a step of a chapter onto the reading line: mid-screen in two columns, lower in one. */
 async function readStepOf(page: Page, chapter: string, step: string, phone: boolean) {
   await page.evaluate(
     ({ chapter, step, line }) => {
@@ -838,7 +794,6 @@ async function readStepOf(page: Page, chapter: string, step: string, phone: bool
   );
 }
 
-/** The page with chapter 2's tray hydrated, the figure stuck whole on screen. */
 async function wheelsTrayReady(page: Page, phone: boolean) {
   await page.goto("/");
   await readStepOf(page, "wheels", "2", phone);
@@ -847,8 +802,6 @@ async function wheelsTrayReady(page: Page, phone: boolean) {
   );
 }
 
-/** Which of the train's wheels are in colour (their first shape's fill isn't the ghost token's), and each ratio's
- * colour and font. */
 async function trainColours(page: Page) {
   return page.evaluate((wheels) => {
     const drawing = document.querySelector("#wheels-train");
@@ -872,7 +825,6 @@ async function trainColours(page: Page) {
   }, WHEELS);
 }
 
-/** The faces' state: which is shown, and each one's transform and opacity. */
 async function faces(page: Page) {
   return page.evaluate(() => {
     const face = (id: string) => {
@@ -883,7 +835,6 @@ async function faces(page: Page) {
   });
 }
 
-/** A hand's angle on the dial, in degrees from twelve: the turn it is drawn at plus its running animation's. */
 async function handAngle(page: Page, hand: string) {
   return page.evaluate((h) => {
     const inner = document.querySelector(`#wheels-dial .rot-hand-${h}`);
@@ -929,7 +880,6 @@ test.describe("chapter 2, the wheels and the dial", () => {
     const { ratios } = await trainColours(page);
     expect(ratios.map((r) => r.text)).toEqual(["72 / 12", "80 / 10", "75 / 10", "84 / 7"]);
     for (const r of ratios) expect(r.font).toMatch(/IBM Plex Mono/);
-    // Each ratio's dot is on the pinion the wheel drives: the centre's, the third's, the fourth's, the escape wheel's.
     const onPinions = await page.evaluate(() =>
       [...document.querySelectorAll("#wheels-train .ratio")].map((ratio, i) => {
         const driven = ["centre", "third", "fourth", "escape"][i];
@@ -941,7 +891,6 @@ test.describe("chapter 2, the wheels and the dial", () => {
       }),
     );
     expect(onPinions).toEqual([true, true, true, true]);
-    // Legible on a phone too: at least 13 px tall on screen.
     const heights = await page
       .locator("#wheels-train .ratio text")
       .evaluateAll((texts) =>
@@ -968,7 +917,6 @@ test.describe("chapter 2, the wheels and the dial", () => {
       await page.mouse.move(2, 2);
       await expect(figure).not.toHaveAttribute("data-focus");
     }
-    // Focused where they are, without scrolling, so step 2 stays on the reading line.
     const focus = (name: string) =>
       chapter.getByRole("button", { name, exact: true }).evaluate((el) => {
         (el as HTMLElement).focus({ preventScroll: true });
@@ -976,10 +924,8 @@ test.describe("chapter 2, the wheels and the dial", () => {
     await focus("escape wheel");
     await expect(figure).toHaveAttribute("data-focus", "escape");
     expect((await trainColours(page)).lit).toEqual(["escape"]);
-    // Every ratio steps back while a single wheel is lit.
     expect((await trainColours(page)).ratios.filter((r) => r.ink)).toEqual([]);
 
-    // The minute hand is on the dial side, turned away during step 2: naming it changes nothing.
     await focus("minute hand");
     await expect(figure).not.toHaveAttribute("data-focus");
     expect((await trainColours(page)).lit).toEqual(["centre", "third"]);
@@ -1002,7 +948,6 @@ test.describe("chapter 2, the wheels and the dial", () => {
     await readStepOf(page, "wheels", "5", phone);
     await expect.poll(async () => (await faces(page)).dial.transform).toBe("none");
     const small = await centreOf("#wheels-dial .subdial circle");
-    // The same place seen in the mirror: across the figure's middle, at the same height.
     expect(Math.abs((small[0] ?? 0) - (2 * ((box?.x ?? 0) + (box?.width ?? 0) / 2) - (fourth[0] ?? 0)))).toBeLessThan(
       2,
     );
@@ -1026,7 +971,6 @@ test.describe("chapter 2, the wheels and the dial", () => {
       };
     });
     expect(lit).toEqual({ seconds: true, subdial: true, minute: false, index: false });
-    // The fourth wheel is on the back, turned away now: naming it changes nothing.
     await chapter.getByRole("button", { name: "fourth wheel", exact: true }).evaluate((el) => {
       (el as HTMLElement).focus({ preventScroll: true });
     });
@@ -1060,7 +1004,6 @@ test.describe("chapter 2, the wheels and the dial", () => {
     await readStepOf(page, "wheels", "4", phone);
     await expect(figure).not.toHaveAttribute("data-step", "5");
     await expect(figure).not.toHaveAttribute("data-focus");
-    // The back is in its step's colours again, not all ghost.
     await expect.poll(async () => (await trainColours(page)).lit.length).toBeGreaterThan(0);
   });
 
@@ -1074,7 +1017,6 @@ test.describe("chapter 2, the wheels and the dial", () => {
     const tray = page.locator("#wheels-figure");
     await tray.getByRole("radio", { name: "1/10", exact: true }).click();
     await expect(tray.getByRole("radio", { name: "1/10", exact: true })).toBeChecked();
-    // Running at 1/10: a turn in 600 s, in 360 jumps, so one every 1,666.7 ms.
     const timing = await page.evaluate(() => {
       const [animation] = document.querySelector("#wheels-dial .rot-hand-seconds")?.getAnimations() ?? [];
       const t = animation?.effect?.getComputedTiming();
@@ -1083,7 +1025,6 @@ test.describe("chapter 2, the wheels and the dial", () => {
     });
     expect(timing.duration).toBeCloseTo(600_000, 0);
     expect(timing.easing).toMatch(/^steps\(360(, (jump-)?start)\)$/);
-    // Read at moments either side of each jump: 1, 1, 2, 2, 3 degrees past 30 s.
     const at = async (ms: number) => {
       await page.evaluate((time) => {
         const [animation] = document.querySelector("#wheels-dial .rot-hand-seconds")?.getAnimations() ?? [];
@@ -1102,7 +1043,6 @@ test.describe("chapter 2, the wheels and the dial", () => {
     });
     await page.waitForTimeout(1900);
 
-    // Paused, the figure stands on its still frame: every hand on a whole degree, at 10:10:30.
     await tray.getByRole("button", { name: "Pause", exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("data-playing", "false");
     const still = {
@@ -1133,14 +1073,12 @@ test.describe("chapter 2, the wheels and the dial", () => {
         );
       await page.waitForTimeout(300);
       expect(await running()).toBe(0);
-      // Nothing turns: one face fades out as the other fades in.
       const shown = await faces(page);
       expect(shown.train.transform).toBe("none");
       expect(shown.dial.transform).toBe("none");
       await expect.poll(async () => (await faces(page)).train.opacity).toBe("0");
       expect((await faces(page)).dial.opacity).toBe("1");
       await expect(page.locator("#wheels-dial")).toHaveCSS("transition-property", /opacity/);
-      // A name focused while its face is faded out lights its part once it has faded in.
       await page
         .locator("#wheels")
         .getByRole("button", { name: "fourth wheel", exact: true })
@@ -1161,15 +1099,10 @@ test.describe("chapter 2, the wheels and the dial", () => {
   });
 });
 
-// Chapters 3 and 4 are drawn by the clock, not by CSS: a frame loop per figure (lib/clockFigure.ts) writes each turning
-// group's rotation and the hairspring's path from stateAt(t). Chapter 3's steps hold the figure on one phase of a beat.
 const BEAT = 1 / 6;
-/** Half the lift window, in beats: the balance within 25 degrees of rest, of a swing of 200. */
 const HALF_WINDOW = Math.asin(25 / 200) / Math.PI;
-/** The time at a share of the lift window in beat `beat`, as the part table's clock reckons it. */
 const inWindow = (share: number, beat: number) => (beat + 0.5 - HALF_WINDOW + share * 2 * HALF_WINDOW) * BEAT;
 
-/** Poses a figure through the dev hook, as stills and tests do: it holds the figure at `t`. */
 async function poseFigure(page: Page, figure: string, t: number) {
   await page.evaluate(
     ({ figure, t }) => {
@@ -1179,7 +1112,6 @@ async function poseFigure(page: Page, figure: string, t: number) {
   );
 }
 
-/** A turning group's rotation as the loop last drew it, in degrees: the first group under that name in a drawing. */
 async function drawn(page: Page, drawing: string, name: string) {
   return page.evaluate(
     ({ drawing, name }) =>
@@ -1192,11 +1124,6 @@ async function drawn(page: Page, drawing: string, name: string) {
   );
 }
 
-/**
- * Scrolls back up to a step as a visitor does. readStepOf puts a step's top on the reading line, which leaves the foot
- * of the step above it there too, so a jump straight back would never bring that step in again: the page first goes
- * past it, then comes back to it.
- */
 async function backToStep(page: Page, chapter: string, step: string, phone: boolean) {
   await page.evaluate(
     ({ chapter, step }) => {
@@ -1209,7 +1136,6 @@ async function backToStep(page: Page, chapter: string, step: string, phone: bool
   await readStepOf(page, chapter, step, phone);
 }
 
-/** The page with a chapter's tray island hydrated (from step 2 its figure is stuck whole on screen), then at `step`. */
 async function clockTrayReady(page: Page, chapter: string, phone: boolean, step = "2") {
   await page.goto("/");
   await readStepOf(page, chapter, "2", phone);
@@ -1221,7 +1147,6 @@ async function clockTrayReady(page: Page, chapter: string, phone: boolean, step 
   await expect(page.locator(`#${chapter}-figure`)).toHaveAttribute("data-step", step);
 }
 
-/** Counts every frame the page asks for, from before its scripts run. */
 async function countFrames(page: Page) {
   await page.addInitScript(() => {
     const ask = window.requestAnimationFrame.bind(window);
@@ -1234,7 +1159,6 @@ async function countFrames(page: Page) {
   });
 }
 
-/** For `ms`: the frames the page asked for, and the writes to a figure (its drawing's attributes and its readouts). */
 async function activity(page: Page, figure: string, ms: number) {
   return page.evaluate(
     ({ figure, ms }) =>
@@ -1261,7 +1185,6 @@ async function activity(page: Page, figure: string, ms: number) {
   );
 }
 
-/** Whether the tab looks hidden to the page's scripts, and the event that tells them. */
 async function setHidden(page: Page, hidden: boolean) {
   await page.evaluate((hide) => {
     if (hide) Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
@@ -1285,7 +1208,6 @@ test.describe("chapter 3, the escapement, drawn by the clock", () => {
     await expect(figure.locator('[data-readout="beats"]')).toHaveText("2");
     await expect(figure.locator('[data-readout="escape"]')).toHaveText("24.0°");
 
-    // In the drawing's own units: some tooth's tip lies on the locking face of the stone that is in.
     const gap = await page.evaluate(() => {
       const svg = document.querySelector<SVGSVGElement>("#escapement-drawing");
       const wheel = svg?.querySelector<SVGGElement>('[data-clock="escape"]');
@@ -1295,7 +1217,6 @@ test.describe("chapter 3, the escapement, drawn by the clock", () => {
         (svg.getScreenCTM()?.inverse() ?? new DOMMatrix()).multiply(el.getScreenCTM() ?? new DOMMatrix());
       const points = (d: string) => [...d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
       const wheelToSvg = toSvg(wheel);
-      // Each tooth's tip is the corner after its back's curve.
       const tips = [
         ...(wheel.querySelector("path")?.getAttribute("d") ?? "").matchAll(
           /Q-?[\d.]+ -?[\d.]+ -?[\d.]+ -?[\d.]+ L(-?[\d.]+) (-?[\d.]+)/g,
@@ -1306,7 +1227,6 @@ test.describe("chapter 3, the escapement, drawn by the clock", () => {
         const outline = points(stone.getAttribute("d") ?? "").map(([x = 0, y = 0]) =>
           new DOMPoint(x, y).matrixTransform(toSvg(stone)),
         );
-        // The locking face runs from the locking corner (the outline's first point) to its last.
         const a = outline[0];
         const b = outline.at(-1);
         if (!a || !b) continue;
@@ -1362,7 +1282,6 @@ test.describe("chapter 3, the escapement, drawn by the clock", () => {
         await expect(globalPause(page)).toHaveAttribute("aria-pressed", "false");
       }
     }
-    // Step 5 holds nothing: the figure runs at its 1/10, the balance swinging.
     await readStepOf(page, "escapement", "5", phone);
     await expect(figure).toHaveAttribute("data-step", "5");
     await expect(figure).not.toHaveAttribute("data-hold");
@@ -1380,7 +1299,6 @@ test.describe("chapter 3, the escapement, drawn by the clock", () => {
     page,
   }, info) => {
     const phone = isPhone(info);
-    // From step 2 the figure, its tray too, is stuck whole on screen, so a click scrolls nothing.
     await clockTrayReady(page, "escapement", phone);
     const figure = page.locator("#escapement-figure");
     const pause = figure.getByRole("button", { name: "Pause", exact: true });
@@ -1388,13 +1306,10 @@ test.describe("chapter 3, the escapement, drawn by the clock", () => {
     await pause.click();
     await expect(figure).not.toHaveAttribute("data-hold");
     await expect(pause).toHaveAttribute("aria-pressed", "false");
-    // From the held moment on: the balance swings through rest from 21 degrees.
     await expect.poll(() => drawn(page, "escapement-drawing", "balance")).toBeLessThan(0);
 
-    // Pressed again it pauses the page, as every Pause does.
     await pause.click();
     await expect(page.locator("html")).toHaveAttribute("data-playing", "false");
-    // A step holds the figure while the page is paused; releasing it plays the page.
     await readStepOf(page, "escapement", "3", phone);
     await expect(figure).toHaveAttribute("data-hold", /^\d/);
     await pause.click();
@@ -1496,7 +1411,6 @@ test.describe("chapter 4, the balance, drawn by the clock", () => {
     const running = await activity(page, "balance-figure", 500);
     expect(running.writes).toBeGreaterThan(5);
 
-    // The figure's own Pause, on screen in its tray: it pauses the whole page.
     const pause = page.locator("#balance-figure").getByRole("button", { name: "Pause", exact: true });
     await pause.click();
     await expect(page.locator("html")).toHaveAttribute("data-playing", "false");
@@ -1505,7 +1419,6 @@ test.describe("chapter 4, the balance, drawn by the clock", () => {
     await pause.click();
     expect((await activity(page, "balance-figure", 300)).writes).toBeGreaterThan(0);
 
-    // Away to chapter 2, which ticks in CSS: the hero's 3D view would ask for frames of its own at the top.
     await page.evaluate(() => {
       document.getElementById("wheels")?.scrollIntoView();
     });
@@ -1537,8 +1450,6 @@ test.describe("chapter 4, the balance, drawn by the clock", () => {
   });
 });
 
-// The 3D movement: one island on the hero and on chapter 5, climbing the fallback ladder (decisions-tavi.md). Its dev
-// hook, `taviPose(name, pose)`, holds a figure at `{ t }` and, given an empty pose, reads the view's numbers.
 interface GlStats {
   frames: number;
   calls: number;
@@ -1555,7 +1466,6 @@ interface GlStats {
   balance: number;
 }
 
-/** The 3D view's numbers through the dev hook; an empty pose changes nothing. */
 async function glStats(page: Page, name: string): Promise<GlStats> {
   return page.evaluate(
     (n) => (window as unknown as { taviPose: (id: string, pose: object) => GlStats }).taviPose(n, {}),
@@ -1563,7 +1473,6 @@ async function glStats(page: Page, name: string): Promise<GlStats> {
   );
 }
 
-/** Poses a 3D view through the dev hook and returns its numbers. */
 async function glPose(page: Page, name: string, pose: object): Promise<GlStats> {
   return page.evaluate(
     ({ n, p }) => (window as unknown as { taviPose: (id: string, pose: object) => GlStats }).taviPose(n, p),
@@ -1571,7 +1480,6 @@ async function glPose(page: Page, name: string, pose: object): Promise<GlStats> 
   );
 }
 
-/** Scrolls chapter 5's figure to the middle of the screen, whole, beside its first step, which leaves it together. */
 async function toTogether(page: Page) {
   await page.evaluate(() => {
     const figure = document.getElementById("together-figure");
@@ -1579,25 +1487,17 @@ async function toTogether(page: Page) {
   });
 }
 
-/** A figure's island: the box the poster and the canvas share. */
 const island = (page: Page, name: "hero" | "together") =>
   page.locator(name === "hero" ? ".hero-stage .movement-figure" : "#together .movement-figure");
 
-/** Waits until a figure's 3D view has drawn and replaced its poster. */
 async function glLive(page: Page, name: "hero" | "together") {
   await expect(island(page, name)).toHaveAttribute("data-gl", "live", { timeout: 20_000 });
 }
 
-/** three.js or the scene built on it: a request the first screen must not wait on. */
 const THREE_REQUEST = /\/src\/three\/view\.ts|\.vite\/deps\/three|\/three\/(build|examples)\//;
 
-/** The half beat at which the 3D view starts: the balance passing rest, as the poster draws it. */
 const REST = 1 / 12;
 
-/**
- * Where the plate's circle meets the lines through its centre in a shot of a figure's box, in pixels from the box's
- * edges: the first pixel from each side that differs from the ground.
- */
 async function plateEdges(page: Page, shot: Buffer, viewBox: string) {
   return page.evaluate(
     async ({ png, viewBox }) => {
@@ -1632,7 +1532,6 @@ async function plateEdges(page: Page, shot: Buffer, viewBox: string) {
   );
 }
 
-/** Shoots a live figure's box, then shows its poster in the same box and shoots that: the plate within 2 px. */
 async function expectPlateAligned(page: Page, name: "hero" | "together") {
   const box = island(page, name);
   await page.evaluate(() => document.fonts.ready);
@@ -1652,7 +1551,6 @@ async function expectPlateAligned(page: Page, name: "hero" | "together") {
   }
 }
 
-/** Records, from before the page's scripts run, every layout shift and when each island first left its poster. */
 async function watchShifts(page: Page) {
   await page.addInitScript(() => {
     const w = window as unknown as { taviShifts: { at: number; value: number }[]; taviSwaps: number[] };
@@ -1669,7 +1567,6 @@ async function watchShifts(page: Page) {
   });
 }
 
-/** The layout-shift score from the first time an island left its poster. */
 async function shiftSinceSwap(page: Page) {
   return page.evaluate(() => {
     const w = window as unknown as { taviShifts: { at: number; value: number }[]; taviSwaps: number[] };
@@ -1698,7 +1595,6 @@ test.describe("the 3D movement, on the fallback ladder", () => {
     expect(timing.three, "three.js was requested").toBeLessThan(Infinity);
     expect(timing.paint, "the first paint comes before any three.js request").toBeLessThan(timing.three);
     expect(await shiftSinceSwap(page)).toBeLessThan(0.01);
-    // The hero's text came first and stays; the poster's callouts stay over the flat view.
     await expect(page.getByRole("heading", { level: 1, name: /^Six beats\s*every second$/ })).toBeVisible();
     await expect(page.locator("#hero-movement .callout").first()).toHaveCSS("opacity", "1");
     await expect(page.getByRole("img", { name: /^A wristwatch movement in three dimensions/ })).toBeVisible();
@@ -1734,7 +1630,6 @@ test.describe("the 3D movement, on the fallback ladder", () => {
     await expect(island(page, "together")).toHaveAttribute("data-tilted", "");
     await expect.poll(async () => (await glStats(page, "together")).tilt).toBe(1);
 
-    // On the hero, an arrow key on the focused canvas tilts it the same way.
     await page.evaluate(() => {
       window.scrollTo(0, 0);
     });
@@ -1916,7 +1811,6 @@ test.describe("the 3D movement, on the fallback ladder", () => {
   });
 });
 
-/** Chapter 5's labelled parts, in the order they come off: its parts list and its labels. */
 const TOGETHER_PARTS = [
   "Balance cock",
   "Balance",
@@ -1939,19 +1833,13 @@ const TOGETHER_PARTS = [
   "Crown",
 ];
 
-/**
- * Chapter 5 with step `step` on the reading line and its tray hydrated; with `gl`, the 3D view live (a phone presses
- * "Turn it in 3D" for it).
- */
 async function togetherReady(page: Page, phone: boolean, { step = "2", gl = true } = {}) {
   await page.goto("/");
-  // From step 2 the figure is stuck whole on screen, its tray in view, so the tray hydrates.
   await readStepOf(page, "together", "2", phone);
   await page.waitForFunction(() =>
     document.querySelector('#together-figure astro-island[component-url*="TogetherTray"]:not([ssr])'),
   );
   if (step !== "2") {
-    // A step already on the reading line's edge reports no change: come to it from the top of the page.
     await page.evaluate(() => {
       window.scrollTo(0, 0);
     });
@@ -1964,7 +1852,6 @@ async function togetherReady(page: Page, phone: boolean, { step = "2", gl = true
   await glLive(page, "together");
 }
 
-/** Every leader shown over chapter 5's 3D view, read from its path, and every pair of them that meets. */
 async function leaders(page: Page) {
   return page.locator("#together .leaders").evaluate((svg) => {
     type P = [number, number];
@@ -2005,7 +1892,6 @@ async function leaders(page: Page) {
   });
 }
 
-/** How many pixels in a shot of chapter 5's figure box are in colour: the ghost pair and the paper are near grey. */
 async function colouredPixels(page: Page) {
   const shot = await island(page, "together").screenshot();
   return page.evaluate(async (png) => {
@@ -2042,7 +1928,6 @@ test.describe("chapter 5, together, apart and back", () => {
     await readStepOf(page, "together", "2", phone);
     await expect.poll(async () => (await glStats(page, "together")).apart).toBe(0.45);
     await expect.poll(async () => (await leaders(page)).ids.sort()).toEqual(["balance", "balance-cock", "hairspring"]);
-    // Moved off the step's value, the whole movement is framed and labelled again.
     await glPose(page, "together", { apart: 1 });
     await expect.poll(async () => (await leaders(page)).ids.length).toBe(TOGETHER_PARTS.length);
   });
@@ -2058,7 +1943,6 @@ test.describe("chapter 5, together, apart and back", () => {
       const { ids, meets } = await leaders(page);
       expect(ids, `turned ${turn}°`).toHaveLength(TOGETHER_PARTS.length);
       expect(meets, `turned ${turn}°`).toEqual([]);
-      // The labels stand in two columns inside the figure, none over another.
       const boxes = await page.locator("#together .labels .label").evaluateAll((labels) =>
         labels
           .filter((l) => getComputedStyle(l).visibility !== "hidden")
@@ -2098,7 +1982,6 @@ test.describe("chapter 5, together, apart and back", () => {
     await expect(page.locator('#together .part-name[data-part="balance-cock"]')).toHaveClass(/\bis-lit\b/);
     await expect(page.locator('#together .labels [data-label="balance-cock"]')).toHaveClass(/\bis-lit\b/);
     await expect(page.locator('#together .labels [data-label="balance-cock"]')).toHaveAttribute("aria-pressed", "true");
-    // Every other part drops to the ghost pair: little colour is left.
     await page.mouse.move(0, 0);
     const lit = await colouredPixels(page);
     await canvas.click({ position: { x: 4, y: 4 } });
@@ -2117,7 +2000,6 @@ test.describe("chapter 5, together, apart and back", () => {
     await expect(list.getByRole("button")).toHaveText(TOGETHER_PARTS);
     await expect(list).toBeVisible();
 
-    // On the drawing, before any 3D: the part lights there, and its name in the prose.
     const balance = list.getByRole("button", { name: "Balance", exact: true });
     await balance.click();
     await expect(balance).toHaveAttribute("aria-pressed", "true");
@@ -2126,7 +2008,6 @@ test.describe("chapter 5, together, apart and back", () => {
     await balance.click();
     await expect(balance).toHaveAttribute("aria-pressed", "false");
 
-    // In 3D: the part lights, it is framed, and its label is the only one in the figure.
     await page.getByRole("button", { name: "Turn it in 3D", exact: true }).click();
     await glLive(page, "together");
     const fork = list.getByRole("button", { name: "Pallet fork", exact: true });
@@ -2172,7 +2053,6 @@ test.describe("chapter 5, together, apart and back", () => {
     await page.keyboard.press("PageDown");
     await expect.poll(async () => (await glStats(page, "together")).turn).toBe(-12);
 
-    // From the 3D view, Tab reaches each label on a desktop, and the parts list on a phone; Enter lights the part.
     await page.locator("#together canvas").focus();
     await page.keyboard.press("Tab");
     const first = phone
@@ -2187,7 +2067,6 @@ test.describe("chapter 5, together, apart and back", () => {
     await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
     await expect(fig).toHaveAttribute("data-pick", "balance");
-    // Escape on the 3D view lets the part go.
     await page.locator("#together canvas").focus();
     await page.keyboard.press("Escape");
     await expect(fig).not.toHaveAttribute("data-pick", /./);
@@ -2204,14 +2083,12 @@ test.describe("chapter 5, together, apart and back", () => {
       if (phone) await page.getByRole("button", { name: "Turn it in 3D", exact: true }).click();
       await expect(island(page, "together")).toHaveAttribute("data-gl", "flat", { timeout: 15_000 });
       const fig = page.locator("#together-figure");
-      // The drawing can't turn: Turn keeps its place, hidden.
       await expect(fig.locator(".turn-cell")).toHaveCSS("visibility", "hidden");
 
       const apart = fig.getByRole("slider", { name: "Take apart", exact: true });
       await apart.focus();
       await page.keyboard.press("End");
       await expect(apart).toHaveValue("100");
-      // Every lift group rises its full drawn lift along the one oblique axis, and the drawing shrinks to hold them.
       const groups = () =>
         page.locator("#together-movement .lift-w").evaluateAll((list) =>
           list.map((g) => {
@@ -2242,7 +2119,6 @@ test.describe("chapter 5, together, apart and back", () => {
       await expect(page.locator('#together-movement .part[data-part="train-bridge"]').first()).toHaveClass(
         /\bis-focus\b/,
       );
-      // A bridge's screws light with it; every other part is ghosted.
       await expect(page.locator('#together-movement .part[data-part="train-bridge"]')).toHaveCount(2);
       await expect(page.locator('#together-movement .part[data-part="barrel"] .fo').first()).toHaveCSS(
         "fill",
@@ -2291,8 +2167,6 @@ test.describe("chapter 5, together, apart and back", () => {
   });
 });
 
-// Chapter 6, the bench: the tools drawn top-down, each lit by its name in the prose and by its steps; nothing moves
-// but the loupe, which slides over the balance on step 3.
 const TOOLS = ["screwdrivers", "holder", "oil-cup", "oiler", "tweezers", "brass-tweezers", "loupe"];
 const BENCH_STEPS = [
   { step: "1", lit: TOOLS },
@@ -2303,7 +2177,6 @@ const BENCH_STEPS = [
   { step: "6", lit: ["oil-cup", "oiler"] },
 ];
 
-/** The bench's tools in colour, in the drawing's order: those whose first shape isn't filled with the ghost token. */
 async function benchLit(page: Page) {
   return page.evaluate(() => {
     const drawing = document.querySelector("#bench-drawing");
@@ -2316,7 +2189,6 @@ async function benchLit(page: Page) {
     const tools = [...(drawing?.querySelectorAll<SVGGElement>(".tool[data-part]") ?? [])];
     return {
       lit: tools.filter((t) => fill(t.querySelector(".m .fo")) !== ghost).map((t) => t.dataset.part),
-      // The movement in the holder ghosts with it: its plate and its balance.
       movement: [".held [data-part='plate'] .fo", ".held [data-part='balance'] .fo"].map(
         (s) => fill(drawing?.querySelector(s)) !== ghost,
       ),
@@ -2324,7 +2196,6 @@ async function benchLit(page: Page) {
   });
 }
 
-/** Where the loupe's lens is and where the balance is, on screen: each one's centre. */
 async function loupeOverBalance(page: Page) {
   return page.evaluate(() => {
     const centre = (s: string) => {
@@ -2347,10 +2218,8 @@ test.describe("chapter 6, the bench, drawn", () => {
     const named = await chapter
       .locator(".part-name[data-part]")
       .evaluateAll((list) => list.map((b) => (b as HTMLElement).dataset.part ?? ""));
-    // Every tool in the drawing has a name in the prose.
     expect(new Set(named)).toEqual(new Set(TOOLS));
     for (const tool of TOOLS) {
-      // Focused where it is, without scrolling, so the step on the reading line stays.
       await chapter
         .locator(`.part-name[data-part="${tool}"]`)
         .first()
@@ -2447,7 +2316,6 @@ test.describe("chapters 3 and 4 without scripting", () => {
       await expect(step).toBeVisible();
     await expect(page.getByRole("img", { name: /^Diagram of the escapement close up/ })).toBeVisible();
     await expect(page.getByRole("img", { name: /^Diagram of the balance close up/ })).toBeVisible();
-    // Built at step 1's moment: locked, one tooth on.
     expect(await drawn(page, "escapement-drawing", "escape")).toBe(24);
     for (const id of ["escapement", "balance"]) await expect(page.locator(`#${id}-figure .tray`)).toBeHidden();
     await expect(
@@ -2459,8 +2327,6 @@ test.describe("chapters 3 and 4 without scripting", () => {
   });
 });
 
-// A short screen in one column, a phone turned sideways, and a small laptop window: the sticky figure must leave the
-// step on the reading line readable. Both sizes take the one-column reading line, whichever project runs them.
 for (const viewport of [
   { width: 844, height: 390 },
   { width: 1000, height: 600 },
@@ -2487,10 +2353,6 @@ for (const viewport of [
   });
 }
 
-/**
- * Scrolls through a chapter's steps a few pixels at a time, down to its end and back up, and records each change of
- * the figure's step as it happens: which way the page was going, and where the new step and the figure stood.
- */
 async function sweepSteps(page: Page, chapter: string) {
   return page.evaluate(async (id) => {
     const figure = document.querySelector<HTMLElement>(`#${id}-figure`);
@@ -2534,10 +2396,6 @@ async function sweepSteps(page: Page, chapter: string) {
   }, chapter);
 }
 
-// On a short screen in one column the sticky figure reaches past 64% of the screen, where the phone's reading line
-// sits: at 1000 x 600 it ends at 411 px, at 667 x 375 at 272 px. The reading line starts under the figure's foot
-// there, so a step becomes active only where it shows: going down, its text is below the figure; going back up, the
-// step above takes over only once it comes out from under the figure.
 for (const viewport of [
   { width: 1000, height: 600 },
   { width: 667, height: 375 },
@@ -2575,7 +2433,6 @@ test.describe("without scripting", () => {
     await expect(page.getByRole("radio")).toHaveCount(0);
     await expect(page.getByRole("slider")).toHaveCount(0);
     await expect(page.locator("#energy-figure").getByRole("button")).toHaveCount(0);
-    // A hint points at a control that isn't there without scripting, so it is hidden too.
     await expect(page.locator("#energy .try")).toHaveCount(2);
     for (const hint of await page.locator("#energy .try").all()) await expect(hint).toBeHidden();
     await expect(page.locator("#energy").getByRole("link", { name: "Back to Contents" })).toBeVisible();
@@ -2615,7 +2472,6 @@ test.describe("without scripting", () => {
     const drawing = page.getByRole("img", { name: /^Diagram of Tavi’s bench from above/ });
     await expect(drawing).toBeVisible();
     await expect(drawing).toHaveAttribute("id", "bench-drawing");
-    // Step 1's pose, the whole bench in colour; every tool is named in the prose.
     expect((await benchLit(page)).lit).toEqual(TOOLS);
     for (const tool of TOOLS)
       await expect(page.locator(`#bench .part-name[data-part="${tool}"]`).first()).toBeVisible();
@@ -2660,10 +2516,7 @@ test("every request stays on the origin, and the only fonts are Newsreader and I
   ).toBe(true);
 });
 
-// The ticking sound, off until the Sound toggle is pressed, and chapter 5's Wind. The sound counts the ticks it has
-// scheduled in `window.taviSound` in development builds.
 test.describe("the ticking sound", () => {
-  /** Counts every AudioContext the page makes, so a test can say none exists before the first press. */
   async function spyOnAudio(page: Page) {
     await page.addInitScript(() => {
       const w = window as unknown as { AudioContext: typeof AudioContext; madeContexts: number };
@@ -2701,7 +2554,6 @@ test.describe("the ticking sound", () => {
     expect(await made(page)).toBe(1);
     await expect.poll(() => ticks(page)).toBeGreaterThan(0);
     expect(asked.length).toBeGreaterThan(0);
-    // Nothing is kept: a reload starts off again.
     await page.reload();
     await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
     expect(await made(page)).toBe(0);
@@ -2709,7 +2561,6 @@ test.describe("the ticking sound", () => {
 
   test("ticks six times a second at 1×, none while paused, and a second press stops it", async ({ page }) => {
     await page.goto("/");
-    // The 3D movement loads on idle; let it settle, as a visitor reading the first screen would.
     await page.waitForTimeout(3000);
     await toggle(page).click();
     await expect.poll(() => ticks(page)).toBeGreaterThan(0);
@@ -2795,10 +2646,8 @@ test.describe("chapter 5's Wind", () => {
     await page.keyboard.press("End");
     await expect(page.locator("#together-figure .tray")).toContainText("41:00 of 41 h");
     const up = await glStats(page, "together");
-    // Fully wound, and already running down: the spring has lost the few milliseconds since the key press.
     expect(up.spring).toBeCloseTo(1, 4);
     expect(up.ratchet).toBe(0);
-    // One slider step is 0.41 h: the ratchet wheel is whole teeth at every value between.
     const teeth = new Set<number>();
     await wind.focus();
     for (let i = 0; i < 12; i++) {
@@ -2825,7 +2674,6 @@ test.describe("chapter 5's Wind", () => {
     const used = 10 - after.reserve;
     expect(used, "hours used in about three seconds").toBeGreaterThan(1.5 / 3600);
     expect(used, "hours used in about three seconds").toBeLessThan(4.5 / 3600);
-    // A full spring swings wider than a low one.
     const swing = async (reserve: number) => {
       let widest = 0;
       for (const t of [0, 0.5 / 6]) {

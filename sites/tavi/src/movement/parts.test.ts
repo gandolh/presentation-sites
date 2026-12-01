@@ -5,7 +5,6 @@ import { trainRatios } from "./clock.ts";
 import { distance } from "./geometry.ts";
 import { buildCalibre, MOVEMENT, NH35_CLASS, PART_IDS, partOf, type Calibre } from "./parts.ts";
 
-/** The four meshes of the going train: each wheel and the pinion it drives. */
 function meshes(m: Calibre): [string, Wheel, Wheel & { readonly pinion: Toothed }][] {
   return [
     ["barrel to centre pinion", m.barrel, m.centre],
@@ -64,11 +63,9 @@ describe("the part table", () => {
       ["crown wheel", m.crownWheel],
     ];
     for (const [name, w] of wheels) {
-      // The tip circle: the pitch radius plus one module.
       const reach = Math.hypot(...w.at) + w.r + moduleOf(w);
       assert.ok(reach < m.plate.R, `${name} reaches ${reach}`);
     }
-    // The escape wheel's radius is already its tips'; the balance's is its rim's.
     assert.ok(Math.hypot(...m.escape.at) + m.escape.r < m.plate.R);
     assert.ok(Math.hypot(...m.balance.at) + m.balance.r < m.plate.R);
     assert.ok(Math.hypot(...m.pallet.at) < m.plate.R);
@@ -78,7 +75,6 @@ describe("the part table", () => {
     const ratios = trainRatios(MOVEMENT);
     assert.ok(Math.abs(1 / Math.abs(ratios.barrel) - 4320) < 1e-9);
     assert.ok(Math.abs(1 / Math.abs(ratios.centre) - 720) < 1e-9);
-    // 21,600 beats an hour, two beats to each of the 15 teeth.
     assert.equal(MOVEMENT.spec.vph / (2 * MOVEMENT.escape.teeth), 720);
   });
 

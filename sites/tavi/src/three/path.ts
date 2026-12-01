@@ -1,14 +1,7 @@
-// The drawing's outlines as point lists, for the 3D scene to extrude. The SVG builders (movement/svg/) write each
-// outline once, as a path; this samples that same path, so the 3D movement and the drawing share every tooth, crossing
-// and coil. It reads what the builders write: M, L, H, V, C, Q, A and Z, absolute or relative, with arcs of a circle or
-// an unrotated ellipse.
-
 import type { Pt } from "../movement/geometry.ts";
 
 export interface Sampling {
-  /** Points per Bézier curve. */
   readonly curve?: number;
-  /** The widest step along an arc, in radians. */
   readonly arcStep?: number;
 }
 
@@ -17,7 +10,6 @@ const EPS = 1e-6;
 
 const same = (a: Pt, b: Pt) => Math.abs(a[0] - b[0]) < EPS && Math.abs(a[1] - b[1]) < EPS;
 
-/** The points along an arc from `p0` to `p1`, `p0` left out (SVG's endpoint-to-centre conversion, unrotated). */
 function arcPoints(p0: Pt, rx0: number, ry0: number, large: boolean, sweep: boolean, p1: Pt, step: number): Pt[] {
   if (same(p0, p1)) return [];
   if (rx0 === 0 || ry0 === 0) return [p1];
@@ -51,7 +43,6 @@ function arcPoints(p0: Pt, rx0: number, ry0: number, large: boolean, sweep: bool
 
 const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
-/** The points along a quadratic or cubic Bézier curve, its start left out. */
 function bezier(controls: readonly Pt[], n: number): Pt[] {
   const out: Pt[] = [];
   for (let i = 1; i <= n; i++) {
@@ -63,10 +54,6 @@ function bezier(controls: readonly Pt[], n: number): Pt[] {
   return out;
 }
 
-/**
- * A path's subpaths as point lists, each closed or open as drawn. A closed subpath doesn't repeat its first point at
- * its end, and no point repeats the one before it.
- */
 export function pathPoints(d: string, { curve = 6, arcStep = Math.PI / 24 }: Sampling = {}): Pt[][] {
   const tokens = d.match(TOKEN) ?? [];
   const subpaths: Pt[][] = [];
@@ -106,7 +93,6 @@ export function pathPoints(d: string, { curve = 6, arcStep = Math.PI / 24 }: Sam
         const p = o([num(), num()]);
         start = p;
         push(p);
-        // Further pairs after a move are lines.
         command = rel ? "l" : "L";
         break;
       }
@@ -139,7 +125,7 @@ export function pathPoints(d: string, { curve = 6, arcStep = Math.PI / 24 }: Sam
       case "A": {
         const rx = num();
         const ry = num();
-        num(); // the ellipse's rotation: the builders never rotate one
+        num();
         const large = num() !== 0;
         const sweep = num() !== 0;
         const p = o([num(), num()]);
@@ -147,7 +133,6 @@ export function pathPoints(d: string, { curve = 6, arcStep = Math.PI / 24 }: Sam
         break;
       }
       default:
-        // A number with no command before it: skip it rather than loop on it.
         i++;
     }
   }
@@ -155,12 +140,10 @@ export function pathPoints(d: string, { curve = 6, arcStep = Math.PI / 24 }: Sam
   return subpaths;
 }
 
-/** The `d` of the first `<path>` in an SVG fragment, as the builders write it. */
 export function pathData(svg: string): string {
   return /\sd="([^"]*)"/.exec(svg)?.[1] ?? "";
 }
 
-/** The points turned by `a` radians about `c`, clockwise on screen (y down). */
 export function turned(points: readonly Pt[], a: number, c: Pt = [0, 0]): Pt[] {
   const cos = Math.cos(a);
   const sin = Math.sin(a);

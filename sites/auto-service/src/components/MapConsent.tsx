@@ -6,10 +6,6 @@ interface Props {
   label: string;
 }
 
-// GDPR-friendly map: nothing is requested from Google until the visitor clicks
-// "Încarcă harta". Before that we show a static, self-contained placeholder, so
-// no Google cookie is set and no IP is sent (see corpus/LEGAL.md, Legea
-// 506/2004). After consent we load the standard Maps embed in an iframe.
 export default function MapConsent({ lat, lng, label }: Props) {
   const [loaded, setLoaded] = useState(false);
 

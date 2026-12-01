@@ -2,9 +2,6 @@
 import PhoneIcon from "./PhoneIcon.astro";
 import { phones, site, telLink } from "../content/site";
 
-// The board: the only raised object on the page. Three named lines; the
-// dispatcher's number is set large on the orange plate and the other two sit
-// beside it. It is the Contact section (`#contact`) and sits in the hero.
 const [primary, ...others] = phones;
 ---
 
@@ -49,11 +46,6 @@ const [primary, ...others] = phones;
 </p>
 
 <script is:inline>
-  // One observer on the dispatcher's plate drives both the header call and the
-  // phone dock: while the plate is in view the header call is an outline and
-  // the dock is hidden; once it leaves, the header call fills and the dock
-  // shows. Without script the dock stays visible and the header call stays an
-  // outline.
   (function () {
     const plate = document.querySelector(".line--main");
     if (!plate || typeof IntersectionObserver === "undefined") return;
@@ -114,7 +106,6 @@ const [primary, ...others] = phones;
     height: 1.5rem;
   }
 
-  /* The dispatcher's plate: the one filled orange call on the first screen. */
   .line--main {
     grid-column: 1 / span 6;
     flex-direction: row;
@@ -160,7 +151,6 @@ const [primary, ...others] = phones;
     white-space: nowrap;
   }
 
-  /* The two backup lines. */
   .line--a,
   .line--b {
     display: grid;

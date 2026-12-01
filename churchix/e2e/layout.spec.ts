@@ -2,9 +2,6 @@ import { expect, test } from "@playwright/test";
 import { applyVariant, ROUTES, type Variant } from "./shapes.js";
 import { open } from "./floor.js";
 
-// Layout check for every route, the parish's seeds and the second parish's, and the 69-character name on Home, at
-// the widths the board checked: 1280, 1024, 960, 768, 390 and 360. No page scrolls sideways, no control spills out
-// of itself, and every line of text stays inside its card or cell and inside every ancestor that clips.
 const widths = [1280, 1024, 960, 768, 390, 360];
 const variants: Variant[] = ["parish", "seed2", "long"];
 
@@ -29,7 +26,6 @@ test.describe("text stays in its column", () => {
             const name = (el: Element) =>
               el.tagName.toLowerCase() + "." + String(el.getAttribute("class") ?? "").split(" ")[0];
             if (document.documentElement.scrollWidth > innerWidth) out.push("page scrolls sideways");
-            // A box that draws itself: a border, or a fill with rounded corners (a card, a chip, a button, a callout).
             const boxed = (el: Element) => {
               const cs = getComputedStyle(el);
               const edge = parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0;
@@ -79,7 +75,6 @@ test.describe("text stays in its column", () => {
                 }
               }
             }
-            // A control that holds more than it shows.
             for (const el of document.querySelectorAll("a,button,label")) {
               if (!visible(el) || el.closest(".sr-only")) continue;
               if (
@@ -101,8 +96,6 @@ test.describe("text stays in its column", () => {
   }
 });
 
-// The first screen at the four sizes the board named: the name whole (never cut), the next service and its time
-// above the fold on desktops, the bottom bar clear of the content on phones.
 test.describe("Home's first screen", () => {
   for (const { w, h } of [
     { w: 1280, h: 800 },

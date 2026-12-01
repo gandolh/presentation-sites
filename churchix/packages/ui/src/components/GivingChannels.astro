@@ -1,30 +1,4 @@
 ---
-/**
- * `<GivingChannels>` — the Donează / Susține parohia body (Ecclesia Digitalis).
- *
- * The porch notice (approved 2026-11-13): the transfer card beside the project card, both over the page band's
- * edge, and Form 230 as a wide card below them.
- *   - LEFT  (primary giving): the optional hosted-card block, and the IBAN transfer card: the beneficiary
- *           callout inside it, the account, and `Copiază`, the page's one filled action.
- *   - RIGHT (secondary):      the featured project (CampaignCard) and the SMS card.
- *   - BELOW:                  Form 230, a wide card with its download.
- * Nested boxes are flat: accounts are hairline-separated rows, and the beneficiary line is a callout in the card.
- *
- * Every block renders only when the church configured it — no Churchix value is
- * hardcoded, all per-church data arrives via the `giving`/`campaign` props, and all
- * color/space/type goes through M3 tokens so it re-skins per church by token swap.
- *
- * PCI SAQ A: card giving is an OUTBOUND link to the hosted `cardUrl`. Amount presets
- * are UI affordances that pass `?amount=` to that hosted page — card data never
- * touches this code.
- *
- * @prop {SiteConfig['giving']} giving   The church's giving config (currency, ibans[],
- *        cardUrl?, form230 + form230Url?, smsKeyword/smsNumber/smsAmount).
- * @prop {Campaign} [campaign]           Optional featured campaign (a campaigns entry's
- *        `.data`); rendered as `<CampaignCard variant="project">` in the right column.
- * @prop {boolean} [showCampaign=true]   Gate for rendering the featured campaign block
- *        (page passes `features.campaigns && a campaign exists`).
- */
 import type { SiteConfig, campaignSchema } from "@churchix/schemas";
 import type { z } from "zod";
 import Icon from "./Icon.astro";
@@ -47,11 +21,8 @@ const { giving, campaign, showCampaign = true } = Astro.props;
 const currency = giving?.currency || "RON";
 const ibans = giving?.ibans ?? [];
 
-// Amount presets (UI only) — passed to the hosted card page; never collected here.
 const presets = [50, 100, 200];
 
-// Build an outbound card URL, deep-linking an amount when one is chosen. The hosted
-// page (Stripe Payment Link / Netopia) ignores the param if it doesn't support it.
 const cardHref = (amount?: number) => {
   if (!giving?.cardUrl) return undefined;
   if (!amount) return giving.cardUrl;
@@ -66,8 +37,6 @@ const cardHref = (amount?: number) => {
 
 const hasCard = Boolean(giving?.cardUrl);
 const hasIbans = ibans.length > 0;
-// Show the "verify the beneficiary" band only when at least one account carries a
-// holder name to verify against — otherwise the reassurance has nothing to anchor to.
 const hasVerifiableHolder = ibans.some((acc) => Boolean(acc.holder));
 const hasForm230 = Boolean(giving?.form230);
 const hasSms = Boolean(giving?.smsKeyword && giving?.smsNumber);
@@ -82,7 +51,6 @@ const hasRightColumn = hasCampaign || hasSms;
       hasRightColumn && "min-[960px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]",
     ]}
   >
-    {/* ---------- LEFT: primary giving ---------- */}
     <div class="flex min-w-0 flex-col gap-4 min-[960px]:gap-6">
       {hasCard && (
         <section class="rounded-lg border border-outline-variant bg-surface-container-lowest p-5 shadow-board min-[960px]:p-8">
@@ -187,10 +155,8 @@ const hasRightColumn = hasCampaign || hasSms;
       )}
     </div>
 
-    {/* ---------- RIGHT: the featured project and the SMS card ---------- */}
     {hasRightColumn && (
       <div class="flex min-w-0 flex-col gap-4 min-[960px]:gap-6">
-        {/* Screen-reader section anchor so the H3s below have a valid parent H2 in the outline. */}
         <h2 class="sr-only">Alte modalități de a sprijini parohia</h2>
         {hasCampaign && campaign && <CampaignCard campaign={campaign} variant="project" class="flex-1" />}
         {hasSms && (

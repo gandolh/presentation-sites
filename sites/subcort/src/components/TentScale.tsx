@@ -1,18 +1,3 @@
-// The scale plan: the site's one real instrument.
-//
-// A visitor's actual question is "how big is that on my ground?", and no table
-// of square metres answers it. This draws each format's footprint to scale on a
-// one-metre grid, against a parked car, and moves between them.
-//
-// It is not a call to action. Nothing here submits, books, or asks. It is a
-// ruler you can move.
-//
-// Implementation note: Motion reads `x`/`y` on an element as transform
-// shorthands, so animating SVG *geometry* through props silently does nothing
-// (width/height never leave 0 and the rect never appears). So one spring
-// carries the format index and a subscriber writes the real attributes — one
-// motion value, no per-frame React render, and the geometry is always correct.
-
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   animate,
@@ -39,7 +24,6 @@ interface Props {
   initial?: number;
 }
 
-/** A number that rolls to its new value instead of snapping. */
 function Rolling({ value, suffix = "" }: { value: number; suffix?: string }) {
   const reduced = useReducedMotion();
   const mv = useMotionValue(value);
@@ -61,7 +45,6 @@ const PAD = 3.5;
 const CAR_L = 4.5;
 const CAR_W = 1.8;
 
-/** "90‒110 persoane" → the range in the figure face, then the rest. */
 function Seated({ value }: { value: string }) {
   const at = value.indexOf(" ");
   if (at < 0) return <>{value}</>;
@@ -75,7 +58,6 @@ function Seated({ value }: { value: string }) {
 
 export default function TentScale({ formats, initial = 1 }: Props) {
   const [i, setI] = useState(Math.min(initial, formats.length - 1));
-  // Until the island runs, the picker rests disabled: the table below gives every figure.
   const ready = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -84,13 +66,11 @@ export default function TentScale({ formats, initial = 1 }: Props) {
   const reduced = useReducedMotion();
   const f = formats[i];
 
-  // A plan is conventionally drawn with the long axis across the page.
   const long = (x: Format) => Math.max(x.w, x.d);
   const short = (x: Format) => Math.min(x.w, x.d);
 
   const MAX_L = Math.max(...formats.map(long));
   const MAX_S = Math.max(...formats.map(short));
-  // extra room on the right for the depth dimension and its label
   const VB_W = MAX_L + PAD * 2 + 4.5;
   const VB_H = MAX_S + PAD * 2 + CAR_W + 1.6;
   const cx = (MAX_L + PAD * 2) / 2;
@@ -103,7 +83,6 @@ export default function TentScale({ formats, initial = 1 }: Props) {
   const dimD = useRef<SVGLineElement>(null);
   const dimDText = useRef<SVGTextElement>(null);
 
-  // One spring carries the format index; everything geometric derives from it.
   const t = useSpring(i, { stiffness: 210, damping: 26, restDelta: 0.001 });
 
   const draw = (v: number) => {
@@ -122,7 +101,6 @@ export default function TentScale({ formats, initial = 1 }: Props) {
     rect.current?.setAttribute("width", String(L));
     rect.current?.setAttribute("height", String(S));
 
-    // the ridge, so the plan reads as a tent and not a slab
     ridge.current?.setAttribute("x1", String(x));
     ridge.current?.setAttribute("x2", String(x + L));
     ridge.current?.setAttribute("y1", String(cy));
@@ -145,7 +123,6 @@ export default function TentScale({ formats, initial = 1 }: Props) {
 
   useMotionValueEvent(t, "change", draw);
 
-  // Draw once on mount, and jump straight to the target when motion is off.
   useEffect(() => {
     if (reduced) t.jump(i);
     else t.set(i);
@@ -153,7 +130,6 @@ export default function TentScale({ formats, initial = 1 }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [i, reduced]);
 
-  // Keep the hero's structure, when it is on the page, on the same format.
   useEffect(() => {
     window.dispatchEvent(new CustomEvent("subcort:size", { detail: { size: i / (formats.length - 1) } }));
   }, [i, formats.length]);
@@ -171,7 +147,6 @@ export default function TentScale({ formats, initial = 1 }: Props) {
           aria-label={`Plan la scară: cort de ${f.label}, ${f.area} metri pătrați, comparat cu o mașină de 4,5 metri`}
         >
           <defs>
-            {/* the one-metre grid: warp and weft */}
             <pattern id="ts-m" width="1" height="1" patternUnits="userSpaceOnUse">
               <path d="M1 0V1M0 1H1" strokeWidth="0.05" fill="none" style={{ stroke: "var(--color-hair)" }} />
             </pattern>
@@ -183,7 +158,6 @@ export default function TentScale({ formats, initial = 1 }: Props) {
           <rect width={VB_W} height={VB_H} fill="url(#ts-m)" />
           <rect width={VB_W} height={VB_H} fill="url(#ts-m5)" />
 
-          {/* the footprint */}
           <rect
             ref={rect}
             fillOpacity={0.06}
@@ -192,7 +166,6 @@ export default function TentScale({ formats, initial = 1 }: Props) {
           />
           <line ref={ridge} strokeWidth={0.13} strokeDasharray="0.8 0.55" style={{ stroke: "var(--color-signal)" }} />
 
-          {/* dimensions */}
           <line ref={dimW} strokeWidth={0.07} style={{ stroke: "var(--color-ink)" }} />
           <text
             ref={dimWText}
@@ -216,7 +189,6 @@ export default function TentScale({ formats, initial = 1 }: Props) {
             {fShort} m
           </text>
 
-          {/* the car, for scale: the thing everyone can judge */}
           <g>
             <rect
               x={PAD}

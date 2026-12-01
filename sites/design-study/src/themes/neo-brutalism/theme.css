@@ -1,19 +1,3 @@
-/*
-  NEOBRUTALISM — brutalism after it hired a colourist.
-
-  Where brutalism refuses to design, neobrutalism designs very loudly using a
-  deliberately tiny vocabulary. Four rules and almost nothing else:
-
-    1. Every surface is a flat block of saturated colour. No gradient, ever.
-    2. Every block has a 3px pure-black border and a hard offset shadow with
-       zero blur — the shadow is a shape, not a light effect.
-    3. Type is one heavy grotesque, set big, often uppercase, never delicate.
-    4. Interaction is physical: pressing a thing moves it into its own shadow.
-
-  It reads as brutalism because of the black outlines and the flatness, but it
-  is the opposite instinct — this is maximally *styled*.
-*/
-
 [data-theme="neo-brutalism"] {
   background: #ffe600;
 }
@@ -37,7 +21,6 @@
   padding: clamp(0.75rem, 3vw, 1.5rem);
 }
 
-/* A repeating grid, so the flat blocks sit on something rather than float. */
 [data-theme="neo-brutalism"] body,
 .ds-page {
   background-image:
@@ -57,7 +40,6 @@
   background: var(--nb-paper);
 }
 
-/* --- masthead ------------------------------------------------------------ */
 
 .nb-head {
   display: flex;
@@ -109,7 +91,6 @@
   border-block-end: 3px solid var(--nb-ink);
 }
 
-/* --- feed ---------------------------------------------------------------- */
 
 .nb-feed {
   list-style: none;
@@ -177,7 +158,6 @@
   text-transform: uppercase;
 }
 
-/* --- article ------------------------------------------------------------- */
 
 .nb-article {
   display: grid;
@@ -293,9 +273,6 @@
   font-weight: 600;
 }
 
-/* --- carousel ------------------------------------------------------------
-   Saturation and contrast pushed hard, then flattened onto the black frame.
-   The image is treated like another colour block. */
 
 .ds-page .ds-carousel__image {
   filter: saturate(1.7) contrast(1.25);
@@ -319,8 +296,6 @@
   transition: translate 80ms steps(2), box-shadow 80ms steps(2);
 }
 
-/* Pressing a control moves it into its own shadow — the one motion the style
-   allows itself, and it is mechanical, not eased. */
 .ds-page .ds-carousel__nav:active:not([disabled]) {
   translate: 3px 3px;
   box-shadow: 0 0 0 var(--nb-yellow);
@@ -351,7 +326,6 @@
   color: var(--nb-paper);
 }
 
-/* --- pager --------------------------------------------------------------- */
 
 .ds-page .ds-pager {
   margin-block-start: 2rem;
@@ -400,7 +374,6 @@
   background: var(--nb-pink);
 }
 
-/* --- footer -------------------------------------------------------------- */
 
 .nb-foot {
   margin-block-start: 2rem;

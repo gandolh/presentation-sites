@@ -1,19 +1,7 @@
 ---
-// The exploded axonometric.
-//
-// Membrane, walls, structure and deck separated in the vertical, on a true
-// isometric, with numbered circles on dashed leaders; the list beside the
-// drawing names what each number is. Rendered to SVG at
-// build time: it is the site's central explanation, so it must be present in
-// the HTML with no JavaScript, no WebGL and no waiting.
-//
-// The viewBox is computed from the geometry rather than hand-set, so the
-// drawing can never grow out of its box when the spread or scale changes.
-
 import { marquee, isometric, pts, toneVar, type P3 } from "../lib/draft";
 
 interface Props {
-  /** Vertical separation between layers, in metres. */
   spread?: number;
 }
 const { spread = 5.5 } = Astro.props;
@@ -34,7 +22,6 @@ const LAYERS = [
   { dy: spread, panels: M.panels.filter((p) => p.part === "wall" || p.part === "gable") },
 ];
 
-// ---- fit the box to the drawing ------------------------------------------
 const all: P3[] = [
   ...deckLifted,
   ...M.members.flatMap(([a, b]) => [a, b]),
@@ -47,17 +34,15 @@ const minX = Math.min(...xs),
 const minY = Math.min(...ys),
   maxY = Math.max(...ys);
 
-// Room on each side for the numbered circles, which sit outside the object.
 const PAD_X = 285;
 const PAD_Y = 34;
 const VB_W = maxX - minX + PAD_X * 2;
 const VB_H = maxY - minY + PAD_Y * 2;
 const P = isometric({ scale: SCALE, cx: -minX + PAD_X, cy: -minY + PAD_Y });
 
-const R = 12.5; // the circle's radius
+const R = 12.5;
 const RIGHT = VB_W - PAD_X + 70;
 const LEFT = PAD_X - 70;
-// The box ends just outside the circles (a circle at 3 px of the edge, 1.7 times larger on a phone).
 const BOX = { x: LEFT - 31, y: PAD_Y - 12, w: RIGHT + 22.6 - (LEFT - 31), h: VB_H - 24 - (PAD_Y - 12) };
 
 const line = (a: readonly number[], b: readonly number[], width: number, color: string, extra = "") =>
@@ -65,7 +50,6 @@ const line = (a: readonly number[], b: readonly number[], width: number, color: 
 
 let g = "";
 
-// ---- deck, at the bottom --------------------------------------------------
 g += `<polygon points="${pts(deckLifted, P)}" stroke-width="1.2" style="fill:var(--color-deck);stroke:var(--color-line)"/>`;
 for (let i = 1; i < 6; i++) {
   const t = i / 6;
@@ -74,19 +58,16 @@ for (let i = 1; i < 6; i++) {
   g += line(P(a), P(b), 0.7, "line-soft");
 }
 
-// ---- the frame: drawn heaviest, because it is the object ------------------
 for (const [a, b] of M.members) {
   g += line(P(a), P(b), 1.6, "ink", ' stroke-linecap="round"');
 }
 
-// ---- lifted envelope layers ----------------------------------------------
 for (const layer of LAYERS) {
   for (const p of layer.panels) {
     g += `<polygon points="${pts(lift(p.quad, layer.dy), P)}" fill-opacity="0.94" stroke-width="1.1" stroke-linejoin="round" style="fill:${toneVar(p.quad)};stroke:var(--color-line)"/>`;
   }
 }
 
-// ---- numbered circles: these numbers are the list beside the drawing -----
 const a1 = P([-M.hw / 2, (M.spec.eave + M.spec.ridge) / 2 + spread * 2, -M.hd / 2]);
 const a2 = P([M.hw, M.spec.eave / 2 + spread, M.hd / 3]);
 const a3 = P([-M.hw, M.spec.eave / 2, M.hd]);

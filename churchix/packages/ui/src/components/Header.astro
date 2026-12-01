@@ -1,16 +1,4 @@
 ---
-/**
- * `<Header>` — sticky white-label site chrome (the porch notice, approved 2026-11-13).
- *
- * A solid white band (`surface-container-lowest`) with a full-strength 1 px edge, 72 px tall from 960 px and
- * 56 px below it. Wordmark in the display serif; from 960 px the six places in sentence case with the current
- * one marked in `primary` and underlined in `secondary-strong`, a language switcher (rendered only when the
- * church ships more than one locale), and the one filled pill, **Donează** (gated on `site.features.giving`).
- * Below 960 px the header holds only the wordmark: the places are the `BottomBar`, with the Drawer behind `Meniu`.
- *
- * Everything is token-driven — no church name, color, or hex is hardcoded, so
- * the header re-skins per church by token swap alone.
- */
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
 import { withBase, stripBase } from "../lib/base.ts";
@@ -25,13 +13,10 @@ const { site, path = "/" } = Astro.props;
 const nav = site.nav ?? [];
 const wordmark = site.shortName ?? site.name;
 
-// `path` arrives with the Astro base prefix (e.g. /parish/despre); nav hrefs are
-// authored root-relative (/despre). Compare them on the same, base-stripped axis.
 const relPath = stripBase(path);
 const isActive = (href: string) =>
   href === "/" ? relPath === "/" : relPath === href || relPath.startsWith(href + "/");
 
-// Language switcher only when the church actually ships more than one locale.
 const locales = site.locales ?? [];
 const defaultLocale = site.defaultLocale ?? locales[0] ?? "ro";
 const showLangSwitcher = locales.length > 1;

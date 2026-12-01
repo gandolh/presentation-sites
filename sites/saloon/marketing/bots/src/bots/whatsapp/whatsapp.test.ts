@@ -1,10 +1,3 @@
-/**
- * WhatsApp bot — unit tests (Phase 2 · Agent A).
- * Run: node --experimental-strip-types --test src/bots/whatsapp/whatsapp.test.ts
- *
- * Uses the FROZEN core mocks (createMockSenders + createInMemoryDb) — no network.
- */
-
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -24,7 +17,6 @@ import { createBot } from "./index.ts";
 import { TEMPLATES } from "./messages.ts";
 import { detectIntent, normalize } from "./keywords.ts";
 
-/** Fixed clock so the reminder window is deterministic. */
 const NOW = new Date("2026-06-01T09:00:00.000Z");
 const fixedClock = () => NOW;
 
@@ -36,7 +28,7 @@ function makeDeps(): {
   const { senders, log } = createMockSenders();
   const db = createInMemoryDb();
   const config = loadConfig({ BOT_WHATSAPP_ENABLED: "1" });
-  const logger = createLogger("error", "test"); // quiet
+  const logger = createLogger("error", "test");
   return { deps: { config, logger, db, senders }, log, db };
 }
 
@@ -46,7 +38,7 @@ function appointment(over: Partial<Appointment> = {}): Appointment {
     phoneE164: over.phoneE164 ?? "40700000123",
     clientName: over.clientName ?? "Ioana",
     service: over.service ?? "manichiura_semipermanenta",
-    startsAt: over.startsAt ?? "2026-06-02T12:00:00.000Z", // ~27h out by default
+    startsAt: over.startsAt ?? "2026-06-02T12:00:00.000Z",
     status: over.status ?? "confirmed",
     createdAt: over.createdAt ?? NOW.toISOString(),
     lastInteractionAt: over.lastInteractionAt ?? NOW.toISOString(),
@@ -64,16 +56,12 @@ function inbound(text: string, over: Partial<InboundMessage> = {}): InboundMessa
   };
 }
 
-// ---------------------------------------------------------------------------
-// Contract
-// ---------------------------------------------------------------------------
-
 test("createBot returns a valid 'whatsapp' BotModule honoring the kill-switch", () => {
   const { deps } = makeDeps();
   const bot = createBot(deps);
   assert.equal(bot.name, "whatsapp");
   assert.equal(bot.enabled(loadConfig({ BOT_WHATSAPP_ENABLED: "1" })), true);
-  assert.equal(bot.enabled(loadConfig({})), false); // defaults off
+  assert.equal(bot.enabled(loadConfig({})), false);
   assert.equal(typeof bot.registerJobs, "function");
   assert.equal(typeof bot.registerWebhooks, "function");
 });
@@ -85,13 +73,9 @@ test("registerJobs registers confirmation, reminder and purge jobs", () => {
   assert.deepEqual(scheduler.jobNames().sort(), ["whatsapp:confirmations", "whatsapp:purge", "whatsapp:reminders"]);
 });
 
-// ---------------------------------------------------------------------------
-// Reminder job (REQUIRED: sends the right template)
-// ---------------------------------------------------------------------------
-
 test("reminder job sends the reminder_programare template ~24h before a confirmed slot", async () => {
   const { deps, log, db } = makeDeps();
-  await db.upsertAppointment(appointment({ startsAt: "2026-06-02T09:30:00.000Z" })); // ~24.5h out
+  await db.upsertAppointment(appointment({ startsAt: "2026-06-02T09:30:00.000Z" }));
   const scheduler = createScheduler();
   createBot(deps, { now: fixedClock }).registerJobs?.(scheduler);
 
@@ -104,7 +88,6 @@ test("reminder job sends the reminder_programare template ~24h before a confirme
   assert.equal(sent.toId, "40700000123");
   assert.equal(sent.params.nume, "Ioana");
   assert.ok(sent.params.ora, "reminder includes a time param");
-  // Reminders go via templates, never free-form service messages.
   assert.equal(log.whatsappMessages.length, 0);
 });
 
@@ -132,10 +115,6 @@ test("reminder job ignores appointments outside the ~24h window and non-confirme
   assert.equal(log.whatsappTemplates.length, 0);
 });
 
-// ---------------------------------------------------------------------------
-// Confirmation job
-// ---------------------------------------------------------------------------
-
 test("confirmation job sends confirmare_programare with date/time/service params", async () => {
   const { deps, log, db } = makeDeps();
   await db.upsertAppointment(appointment({ startsAt: "2026-06-05T14:00:00.000Z", service: "nail_art" }));
@@ -151,10 +130,6 @@ test("confirmation job sends confirmare_programare with date/time/service params
   assert.ok(sent.params.data && sent.params.ora);
 });
 
-// ---------------------------------------------------------------------------
-// Inbound STOP (REQUIRED: opts the user out)
-// ---------------------------------------------------------------------------
-
 test("inbound STOP opts the user out and sends one warm acknowledgement", async () => {
   const { deps, log, db } = makeDeps();
   const router = createWebhookRouter();
@@ -168,7 +143,6 @@ test("inbound STOP opts the user out and sends one warm acknowledgement", async 
   assert.ok(reply);
   assert.equal(reply.kind, "service");
   assert.match(reply.text, /nu îți mai trimitem mesaje/i);
-  // STOP must never be sent as a template (it's an in-window service reply).
   assert.equal(log.whatsappTemplates.length, 0);
 });
 
@@ -184,10 +158,6 @@ test("RO opt-out word 'NU' also opts out, but 'nuante' does not", async () => {
   assert.equal(await db.isOptedOut("whatsapp", "40722222222"), false);
 });
 
-// ---------------------------------------------------------------------------
-// Inbound booking keyword (REQUIRED: triggers a reply)
-// ---------------------------------------------------------------------------
-
 test("inbound 'Programare' triggers a booking reply + human hand-off (service messages)", async () => {
   const { deps, log } = makeDeps();
   const router = createWebhookRouter();
@@ -195,10 +165,10 @@ test("inbound 'Programare' triggers a booking reply + human hand-off (service me
 
   await router.dispatch(inbound("Aș vrea o programare"));
 
-  assert.equal(log.whatsappMessages.length, 2); // booking prompt + hand-off
+  assert.equal(log.whatsappMessages.length, 2);
   for (const m of log.whatsappMessages) assert.equal(m.kind, "service");
   assert.match(log.whatsappMessages[0]!.text, /serviciu|program|disponibilitate/i);
-  assert.match(log.whatsappMessages[1]!.text, /Ana|Anei/); // RO inflected form
+  assert.match(log.whatsappMessages[1]!.text, /Ana|Anei/);
 
   assert.equal(log.whatsappTemplates.length, 0);
 });
@@ -235,12 +205,8 @@ test("STOP works even outside the 24h window (opt-out always honored)", async ()
 
   await router.dispatch(inbound("STOP", { withinServiceWindow: false }));
   assert.equal(await db.isOptedOut("whatsapp", "40700000123"), true);
-  assert.equal(log.whatsappMessages.length, 1); // the warm ack is allowed
+  assert.equal(log.whatsappMessages.length, 1);
 });
-
-// ---------------------------------------------------------------------------
-// Keyword detection unit tests
-// ---------------------------------------------------------------------------
 
 test("normalize strips RO diacritics and case", () => {
   assert.equal(normalize("Programări"), "programari");
@@ -258,13 +224,8 @@ test("detectIntent recognizes keywords and numeric menu choices", () => {
   assert.equal(detectIntent("blabla random"), "unknown");
 });
 
-// ---------------------------------------------------------------------------
-// Retention purge job
-// ---------------------------------------------------------------------------
-
 test("purge job removes appointments past the retention window", async () => {
   const { deps, db } = makeDeps();
-  // Old appointment: last interaction > 365 days before NOW.
   await db.upsertAppointment(appointment({ id: "old", lastInteractionAt: "2024-01-01T00:00:00.000Z" }));
   await db.upsertAppointment(appointment({ id: "fresh" }));
   const scheduler = createScheduler();

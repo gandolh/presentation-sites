@@ -7,7 +7,6 @@ import { getSite } from "../lib/site.ts";
 
 const site = await getSite();
 
-// Pick the featured project for the right column: first active campaign by `order`.
 const campaigns = (await getCollection("campaigns")).map((e) => e.data).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 const featured = campaigns.find((c) => c.status === "active") ?? campaigns[0];
 const showCampaign = site.features.campaigns && Boolean(featured);

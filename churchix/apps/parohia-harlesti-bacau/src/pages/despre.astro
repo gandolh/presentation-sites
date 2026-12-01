@@ -8,7 +8,6 @@ import { getSite } from "../lib/site.ts";
 
 const site = await getSite();
 
-// Leadership, ordered by `staff.order`. Optional collection — empty/absent is fine.
 const staff = (await getCollection("staff")).map((e) => e.data).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 ---
 
@@ -59,9 +58,6 @@ const staff = (await getCollection("staff")).map((e) => e.data).sort((a, b) => (
   </PageShell>
 </BaseLayout>
 <style>
-  /* Readable, diacritic-safe prose — mirrors the announcement detail prose so the
-     two long-form pages feel identical. Generous line-height keeps stacked
-     diacritics (ă â î ș ț) legible; color comes from M3 tokens (re-skins per church). */
   .cx-prose {
     line-height: 1.75;
   }

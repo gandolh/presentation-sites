@@ -1,7 +1,6 @@
 {
   "extends": "@docusaurus/tsconfig",
   "compilerOptions": {
-    // @docusaurus/tsconfig still sets baseUrl, which TypeScript 6 deprecates.
     "ignoreDeprecations": "6.0",
     "noEmit": true
   },

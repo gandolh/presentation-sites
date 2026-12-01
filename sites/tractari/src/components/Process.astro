@@ -1,11 +1,6 @@
 ---
 import HeroCanvas from "./hero/HeroCanvas.tsx";
 
-// Cum funcționează: the 3D chase-cam scene is a plate across the top of the
-// section, with the three steps on a strip that overlaps its foot. The head sits
-// at the plate's lower left. All copy is real HTML; the scene is decoration
-// that mounts when the device can run it, and the plate's own gradient is what
-// shows when it cannot (reduced motion, no WebGL, the chunk still loading).
 const steps = [
   {
     title: "Suni",
@@ -83,7 +78,6 @@ const steps = [
     );
     opacity: 0.8;
   }
-  /* The scene mounts over the backdrop. */
   .plate__bg :global(.hero-canvas) {
     position: absolute;
     inset: 0;
@@ -94,7 +88,6 @@ const steps = [
     height: 100%;
     display: block;
   }
-  /* The scrim ends on the page ground, so the plate melts into the page. */
   .plate__scrim {
     position: absolute;
     inset: 0;
@@ -127,7 +120,6 @@ const steps = [
     border: 1px solid var(--color-outline-variant);
     border-radius: var(--radius-xl);
   }
-  /* The lit lane through the three steps, fading to the right. */
   .strip::before {
     content: "";
     position: absolute;

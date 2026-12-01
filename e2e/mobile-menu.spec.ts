@@ -1,8 +1,5 @@
 import { expect, test, type Locator, type Page, type TestInfo } from "@playwright/test";
 
-// What differs between the phone menus: the island, the button that opens it,
-// the panel's name and its X's. The three full-screen panels have no page
-// outside them to tap; subcort's and tavi's hang under their headers.
 interface Menu {
   island: string;
   trigger: string;
@@ -33,7 +30,6 @@ function menuFor(site: string) {
   return menu;
 }
 
-// The menu button only exists on a phone.
 function siteOf(info: TestInfo) {
   return String(info.project.metadata["site"]);
 }
@@ -62,8 +58,6 @@ async function openMenu(page: Page, menu: Menu) {
   return { trigger, dialog };
 }
 
-// A finger drag along the vertical axis. A mouse drag does not swipe a Base UI
-// Drawer, only touch does, so the touch events go through the protocol.
 async function swipeUp(page: Page, x: number, fromY: number, toY: number) {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y: fromY }] });
@@ -92,9 +86,6 @@ test.describe("the phone menu", () => {
   test("closes on its X and gives focus back to the menu button", async ({ page }, info) => {
     const menu = menuFor(siteOf(info));
     const { trigger, dialog } = await openMenu(page, menu);
-    // Subcort has no X in the panel: its menu button turns into one. The
-    // drawer makes the page behind it inert, so the button is no longer in the
-    // accessibility tree and a press on it is a press outside.
     await (
       menu.closeButton
         ? dialog.getByRole("button", { name: menu.close })

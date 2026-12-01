@@ -3,14 +3,7 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { applyVariant, ROUTES, type Variant } from "./shapes.js";
 
-// Screenshots of every screen at 1280x800, 1366x768, 390x844 and 360x800, for the parish's seeds and the second
-// parish's, written outside git:
-//
-//   SHOTS_DIR=<folder> npx playwright test -c e2e shots --project churchix-desktop
-//
-// Without SHOTS_DIR the spec skips. The dev server has no real endpoint for Pomelnice, so its form runs the demo path.
 const dir = process.env["SHOTS_DIR"];
-// The dev server draws Astro's toolbar over the page; a screenshot has no use for it.
 const hideToolbar = { content: "astro-dev-toolbar{display:none!important}" };
 const sizes = [
   { w: 1280, h: 800 },
@@ -47,8 +40,6 @@ test.describe("screenshots", () => {
   }
 });
 
-// The states the pages have besides their resting look: the open phone menu, Pomelnice's error and sent states
-// (the dev server's demo path), and the IBAN after Copiază.
 test.describe("state screenshots", () => {
   test.skip(!dir, "set SHOTS_DIR to write screenshots");
   test.use({ hasTouch: false, isMobile: false });

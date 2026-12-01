@@ -1,22 +1,3 @@
-/*
-  MINIMALISM — reduction as the argument.
-
-  The temptation with minimalism is to call any sparse layout minimal. It is
-  not a look, it is a subtraction rule: nothing stays unless removing it would
-  cost meaning. So this theme has
-
-    * one column, no grid — a grid is a decision about relationships, and there
-      is only one relationship here: this, then that;
-    * no rules, no borders, no boxes. Space does every job a line would do;
-    * one typeface at two sizes and one weight, with the leading doing the work
-      that a second weight usually does;
-    * no colour. A warm near-white and a warm near-black, and a single muted
-      grey for anything secondary.
-
-  Where Swiss is dense and gridded, minimalism is slow and vertical. That
-  contrast is the point of having both in the study.
-*/
-
 [data-theme="minimalism"] {
   background: #faf9f7;
 }
@@ -24,7 +5,7 @@
 .ds-page {
   --min-paper: #faf9f7;
   --min-ink: #1a1a18;
-  --min-quiet: #6e6a63; /* 5.4:1 on the paper */
+  --min-quiet: #6e6a63;
   --min-hair: #e4e1db;
 
   font-family: "Inter Variable", Inter, system-ui, sans-serif;
@@ -41,9 +22,6 @@
   margin-inline: auto;
 }
 
-/* --- masthead ------------------------------------------------------------
-   A wordmark and nothing else. No nav, no tagline, no search — none of them
-   would survive the subtraction rule on a blog with twelve posts. */
 
 .min-head {
   padding-block: clamp(3.5rem, 12vw, 8rem) clamp(3rem, 10vw, 6rem);
@@ -71,9 +49,6 @@
   color: var(--min-quiet);
 }
 
-/* --- feed ----------------------------------------------------------------
-   Vertical rhythm carries the hierarchy. The only separator between posts is
-   distance, which is why the distance is so large. */
 
 .min-feed {
   list-style: none;
@@ -121,7 +96,6 @@
   color: var(--min-quiet);
 }
 
-/* --- article ------------------------------------------------------------- */
 
 .min-article {
   padding-block-end: clamp(4rem, 12vw, 8rem);
@@ -221,9 +195,6 @@
   color: var(--min-quiet);
 }
 
-/* --- carousel ------------------------------------------------------------
-   Near-grayscale with the blacks lifted, so the image sits at the same low
-   contrast as the type and nothing shouts. No frame, no shadow, no radius. */
 
 .ds-page .ds-carousel__image {
   filter: grayscale(0.92) contrast(0.88) brightness(1.06);
@@ -270,10 +241,9 @@
 }
 
 .ds-page .ds-carousel__counter {
-  display: none; /* the dots already say it */
+  display: none;
 }
 
-/* --- pager --------------------------------------------------------------- */
 
 .ds-page .ds-pager {
   display: flex;
@@ -318,7 +288,6 @@
   color: var(--min-ink);
 }
 
-/* --- footer -------------------------------------------------------------- */
 
 .min-foot {
   padding-block: clamp(3rem, 10vw, 6rem);

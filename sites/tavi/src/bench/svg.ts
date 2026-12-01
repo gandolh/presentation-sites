@@ -1,8 +1,3 @@
-// The bench drawn from the tool table (tools.ts) as one SVG, top-down on the mat, in the movement's style: flat
-// material fills with a darker outline of the same hue, every colour from the page's tokens. Each builder draws its
-// tool about its own centre, inside its footprint; the movement in the holder is the hero's drawing, small. Every
-// tool is a `.part` with its id, so the chapter engine lights it when the prose names it (lib/chapters.ts).
-
 import { f, P } from "../movement/svg/draw.ts";
 import { movementBody } from "../movement/svg/movement.ts";
 import {
@@ -20,23 +15,18 @@ import {
 const rect = (x: number, y: number, w: number, h: number, rx = 0) =>
   `<rect class="fo" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"${rx ? ` rx="${f(rx)}"` : ""}/>`;
 
-/** Shapes in one material, which sets their fill and outline pair. */
 const made = (material: ToolMaterial, inner: string) => `<g class="m m-${material}">${inner}</g>`;
 
-/** A full circle as a path, for cutting rings with even-odd fill. */
 const ring = (r: number) => `M${f(-r)} 0 a${f(r)} ${f(r)} 0 1 0 ${f(2 * r)} 0 a${f(r)} ${f(r)} 0 1 0 ${f(-2 * r)} 0 Z`;
 
-/** A knurled grip: two sets of diagonal lines, a diamond pattern, cut to the box from (x0, y0) to (x1, y1). */
 function knurl(x0: number, y0: number, x1: number, y1: number, pitch = 1.8): string {
   let d = "";
   for (let c = y0 - x1; c <= y1 - x0; c += pitch) {
-    // y = x + c
     const a = Math.max(x0, y0 - c);
     const b = Math.min(x1, y1 - c);
     if (b > a) d += `M${P([a, a + c])} L${P([b, b + c])}`;
   }
   for (let c = x0 + y0; c <= x1 + y1; c += pitch) {
-    // y = c - x
     const a = Math.max(x0, c - y1);
     const b = Math.min(x1, c - y0);
     if (b > a) d += `M${P([a, c - a])} L${P([b, c - b])}`;
@@ -44,10 +34,6 @@ function knurl(x0: number, y0: number, x1: number, y1: number, pitch = 1.8): str
   return `<path class="knurl" d="${d}"/>`;
 }
 
-/**
- * One watchmaker's screwdriver lying down, cap at the top: the swivel cap in its size's colour, the knurled steel
- * handle, the collet that holds the blade, and the blade, ground flat to its width at the tip.
- */
 function screwdriver(x: number, top: number, blade: number, cap: ToolMaterial) {
   const cw = 9.4;
   const hw = 8.6;
@@ -68,7 +54,6 @@ function screwdriver(x: number, top: number, blade: number, cap: ToolMaterial) {
   return made("steel", steel) + made(cap, head);
 }
 
-/** Bergeon's set of five side by side, the smallest blade on the left. */
 function screwdrivers({ size }: Tool) {
   const pitch = (size.w - 9.4) / (SCREWDRIVERS.length - 1);
   return SCREWDRIVERS.map(({ blade, cap }, i) =>
@@ -76,7 +61,6 @@ function screwdrivers({ size }: Tool) {
   ).join("");
 }
 
-/** A pair of tweezers lying flat, closed, the joined end on the left: the two legs and the gap between them. */
 function tweezers({ size, material }: Tool) {
   const L = size.w;
   const x0 = -L / 2;
@@ -95,11 +79,6 @@ function tweezers({ size, material }: Tool) {
   return made(material, `<path class="fo" fill-rule="evenodd" d="${outer} ${gap}"/>`);
 }
 
-/**
- * Bergeon's 4040 holder: two chromed jaws on two steel rails, closed on the movement's edge. The movement is the
- * hero's drawing at its real size, turned so the crown points up between the rails; each jaw's lip covers a sliver
- * of the plate, and its inner face shows the steps the plate can sit on.
- */
 function holder({ size }: Tool) {
   const r = MOVEMENT_DIAMETER / 2;
   const railY = size.h / 2 - 5;
@@ -115,10 +94,6 @@ function holder({ size }: Tool) {
   return made("steel", rails) + held + made("chrome", jaw(-1) + jaw(1));
 }
 
-/**
- * Bergeon's 2611 eyeglass standing on its eyecup, lens up: the black body round a 20 mm lens, which is clear, so
- * whatever the loupe is over shows through it, and a glint on the glass.
- */
 function loupe({ size }: Tool) {
   const R = size.w / 2 - 0.5;
   const lens = 10;
@@ -131,7 +106,6 @@ function loupe({ size }: Tool) {
   );
 }
 
-/** Bergeon's dip oiler lying down: the coloured cap, the knurled steel handle, the collet and the fine steel point. */
 function oiler({ size }: Tool) {
   const x0 = -size.w / 2;
   const h = 3.5;
@@ -148,7 +122,6 @@ function oiler({ size }: Tool) {
   return made("steel", steel) + made(OILER.cap, rect(x0, -h - 0.2, 8, 2 * h + 0.4, 2.2));
 }
 
-/** A round chromed oil cup with its well. */
 function oilCup({ size }: Tool) {
   return (
     made("chrome", `<circle class="fo" r="${f(size.w / 2 - 0.5)}"/>`) + made("steel", `<circle class="fo" r="6.6"/>`)
@@ -164,7 +137,6 @@ const BUILDERS: Record<Tool["shape"], (tool: Tool) => string> = {
   "oil-cup": oilCup,
 };
 
-/** One tool on the mat: a named part, lit on its steps, placed and turned by the table. */
 function placed(tool: Tool) {
   const cls = ["part", "tool", `t-${tool.shape}`, ...tool.steps.map((n) => `s${n}`)].join(" ");
   const turn = tool.angle ? ` rotate(${f(tool.angle)})` : "";
@@ -175,16 +147,10 @@ const escapeAttr = (s: string) =>
   s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 export interface BenchOptions {
-  /** The drawing's id, unique on the page. */
   readonly id: string;
-  /** What the drawing shows, for a screen reader. */
   readonly label: string;
 }
 
-/**
- * The bench as a complete `<svg role="img">`: the mat, then every tool in the table's order, the loupe last, on top,
- * inside the group that slides it over the movement on step 3.
- */
 export function benchSvg({ id, label }: BenchOptions): string {
   const [dx, dy] = loupeSlide();
   const tools = TOOLS.map((tool) =>

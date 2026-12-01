@@ -1,20 +1,3 @@
-// The one carousel behaviour, shared by every theme that does not replace it.
-//
-// It is deliberately opinion-free about appearance. It renders a documented DOM
-// contract with stable `ds-carousel__*` class names and *no* styling of its own
-// beyond what is structurally required; each theme.css restyles those classes
-// into its own world. Two themes (spatial, liquid-glass) need a different
-// mechanism rather than a different skin, so they ship their own component and
-// the theme's Post.astro imports that instead.
-//
-// Astro island props must be serialisable, so there are no render-prop slots
-// here — the styling seam is CSS, not JSX.
-//
-// Progressive enhancement: Astro server-renders this markup, and the CSS gives
-// the viewport `overflow-x: auto` + `scroll-snap-type`. So it swipes natively
-// before hydration and keeps working if hydration never happens. Once Embla is
-// ready we flip `data-ready="true"` and the CSS hands control over.
-
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { dotTabIndex, onDotKey } from "./carousel-keys";
@@ -23,11 +6,8 @@ export type CarouselImage = { src: string; alt: string };
 
 export type CarouselProps = {
   images: CarouselImage[];
-  /** Instagram post ratio. Drives the aspect-ratio CSS custom property. */
   ratio: "4:5" | "1:1";
-  /** Accessible name — the post title, so screen readers know what this shows. */
   label: string;
-  /** Optional per-theme hook for a variant, e.g. "peek" or "stack". */
   variant?: string;
 };
 

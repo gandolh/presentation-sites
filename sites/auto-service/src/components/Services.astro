@@ -14,7 +14,6 @@ const {
   id = "servicii",
 } = Astro.props;
 
-// Every service maps to a symbol in the closed set (see Icon.astro).
 const SYMBOL: Record<string, string> = {
   diagnoza: "diagnose",
   revizii: "oil",
@@ -31,7 +30,6 @@ const SYMBOL: Record<string, string> = {
 <section id={id} aria-labelledby={`${id}-title`}>
   <h2 id={`${id}-title`}>{title}</h2>
   <p class="slede">{lede}</p>
-  <!-- An index of hairline rows, not a card grid. -->
   <div class="svcwrap">
     <div class="panel">
       <ul class="idx">
