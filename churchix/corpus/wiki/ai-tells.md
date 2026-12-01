@@ -166,4 +166,4 @@ Curly apostrophes: 0 lines in 0 files. Romanian text here has no apostrophes; th
   `npm run check`. The board's earlier work is already waiting on the same deploy ([status](status.md)).
 - **Size.** Sonnet. Three commits: the labels and dashes, the Contact, Despre, Program and 404 text, then the two alert glyphs and the footer icon.
 
-[Brief 06](../briefs/todo/06-find-the-ai-tells-in-the-ui-text.md) is the spec.
+[Brief 06](../briefs/done/06-find-the-ai-tells-in-the-ui-text.md) is the spec.

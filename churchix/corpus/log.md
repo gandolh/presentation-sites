@@ -396,8 +396,12 @@ at six widths, and the giving and Pomelnice flows. Not deployed: the owner runs 
 
 ## [2026-12-01] brief | Task 06: Find the AI tells in Churchix's UI text
 
-Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief per project with an interface. It reads the UI text against the unslop skill's patterns, presents the findings in `wiki/ui-text.md`, and puts the proposed changes in a todo for the owner's go. No code changes. See [briefs/todo/06-find-the-ai-tells-in-the-ui-text.md](briefs/todo/06-find-the-ai-tells-in-the-ui-text.md).
+Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief per project with an interface. It reads the UI text against the unslop skill's patterns, presents the findings in `wiki/ui-text.md`, and puts the proposed changes in a todo for the owner's go. No code changes. See [briefs/done/06-find-the-ai-tells-in-the-ui-text.md](briefs/done/06-find-the-ai-tells-in-the-ui-text.md).
 
 ## [2026-12-01] brief | Task 06 widened to the look
 
-The owner asked for the look as well as the words. The brief now also runs impeccable's detector over the UI source and reads the main screens against its product slop test; a change to an approved look is an Owner call. Its output moves to `wiki/ai-tells.md` and `todos/unslop-the-ui.md`. See [briefs/todo/06-find-the-ai-tells-in-the-ui-text.md](briefs/todo/06-find-the-ai-tells-in-the-ui-text.md).
+The owner asked for the look as well as the words. The brief now also runs impeccable's detector over the UI source and reads the main screens against its product slop test; a change to an approved look is an Owner call. Its output moves to `wiki/ai-tells.md` and `todos/unslop-the-ui.md`. See [briefs/done/06-find-the-ai-tells-in-the-ui-text.md](briefs/done/06-find-the-ai-tells-in-the-ui-text.md).
+
+## [2026-12-01] done | Task 06: Find the AI tells in Churchix's text and look
+
+Research only. Read the UI text in `packages/ui/src/` and the parish app against the `unslop` patterns, and ran impeccable's detector over the same source. Result: 30 word Change rows, 6 Owner calls, 15 Keeps, and 3 look Change rows. The page is [wiki/ai-tells.md](wiki/ai-tells.md); the Change rows wait for the owner's go in [todos/unslop-the-ui.md](todos/unslop-the-ui.md). See [the outcome](briefs/done/06-find-the-ai-tells-in-the-ui-text.md).
