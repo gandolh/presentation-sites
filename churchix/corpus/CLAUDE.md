@@ -58,8 +58,8 @@ corpus/
 - Absolute dates (`2026-05-29`), never "yesterday".
 - One concept per file. Split past about 200 body lines and cross-link.
 - Money in any example is integer minor units plus an explicit currency.
-- Code comments don't cite brief numbers ("brief 12", "(item 05)"). Say what
-  the code does and why; the history belongs in `log.md`.
+- No comments (house style rule 24): names, types and tests say what the code
+  does; the history belongs in `log.md`.
 - The wiki is **synthesis**. Chronology belongs in `log.md`.
 
 ## Source-of-truth ordering
