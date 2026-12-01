@@ -40,16 +40,19 @@ Settled from the code and the design:
   dusk is the ground stepped down toward `ink-2` with the tent lit at `paper`; no warm colour.
 - **The scenes hold no people.** The crew comes from sprite-gen. The crew are tonal figures in the drawing's greys, like
   an architect's scale figures, with no skin or clothing colours and no orange vests.
-- **The place:** one family yard in Gorj (a house corner, a fence, grass), the same in all four, never a venue. Step 1:
-  the empty yard, four corner stakes and a tape line marking the footprint. Step 2: the frame half up, floor panels and
-  membrane bundles stacked. Step 3: the tent finished and lit at dusk, tables and chairs set, no guests. Nothing
-  festive and nothing sombre ([PRODUCT.md](../../../sites/subcort/PRODUCT.md)). Step 4: the membrane coming off the frame,
-  parts stacked, the yard coming back.
+- **The place:** one family yard in Gorj (a house corner, a fence, grass), the same in all four, never a venue. Each
+  scene is a close-up of one corner of the tent, about 7 m across, because the crew scale below rules out the whole
+  15 × 10 m tent. Step 1: one corner stake and the tape line running off along the long side, the house corner behind.
+  Step 2: one gable bay going up, two posts at the 3 m eave and the first rafters running out of the frame, floor panels
+  stacked. Step 3: the same corner finished and lit at dusk, one side rolled up on a set table and chairs, no guests.
+  Nothing festive and nothing sombre ([PRODUCT.md](../../../sites/subcort/PRODUCT.md)). Step 4: the membrane off one
+  bay, folded panels and stacked beams on the grass.
 - **Size,** from the built home page on 2026-12-01: the step column is 224 to 248 px wide in four columns (1100 px and
   up), 407 to 469 in two (801 to 1099) and 302 to 742 in one. The 4, 2 and 1 grid stays. Each picture is 4:3 and fills its
   column up to 448 px; past that it stops at 448 and sits at the column's start. Films and stills render at 896 × 672.
-- **Crew scale:** a figure stands 1.75 m against the 3 m eave. Each scene is framed close enough that a figure is a third
-  of the picture's height or more, so a 32 px sprite is never drawn below about 1.75× on the 224 px desktop column.
+- **Crew scale:** a figure stands 1.75 m against the 3 m eave and the 2.5 m bay. A figure is a third of the picture's
+  height or more, so a 32 px sprite is never drawn below about 1.75× on the 224 px desktop column. This is why the
+  scenes are close-ups.
 - **How the crew is drawn:** pixel-draw's `grid.txt` is the source. The site draws it at build time as inline SVG, one
   `<rect>` per run of one colour, with `shape-rendering: crispEdges`. It sits in the picture's 896 × 672 coordinate
   space, so it scales with the picture. Frames swap by CSS with no script. The measurer and the folder work in place; the
@@ -57,13 +60,20 @@ Settled from the code and the design:
 - **How a picture plays:** the still is an `<img>` (WebP, `width` and `height` set, `loading="lazy"`, Romanian `alt`
   naming the scene). A small module script adds a muted, `playsinline`, `preload="none"` `<video>` only when motion is
   allowed and the picture comes near the viewport. It plays once, never loops, and stays on its last frame, so no swap
-  back to the image can flash. The crew's loop starts when the film ends. Under reduced motion or without scripts, the
+  back to the image can flash. An isometric film opens on a bare grid, so each is rendered with `--poster-frame` set
+  to its last frame: frame 0 is the finished picture, the same as the still, and it clears to the bare grid within six
+  frames before the drawing builds. The visitor sees the still, a fifth of a second of clearing, then the drawing, and
+  never a cut from the still to a blank sheet. The crew's loop starts when the film ends. Under reduced motion or without scripts, the
   still and the crew's first frame show and nothing moves. Each picture sits in a well with a 1 px `edge` border, so the
   film's ground never meets the page's ground directly.
 - **Where things live:**
-  - `design/subcort-art/` is out of lint, format and knip. It holds the anidoodle scene modules and host pages copied
-    from the art folder, the tent JSON and its script, the crew commands, sprite-gen's run folders and a README. The
-    README gives the versions (anidoodle `4ae27d2`, sprite-gen 4.3.0), how to redraw everything, and every touch-up.
+  - `design/subcort-art/` is out of lint, format and knip. It holds the scene sources (the anidoodle modules and host
+    pages, in `scenes/`), `render.sh`, the tent JSON and its script, the crew commands, sprite-gen's run folders and a
+    README. The README gives the versions (anidoodle `4ae27d2`, sprite-gen 4.3.0), how to redraw everything, `ship.mjs`'s
+    table for each film, and every touch-up.
+  - The scene sources live in the repo, not only in the art folder. `render.sh <art folder>` copies `scenes/` into the
+    art folder and runs `still.mjs`, `render.mjs`, `gate.mjs` and `ship.mjs` there. The builder runs it. If auto mode
+    refuses the builder a write or a run outside the repo, the owner runs `render.sh` and the builder reads its output.
   - `sites/subcort/src/art/crew/*.grid.txt` holds the grids the site draws.
   - `sites/subcort/public/images/steps/` holds `step-0N.webp` and `step-0N.mp4`.
 - **Guards,** from my-personal-skills' anidoodle page:
@@ -116,7 +126,9 @@ Note how long each part takes you; the Outcome records it.
 ## Files you must NOT touch
 
 - `src/lib/draft.ts` (read only), `src/content/zone.ts`, `src/pages/zona.astro`, other sites
-- the anidoodle clone and the sprite-gen install; change only the scene files in the art folder
+- the anidoodle clone (read only) and the sprite-gen install. In the art folder, only `render.sh` writes, and the one
+  copy allowed by hand is `isometric.ts` and `isometricKit.ts` from the clone's engine into its `src/canvas-core/`, if
+  the scaffold left them out.
 
 ## Steps
 
@@ -124,14 +136,15 @@ Note how long each part takes you; the Outcome records it.
    `isometric.ts` and `isometricKit.ts`, then subcort's DESIGN.md, PRODUCT.md and `draft.ts`.
 2. **The tent's numbers:** a script in `design/subcort-art/` writes `marquee.json` from `DEFAULT_MARQUEE`. Every scene
    reads the tent from it.
-3. **Step 1, the look.** Write `stepMeasure` in the art folder: the yard, the house corner and the tent in one shared
-   module that the four scenes import. Render its still with `still.mjs`, put it on the home page in dev with the
-   measurer's first frame placed, and screenshot plate 02 at 1280 × 800 and 390 × 844. **Stop and report.** The owner
-   approves this look before the other three are drawn. Adjust until approved.
+3. **Step 1, the look.** Write `stepMeasure` in `design/subcort-art/scenes/`: the yard, the house corner and the tent
+   in one shared module that the four scenes import. Render its still through `render.sh`, put it on the home page in
+   dev with the measurer's first frame placed, and screenshot plate 02 at 1280 × 800 and 390 × 844. **Stop and
+   report.** The owner approves this look before the other three are drawn. Adjust until approved.
 4. **Steps 2 to 4:** `stepBuild`, `stepEvent`, `stepStrike`, the same way, from the shared module.
-5. **Films:** render each to MP4 at 896 × 672, silent. Run `gate.mjs` on each and `ship.mjs` on each delivered file,
-   naming in `meta.checks.none`, with its reason, any check that has nothing to look at (sound, text). Export each last
-   frame as the WebP still. Each film must be 400 KB or less and each still 80 KB or less.
+5. **Films:** render each to MP4 at 896 × 672, silent, with `--poster-frame` at its last frame. Run `gate.mjs` on each.
+   Run `ship.mjs` on each delivered file and copy its table into the README, with the reason for any row that isn't a
+   PASS. It is a record, not the bar, because its motion scanners weren't read before filing. Export each last frame as
+   the WebP still. Each film must be 400 KB or less and each still 80 KB or less.
 6. **The crew:** pick one candidate per figure, copy its grid to `src/art/crew/`, and touch up where a walk's legs don't
    change sides or a figure breaks the colour rules. Record each touch-up. `src/lib/crew.ts` turns a grid into SVG frames.
    Remove the absolute paths from the copied run folders (sprite-gen's `report.json` writes the checkout path into
@@ -154,14 +167,14 @@ Note how long each part takes you; the Outcome records it.
 - [ ] No orange and no colour outside DESIGN.md's tokens in any picture or sprite. No people in the scenes, and step 3 is
       neither festive nor sombre.
 - [ ] The tent in the pictures is drawn from `marquee.json`, written from `DEFAULT_MARQUEE`.
-- [ ] `gate.mjs` passes on all four films. `ship.mjs` passes on all four files, with every check it can't run named in
-      `meta.checks.none` with its reason.
+- [ ] `gate.mjs` passes on all four films. `ship.mjs`'s table for each film is in the README, with a reason beside every
+      row that isn't a PASS. Each film's frame 0 is its finished picture.
 - [ ] Each film is 400 KB or less and each still 80 KB or less. No film is fetched before its picture nears the viewport.
 - [ ] Under reduced motion and without scripts, only the stills and the crew's first frames show.
 - [ ] `npm run check` exits 0. `SITES=subcort npx playwright test -c e2e` passes, the Floor specs and the new tests with
       it. `bash corpus/lint.sh` passes.
-- [ ] `design/subcort-art/` holds the scene sources, the tent JSON, the crew commands and run folders with no absolute
-      path, and the README.
+- [ ] `design/subcort-art/` holds the scene sources, `render.sh`, the tent JSON, the crew commands and run folders with
+      no absolute path, and the README.
 - [ ] The Outcome records, for each tool, the owner's minutes, the touch-ups, the bytes added to the home page and the
       owner's keep or remove.
 
