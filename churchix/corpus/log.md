@@ -393,3 +393,7 @@ band. The Rail, the kickers and the tracked capitals are gone; the fonts are pin
 page and the two reopened decisions are rewritten. New Playwright specs cover the Floor checks for both seed sets, the layout
 at six widths, and the giving and Pomelnice flows. Not deployed: the owner runs `node cli.ts churchix deploy`. See
 [the outcome](briefs/done/05-parish-template-redesign-with-hallmark-on-the-estate-board.md).
+
+## [2026-12-01] brief | Task 06: Find the AI tells in Churchix's UI text
+
+Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief per project with an interface. It reads the UI text against the unslop skill's patterns, presents the findings in `wiki/ui-text.md`, and puts the proposed changes in a todo for the owner's go. No code changes. See [briefs/todo/06-find-the-ai-tells-in-the-ui-text.md](briefs/todo/06-find-the-ai-tells-in-the-ui-text.md).
