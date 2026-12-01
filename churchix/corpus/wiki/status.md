@@ -1,6 +1,6 @@
 ---
 summary: Dated snapshot of churchix as of 2026-11-13, per area. The one church app and its build, the design system (Ecclesia Digitalis integrated 2026-05-29, replaced by the porch notice redesign on 2026-11-13), the docs site on Docusaurus, the phone menu on Base UI, the brand seeds winning over the token defaults, what waits on a deploy, and what is still open. Start here after a break.
-updated: 2026-11-13
+updated: 2026-12-01
 ---
 # Status (2026-11-13)
 
@@ -55,6 +55,10 @@ brief is open; brief numbering restarted at 01 on 2026-11-02 (see
 The docs site, the Drawer phone menu and the brand-seed fix are not known to be
 deployed. vps-deploy flipped the churchix docs stack to its Docusaurus asset
 check on 2026-10-21, so the docs deploy can go ahead.
+
+## AI tells
+
+Brief 06 (2026-12-01, research only) found 30 word changes, 3 look changes and 6 owner calls in the UI text and look; they wait for the owner's go in [ai-tells](ai-tells.md) and [todos/unslop-the-ui.md](../todos/unslop-the-ui.md).
 
 ## Open
 
