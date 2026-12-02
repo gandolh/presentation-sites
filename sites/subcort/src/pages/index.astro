@@ -13,7 +13,6 @@ import { steps } from "../content/zone";
 import { amenities } from "../content/tents";
 import { STEP_ART } from "../art/steps";
 
-const stepArt = (n: string) => (import.meta.env.DEV ? STEP_ART[n] : undefined);
 const byTitle = (t: string) => amenities.find((a) => a.title === t)?.description ?? "";
 const KEY = [
   {
@@ -144,7 +143,7 @@ const KEY = [
 
       <ol class="steps">
         {steps.map((s) => {
-          const art = stepArt(s.n);
+          const art = STEP_ART[s.n];
           return (
             <li class="reveal step">
               {art && <StepPicture n={s.n} art={art} />}

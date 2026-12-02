@@ -11,10 +11,20 @@ const { n, art } = Astro.props;
 
 const W = 896;
 const H = 672;
-const first = art.crew ? parseCrew(art.crew.grid)[0] : undefined;
+const crew = art.crew;
+const frames = crew ? parseCrew(crew.grid) : [];
+const timing = crew
+  ? [
+      `--frame: ${crew.frame}s`,
+      `--cycle: ${crew.frame * frames.length}s`,
+      ...(crew.walk
+        ? [`--walk: ${crew.walk.seconds}s`, `--walk-x: ${crew.walk.dx}px`, `--walk-y: ${crew.walk.dy}px`]
+        : []),
+    ].join("; ")
+  : undefined;
 ---
 
-<div class="step-pic">
+<div class="step-pic" data-film={withBase(`/images/steps/step-${n}.mp4`)}>
   <img
     src={withBase(`/images/steps/step-${n}.webp`)}
     width={W}
@@ -23,12 +33,64 @@ const first = art.crew ? parseCrew(art.crew.grid)[0] : undefined;
     decoding="async"
     alt={art.alt}
   />
-  {art.crew && first && (
-    <svg class="step-pic__crew" viewBox={`0 0 ${W} ${H}`} shape-rendering="crispEdges" aria-hidden="true">
-      <g transform={`translate(${art.crew.x} ${art.crew.y}) scale(${art.crew.px})`} set:html={crewSvg(first)} />
+  {crew && (
+    <svg
+      class="step-pic__crew"
+      viewBox={`0 0 ${W} ${H}`}
+      shape-rendering="crispEdges"
+      aria-hidden="true"
+      style={timing}
+    >
+      <g class:list={["crew", crew.walk && "crew--walk"]}>
+        <g transform={`translate(${crew.x} ${crew.y}) scale(${crew.px})`}>
+          {frames.map((f, i) => (
+            <g class="crew__f" style={`--i: ${i}`} set:html={crewSvg(f)} />
+          ))}
+        </g>
+      </g>
     </svg>
   )}
 </div>
+
+<script>
+  const pictures = document.querySelectorAll<HTMLElement>(".step-pic[data-film]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const play = (picture: HTMLElement) => {
+    const src = picture.dataset.film;
+    if (!src) return;
+    const film = document.createElement("video");
+    film.className = "step-pic__film";
+    film.muted = true;
+    film.playsInline = true;
+    film.preload = "none";
+    film.disablePictureInPicture = true;
+    film.setAttribute("aria-hidden", "true");
+    film.width = 896;
+    film.height = 672;
+    film.addEventListener("ended", () => picture.classList.add("is-played"), { once: true });
+    film.src = src;
+    picture.querySelector("img")?.after(film);
+    film.play().catch(() => {
+      film.remove();
+      picture.classList.add("is-played");
+    });
+  };
+
+  if (!reduced && pictures.length > 0 && "IntersectionObserver" in window) {
+    const watch = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          watch.unobserve(entry.target);
+          play(entry.target as HTMLElement);
+        }
+      },
+      { rootMargin: "120px 0px" },
+    );
+    pictures.forEach((picture) => watch.observe(picture));
+  }
+</script>
 
 <style>
   .step-pic {
@@ -39,10 +101,16 @@ const first = art.crew ? parseCrew(art.crew.grid)[0] : undefined;
     background: var(--color-field);
     line-height: 0;
   }
-  .step-pic img {
+  .step-pic img,
+  .step-pic :global(.step-pic__film) {
     display: block;
     width: 100%;
     height: auto;
+  }
+  .step-pic :global(.step-pic__film) {
+    position: absolute;
+    inset: 0;
+    height: 100%;
   }
   .step-pic__crew {
     position: absolute;
@@ -50,5 +118,37 @@ const first = art.crew ? parseCrew(art.crew.grid)[0] : undefined;
     width: 100%;
     height: 100%;
     pointer-events: none;
+  }
+  .crew__f {
+    visibility: hidden;
+  }
+  .crew__f:first-child {
+    visibility: visible;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .step-pic.is-played .crew__f {
+      animation: crew-frame var(--cycle) step-end infinite;
+      animation-delay: calc(var(--frame) * var(--i));
+    }
+    .step-pic.is-played .crew--walk {
+      animation: crew-walk var(--walk) linear infinite;
+    }
+  }
+  @keyframes crew-frame {
+    0% {
+      visibility: visible;
+    }
+    25%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes crew-walk {
+    from {
+      transform: translate(0, 0);
+    }
+    to {
+      transform: translate(var(--walk-x), var(--walk-y));
+    }
   }
 </style>
