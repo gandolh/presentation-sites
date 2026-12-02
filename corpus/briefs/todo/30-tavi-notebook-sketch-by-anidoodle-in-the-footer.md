@@ -194,3 +194,5 @@ Give the controller the path of `tavi-art`. Note how long it takes.
     which would draw a tool outside the tool table.
   - **The ink is the site's blued-steel accent.** The alternative is the near-black `--color-ink`.
   - **sprite-gen draws nothing here.** The alternatives are a pixel favicon, or a small pixel Tavi at the bench.
+- Asked back by the controller 2026-12-02 (owner): should sprite-gen still draw a small pixel accent? Answer:
+  "anidoodle only (as filed)".

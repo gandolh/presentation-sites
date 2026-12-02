@@ -226,3 +226,5 @@ Give the controller the path of `auto-service-art`. Note how long it takes; the 
   - **The needle sweeps up and settles near 250.** The alternative is BMW's ignition sweep: to the end of the scale
     and back to rest.
   - **The drawing doesn't draw itself in.** Only the needle moves.
+- Asked back by the controller 2026-12-02 (owner): should sprite-gen still draw a small pixel accent? Answer:
+  "anidoodle only (as filed)".
