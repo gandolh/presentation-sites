@@ -10,6 +10,10 @@ tags: [unslop, owner]
 Waits for the owner's go on [wiki/ai-tells.md](../wiki/ai-tells.md), which holds the owner calls and the Keep list.
 Brief 23 (research only) wrote both. Nothing below is built. A row marks what a pass would change.
 
+Promoted in part on 2026-12-02, on the owner's "unslop it" for the saloon site and auto-service: the "saloon
+site" rows go to brief 25 (with owner call 2) and the "auto-service" rows to brief 27 (with owner call 1). The
+bots, subcort, tractari, tavi and the look row still wait.
+
 Rules for the pass: proposed text keeps every fact, number and name that today's text has; ș and ț are written with the
 comma below; `„…”` quotes stay; business names, phone numbers, prices, hours and addresses stay as they are. A string
 the approved design draws word for word appears here only when its tell is mechanical (a dash, a hyphen for a dash,
@@ -23,6 +27,8 @@ text starts; a code form like `${site.name}` is shown as the source writes it.
 
 ### auto-service: meta descriptions and the home link's label
 
+Promoted to brief 27 on 2026-12-02.
+
 | File and line | Today | Proposed | Pattern |
 |---|---|---|---|
 | `sites/auto-service/src/content/site.ts:26` | `Atelier independent specializat BMW în Târgu-Jiu — afacere de familie.` | Atelier independent specializat BMW în Târgu-Jiu, afacere de familie. | 13 |
@@ -33,6 +39,8 @@ text starts; a code form like `${site.name}` is shown as the source writes it.
 | `sites/auto-service/src/layouts/LegalLayout.astro:24` | `${site.name} — acasă` | ${site.name}, acasă | 13 |
 
 ### saloon site
+
+Promoted to brief 25 on 2026-12-02.
 
 | File and line | Today | Proposed | Pattern |
 |---|---|---|---|

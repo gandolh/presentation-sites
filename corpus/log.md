@@ -977,3 +977,22 @@ from `DEFAULT_MARQUEE` through `design/subcort-art/marquee.json`, a dated except
 feet. Waits on the deploy, then the owner's keep or remove and the minutes each tool took.
 [Brief](briefs/done/24-subcort-step-pictures-by-anidoodle-and-sprite-gen.md), [result](wiki/research-art-tools.md),
 art sources and ship tables in `design/subcort-art/README.md`.
+
+## [2026-12-02] brief | 25 to 30: saloon, BavAuto, design-study and tavi, from the owner's asks
+
+The owner's message of 2026-12-02 asked for four of the sites. Six briefs, none built:
+
+- **Saloon.** Brief 25 re-checks contrast in the states the floor spec skips and applies the saloon site's unslop rows
+  with owner call 2. Every text pair at rest already passes AA, and the bots wait. Brief 26 runs a critique and then
+  a capped polish list: the FAQ opens and closes through `::details-content`, there is one motion curve with three
+  durations, and the green hover becomes visible.
+- **BavAuto.** Brief 27 cuts the copy to facts: the six dash rows, owner call 1, and K2 lifted for the ledes.
+  Brief 28 adds one anidoodle drawing under the hero lede, a speedometer and an M-striped saloon in side elevation,
+  where only the needle sweeps, once. It reopens "the gauge is gone" and "nothing large moves" with dated exceptions.
+- **design-study.** Brief 29 is research. It re-reads the fourteen renderings and fixes one mockup set for every
+  style on a shared fixture. It picks the popular styles to add next to a painterly, Ghibli-inspired one, then files
+  the build briefs, the pilot first.
+- **tavi.** Brief 30: Tavi's notebook, a ballpoint sketch of a wristwatch in the footer that draws itself in once. It
+  uses anidoodle's ballpoint recipe in the site's blued steel and shows no part from the movement or tool tables.
+
+sprite-gen draws nothing on BavAuto or tavi. Both are controller's calls with the alternatives written in the briefs.
