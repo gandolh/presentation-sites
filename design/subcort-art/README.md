@@ -48,7 +48,7 @@ knip.
    `step-0N.mp4`, runs `gate.mjs` (it must pass) and `ship.mjs` (a record, not
    the bar), and writes `ship/<film>.txt`.
 5. The crew: the owner runs `crew/commands.sh` from the repo root with
-   sprite-gen's virtualenv active (about 25 minutes of machine time, below),
+   sprite-gen's virtualenv active (about 23 minutes of machine time, below),
    then `node design/subcort-art/crew/touchup.mjs`.
 
 The crew's place in each picture is in `sites/subcort/src/art/steps.ts`, in the
@@ -235,14 +235,17 @@ folders keep sprite-gen's originals.
    the legs visibly change sides: a, near leg forward; b, near leg standing;
    c, far leg forward; d, far leg standing. G6 counts changed pixels between
    the contact frames a and c. Those already differed by a full tone swap with
-   the same silhouette, and they still differ by 80 pixels, 24 % of the
-   contact-to-passing difference against G6's 40 %. The alternation reads
-   through value, not silhouette, and G6's count can't see that.
+   the same silhouette. By my count on the touched-up grid (not sprite-gen's
+   gate, which was not re-run), a and c differ by 80 pixels and a and b by
+   344, so 23 %, still under G6's 40 %. On sprite-gen's original grid the same
+   count gives 80 and 328 (24 %, matching its warning). The alternation now
+   reads through value, not silhouette, which a pixel count can't see.
 4. **carriers, every frame, sprite-gen's G8 "feet not on the floor row".**
-   Every frame moved down 2 rows: the front figure's feet now sit on row 45,
-   the floor row, in all four frames. Before the move the four frames already
-   shared one baseline (row 43), so nothing bobbed. G8's "d 8 px above" did
-   not match the grid, and the redrawn frame d settles it.
+   Every frame moved down 2 rows: by my count the front figure's lowest row
+   is now 45, the floor row, in all four frames (it was 43 in all four, so
+   nothing bobbed before either). G8's "d 8 px above" doesn't match that
+   count, and sprite-gen's gate was not re-run on the touched-up grid, so
+   whether G8 now passes is unchecked.
 5. **folder: none.** No warnings, and its nine colours are all tokens.
 
 No sprite breaks the colour rules: the palette passed to sprite-gen is nine of
