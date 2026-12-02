@@ -1,0 +1,885 @@
+{
+ "kind": "sprite-gen-pixel-draw-report",
+ "status": "ok",
+ "out_dir": "pixel-draw/carriers",
+ "source": "model",
+ "model": "claude-opus-5-5",
+ "auth_source": "claude-login",
+ "request": {
+  "subject": "Two tent crew members walking one behind the other, one long aluminium frame beam on their shoulders, isometric view, walking down-left.",
+  "size": 48,
+  "kind": "sprite",
+  "frames": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "walk_cycle": true,
+  "palette": {
+   "name": "fixed",
+   "limit": 9,
+   "colors": [
+    "#1D2E37",
+    "#516069",
+    "#5B6C76",
+    "#A7B3BA",
+    "#B5BDB5",
+    "#DDE1DD",
+    "#ECEFF1",
+    "#EEEEEC",
+    "#FAFAF8"
+   ]
+  },
+  "candidates": 2,
+  "effort": "high",
+  "answer_format": "chargrid",
+  "batch": false,
+  "max_tokens": 64000,
+  "pick": "vision",
+  "style": "isometric 2:1 view, flat planes, three flat tones per garment, lightest on top, no outline; a tonal figure like an architect's scale figure, no skin or clothing colours",
+  "motion": null,
+  "poses": {},
+  "duration_ms": 150
+ },
+ "chosen": "c2",
+ "files": {
+  "grid": "grid.txt",
+  "palette": "palette.json",
+  "preview": "preview-x5.png",
+  "gif": "anim.gif",
+  "frames": {
+   "a": "frame-a.png",
+   "b": "frame-b.png",
+   "c": "frame-c.png",
+   "d": "frame-d.png"
+  }
+ },
+ "pick": {
+  "by": "vision",
+  "call": "pick",
+  "sheet": "pick-sheet.png",
+  "labels": {
+   "A": "c2",
+   "B": "c1"
+  },
+  "best": "c2",
+  "verdict": {
+   "candidates": [
+    {
+     "label": "A",
+     "subject_read": 4,
+     "craft": 3,
+     "consistency": 4,
+     "verdict": "touch_up",
+     "note": "Two tonal figures carrying a light aluminium-looking beam read clearly with a consistent stride cycle; the figures are small, the beam hovers slightly above the shoulders, and the facing direction is ambiguous."
+    },
+    {
+     "label": "B",
+     "subject_read": 3,
+     "craft": 3,
+     "consistency": 4,
+     "verdict": "touch_up",
+     "note": "Stride cycle is consistent, but the pale washed-out torsos lose definition and the dark beam reads less like aluminium."
+    }
+   ],
+   "best": "A",
+   "any_shippable": true
+  }
+ },
+ "candidates": [
+  {
+   "id": "c1",
+   "status": "passed",
+   "reason": null,
+   "effort": "high",
+   "generations": [
+    "c1-gen1"
+   ],
+   "redraws": [],
+   "repairs": [],
+   "G1": {
+    "ok": true,
+    "issues": [],
+    "recovered": []
+   },
+   "gates": {
+    "ok": true,
+    "failed": [],
+    "warnings": [
+     "G6 weak leg alternation: the contact frames differ by 64 pixels, 22% of the contact-passing difference (under 40%) — touch up the legs",
+     "G8 the feet are not on the floor row (the safe area's bottom row): a 3 px above it, b 2 px above it, c 3 px above it, d 8 px above it"
+    ],
+    "info": [],
+    "G2": {
+     "ok": true,
+     "colors_used": 8,
+     "limit": 9,
+     "palette": "fixed",
+     "off_palette": []
+    },
+    "G3": {
+     "ok": true,
+     "kind": "sprite",
+     "frames": {
+      "a": {
+       "opaque_pixels": 288,
+       "opaque_fraction": 0.125,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 87.5,
+       "border_alpha_zero_pct": 100.0
+      },
+      "b": {
+       "opaque_pixels": 300,
+       "opaque_fraction": 0.1302,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 86.98,
+       "border_alpha_zero_pct": 100.0
+      },
+      "c": {
+       "opaque_pixels": 284,
+       "opaque_fraction": 0.1233,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 87.67,
+       "border_alpha_zero_pct": 100.0
+      },
+      "d": {
+       "opaque_pixels": 298,
+       "opaque_fraction": 0.1293,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 87.07,
+       "border_alpha_zero_pct": 100.0
+      }
+     }
+    },
+    "G5": {
+     "warn": false,
+     "isolated_pixels": 0,
+     "frames": {
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0
+     }
+    },
+    "G6": {
+     "ok": true,
+     "baselines": {
+      "a": 43,
+      "b": 43,
+      "c": 43,
+      "d": 43
+     },
+     "heights": {
+      "a": 36,
+      "b": 37,
+      "c": 36,
+      "d": 37
+     },
+     "height_spread": 1,
+     "identical_pairs": [],
+     "measured_in": [
+      4,
+      4,
+      43,
+      43
+     ],
+     "rule": "motion",
+     "size_change": {},
+     "resized": [],
+     "posed": [],
+     "holds": [],
+     "walk": {
+      "warn": true,
+      "contact_difference": 64,
+      "contact_passing_difference": 293.0,
+      "ratio": 0.218,
+      "min": 0.4
+     }
+    },
+    "G8": {
+     "warn": true,
+     "margin": [
+      4,
+      4
+     ],
+     "safe_area": [
+      40,
+      40
+     ],
+     "physical_cap": [
+      48,
+      44
+     ],
+     "safe_box": [
+      4,
+      4,
+      43,
+      43
+     ],
+     "floor_row": 43,
+     "over_cap": [],
+     "past_safe_area": [],
+     "off_floor": {
+      "a": -3,
+      "b": -2,
+      "c": -3,
+      "d": -8
+     },
+     "frames": {
+      "a": {
+       "bbox": [
+        4,
+        8,
+        43,
+        43
+       ],
+       "size": [
+        40,
+        36
+       ],
+       "body_box": [
+        11,
+        10,
+        35,
+        40
+       ]
+      },
+      "b": {
+       "bbox": [
+        4,
+        7,
+        43,
+        43
+       ],
+       "size": [
+        40,
+        37
+       ],
+       "body_box": [
+        13,
+        9,
+        34,
+        41
+       ]
+      },
+      "c": {
+       "bbox": [
+        4,
+        8,
+        43,
+        43
+       ],
+       "size": [
+        40,
+        36
+       ],
+       "body_box": [
+        11,
+        10,
+        35,
+        40
+       ]
+      },
+      "d": {
+       "bbox": [
+        4,
+        7,
+        43,
+        43
+       ],
+       "size": [
+        40,
+        37
+       ],
+       "body_box": [
+        13,
+        9,
+        34,
+        35
+       ]
+      }
+     }
+    }
+   },
+   "warnings": [
+    "G6 weak leg alternation: the contact frames differ by 64 pixels, 22% of the contact-passing difference (under 40%) — touch up the legs",
+    "G8 the feet are not on the floor row (the safe area's bottom row): a 3 px above it, b 2 px above it, c 3 px above it, d 8 px above it"
+   ],
+   "info": [],
+   "files": {
+    "grid": "candidates/c1/grid.txt",
+    "palette": "candidates/c1/palette.json",
+    "preview": "candidates/c1/preview-x5.png",
+    "gif": "candidates/c1/anim.gif",
+    "frames": {
+     "a": "candidates/c1/frame-a.png",
+     "b": "candidates/c1/frame-b.png",
+     "c": "candidates/c1/frame-c.png",
+     "d": "candidates/c1/frame-d.png"
+    }
+   }
+  },
+  {
+   "id": "c2",
+   "status": "passed",
+   "reason": null,
+   "effort": "high",
+   "generations": [
+    "c2-gen1"
+   ],
+   "redraws": [],
+   "repairs": [
+    {
+     "call": "c2-gen1-fix1",
+     "rows_asked": [
+      "d 45",
+      "d 46",
+      "d 47",
+      "d 48"
+     ],
+     "rows_answered": [
+      "d 45",
+      "d 46",
+      "d 47",
+      "d 48"
+     ],
+     "ignored": [],
+     "rows_still_broken": []
+    }
+   ],
+   "G1": {
+    "ok": true,
+    "issues": [],
+    "recovered": []
+   },
+   "gates": {
+    "ok": true,
+    "failed": [],
+    "warnings": [
+     "G6 weak leg alternation: the contact frames differ by 80 pixels, 24% of the contact-passing difference (under 40%) — touch up the legs",
+     "G8 the feet are not on the floor row (the safe area's bottom row): a 2 px above it, b 2 px above it, c 2 px above it, d 8 px above it"
+    ],
+    "info": [],
+    "G2": {
+     "ok": true,
+     "colors_used": 7,
+     "limit": 9,
+     "palette": "fixed",
+     "off_palette": []
+    },
+    "G3": {
+     "ok": true,
+     "kind": "sprite",
+     "frames": {
+      "a": {
+       "opaque_pixels": 320,
+       "opaque_fraction": 0.1389,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 86.11,
+       "border_alpha_zero_pct": 100.0
+      },
+      "b": {
+       "opaque_pixels": 328,
+       "opaque_fraction": 0.1424,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 85.76,
+       "border_alpha_zero_pct": 100.0
+      },
+      "c": {
+       "opaque_pixels": 320,
+       "opaque_fraction": 0.1389,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 86.11,
+       "border_alpha_zero_pct": 100.0
+      },
+      "d": {
+       "opaque_pixels": 318,
+       "opaque_fraction": 0.138,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 86.2,
+       "border_alpha_zero_pct": 100.0
+      }
+     }
+    },
+    "G5": {
+     "warn": false,
+     "isolated_pixels": 0,
+     "frames": {
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0
+     }
+    },
+    "G6": {
+     "ok": true,
+     "baselines": {
+      "a": 43,
+      "b": 43,
+      "c": 43,
+      "d": 43
+     },
+     "heights": {
+      "a": 38,
+      "b": 39,
+      "c": 38,
+      "d": 39
+     },
+     "height_spread": 1,
+     "identical_pairs": [],
+     "measured_in": [
+      4,
+      4,
+      43,
+      43
+     ],
+     "rule": "motion",
+     "size_change": {},
+     "resized": [],
+     "posed": [],
+     "holds": [],
+     "walk": {
+      "warn": true,
+      "contact_difference": 80,
+      "contact_passing_difference": 326.5,
+      "ratio": 0.245,
+      "min": 0.4
+     }
+    },
+    "G8": {
+     "warn": true,
+     "margin": [
+      4,
+      4
+     ],
+     "safe_area": [
+      40,
+      40
+     ],
+     "physical_cap": [
+      48,
+      44
+     ],
+     "safe_box": [
+      4,
+      4,
+      43,
+      43
+     ],
+     "floor_row": 43,
+     "over_cap": [],
+     "past_safe_area": [],
+     "off_floor": {
+      "a": -2,
+      "b": -2,
+      "c": -2,
+      "d": -8
+     },
+     "frames": {
+      "a": {
+       "bbox": [
+        4,
+        6,
+        43,
+        43
+       ],
+       "size": [
+        40,
+        38
+       ],
+       "body_box": [
+        11,
+        8,
+        36,
+        41
+       ]
+      },
+      "b": {
+       "bbox": [
+        4,
+        5,
+        43,
+        43
+       ],
+       "size": [
+        40,
+        39
+       ],
+       "body_box": [
+        13,
+        7,
+        34,
+        41
+       ]
+      },
+      "c": {
+       "bbox": [
+        4,
+        6,
+        43,
+        43
+       ],
+       "size": [
+        40,
+        38
+       ],
+       "body_box": [
+        11,
+        8,
+        36,
+        41
+       ]
+      },
+      "d": {
+       "bbox": [
+        4,
+        5,
+        43,
+        43
+       ],
+       "size": [
+        40,
+        39
+       ],
+       "body_box": [
+        13,
+        7,
+        34,
+        35
+       ]
+      }
+     }
+    }
+   },
+   "warnings": [
+    "G6 weak leg alternation: the contact frames differ by 80 pixels, 24% of the contact-passing difference (under 40%) — touch up the legs",
+    "G8 the feet are not on the floor row (the safe area's bottom row): a 2 px above it, b 2 px above it, c 2 px above it, d 8 px above it"
+   ],
+   "info": [],
+   "files": {
+    "grid": "candidates/c2/grid.txt",
+    "palette": "candidates/c2/palette.json",
+    "preview": "candidates/c2/preview-x5.png",
+    "gif": "candidates/c2/anim.gif",
+    "frames": {
+     "a": "candidates/c2/frame-a.png",
+     "b": "candidates/c2/frame-b.png",
+     "c": "candidates/c2/frame-c.png",
+     "d": "candidates/c2/frame-d.png"
+    }
+   }
+  }
+ ],
+ "warnings": [
+  "G6 weak leg alternation: the contact frames differ by 80 pixels, 24% of the contact-passing difference (under 40%) — touch up the legs",
+  "G8 the feet are not on the floor row (the safe area's bottom row): a 2 px above it, b 2 px above it, c 2 px above it, d 8 px above it"
+ ],
+ "info": [],
+ "calls": [
+  {
+   "id": "c1-gen1",
+   "purpose": "generate",
+   "candidate": "c1",
+   "outcome": "reply",
+   "mode": "subscription",
+   "auth_source": "claude-login",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "max_tokens": 64000,
+   "request_id": null,
+   "message_id": "msg_011ChbZB5RMJ3SEunz9wZLsH",
+   "batch_id": null,
+   "stop_reason": "end_turn",
+   "stop_details": null,
+   "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 39405,
+    "cache_read_input_tokens": 32311,
+    "output_tokens": 37294,
+    "output_tokens_details": {
+     "thinking_tokens": 34982
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 3029,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 25248,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 3029,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 3029
+      },
+      "type": "message"
+     },
+     {
+      "input_tokens": 29843,
+      "output_tokens": 5808,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "advisor_message",
+      "model": "claude-fable-5-2"
+     },
+     {
+      "input_tokens": 2,
+      "output_tokens": 9505,
+      "cache_read_input_tokens": 3029,
+      "cache_creation_input_tokens": 26253,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 26253,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     },
+     {
+      "input_tokens": 40361,
+      "output_tokens": 9699,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "advisor_message",
+      "model": "claude-fable-5-2"
+     },
+     {
+      "input_tokens": 2,
+      "output_tokens": 2541,
+      "cache_read_input_tokens": 29282,
+      "cache_creation_input_tokens": 10123,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 10123,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "thinking_tokens": 34982,
+   "cost_usd": 0.0,
+   "seconds": 457.183,
+   "finished_at": "2026-12-01T19:34:41+00:00"
+  },
+  {
+   "id": "c2-gen1",
+   "purpose": "generate",
+   "candidate": "c2",
+   "outcome": "reply",
+   "mode": "subscription",
+   "auth_source": "claude-login",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "max_tokens": 64000,
+   "request_id": null,
+   "message_id": "msg_011ChbZB5W4QEtY2MFX6Nppb",
+   "batch_id": null,
+   "stop_reason": "end_turn",
+   "stop_details": null,
+   "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 4380,
+    "cache_read_input_tokens": 3027,
+    "output_tokens": 31003,
+    "output_tokens_details": {
+     "thinking_tokens": 28696
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 3027,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 124,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 3027,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 3027
+      },
+      "type": "message"
+     },
+     {
+      "input_tokens": 4717,
+      "output_tokens": 5052,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 0,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "advisor_message",
+      "model": "claude-fable-5-2"
+     },
+     {
+      "input_tokens": 2,
+      "output_tokens": 30879,
+      "cache_read_input_tokens": 3027,
+      "cache_creation_input_tokens": 1353,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 1353,
+       "ephemeral_1h_input_tokens": 0
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "thinking_tokens": 28696,
+   "cost_usd": 0.0,
+   "seconds": 295.503,
+   "finished_at": "2026-12-01T19:31:45+00:00"
+  },
+  {
+   "id": "c2-gen1-fix1",
+   "purpose": "repair",
+   "candidate": "c2",
+   "outcome": "reply",
+   "mode": "subscription",
+   "auth_source": "claude-login",
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "max_tokens": 16000,
+   "request_id": null,
+   "message_id": "msg_011ChbZagXN456BFCuj2UvL4",
+   "batch_id": null,
+   "stop_reason": "end_turn",
+   "stop_details": null,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2334,
+    "cache_read_input_tokens": 1006,
+    "output_tokens": 125,
+    "output_tokens_details": {
+     "thinking_tokens": 76
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 2334,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 125,
+      "cache_read_input_tokens": 1006,
+      "cache_creation_input_tokens": 2334,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 2334
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "thinking_tokens": 76,
+   "cost_usd": 0.0,
+   "seconds": 3.459,
+   "finished_at": "2026-12-01T19:31:48+00:00"
+  },
+  {
+   "id": "pick",
+   "purpose": "pick",
+   "candidate": null,
+   "outcome": "reply",
+   "mode": "subscription",
+   "auth_source": "claude-login",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "max_tokens": 16000,
+   "request_id": null,
+   "message_id": "msg_011ChbZoZ5Fm4oY7reHDCqwx",
+   "batch_id": null,
+   "stop_reason": "tool_use",
+   "stop_details": null,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3986,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 447,
+    "output_tokens_details": {
+     "thinking_tokens": 150
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 3986,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 447,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 3986,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 3986
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "thinking_tokens": 150,
+   "cost_usd": 0.0,
+   "seconds": 5.768,
+   "finished_at": "2026-12-01T19:34:47+00:00",
+   "image": "pick-sheet.png"
+  }
+ ],
+ "batches": [],
+ "usage": {
+  "input_tokens": 14,
+  "output_tokens": 68869,
+  "thinking_tokens": 63904,
+  "cache_creation_input_tokens": 50105,
+  "cache_read_input_tokens": 36344
+ },
+ "cost_usd": 0.0,
+ "seconds": 463.064
+}

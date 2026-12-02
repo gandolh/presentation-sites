@@ -1,0 +1,37 @@
+{
+ "subject": "Two tent crew members walking one behind the other, one long aluminium frame beam on their shoulders, isometric view, walking down-left.",
+ "size": 48,
+ "kind": "sprite",
+ "frames": [
+  "a",
+  "b",
+  "c",
+  "d"
+ ],
+ "walk_cycle": true,
+ "palette": {
+  "name": "fixed",
+  "limit": 9,
+  "colors": [
+   "#1D2E37",
+   "#516069",
+   "#5B6C76",
+   "#A7B3BA",
+   "#B5BDB5",
+   "#DDE1DD",
+   "#ECEFF1",
+   "#EEEEEC",
+   "#FAFAF8"
+  ]
+ },
+ "candidates": 2,
+ "effort": "high",
+ "answer_format": "chargrid",
+ "batch": false,
+ "max_tokens": 64000,
+ "pick": "vision",
+ "style": "isometric 2:1 view, flat planes, three flat tones per garment, lightest on top, no outline; a tonal figure like an architect's scale figure, no skin or clothing colours",
+ "motion": null,
+ "poses": {},
+ "duration_ms": 150
+}

@@ -1,0 +1,148 @@
+{
+ "id": "c2-gen1",
+ "purpose": "generate",
+ "candidate": "c2",
+ "outcome": "reply",
+ "mode": "subscription",
+ "auth_source": "claude-login",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "max_tokens": 64000,
+ "request_id": null,
+ "message_id": "msg_011ChbZB5W4QEtY2MFX6Nppb",
+ "batch_id": null,
+ "stop_reason": "end_turn",
+ "stop_details": null,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 4380,
+  "cache_read_input_tokens": 3027,
+  "output_tokens": 31003,
+  "output_tokens_details": {
+   "thinking_tokens": 28696
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 3027,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 124,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 3027,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3027
+    },
+    "type": "message"
+   },
+   {
+    "input_tokens": 4717,
+    "output_tokens": 5052,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "advisor_message",
+    "model": "claude-fable-5-2"
+   },
+   {
+    "input_tokens": 2,
+    "output_tokens": 30879,
+    "cache_read_input_tokens": 3027,
+    "cache_creation_input_tokens": 1353,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1353,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "thinking_tokens": 28696,
+ "cost_usd": 0.0,
+ "seconds": 295.503,
+ "finished_at": "2026-12-01T19:31:45+00:00",
+ "body_sha256": "7471c15929d0e43df2f69bf1835b4f9f3e4551a10ee5897970f2c9322269f268",
+ "prompt": "Draw: Two tent crew members walking one behind the other, one long aluminium frame beam on their shoulders, isometric view, walking down-left.\nCanvas: exactly 48x48 pixels per frame.\nFrames: a, b, c, d. All frames share one palette and show the same subject with the same proportions, colors and size.\nThe frames are one looping walk cycle: a = contact pose with the front leg forward, b = passing pose (legs together, body one pixel higher), c = contact pose with the other leg forward, d = passing pose.\nPalette: use only these 9 colors and transparent, no others: #1D2E37 #516069 #5B6C76 #A7B3BA #B5BDB5 #DDE1DD #ECEFF1 #EEEEEC #FAFAF8.\nBackground: transparent.\nSafe area: draw the subject's body about the size of the central 40x40 pixels - rows 5-44 and columns 5-44, counting rows and columns from 1 - inside a 4-pixel margin on every side. That is a target for its average size, not a wall: when a pose or a detail needs the room (a raised weapon, a long blade, an effect, a wide stance), it may reach past the safe area into the margin, up to the canvas edge. Keep the four corner pixels transparent.\nFloor: row 44, the bottom row of the safe area, is the ground: the feet (or the lowest point the subject rests on) stand on row 44 in every frame.\nStyle: isometric 2:1 view, flat planes, three flat tones per garment, lightest on top, no outline; a tonal figure like an architect's scale figure, no skin or clothing colours\n\nOutput format: exactly one fenced code block tagged `pixels`, and nothing after it:\n```pixels\nPALETTE\n. transparent\na #RRGGBB\nb #RRGGBB\n...\nFRAME <frame name>\n<48 lines, each exactly 48 characters>\n...\nEND\n```\n- Each palette line is one key character and one #RRGGBB color. Keys are single characters from a-z, A-Z, 0-9; `.` is always transparent and is never redefined.\n- Each frame is exactly 48 lines of exactly 48 characters, every character a palette key, with no spaces.\n- Frames in this order: a, b, c, d. Write `FRAME <name>` before each frame and `END` once after the last frame.",
+ "reply": {
+  "text": "```pixels\nPALETTE\n. transparent\na #1D2E37\nb #516069\nc #5B6C76\nd #A7B3BA\ne #B5BDB5\nf #DDE1DD\ni #FAFAF8\nFRAME a\n................................................\n................................................\n................................................\n................................................\n................................................\n................................................\n..........................................ii....\n........................................iiff....\n......................................iiffdd....\n....................................iiffdd......\n..................................iiffdd........\n................................iiffdd..........\n..............................ieefdd............\n............................iicccb..............\n..........................iicfcccb..............\n........................iiffcd.cb...............\n......................iiffddceeeeee.............\n....................iiffdd..cddddcc.............\n..................iiffdd.....ddddcc.............\n................iiffdd.......ddddcc.............\n..............ieefdd.........ddddcc.............\n............iicccb...........ddddcc.............\n..........iicfcccb...........ddddcc.............\n........iiffcd.cb............ccccbb.............\n......iiffddceeeeee...........cbba..............\n....iiffdd..cddddcc...........cbba..............\n....ffdd.....ddddcc..........cb..ba.............\n....dd.......ddddcc..........cb..ba.............\n.............ddddcc..........cb..ba.............\n.............ddddcc.........cb....ba............\n.............ddddcc.........cb....ba............\n.............ccccbb.........cb....ba............\n..............cbba.........cb......ba...........\n..............cbba.........cb.....aaa...........\n.............cb..ba........cb...................\n.............cb..ba.......aaa...................\n.............cb..ba.............................\n............cb....ba............................\n............cb....ba............................\n............cb....ba............................\n...........cb......ba...........................\n...........cb.....aaa...........................\n...........cb...................................\n..........aaa...................................\n................................................\n................................................\n................................................\n................................................\nFRAME b\n................................................\n................................................\n................................................\n................................................\n................................................\n..........................................ii....\n........................................iiff....\n......................................iiffdd....\n....................................iiffdd......\n..................................iiffdd........\n................................iiffdd..........\n..............................ieefdd............\n............................iicccb..............\n..........................iicfcccb..............\n........................iiffcd.cb...............\n......................iiffddceeeeee.............\n....................iiffdd..cddddcc.............\n..................iiffdd.....ddddcc.............\n................iiffdd.......ddddcc.............\n..............ieefdd.........ddddcc.............\n............iicccb...........ddddcc.............\n..........iicfcccb...........ddddcc.............\n........iiffcd.cb............ccccbb.............\n......iiffddceeeeee...........bacb..............\n....iiffdd..cddddcc...........bacb..............\n....ffdd.....ddddcc...........bacb..............\n....dd.......ddddcc...........bacb..............\n.............ddddcc...........bacb..............\n.............ddddcc...........bacb..............\n.............ddddcc...........bacb..............\n.............ccccbb..........ba.cb..............\n..............bacb...........ba.cb..............\n..............bacb...........ba.cb..............\n..............bacb..........aaa.cb..............\n..............bacb..............cb..............\n..............bacb.............aaa..............\n..............bacb..............................\n..............bacb..............................\n.............ba.cb..............................\n.............ba.cb..............................\n.............ba.cb..............................\n............aaa.cb..............................\n................cb..............................\n...............aaa..............................\n................................................\n................................................\n................................................\n................................................\nFRAME c\n................................................\n................................................\n................................................\n................................................\n................................................\n................................................\n..........................................ii....\n........................................iiff....\n......................................iiffdd....\n....................................iiffdd......\n..................................iiffdd........\n................................iiffdd..........\n..............................ieefdd............\n............................iicccb..............\n..........................iicfcccb..............\n........................iiffcd.cb...............\n......................iiffddceeeeee.............\n....................iiffdd..cddddcc.............\n..................iiffdd.....ddddcc.............\n................iiffdd.......ddddcc.............\n..............ieefdd.........ddddcc.............\n............iicccb...........ddddcc.............\n..........iicfcccb...........ddddcc.............\n........iiffcd.cb............ccccbb.............\n......iiffddceeeeee...........bacb..............\n....iiffdd..cddddcc...........bacb..............\n....ffdd.....ddddcc..........ba..cb.............\n....dd.......ddddcc..........ba..cb.............\n.............ddddcc..........ba..cb.............\n.............ddddcc.........ba....cb............\n.............ddddcc.........ba....cb............\n.............ccccbb.........ba....cb............\n..............bacb.........ba......cb...........\n..............bacb.........ba.....aaa...........\n.............ba..cb........ba...................\n.............ba..cb.......aaa...................\n.............ba..cb.............................\n............ba....cb............................\n............ba....cb............................\n............ba....cb............................\n...........ba......cb...........................\n...........ba.....aaa...........................\n...........ba...................................\n..........aaa...................................\n................................................\n................................................\n................................................\n................................................\nFRAME d\n................................................\n................................................\n................................................\n................................................\n................................................\n..........................................ii....\n........................................iiff....\n......................................iiffdd....\n....................................iiffdd......\n..................................iiffdd........\n................................iiffdd..........\n..............................ieefdd............\n............................iicccb..............\n..........................iicfcccb..............\n........................iiffcd.cb...............\n......................iiffddceeeeee.............\n....................iiffdd..cddddcc.............\n..................iiffdd.....ddddcc.............\n................iiffdd.......ddddcc.............\n..............ieefdd.........ddddcc.............\n............iicccb...........ddddcc.............\n..........iicfcccb...........ddddcc.............\n........iiffcd.cb............ccccbb.............\n......iiffddceeeeee...........bacb..............\n....iiffdd..cddddcc...........bacb..............\n....ffdd.....ddddcc...........bacb..............\n....dd.......ddddcc...........bacb..............\n.............ddddcc...........bacb..............\n.............ddddcc...........bacb..............\n.............ddddcc...........bacb..............\n.............ccccbb...........bcb...............\n..............bacb............bcb...............\n..............bacb............bcb...............\n..............bacb............aaa...............\n..............bacb............ba................\n..............bacb...........aaa................\n..............bacb..............................\n..............bacb..............................\n..............bcb...............................\n..............bcb...............................\n..............bcb...............................\n..............aaa...............................\n..............ba................................\n.............aaa................................\nEND\n```",
+  "thinking": "",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 4380,
+   "cache_read_input_tokens": 3027,
+   "output_tokens": 31003,
+   "output_tokens_details": {
+    "thinking_tokens": 28696
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 3027,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 124,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 3027,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3027
+     },
+     "type": "message"
+    },
+    {
+     "input_tokens": 4717,
+     "output_tokens": 5052,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 0,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "advisor_message",
+     "model": "claude-fable-5-2"
+    },
+    {
+     "input_tokens": 2,
+     "output_tokens": 30879,
+     "cache_read_input_tokens": 3027,
+     "cache_creation_input_tokens": 1353,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 1353,
+      "ephemeral_1h_input_tokens": 0
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "model": "claude-opus-5-5",
+  "message_id": "msg_011ChbZB5W4QEtY2MFX6Nppb",
+  "stop_details": null,
+  "request_id": null,
+  "batch_id": null,
+  "mode": "subscription",
+  "seconds": 295.503
+ }
+}

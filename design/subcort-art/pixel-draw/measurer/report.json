@@ -1,0 +1,718 @@
+{
+ "kind": "sprite-gen-pixel-draw-report",
+ "status": "ok",
+ "out_dir": "pixel-draw/measurer",
+ "source": "model",
+ "model": "claude-opus-5-5",
+ "auth_source": "claude-login",
+ "request": {
+  "subject": "One tent crew member measuring a yard with a tape, isometric view, facing down-left.",
+  "size": 32,
+  "kind": "sprite",
+  "frames": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "walk_cycle": false,
+  "palette": {
+   "name": "fixed",
+   "limit": 9,
+   "colors": [
+    "#1D2E37",
+    "#516069",
+    "#5B6C76",
+    "#A7B3BA",
+    "#B5BDB5",
+    "#DDE1DD",
+    "#ECEFF1",
+    "#EEEEEC",
+    "#FAFAF8"
+   ]
+  },
+  "candidates": 2,
+  "effort": "high",
+  "answer_format": "chargrid",
+  "batch": false,
+  "max_tokens": 64000,
+  "pick": "vision",
+  "style": "isometric 2:1 view, flat planes, three flat tones per garment, lightest on top, no outline; a tonal figure like an architect's scale figure, no skin or clothing colours",
+  "motion": "crouched at a corner stake, pulls a measuring tape out along the ground, then lets it back",
+  "poses": {},
+  "duration_ms": 150
+ },
+ "chosen": "c2",
+ "files": {
+  "grid": "grid.txt",
+  "palette": "palette.json",
+  "preview": "preview-x8.png",
+  "gif": "anim.gif",
+  "frames": {
+   "a": "frame-a.png",
+   "b": "frame-b.png",
+   "c": "frame-c.png",
+   "d": "frame-d.png"
+  }
+ },
+ "pick": {
+  "by": "vision",
+  "call": "pick",
+  "sheet": "pick-sheet.png",
+  "labels": {
+   "A": "c1",
+   "B": "c2"
+  },
+  "best": "c2",
+  "verdict": {
+   "candidates": [
+    {
+     "label": "A",
+     "subject_read": 2,
+     "craft": 2,
+     "consistency": 3,
+     "verdict": "redraw",
+     "note": "The lower body looks like a table with blocky arch legs rather than a crouched person, and the figure faces the viewer instead of down-left; the tape does extend and retract across the frames."
+    },
+    {
+     "label": "B",
+     "subject_read": 3,
+     "craft": 3,
+     "consistency": 4,
+     "verdict": "touch_up",
+     "note": "The crouched pose with the tape running out along the ground and back reads clearly, but the figure is undersized for the 26x26 body area and the legs merge into one dark mass."
+    }
+   ],
+   "best": "B",
+   "any_shippable": true
+  }
+ },
+ "candidates": [
+  {
+   "id": "c1",
+   "status": "passed",
+   "reason": null,
+   "effort": "high",
+   "generations": [
+    "c1-gen1"
+   ],
+   "redraws": [],
+   "repairs": [],
+   "G1": {
+    "ok": true,
+    "issues": [],
+    "recovered": []
+   },
+   "gates": {
+    "ok": true,
+    "failed": [],
+    "warnings": [],
+    "info": [
+     "G6 the height changes with the pose, not the body's size (informational, no action): c 15 px against a 17 px"
+    ],
+    "G2": {
+     "ok": true,
+     "colors_used": 9,
+     "limit": 9,
+     "palette": "fixed",
+     "off_palette": []
+    },
+    "G3": {
+     "ok": true,
+     "kind": "sprite",
+     "frames": {
+      "a": {
+       "opaque_pixels": 140,
+       "opaque_fraction": 0.1367,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 86.33,
+       "border_alpha_zero_pct": 100.0
+      },
+      "b": {
+       "opaque_pixels": 143,
+       "opaque_fraction": 0.1396,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 86.04,
+       "border_alpha_zero_pct": 100.0
+      },
+      "c": {
+       "opaque_pixels": 139,
+       "opaque_fraction": 0.1357,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 86.43,
+       "border_alpha_zero_pct": 100.0
+      },
+      "d": {
+       "opaque_pixels": 130,
+       "opaque_fraction": 0.127,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 87.3,
+       "border_alpha_zero_pct": 100.0
+      }
+     }
+    },
+    "G5": {
+     "warn": false,
+     "isolated_pixels": 0,
+     "frames": {
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0
+     }
+    },
+    "G6": {
+     "ok": true,
+     "baselines": {
+      "a": 28,
+      "b": 28,
+      "c": 28,
+      "d": 28
+     },
+     "heights": {
+      "a": 17,
+      "b": 16,
+      "c": 15,
+      "d": 16
+     },
+     "height_spread": 2,
+     "identical_pairs": [],
+     "measured_in": [
+      3,
+      3,
+      28,
+      28
+     ],
+     "rule": "motion",
+     "size_change": {
+      "c": {
+       "change": 0.0,
+       "height": -0.1176,
+       "mass": -0.0036,
+       "breadth": 0.7
+      }
+     },
+     "resized": [],
+     "posed": [
+      "c"
+     ],
+     "holds": []
+    },
+    "G8": {
+     "warn": false,
+     "margin": [
+      3,
+      3
+     ],
+     "safe_area": [
+      26,
+      26
+     ],
+     "physical_cap": [
+      32,
+      29
+     ],
+     "safe_box": [
+      3,
+      3,
+      28,
+      28
+     ],
+     "floor_row": 28,
+     "over_cap": [],
+     "past_safe_area": [],
+     "off_floor": {},
+     "frames": {
+      "a": {
+       "bbox": [
+        9,
+        12,
+        24,
+        28
+       ],
+       "size": [
+        16,
+        17
+       ],
+       "body_box": [
+        10,
+        12,
+        24,
+        28
+       ]
+      },
+      "b": {
+       "bbox": [
+        5,
+        13,
+        24,
+        28
+       ],
+       "size": [
+        20,
+        16
+       ],
+       "body_box": [
+        10,
+        13,
+        24,
+        28
+       ]
+      },
+      "c": {
+       "bbox": [
+        3,
+        14,
+        24,
+        28
+       ],
+       "size": [
+        22,
+        15
+       ],
+       "body_box": [
+        10,
+        15,
+        23,
+        28
+       ]
+      },
+      "d": {
+       "bbox": [
+        7,
+        13,
+        24,
+        28
+       ],
+       "size": [
+        18,
+        16
+       ],
+       "body_box": [
+        11,
+        13,
+        24,
+        28
+       ]
+      }
+     }
+    }
+   },
+   "warnings": [],
+   "info": [
+    "G6 the height changes with the pose, not the body's size (informational, no action): c 15 px against a 17 px"
+   ],
+   "files": {
+    "grid": "candidates/c1/grid.txt",
+    "palette": "candidates/c1/palette.json",
+    "preview": "candidates/c1/preview-x8.png",
+    "gif": "candidates/c1/anim.gif",
+    "frames": {
+     "a": "candidates/c1/frame-a.png",
+     "b": "candidates/c1/frame-b.png",
+     "c": "candidates/c1/frame-c.png",
+     "d": "candidates/c1/frame-d.png"
+    }
+   }
+  },
+  {
+   "id": "c2",
+   "status": "passed",
+   "reason": null,
+   "effort": "high",
+   "generations": [
+    "c2-gen1"
+   ],
+   "redraws": [],
+   "repairs": [],
+   "G1": {
+    "ok": true,
+    "issues": [],
+    "recovered": []
+   },
+   "gates": {
+    "ok": true,
+    "failed": [],
+    "warnings": [],
+    "info": [],
+    "G2": {
+     "ok": true,
+     "colors_used": 9,
+     "limit": 9,
+     "palette": "fixed",
+     "off_palette": []
+    },
+    "G3": {
+     "ok": true,
+     "kind": "sprite",
+     "frames": {
+      "a": {
+       "opaque_pixels": 173,
+       "opaque_fraction": 0.1689,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 83.11,
+       "border_alpha_zero_pct": 100.0
+      },
+      "b": {
+       "opaque_pixels": 176,
+       "opaque_fraction": 0.1719,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 82.81,
+       "border_alpha_zero_pct": 100.0
+      },
+      "c": {
+       "opaque_pixels": 181,
+       "opaque_fraction": 0.1768,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 82.32,
+       "border_alpha_zero_pct": 100.0
+      },
+      "d": {
+       "opaque_pixels": 174,
+       "opaque_fraction": 0.1699,
+       "corners_transparent": true,
+       "verdict": "real-alpha",
+       "alpha_zero_pct": 83.01,
+       "border_alpha_zero_pct": 100.0
+      }
+     }
+    },
+    "G5": {
+     "warn": false,
+     "isolated_pixels": 0,
+     "frames": {
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "d": 0
+     }
+    },
+    "G6": {
+     "ok": true,
+     "baselines": {
+      "a": 28,
+      "b": 28,
+      "c": 28,
+      "d": 28
+     },
+     "heights": {
+      "a": 19,
+      "b": 19,
+      "c": 19,
+      "d": 19
+     },
+     "height_spread": 0,
+     "identical_pairs": [],
+     "measured_in": [
+      3,
+      3,
+      28,
+      28
+     ],
+     "rule": "motion",
+     "size_change": {},
+     "resized": [],
+     "posed": [],
+     "holds": []
+    },
+    "G8": {
+     "warn": false,
+     "margin": [
+      3,
+      3
+     ],
+     "safe_area": [
+      26,
+      26
+     ],
+     "physical_cap": [
+      32,
+      29
+     ],
+     "safe_box": [
+      3,
+      3,
+      28,
+      28
+     ],
+     "floor_row": 28,
+     "over_cap": [],
+     "past_safe_area": [],
+     "off_floor": {},
+     "frames": {
+      "a": {
+       "bbox": [
+        9,
+        10,
+        25,
+        28
+       ],
+       "size": [
+        17,
+        19
+       ],
+       "body_box": [
+        10,
+        11,
+        23,
+        28
+       ]
+      },
+      "b": {
+       "bbox": [
+        6,
+        10,
+        25,
+        28
+       ],
+       "size": [
+        20,
+        19
+       ],
+       "body_box": [
+        11,
+        11,
+        23,
+        28
+       ]
+      },
+      "c": {
+       "bbox": [
+        3,
+        10,
+        25,
+        28
+       ],
+       "size": [
+        23,
+        19
+       ],
+       "body_box": [
+        11,
+        11,
+        23,
+        28
+       ]
+      },
+      "d": {
+       "bbox": [
+        8,
+        10,
+        25,
+        28
+       ],
+       "size": [
+        18,
+        19
+       ],
+       "body_box": [
+        9,
+        11,
+        23,
+        28
+       ]
+      }
+     }
+    }
+   },
+   "warnings": [],
+   "info": [],
+   "files": {
+    "grid": "candidates/c2/grid.txt",
+    "palette": "candidates/c2/palette.json",
+    "preview": "candidates/c2/preview-x8.png",
+    "gif": "candidates/c2/anim.gif",
+    "frames": {
+     "a": "candidates/c2/frame-a.png",
+     "b": "candidates/c2/frame-b.png",
+     "c": "candidates/c2/frame-c.png",
+     "d": "candidates/c2/frame-d.png"
+    }
+   }
+  }
+ ],
+ "warnings": [],
+ "info": [],
+ "calls": [
+  {
+   "id": "c1-gen1",
+   "purpose": "generate",
+   "candidate": "c1",
+   "outcome": "reply",
+   "mode": "subscription",
+   "auth_source": "claude-login",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "max_tokens": 64000,
+   "request_id": null,
+   "message_id": "msg_011ChbPyFhMSRbxPYehgDab7",
+   "batch_id": null,
+   "stop_reason": "end_turn",
+   "stop_details": null,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2996,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 27537,
+    "output_tokens_details": {
+     "thinking_tokens": 26456
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 2996,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 27537,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 2996,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 2996
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "thinking_tokens": 26456,
+   "cost_usd": 0.0,
+   "seconds": 249.318,
+   "finished_at": "2026-12-01T17:30:15+00:00"
+  },
+  {
+   "id": "c2-gen1",
+   "purpose": "generate",
+   "candidate": "c2",
+   "outcome": "reply",
+   "mode": "subscription",
+   "auth_source": "claude-login",
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "max_tokens": 64000,
+   "request_id": null,
+   "message_id": "msg_011ChbPyFhrDq9kr5ojhACtM",
+   "batch_id": null,
+   "stop_reason": "end_turn",
+   "stop_details": null,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2995,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 20253,
+    "output_tokens_details": {
+     "thinking_tokens": 19052
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 2995,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 20253,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 2995,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 2995
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "thinking_tokens": 19052,
+   "cost_usd": 0.0,
+   "seconds": 188.492,
+   "finished_at": "2026-12-01T17:29:08+00:00"
+  },
+  {
+   "id": "pick",
+   "purpose": "pick",
+   "candidate": null,
+   "outcome": "reply",
+   "mode": "subscription",
+   "auth_source": "claude-login",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "max_tokens": 16000,
+   "request_id": null,
+   "message_id": "msg_011ChbQKBzvDtTjPkp1TcEzb",
+   "batch_id": null,
+   "stop_reason": "tool_use",
+   "stop_details": null,
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 4102,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 419,
+    "output_tokens_details": {
+     "thinking_tokens": 124
+    },
+    "server_tool_use": {
+     "web_search_requests": 0,
+     "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+     "ephemeral_1h_input_tokens": 4102,
+     "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+     {
+      "input_tokens": 2,
+      "output_tokens": 419,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 4102,
+      "cache_creation": {
+       "ephemeral_5m_input_tokens": 0,
+       "ephemeral_1h_input_tokens": 4102
+      },
+      "type": "message"
+     }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+   },
+   "thinking_tokens": 124,
+   "cost_usd": 0.0,
+   "seconds": 5.818,
+   "finished_at": "2026-12-01T17:30:21+00:00",
+   "image": "pick-sheet.png"
+  }
+ ],
+ "batches": [],
+ "usage": {
+  "input_tokens": 6,
+  "output_tokens": 48209,
+  "thinking_tokens": 45632,
+  "cache_creation_input_tokens": 10093,
+  "cache_read_input_tokens": 0
+ },
+ "cost_usd": 0.0,
+ "seconds": 255.278
+}
