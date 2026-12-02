@@ -191,6 +191,93 @@ test.describe("the size picker", () => {
   }
 });
 
+test.describe("the step pictures", () => {
+  const crewFrames = (page: Page) =>
+    page.evaluate(() =>
+      [...document.querySelectorAll(".step-pic__crew")].map((svg) =>
+        [...svg.querySelectorAll(".crew__f")].map((f) => getComputedStyle(f).visibility),
+      ),
+    );
+
+  test("under reduced motion: four stills, no film, every crew on its first frame", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, viewport: { width: 1280, height: 800 }, ...REDUCED });
+    const page = await context.newPage();
+    await ready(page);
+    await page.locator(".steps").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1200);
+    const stills = page.locator(".steps .step-pic img");
+    await expect(stills).toHaveCount(4);
+    for (let i = 0; i < 4; i++)
+      await expect(stills.nth(i)).toHaveAttribute("src", new RegExp(`step-0${i + 1}\\.webp$`));
+    expect(await page.locator("video").count(), "no film under reduced motion").toBe(0);
+    const crews = await crewFrames(page);
+    expect(crews.length, "steps 1, 2 and 4 carry a crew").toBe(3);
+    for (const frames of crews) expect(frames).toEqual(["visible", "hidden", "hidden", "hidden"]);
+    await context.close();
+  });
+
+  test("without scripts: the stills and the crews' first frames", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({
+      baseURL,
+      javaScriptEnabled: false,
+      viewport: { width: 1280, height: 800 },
+    });
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page.locator(".steps .step-pic img")).toHaveCount(4);
+    expect(await page.locator("video").count()).toBe(0);
+    for (const frames of await crewFrames(page)) expect(frames).toEqual(["visible", "hidden", "hidden", "hidden"]);
+    await context.close();
+  });
+
+  test("with motion: no film before its picture nears the viewport, and none loops", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    await page.addInitScript(() => {
+      const w = window as unknown as {
+        __films: Array<{ src: string; loop: boolean; muted: boolean; preload: string }>;
+      };
+      w.__films = [];
+      new MutationObserver((records) => {
+        for (const r of records)
+          for (const n of r.addedNodes)
+            if (n instanceof HTMLVideoElement)
+              w.__films.push({ src: n.getAttribute("src") ?? "", loop: n.loop, muted: n.muted, preload: n.preload });
+      }).observe(document, { childList: true, subtree: true });
+    });
+    const fetched: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().endsWith(".mp4")) fetched.push(r.url());
+    });
+    const films = () =>
+      page.evaluate(
+        () =>
+          (window as unknown as { __films: Array<{ src: string; loop: boolean; muted: boolean; preload: string }> })
+            .__films,
+      );
+    await ready(page);
+    expect(fetched, "no film is fetched at load").toEqual([]);
+    expect(await films(), "no film is added at load").toEqual([]);
+    await page.locator(".steps .step-pic").first().scrollIntoViewIfNeeded();
+    await expect.poll(async () => (await films()).length).toBeGreaterThan(0);
+    for (const f of await films()) {
+      expect(f.src).toMatch(/step-0\d\.mp4$/);
+      expect(f.loop, "a film plays once").toBe(false);
+      expect(f.muted).toBe(true);
+      expect(f.preload).toBe("none");
+    }
+    await context.close();
+  });
+
+  test("zona has no step pictures", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, viewport: { width: 1280, height: 800 }, ...REDUCED });
+    const page = await context.newPage();
+    await ready(page, "/zona/");
+    expect(await page.locator(".step-pic, video").count()).toBe(0);
+    await context.close();
+  });
+});
+
 const PAGES = ["/", "/corturi/", "/servicii/", "/zona/", "/contact/", "/termeni/"];
 
 test.describe("layout checks", () => {
