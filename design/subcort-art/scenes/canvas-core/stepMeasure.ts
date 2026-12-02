@@ -1,6 +1,6 @@
 import type { Ctx, Env } from "./core";
 import type { Film } from "./film";
-import { BAYS, boxItem, boxShadow, H, HOLD, type Item, MAT, N, onSite, play, PROPS, STRUCTURE, T, TENT, W, yard } from "./subcortYard";
+import { BAYS, boxItem, boxShadow, filmMeta, type Item, MAT, N, onSite, play, PROPS, STRUCTURE, T, TENT, yard } from "./subcortYard";
 
 const corner = onSite([-TENT.hw, 0, -TENT.hd]);
 const [cx, cy] = corner;
@@ -36,7 +36,7 @@ const scene = () => {
     boxShadow(cx - STAKE, cy - STAKE, cx + STAKE, cy + STAKE, STAKE_H),
     ...pegs.map(([x, y]) => boxShadow(x - PEG, y - PEG, x + PEG, y + PEG, PEG_H)),
   ];
-  return { items, shadows, massing: base.massing };
+  return { look: base.look, items, shadows, massing: base.massing };
 };
 
 const draw = (ctx: Ctx, fr: number, env: Env) => {
@@ -46,7 +46,7 @@ const draw = (ctx: Ctx, fr: number, env: Env) => {
 };
 
 export const stepMeasure: Film = {
-  meta: { title: "stepMeasure", W, H, fps: 30, bpm: 60, durationFrames: N, kind: "drawing", holds: [[HOLD, N, "the finished picture, the still"]] },
+  meta: filmMeta("stepMeasure"),
   assets: { images: {} },
   shots: [{ id: "measure", start: 0, end: N, draw }],
 };

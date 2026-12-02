@@ -1,0 +1,30 @@
+
+==================== stepEvent  out/stepEvent.mp4
+SHIP stepEvent
+  input              PASS  stepEvent.mp4 (h264, 0.2 MB), sidecar matches
+  frame              PASS  PASS   no text or box cut by the edge; reading time NONE; layout clean; safe zones N/A
+  verify             PASS  VERIFY-EXPORT: PASS   5/5 checks
+  gate               PASS  GATE: PASS   14/14 checks, 301 modules scanned
+  motion:slidecut    FAIL  slidecut failed
+                FAIL  slide cut at frame 10 (0.33 s): 97 % of the frame replaced in 6 frames with no camera move
+                FAIL  slide cut at frame 28 (0.93 s): 96 % of the frame replaced in 6 frames with no camera move
+                FAIL  slide cut at frame 36 (1.20 s): 73 % of the frame replaced in 6 frames with no camera move
+                FAIL  dissolve or fade-in frames 1-6 (0.03-0.23 s): 89 % of the frame blends, 98 % of what changes there
+  motion:repeat      PASS  clean
+  motion:dissolve    FAIL  dissolve failed
+  motion:temperament PASS  clean
+  layers:exits       NONE  the film draws no lines of text: looked, none there
+  layers:fasttext    PASS  clean
+  layers:faces       NONE  the film draws no photos (film assets): looked, none there
+  layers:translucent PASS  clean
+  locks              NONE  no approved shots yet (meta.motion.approved): lock one with lock.mjs --shot <id> once the person approves it
+  sound              NONE  no audio stream, and the film declares no score (verify checks the same)
+  facts              NONE  the film declares no claims and draws no text
+  review             FAIL  no reviews/stepEvent.json: no critic findings recorded for this version (review.md: run a fresh critic and record its P0/P1 list there): this check cannot look, so it fails (declare meta.checks.none["review"] = "<reason>" only when there is truly nothing to check)
+  length             PASS  4.0 s against target 4 s, max 5 s
+                shots: event 4.0 s
+  sheet              PASS  out/stepEvent.ship/sheet.jpg (3 frames: every 2 s, every shot start, the last frame)
+SHIP stepEvent: FAIL
+critic sheet and table: out/stepEvent.ship/SHIP.md
+
+SHIP: FAIL

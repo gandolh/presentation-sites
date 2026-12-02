@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-usage="usage: render.sh <art folder> still [film...]"
+usage="usage: render.sh <art folder> still|film [film...]"
 art="${1:?$usage}"
 phase="${2:-still}"
 shift $(($# < 2 ? $# : 2))
@@ -10,9 +10,11 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
 steps="$repo/sites/subcort/public/images/steps"
 max_still=$((80 * 1024))
+max_film=$((400 * 1024))
+record="$here/ship"
 
-declare -A step=([stepMeasure]=01)
-declare -A last=([stepMeasure]=119)
+declare -A step=([stepMeasure]=01 [stepBuild]=02 [stepEvent]=03 [stepStrike]=04)
+declare -A last=([stepMeasure]=119 [stepBuild]=119 [stepEvent]=119 [stepStrike]=119)
 
 [ -f "$art/tools/still.mjs" ] || { echo "render.sh: $art is not an anidoodle scaffold (no tools/still.mjs)" >&2; exit 2; }
 films=("$@")
@@ -43,6 +45,24 @@ case "$phase" in
       echo "step-$n.webp: $size bytes"
       [ "$size" -le "$max_still" ] || { echo "render.sh: step-$n.webp is over 80 KB" >&2; exit 1; }
     done
+    ;;
+  film)
+    mkdir -p "$record"
+    failed=0
+    for film in "${films[@]}"; do
+      n="${step[$film]:?render.sh: unknown film $film}"
+      mp4="out/$film.mp4"
+      node tools/render.mjs "$film" --poster-frame "${last[$film]}" --workers 2 --out "$mp4" | tee "out/$film-render.log"
+      size=$(stat -c %s "$mp4")
+      echo "$film.mp4: $size bytes"
+      [ "$size" -le "$max_film" ] || { echo "render.sh: $film.mp4 is over 400 KB" >&2; exit 1; }
+      cp "$mp4" "$steps/step-$n.mp4"
+      if node tools/gate.mjs "$film" --mp4 "$mp4" > "out/$film-gate.log" 2>&1; then echo "$film gate: PASS"; else echo "$film gate: FAIL"; failed=1; fi
+      tail -n 25 "out/$film-gate.log"
+      if node tools/ship.mjs "$film" --file "$mp4" > "out/$film-ship.log" 2>&1; then echo "$film ship: PASS"; else echo "$film ship: not PASS (a record, not the bar)"; fi
+      sed "s#$PWD/##g" "out/$film-ship.log" > "$record/$film.txt"
+    done
+    [ "$failed" -eq 0 ] || { echo "render.sh: a film failed gate.mjs" >&2; exit 1; }
     ;;
   *)
     echo "$usage" >&2
