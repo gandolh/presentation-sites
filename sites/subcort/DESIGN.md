@@ -122,7 +122,8 @@ render it as SVG at build time.
   a grid for the hero and page heads, near-white cards and panels.
 - **Commissioner** for language, **IBM Plex Mono** for figures and sheet numbers.
 - No shadow. A card reads by tone, a 1 px edge and a 1.5 px ink top rule.
-- No photography.
+- No photography. The home page's four step pictures are drawings, in the
+  same tokens (section 7, The step pictures).
 - No calls to action. The hero's `Vezi dimensiunile și dotările` is a neutral
   link-button, never a filled call.
 
@@ -170,6 +171,13 @@ carries a 1.5 px ink top rule, a panel a head band. Nothing is both.
 **The One-Model Rule.** Every drawing comes from `marquee()` in `draft.ts`. If
 the hero and the plate ever disagree about the tent, something drew its own
 geometry.
+
+*Exception, 2026-12-02: the step pictures.* The four pictures in home plate 02
+are drawn outside the site by anidoodle, so they don't call `marquee()` at
+build time. They still take the tent from it: `design/subcort-art/marquee.json`
+is written from `DEFAULT_MARQUEE` by a script beside it, and every scene reads
+the frames, bays and panels from that file. Change `DEFAULT_MARQUEE` and the
+pictures must be redrawn (the art folder's README says how).
 
 ## 3. Typography
 
@@ -231,10 +239,21 @@ extension 0.7 px line-soft).
   figure.
 - **Scroll reveal**: visible by default; JS opts into the hidden start, with a
   2.5 s failsafe.
+- **The step films** (home plate 02): each step picture is a WebP still. A
+  small module script adds a muted, `playsinline`, `preload="none"` video only
+  when motion is allowed and the picture comes within 120 px of the viewport.
+  The film opens on the still, clears to the bare grid within six frames,
+  draws the scene in the construction order (massing, walls, structure,
+  props, light, details) in 4 s, plays once and stays on its last frame,
+  which is the still.
+- **The crew loops**: the pixel crew in steps 1, 2 and 4 is inline SVG, four
+  frames swapped by CSS with no script. The loop starts when the film ends;
+  the carriers also walk 1.8 m along the frame and start again.
 
 `prefers-reduced-motion`: Three.js is never downloaded and the visitor keeps
 the isometric still, which is real markup in the HTML. The same holds with no
-JS or no WebGL.
+JS or no WebGL. The step pictures show their stills and each crew's first
+frame, and no film is requested.
 
 ## 7. The drawing engine
 
@@ -245,6 +264,24 @@ scene and the OG card) and `toneVar(quad)` (a `var(--color-membrane)` or
 Its colour constants are the site's tokens as hex, for the places that cannot
 read a CSS variable. To add a drawing, project `marquee()` through
 `isometric()`; do not hand-author geometry.
+
+### The step pictures
+
+Home plate 02 only (Zona's plate 03.1 renders the same steps as text). Four
+isometric cutaways of one corner of the tent in one family yard: measuring,
+the first bay going up, the finished corner at dusk, the strike. Each is 4:3,
+fills its step column up to 448 px and sits in a well with a 1 px `edge`
+border. They follow the drawing's rules: subcort's tokens only, three tokens a
+material from light to dark, no orange anywhere in a picture (the step numbers
+stay the orange), no contour line. Dusk is the ground stepped down toward
+`ink-2` with the tent lit at `paper`, never a warm colour.
+
+The scenes hold no people. The crew are tonal pixel figures in the drawing's
+greys (sprite-gen), with no skin or clothing colours, drawn from the grids in
+`src/art/crew/` by `src/lib/crew.ts`, one `<rect>` per run of one colour, in
+the picture's 896 × 672 space. A standing figure is 1.75 m against the 3 m
+eave. The sources, the films and every touch-up are in
+`design/subcort-art/` and its README.
 
 ## 8. Do's and Don'ts
 
