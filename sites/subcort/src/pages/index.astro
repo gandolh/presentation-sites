@@ -6,11 +6,14 @@ import HeroScene from "../components/HeroScene.astro";
 import ExplodedPlate from "../components/ExplodedPlate.astro";
 import Plate from "../components/Plate.astro";
 import Footer from "../components/Footer.astro";
+import StepPicture from "../components/StepPicture.astro";
 import { site } from "../content/site";
 import { withBase } from "@sites/kit";
 import { steps } from "../content/zone";
 import { amenities } from "../content/tents";
+import { STEP_ART } from "../art/steps";
 
+const stepArt = (n: string) => (import.meta.env.DEV ? STEP_ART[n] : undefined);
 const byTitle = (t: string) => amenities.find((a) => a.title === t)?.description ?? "";
 const KEY = [
   {
@@ -140,17 +143,21 @@ const KEY = [
       </div>
 
       <ol class="steps">
-        {steps.map((s) => (
-          <li class="reveal step">
-            <div class="step__head">
-              <span class="step__no" aria-hidden="true">
-                {s.n}
-              </span>
-              <h3 class="h-title">{s.title}</h3>
-            </div>
-            <p>{s.description}</p>
-          </li>
-        ))}
+        {steps.map((s) => {
+          const art = stepArt(s.n);
+          return (
+            <li class="reveal step">
+              {art && <StepPicture n={s.n} art={art} />}
+              <div class="step__head">
+                <span class="step__no" aria-hidden="true">
+                  {s.n}
+                </span>
+                <h3 class="h-title">{s.title}</h3>
+              </div>
+              <p>{s.description}</p>
+            </li>
+          );
+        })}
       </ol>
     </Plate>
   </main>

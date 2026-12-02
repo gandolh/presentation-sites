@@ -1,0 +1,54 @@
+---
+import { withBase } from "@sites/kit";
+import { crewSvg, parseCrew } from "../lib/crew";
+import type { StepArt } from "../art/steps";
+
+interface Props {
+  n: string;
+  art: StepArt;
+}
+const { n, art } = Astro.props;
+
+const W = 896;
+const H = 672;
+const first = art.crew ? parseCrew(art.crew.grid)[0] : undefined;
+---
+
+<div class="step-pic">
+  <img
+    src={withBase(`/images/steps/step-${n}.webp`)}
+    width={W}
+    height={H}
+    loading="lazy"
+    decoding="async"
+    alt={art.alt}
+  />
+  {art.crew && first && (
+    <svg class="step-pic__crew" viewBox={`0 0 ${W} ${H}`} shape-rendering="crispEdges" aria-hidden="true">
+      <g transform={`translate(${art.crew.x} ${art.crew.y}) scale(${art.crew.px})`} set:html={crewSvg(first)} />
+    </svg>
+  )}
+</div>
+
+<style>
+  .step-pic {
+    position: relative;
+    max-width: 448px;
+    margin-bottom: 20px;
+    border: 1px solid var(--color-edge);
+    background: var(--color-field);
+    line-height: 0;
+  }
+  .step-pic img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .step-pic__crew {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+</style>
