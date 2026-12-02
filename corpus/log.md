@@ -951,7 +951,7 @@ The owner overrode the research's "neither" the same day: a proof of concept on 
 four questions: the live home page, four step pictures for "Cum funcționează", anidoodle's isometric cutaway, and
 sprite-gen's pixel crew moving in three of them. The One-Model Rule bends there with a dated exception, and the tent
 keeps `DEFAULT_MARQUEE`'s numbers. The owner installs anidoodle (a pinned clone) and runs the three crew drawings first.
-[Brief](briefs/todo/24-subcort-step-pictures-by-anidoodle-and-sprite-gen.md).
+[Brief](briefs/done/24-subcort-step-pictures-by-anidoodle-and-sprite-gen.md).
 
 ## [2026-12-01] brief | Task 23 widened to the look
 
@@ -965,3 +965,15 @@ text, the saloon's unverifiable claims, the bots' emoji, "cu drag" and Meta temp
 bots, tavi's curly apostrophes, four drawn slogans and subcort's type ramp. The board's drawn look has no tell left to
 change. Nothing was built. [Page](wiki/ai-tells.md), [todo](todos/unslop-the-ui.md) waiting for the owner's go,
 [brief](briefs/done/23-find-the-ai-tells-in-the-ui-text.md).
+
+## [2026-12-02] done | 24 subcort, the four step pictures by anidoodle and sprite-gen
+
+The owner approved step 1's look the same morning ("looks good"). Home plate 02 now shows four isometric cutaways of
+one tent corner in one Gorj yard: measuring, the first bay going up, the finished corner at dusk, the strike. Each is a
+WebP still (96 KB for all four) that a silent 4 s film draws in once (727 KB in all, fetched only with motion allowed,
+near the viewport), and a pixel crew loops in three of them as inline SVG (63 KB raw, 4.3 KB gzipped). The tent comes
+from `DEFAULT_MARQUEE` through `design/subcort-art/marquee.json`, a dated exception to the One-Model Rule in DESIGN.md.
+`gate.mjs` passes on all four films. The crew needed scripted touch-ups: the measurer's tape and the carriers' legs and
+feet. Waits on the deploy, then the owner's keep or remove and the minutes each tool took.
+[Brief](briefs/done/24-subcort-step-pictures-by-anidoodle-and-sprite-gen.md), [result](wiki/research-art-tools.md),
+art sources and ship tables in `design/subcort-art/README.md`.

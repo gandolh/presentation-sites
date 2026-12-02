@@ -184,3 +184,69 @@ Note how long each part takes you; the Outcome records it.
 - Approve step 1's look (step 3 of the build).
 - After the deploy, `node cli.ts subcort deploy` from the vps-deploy checkout: look at the home page on an Android
   phone and on a desktop, then say keep or remove. End move: `ready_for_deploy`.
+
+## Outcome (2026-12-02)
+
+Built and Ready for deploy. The owner approved step 1's look on 2026-12-02 ("looks good"): the tape on the 10 m
+side, the figure size, the crop and the house in the top third. Home plate 02 now shows four isometric pictures by
+anidoodle, each a still that a silent 4 s film draws in once, and sprite-gen's pixel crew loops in steps 1, 2 and 4.
+Zona's steps stay text. The sources, the ship tables, the touch-ups and how to redraw everything are in
+`design/subcort-art/README.md`.
+
+**anidoodle**
+
+- Owner's minutes: owed (the setup: clone, scaffold, `npm install`, Chromium). Asked on the board.
+- Builder's touch-ups on the rendered files: none. The stills and films are the renders as they come out of
+  `render.sh`. Before the approval, the composition changed in the scene code: the house corner moved twice so the
+  figure clears it, the corner stake was shortened to 0.3 m to sit under the sprite's own stake, and the grid became
+  pixel-crisp 2:1 runs so it lands exactly on its token.
+- `gate.mjs`: PASS on all four films, 14 of 14. `ship.mjs` (a record): FAIL on all four, from the same rows each time.
+  These are `motion:slidecut` and `motion:dissolve` (the poster dissolve the brief asks for, then large planes filling
+  in about six frames), `review` (no critic was run), and NONE rows with nothing to look at (no text, photos, locks,
+  sound or claims).
+- Bytes added to the home page:
+  - Four WebP stills: 17,360, 24,076, 26,474 and 28,402 bytes, 96,312 in all, lazy-loaded.
+  - Four MP4 films: 140,065, 162,895, 222,539 and 201,196 bytes, 726,695 in all. One is fetched only when motion is
+    allowed and its picture comes within 120 px of the viewport.
+  - Markup and code: 1,539 bytes of well and image markup, a 779-byte inline module script, and about 0.8 KB of CSS.
+- Keep or remove: owed (after the deploy). Asked on the board.
+
+**sprite-gen**
+
+- Owner's minutes: owed. Asked on the board. Machine time from the run folders (2026-12-01): measurer 255 s, folder
+  676 s, carriers 463 s, about 23 minutes in all.
+- Touch-ups, all applied by `design/subcort-art/crew/touchup.mjs`:
+  - Measurer: the tape redrawn onto the 2:1 ground line in frames b, c and d (20, 26 and 15 pixels).
+  - Carriers: frame d's merged legs redrawn as frame b's pose with the tones swapped (100 pixels), and the near leg lit
+    in every frame (40 to 48 pixels each). This is for G6; the contact frames still differ by 80 pixels, 23 % by my
+    count, because the alternation now reads through value, not silhouette.
+  - Carriers: every frame moved down 2 rows so the feet sit on the floor row 45 (G8). sprite-gen's own gate was not
+    re-run.
+  - Folder: none.
+- Bytes added to the home page: the inline crew SVG is 62,866 bytes raw, which adds 4,293 bytes to the gzipped home
+  HTML. The crew CSS is about 0.3 KB.
+- Keep or remove: owed (after the deploy). Asked on the board.
+
+**Totals.** The home HTML grows 65,120 bytes raw, 5,097 gzipped (45,411 to 110,531 raw). The colour proof on the
+stills: 96.1 to 97.9 % of pixels are exact tokens, the rest are anti-aliased edges between two tokens, and there is
+no orange.
+
+**Commits:** `bc47d0c` (marquee.json), `0cccba8` (step 1's look, dev only), `1fcd728` (the other scenes and the four
+films), `8d8fb51` (the crew), `acd8923` (the pictures live), `7f31c65` (DESIGN.md), `140079d` (the spec), `8d57f2d`
+and `e79947c` (the art README).
+
+**To remove the pictures:**
+
+1. Run `git revert 140079d 7f31c65 acd8923`. This takes out the tests, the DESIGN.md text and the live wiring, and
+   brings back the dev-only gate, so a build ships no picture markup.
+2. Delete what `0cccba8`, `1fcd728` and `8d8fb51` added under `sites/subcort/`: `public/images/steps/`, `src/art/`,
+   `src/components/StepPicture.astro`, `src/lib/crew.ts`, and the gated hook in `src/pages/index.astro`.
+3. `design/subcort-art/` can stay as the record.
+
+**Checks:** `npm run check`, `SITES=subcort npx playwright test -c e2e` (53 passed) and `bash corpus/lint.sh` all
+exited 0 after the last code change. A `PUBLIC_BASE=/subcort/` build puts all eight picture URLs under the sub-path.
+
+**Owner steps:** `node cli.ts subcort deploy` from the vps-deploy checkout. Then look at the home page on an Android
+phone and on a desktop, say keep or remove, and give the minutes each tool took you. A board question asks whether
+step 01's wider picture (245.5 px against 220.5 at 1280, from the first column's missing left padding) should match
+the others.
