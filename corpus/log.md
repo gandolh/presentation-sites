@@ -1022,3 +1022,22 @@ contact pages); owner call 1 is answered (cut) and K2 no longer covers auto-serv
 are gone, with the two CSS rules they left unused; the Process heading got its own gap above the panel. PRODUCT.md has the
 dated "less narrative" line. No number, price, hour, name or model changed. Ready for deploy. Owner: which warranty is
 true, 12 luni or minim 2 ani for parts.
+
+## [2026-12-04] done | 29 design-study, research for a mockup library per style and the styles to add
+
+Research only; nothing under `sites/` changed.
+
+- **The re-read** (build, 183 pages; 56 shots) found six styles on one card-grid skeleton. Glassmorphism and Liquid
+  Glass look alike on a phone, and Liquid Glass's chrome is a plain blur. The fixes: Liquid Glass is rebuilt light with
+  floating, lensing capsules; Spatial UI as one window with ornaments; Skeuomorphism gets a walnut desk; Claymorphism
+  loses its white surfaces; and Swiss's phone feed keeps six columns.
+- **The library**: twelve components in five states and five screens (landing, pricing, sign-in, account settings, a
+  phone reading list), all from one fixture, `src/content/library.ts`. The set is what shadcn/ui, Tailwind Plus,
+  Untitled UI, Material 3 and Apple's kits share.
+- **Five styles** are added, each with two dated 2025-26 sources: Bento Grid, Pixel Art, Painterly Anime, Y2K Chrome
+  and Material 3 Expressive. The painterly treatment was prototyped on all eighteen placeholders.
+- **The name** becomes "Nineteen Renderings".
+- **Gaps**: the Figma community refused the fetch (403), as did Google Trends (429).
+- **Briefs 31 to 39** are filed, with the pilot first.
+
+[Page](wiki/research-design-study-library.md), [brief](briefs/done/29-design-study-mockup-library-and-new-styles-research.md).

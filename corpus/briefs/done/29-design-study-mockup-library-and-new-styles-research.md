@@ -174,3 +174,37 @@ All settled. None of them is open.
   - the painterly style's public name, "Painterly Anime";
   - the study renamed for its new count;
   - six added styles at most.
+
+## Outcome (2026-12-04)
+
+Done, research only. The page is [research-design-study-library.md](../../wiki/research-design-study-library.md);
+nothing under `sites/` changed.
+
+- **Re-read.** `npm run design-study:build` exited 0 with 183 pages. 56 shots: each feed and `borrowed-light` at
+  1280 × 800, each feed at 390 × 844.
+  - Six styles share one card-grid skeleton, and Glassmorphism and Liquid Glass are the closest pair.
+  - The five weakest, each with its fix in a build brief: Liquid Glass (its chrome is plain blur) and Spatial UI (cards,
+    not a window) in brief 35; Skeuomorphism (no desk material) in 34; Claymorphism (white surfaces hide the puff) and
+    Swiss (single stacked phone feed) in 31.
+  - Minimalism and Swiss passed the Inter check.
+- **Mockup set.** Twelve components (buttons, text field, select, checkbox, radio group, switch, slider, tabs, badges
+  and avatars, alerts, progress, dialog) in five states, and five screens (landing, pricing, sign-in, account settings, a
+  phone reading list), from `src/content/library.ts`. Read from shadcn/ui, Tailwind Plus (through a third-party listing:
+  login-gated), Untitled UI, Material 3 (the Compose list) and Apple Design Resources.
+- **Styles added:**
+  - Bento Grid: Bubble 2026-07-30, Netguru 2026-10-16;
+  - Pixel Art: GoDaddy 2026-02-17, DEV 2026-02-11;
+  - Painterly Anime: University of Sydney 2025-04-03, Axios 2025-03-26;
+  - Y2K Chrome: Adobe 2026-08-20, Setproduct 2026-06-05;
+  - Material 3 Expressive: Google 2025-05-13, Dezeen 2025-05-28.
+  - Left out: Frutiger Aero, editorial serif, dark glow, aurora, kinetic type, Memphis, collage.
+- **Painterly prototype.** Luminance-only posterising over a turbulence displacement, with a deckled edge and paper
+  grain, worked on all eighteen placeholders. Posterising each channel banded the hues. Kiwi Maru, Klee One and Zen Maru
+  Gothic lack ș, ț and ă, so M PLUS Rounded 1c was chosen.
+- **Name.** "Nineteen Renderings" (Controller's call). Code counts come from `styles.length` from brief 31 on.
+- **Briefs filed**, with tickets presentation-sites-31 to 39: 31 the seam and the Swiss/Claymorphism pilot (owner look
+  stop); 32 to 35 the other twelve, three each; 36 Painterly Anime; 37 Bento Grid and Material 3 Expressive; 38 Y2K
+  Chrome and Pixel Art; 39 the rename.
+- **Gaps.** Google Trends (HTTP 429) and the Figma community (HTTP 403) refused one fetch each.
+- **Owner calls** recorded as Controller's calls in the briefs: the name, "Painterly Anime", the five styles, and the
+  Liquid Glass and Spatial rebuilds.
