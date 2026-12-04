@@ -18,6 +18,8 @@ interface Props {
 const { style, title, description, subpath } = Astro.props;
 
 const MarkTag = subpath ? "p" : "h1";
+const inWindow = subpath !== "library";
+const here = subpath === undefined ? "feed" : subpath === "library" ? "library" : undefined;
 ---
 
 <Document
@@ -29,21 +31,51 @@ const MarkTag = subpath ? "p" : "h1";
   scheme={meta.scheme}
 >
   <div class="ds-page">
-    <div class="sp-wrap">
-      <header class="sp-head sp-panel">
-        <MarkTag class="sp-head__mark"><a href={withBase("/spatial/")}>{site.name}</a></MarkTag>
-        <p class="sp-head__style">{style.name} &middot; {style.era}</p>
-        <a class="sp-button" href={withBase("/")}>All {styles.length} styles</a>
-        {style.library && <a class="sp-button" href={withBase(`/${style.slug}/library/`)}>Library</a>}
-      </header>
+    <div class="sp-space">
+      <nav class="sp-tabs" aria-label={site.name}>
+        <a class="sp-tab" href={withBase("/spatial/")} aria-current={here === "feed" ? "page" : undefined}>
+          <svg class="sp-tab__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <rect x="3" y="3.5" width="5" height="5" rx="1.5"></rect>
+            <path d="M11 5h6M11 7.5h4M3 11.5h14M3 15.5h10"></path>
+          </svg>
+          <span>Feed</span>
+        </a>
+        <a
+          class="sp-tab"
+          href={withBase(`/${style.slug}/library/`)}
+          aria-current={here === "library" ? "page" : undefined}
+        >
+          <svg class="sp-tab__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="M10 2.75 17.25 6.5 10 10.25 2.75 6.5Z"></path>
+            <path d="M2.75 10 10 13.75 17.25 10M2.75 13.5 10 17.25l7.25-3.75"></path>
+          </svg>
+          <span>Library</span>
+        </a>
+        <a class="sp-tab" href={withBase("/")}>
+          <svg class="sp-tab__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="6" height="6" rx="1.5"></rect>
+            <rect x="11" y="3" width="6" height="6" rx="1.5"></rect>
+            <rect x="3" y="11" width="6" height="6" rx="1.5"></rect>
+            <rect x="11" y="11" width="6" height="6" rx="1.5"></rect>
+          </svg>
+          <span>All {styles.length} styles</span>
+        </a>
+      </nav>
 
-      <main>
-        <slot />
-      </main>
+      <div class:list={["sp-main", inWindow && "sp-window"]}>
+        <header class="sp-title">
+          <MarkTag class="sp-title__mark"><a href={withBase("/spatial/")}>{site.name}</a></MarkTag>
+          <p class="sp-title__style">{style.name} &middot; {style.era}</p>
+        </header>
 
-      <footer class="sp-foot sp-panel">
-        <p>{site.name} &mdash; three depths, and nothing invents a fourth.</p>
-      </footer>
+        <main>
+          <slot />
+        </main>
+      </div>
     </div>
+
+    <footer class="sp-foot">
+      <p>{site.name} &mdash; three depths, and nothing invents a fourth.</p>
+    </footer>
   </div>
 </Document>

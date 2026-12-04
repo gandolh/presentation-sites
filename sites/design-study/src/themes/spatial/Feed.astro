@@ -20,7 +20,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 <ol class="sp-feed" data-ds-feed data-per-page={POSTS_PER_PAGE}>
   {
     posts.map((post) => (
-      <li class="ds-feed__item sp-panel">
+      <li class="ds-feed__item">
         <div class="sp-card__figure">
           <PostCarousel post={post} />
         </div>
