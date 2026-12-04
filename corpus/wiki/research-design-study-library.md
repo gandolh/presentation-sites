@@ -45,9 +45,15 @@ traits.
 | Swiss | On a phone the figure and body span `1 / -1` (theme.css, the 48rem rule), which gives one stacked flow. The dossier says "never to a single stacked flow". | At 48rem or narrower, the figure spans columns 1 to 4, the index and date sit in 5 and 6, and the title and dek run across 1 to 6. ([31](../briefs/todo/31-design-study-library-seam-and-the-pilot-swiss-and-claymorphism.md)) |
 
 Neumorphism and Glassmorphism keep the card grid. For both, the surface is the style, and Neumorphism's real home,
-controls, arrives with its library page. DESIGN.md says no two adjacent styles share a family. That is false today:
-Minimalism and Swiss, Neumorphism and Claymorphism, and the glass trio are neighbours that share one. The line changes
-below.
+controls, arrives with its library page. DESIGN.md says no two adjacent styles share a family. Its own table says
+otherwise:
+- Minimalism and Swiss share Inter;
+- NeoBrutalism and Maximalism share Archivo;
+- Maximalism and Surrealism share Playfair Display;
+- Neumorphism and Claymorphism share Nunito;
+- the glass trio shares Inter.
+
+The line changes below.
 
 ## What a mockup library holds
 
@@ -72,7 +78,9 @@ Read on 2026-12-04:
   Material 3 Design Kit and Untitled UI's free kit as the most used; those are vendor claims, and no duplicate counts
   were read.
 
-**The set**, every entry in at least four of the five kits:
+**The set**: each control is in at least three of the four lists that could be read (shadcn/ui, Untitled UI,
+Material 3, the Tailwind listing), and each screen is a page example in at least two kits. Apple's kit contents could
+not be read.
 
 - **Component sheet, twelve entries**: buttons (primary, secondary, quiet), text field, select, checkbox, radio group,
   switch, slider, tabs, badges and avatars, alerts, progress, dialog.
@@ -139,7 +147,8 @@ were dropped because they lack them.
 
 - What it must do: "Render the same twelve posts, the same eighteen photographs and the same mockup library in every
   theme."
-- The control variables gain a fourth: "The mockup library: the same twelve components in the same states and the same
+- The control variables' lead-in becomes "Four things are identical across every rendering, and changing any of them
+  would invalidate the comparison:", and the list gains a fourth: "The mockup library: the same twelve components in the same states and the same
   five screens, with every word and value from `src/content/library.ts`. A theme draws them; it may not add, drop or
   reword one."
 - No on-page commentary: "The site is a skin gallery and a mockup library. A library page labels what it shows
@@ -151,9 +160,16 @@ were dropped because they lack them.
 - The seams table gains `Library.astro` and `/<slug>/library/`, and `[data-demo-state]`: a sheet specimen's `hover`,
   `focus` or `active`, styled exactly as the live state.
 - A short section, "The library page".
-- The typography sentence becomes: "Each family is loaded only by the theme that uses it. Neighbours share one only in
-  three places: Minimalism and Swiss, Neumorphism and Claymorphism, and the glass trio (Inter standing in for Apple's
-  SF, which has no web licence). A new style takes a face neither neighbour uses."
+- The typography sentence becomes: "Each family is loaded only by the theme that uses it. Neighbours share one only
+  where the table shows it:
+  - Minimalism and Swiss;
+  - NeoBrutalism and Maximalism;
+  - Maximalism and Surrealism;
+  - Neumorphism and Claymorphism;
+  - the glass trio (Inter standing in for Apple's SF, which has no web licence).
+
+  A new style takes a face neither neighbour uses." Brief 38 drops the NeoBrutalism pair once Pixel Art sits between
+  them.
 
 ## The name
 

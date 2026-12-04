@@ -49,8 +49,12 @@ fix only the surfaces.
 - **The lens.** The capsules refract what scrolls under them.
   - An inline SVG filter (`feTurbulence` at low frequency into `feDisplacementMap`, strongest at the edges through a
     radial mask, and a 1 to 2 px hue split for the rim's dispersion) applied as `backdrop-filter: url(#lg-lens)`.
-  - Declare the plain `blur(12px) saturate(180%)` first, so an engine that rejects the url keeps a glass.
-  - Check Chromium (lens) and Firefox (blur). Write what each does into the dossier's "How it's built here".
+  - The plain `blur(12px) saturate(180%)` is the default on every engine. The lens is opt-in: a small script sets
+    `.lg-lens` on the root only where `CSS.supports("backdrop-filter", "url(#lg-lens)")` is true, and only that class
+    switches to the url filter.
+  - If an engine sets the class but draws nothing, the capsule's opaque tint floor still holds the text's contrast.
+  - Check Chromium (the lens draws) and Firefox (the blur stays). Record Safari as untested here (no Apple device).
+    Write all three into the dossier's "How it's built here".
 - **Specular highlight.** The existing `--lg-sweep` now moves across the two capsules, not the photo. The photo keeps a
   plain, untouched rendering: a refraction on content would contradict Apple's model.
 - **Morphing and radii.** The selected pager dot stretches into a capsule, as today. Nested radii are concentric (inner

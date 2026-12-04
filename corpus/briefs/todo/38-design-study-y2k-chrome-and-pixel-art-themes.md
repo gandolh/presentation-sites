@@ -67,7 +67,8 @@ All settled. Controller's calls (owner may overrule) on each style's palette, fa
   - Ground `#1a1c2c`; body `#f4f4f4` (15.32:1); quiet `#94b0c2` (7.42:1).
   - Accents yellow `#ffcd75` (11.43:1) and cyan `#73eff7`; ink on yellow `#1a1c2c` (11.43:1).
   - `#566c86` is 3.12:1 on the ground: borders and decoration only, never text.
-  - No colour outside the sixteen.
+  - The theme's own colours (CSS colours, SVG fills, the icons) come only from the sixteen. The photographs under the
+    filter aren't held to it.
 - **Surface.**
   - Stepped corners: `clip-path` polygons with 4px steps, and 4px solid borders drawn as `box-shadow` steps.
   - No radius, blur, gradient or anti-aliased shadow. A 2 × 2 checker dither is allowed as a fill.
@@ -93,6 +94,8 @@ All settled. Controller's calls (owner may overrule) on each style's palette, fa
   - the fonts with `--save-exact -w design-study`;
   - the dossiers with their two sources, README rows, `sync-corpus.mjs` `PAGES`, `sidebars.ts`, DESIGN.md's type rows,
     and `site.ts` and README's lists of names.
+- **DESIGN.md's typography sentence** drops the NeoBrutalism and Maximalism pair (Archivo), which Pixel Art now
+  separates.
 - **States** use `data-demo-state`; **photos** use `ds-lib__photo`; one `<h1>` per page.
 
 ## Files you OWN
@@ -119,7 +122,7 @@ The wiring for `y2k` and `pixel`, plus `corpus/briefs/`, `corpus/log.md` and `co
 
 - [ ] Both styles have a feed, twelve posts and a library page. On a 390 px phone, each differs from its nearest
       neighbour by more than colour.
-- [ ] Pixel Art uses only the sixteen colours. Y2K's link blue sits only where it measures 4.5:1 or more.
+- [ ] Pixel Art's own colours (CSS, SVG, icons) are only the sixteen. Y2K's link blue sits only where it measures 4.5:1 or more.
 - [ ] Each face loads only on its own theme's pages.
 - [ ] Both dossiers exist with every section and two dated sources.
 - [ ] `npm run check` exits 0; `npm run design-study:build` exits 0 with 267 pages; `npm run design-study:docs` exits 0;
