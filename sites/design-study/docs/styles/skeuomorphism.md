@@ -1,6 +1,6 @@
 ---
 summary: Skeuomorphism — the lighting rules that made the illusion hold, the hard 50% gloss cut, letterpress vs engraved text, and the sepia-plus-bevel image recipe.
-updated: 2026-08-23
+updated: 2026-12-04
 ---
 
 # Skeuomorphism
@@ -68,8 +68,16 @@ pattern.
 
 ## Layout and composition
 
-Cards on a desk. Auto-fill grid at 19rem. Photographs sit in *recessed wells*
-with an inner bevel — a frame, not a border.
+Cards on a walnut desk. Auto-fill grid at 19rem. Photographs sit in *recessed
+wells* with an inner bevel — a frame, not a border.
+
+The desk is walnut drawn in CSS: layered `repeating-linear-gradient` grain over a
+warm brown, a fine `feTurbulence` noise from an inline SVG, and the top-left
+light as a warm wash. The cards are paper, off-white with a fibre noise, a 1px
+lighter top edge and the raised shadow above. Nothing sits on the wood but the
+cards, the leather header and the pager, which is a physical toggle: two glossy
+buttons with the 50% cut in a track recessed into the desk, the page numbers
+engraved between them and the current one lit.
 
 ## Motion
 
@@ -114,7 +122,8 @@ also very slightly reduces effective contrast on small text — worth checking a
 
 ## How it's built here
 
-`src/themes/skeuomorphism/` — `.sk-raised` is the one raised-panel recipe and
-every surface on the desk reuses it, so the light direction cannot drift.
+`src/themes/skeuomorphism/` — `.sk-raised` is the one raised-panel recipe, the
+paper, and every surface on the desk reuses it, so the light direction cannot
+drift.
 Compare [neumorphism.md](neumorphism.md), which kept the shadows and threw away
 the materials.
