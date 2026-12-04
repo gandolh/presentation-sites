@@ -41,8 +41,8 @@ traits.
 | Liquid Glass | The chrome is a frosted blur (`--lg-frost: blur(28px) saturate(180%)`), which is Glassmorphism. Refraction exists only on the photo inside the carousel. Apple: the material "reflects and refracts its surroundings", and controls "sit above apps" as their own layer ([newsroom, 2025-06-09](https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/)). | A light, clear page with photos edge to edge. The chrome becomes two floating capsules (top toolbar, bottom tab bar) that lens what scrolls under them, and the tab bar shrinks on scroll. No header card. ([35](../briefs/todo/35-design-study-library-glassmorphism-liquid-glass-spatial.md)) |
 | Spatial UI | A page of cards, not a window. | One glass window holding the feed, a vertical tab-bar ornament off its leading edge and a toolbar ornament under it, on the existing depth ladder. ([35](../briefs/todo/35-design-study-library-glassmorphism-liquid-glass-spatial.md)) |
 | Skeuomorphism | "Cards on a desk", but the desk is flat grey and the cards plain off-white. Only the leather header carries a material. | The desk becomes walnut, the cards get paper fibre and the pager a physical toggle, all in CSS. The dossier's layout line names the desk. ([34](../briefs/todo/34-design-study-library-ethereal-skeuomorphism-neumorphism.md)) |
-| Claymorphism | The recipe is right, but the header and every fourth card are white (`--cl-card`). A white inset highlight on white is invisible, so they read as white cards with a violet glow. | No white surface: those cards and the header become lilac, and the underside inset grows until the puff reads at 390 px. ([31](../briefs/todo/31-design-study-library-seam-and-the-pilot-swiss-and-claymorphism.md)) |
-| Swiss | On a phone the figure and body span `1 / -1` (theme.css, the 48rem rule), which gives one stacked flow. The dossier says "never to a single stacked flow". | At 48rem or narrower, the figure spans columns 1 to 4, the index and date sit in 5 and 6, and the title and dek run across 1 to 6. ([31](../briefs/todo/31-design-study-library-seam-and-the-pilot-swiss-and-claymorphism.md)) |
+| Claymorphism | The recipe is right, but the header and every fourth card are white (`--cl-card`). A white inset highlight on white is invisible, so they read as white cards with a violet glow. | No white surface: those cards and the header become lilac, and the underside inset grows until the puff reads at 390 px. ([31](../briefs/done/31-design-study-library-seam-and-the-pilot-swiss-and-claymorphism.md)) |
+| Swiss | On a phone the figure and body span `1 / -1` (theme.css, the 48rem rule), which gives one stacked flow. The dossier says "never to a single stacked flow". | At 48rem or narrower, the figure spans columns 1 to 4, the index and date sit in 5 and 6, and the title and dek run across 1 to 6. ([31](../briefs/done/31-design-study-library-seam-and-the-pilot-swiss-and-claymorphism.md)) |
 
 Neumorphism and Glassmorphism keep the card grid. For both, the surface is the style, and Neumorphism's real home,
 controls, arrives with its library page. DESIGN.md says no two adjacent styles share a family. Its own table says
@@ -95,7 +95,7 @@ not be read.
   - A dashboard is left out: *Ratio* has no data worth charting.
 - **The fixture**, `src/content/library.ts`: every label, value and message. Saved posts and photos are referenced by
   post slug and logical image name, so titles and pictures come from `posts.ts` and the eighteen photographs. Its full
-  contents are in [brief 31](../briefs/todo/31-design-study-library-seam-and-the-pilot-swiss-and-claymorphism.md).
+  contents are in [brief 31](../briefs/done/31-design-study-library-seam-and-the-pilot-swiss-and-claymorphism.md).
 
 ## The added styles
 
@@ -180,7 +180,7 @@ and the root README's screenshot are owner steps.
 
 ## The brief plan
 
-1. [31](../briefs/todo/31-design-study-library-seam-and-the-pilot-swiss-and-claymorphism.md): the seam, the fixture,
+1. [31](../briefs/done/31-design-study-library-seam-and-the-pilot-swiss-and-claymorphism.md): the seam, the fixture,
    the PRODUCT.md and DESIGN.md lines, and Swiss's library page, then an owner look stop, then Claymorphism's page,
    with both fixes.
 2. [32](../briefs/todo/32-design-study-library-minimalism-brutalism-neobrutalism.md),

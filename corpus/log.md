@@ -1041,3 +1041,18 @@ Research only; nothing under `sites/` changed.
 - **Briefs 31 to 39** are filed, with the pilot first.
 
 [Page](wiki/research-design-study-library.md), [brief](briefs/done/29-design-study-mockup-library-and-new-styles-research.md).
+
+## [2026-12-04] done | 31 design-study, the library seam and the Swiss and Claymorphism library pages
+
+- **The seam.** `src/content/library.ts` is the fixture. A `library: true` flag in `styles.ts` makes check-routes
+  demand `Library.astro` and `pages/<slug>/library.astro`. The Switcher keeps a library page's place, or falls back to
+  the neighbour's feed. Counts come from `styles.length`.
+- **Swiss** got `/swiss/library/` on the twelve-column grid, with red marking every state. Its phone feed keeps six
+  columns.
+- **Claymorphism** got `/claymorphism/library/` as clay. No surface is white: the header, cards and article are lilac,
+  and the insets are 0.32/0.28. Every text pair is 4.5:1 or more.
+- **Docs.** PRODUCT.md, DESIGN.md and the README carry the research page's lines, and both dossiers are updated.
+- **Owner's look.** The owner said continue without changes; the controller's recommendations were applied.
+- **Checks.** `npm run check` exit 0, and the build makes 185 pages. Ready for deploy.
+
+[Brief](briefs/done/31-design-study-library-seam-and-the-pilot-swiss-and-claymorphism.md).

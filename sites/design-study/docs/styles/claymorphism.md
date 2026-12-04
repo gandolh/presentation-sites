@@ -74,8 +74,12 @@ grounds eat thin strokes.
 
 ## Surface and depth
 
-One recipe (`--cl-clay`) and one small variant (`--cl-clay-sm`), reused
-everywhere. Nothing invents a third.
+One recipe (`--cl-clay`) and one small variant (`--cl-clay-sm`) for the cards
+and pills. The rest are the same recipe bent to a job: a photo's frame takes the
+image recipe below; wells (inputs, tracks, the tab and dot pills) sink, with the
+violet inset on the top-left; violet-ink controls darken their underside inset
+so the puff still reads on a dark fill; and a pressed control's shadow turns
+inward.
 
 ## Motion
 
@@ -140,7 +144,7 @@ detach it.
 ## How it's built here
 
 `src/themes/claymorphism/` — the recipe lives once, as `--cl-clay` and
-`--cl-clay-sm` at the top of `theme.css`, and every surface takes one of the
+`--cl-clay-sm` at the top of `theme.css`, and the cards and pills take one of the
 two. `Library.astro` draws the library as clay: the sheet's entries cycle lilac,
 lemon, mint and peach, controls sit as pills in the well, pressed specimens
 squash, and the reading list's phone frame floats its bottom bar.

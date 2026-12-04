@@ -209,3 +209,37 @@ to 4, the index number and date sit in columns 5 and 6 beside it, and the title 
   - the fixture's words and the twelve-and-five set;
   - the rollout flag;
   - digits for the counts until brief 39.
+
+## Outcome (2026-12-04)
+
+Done, Ready for deploy (`node cli.ts design-study deploy`). Four commits: `9db9077` the seam, `3f72217` Swiss,
+`c2c7f0d` Claymorphism, `940b565` the docs.
+
+- **The seam.** `src/content/library.ts` holds every word and value; `libraryPage()` in `src/lib/routes.ts`; an
+  optional `library: true` in `styles.ts`, which check-routes turns into a demand for `src/themes/<slug>/Library.astro`
+  and `src/pages/<slug>/library.astro` (it exited 1 with a Swiss file moved away, 0 when restored). `postSlug` became
+  `subpath` in Document, the Switcher and every Shell. From a library page the Switcher links to the neighbour's
+  library page, or to its feed. Every Shell shows a Library link once its style has a page. Counts come from
+  `styles.length`; Swiss spells it through `src/lib/count.ts`.
+- **Swiss.** The library on the twelve-column grid, red marking every state. The phone feed keeps six columns. The
+  desktop feed is pixel-identical to before at 1280 and 1440.
+- **Claymorphism.** The library as clay cards and pills. The header, the 4n+1 feed cards and the article are lilac,
+  `--cl-card` is gone, and the underside insets are 0.32 and 0.28. Every text pair measures 4.5:1 or more; the bright
+  violet colours only large text.
+- **The owner's look (step 3).** The owner saw the stop (posted 19:05 on 2026-12-04) and said "can you continue with
+  the briefs?" without asking for changes. The controller's recommendations were applied, and the owner may overrule
+  them:
+  - the red stays on Swiss's library page, where it marks the states, the entry numbers, "Most chosen", the progress
+    fill and the errors; `docs/styles/swiss.md` records the departure;
+  - checkbox and switch show off and on in every state, tabs run two states per row on a desktop (one on a phone),
+    and the entry numbers and the red period come from CSS;
+  - the Pricing tabs change selection while the prices stay put;
+  - the Switcher falls back to the neighbour's feed when it has no library page;
+  - Swiss's phone frame sits flush left at 1280, and Swiss's Landing gap under the sub stays, with the email row
+    aligned to the photo's foot.
+- **Checks.** `npm run check` exit 0. `npm run design-study:build` exit 0 with 185 pages, one `<h1>` on each. No
+  horizontal overflow at 390 and 1440 on `/swiss/`, `/swiss/library/`, `/claymorphism/` and `/claymorphism/library/`.
+  A switch, a tab and the slider respond. Shots are in the run's scratch folder, `ps31/swiss/` and `ps31/claymorphism/`.
+- **Beyond the brief's lines.** `src/lib/library-controls.ts` makes the switches, tabs and slider respond. DESIGN.md
+  says base.css holds three things, and the README's layout block names the library files. The design-study docs
+  site's copy of DESIGN.md still says 183 pages; this brief could not touch `docs-site/`.
