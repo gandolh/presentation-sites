@@ -82,3 +82,41 @@ All settled.
 
 - Asked 2026-12-02 (owner): "Re-read and think more deeply."
 - Controller's call (owner may overrule): a walnut desk, not green baize.
+
+## Outcome (2026-12-04)
+
+Done, Ready for deploy (`node cli.ts design-study deploy`). Four commits: `f123370` the desk, `629fc95` Ethereal,
+`cacf53d` Skeuomorphism, `d4868d2` Neumorphism.
+
+- **The desk.** Skeuomorphism's ground is walnut in CSS: four `repeating-linear-gradient` grain layers over `#5b3a21`, a
+  fine `feTurbulence` noise and a warm top-left wash. `.sk-raised` became paper: `#f6f2e8` with a fibre noise, a lighter
+  top edge, 3px corners and the dossier's raised shadow, so the feed cards, the article and the footer are paper. The
+  pager is a track recessed into the desk with Newer and Older as glossy buttons with the 50% cut, and the page numbers
+  engraved between them, the current one lit blue. On a phone the wood shows in the gutters and between the cards, and
+  the paper's square corners, fibre and the leather header set it apart from Neumorphism's smooth 26px plastic. The
+  dossier's layout line reads "Cards on a walnut desk". Shots: `ps34/desk-before/` and `ps34/desk-after/`.
+- **Ethereal.** Every component and screen floats on a mist veil whose edge is its own glow; controls are pills of
+  lavender wash, dissolving hairlines or plain text; hover and focus bloom, pressing tightens it, disabled loses it and
+  takes a dashed hairline. The focus ring is `#8a76b0` (3.6:1 on mist). Photos feather to nothing at their edges. Only the
+  landing's wordmark glows.
+- **Skeuomorphism.** Paper cards on the desk (the title and section heads too), glossy buttons, tabs and badges with the
+  50% cut, a recessed text field, an iOS switch printing ON and OFF from CSS, a slider with a brushed-metal knob, grouped
+  table rows on the settings and sign-in screens, a navy alert-view dialog with engraved text, and each screen in a window
+  with a brushed title bar.
+- **Neumorphism.** Rest pushes out, hover pushes further, pressed and selected press in; fields, tracks and tab trays are
+  pressed wells. Disabled is flat, with no shadow and a hairline in the dark tone, and its text holds 4.6:1.
+- **Contrast fixes beyond the pages.** Measured against the pixels under the text, three theme colours missed their
+  recorded floors, so the tokens changed and every page of the theme follows: Ethereal's quiet `#6f6880` → `#655e76`
+  (4.83:1 on mist, about 4.5 over the washes; now 5.6 and 4.9 or more), Neumorphism's quiet `#656d82` → `#5f677c` (4.24
+  → 4.64) and accent `#5b6b9c` → `#556491` (4.28 → 4.76). Skeuomorphism's quiet went `#6b6459` → `#615a50` because the
+  fibre took the deks to 4.2, and the carousel counter on the photo well is `#1f1a15`. The dossiers' palette rows and
+  "How it's built here" lines say so.
+- **Checks.** `npm run check` exit 0. `npm run design-study:build` exit 0 with 194 pages. The fixture check finds every
+  word of `library.ts` on each page, one `<h1>`, no duplicate ids and no untyped button. No horizontal overflow at 390,
+  1280 and 1440. A pixel probe measured every text run against the pixels under it, disabled text included: Ethereal 4.9:1
+  or more at 390, 1280 and 1440; Skeuomorphism and Neumorphism 4.5:1 or more at 1280 (the colour probe found nothing at
+  all three widths). Shots are in the run's scratch folder, `ps34/`.
+- **Left as found.** The feeds' disabled carousel and pager arrows keep their old recipes (Ethereal opacity 0.25 at
+  1.4:1, Neumorphism's pressed `--nu-dark`, Skeuomorphism's 0.45 opacity); disabled controls are outside WCAG's floor and
+  the brief's floors are the library's. Bohemian's Shell prints "indexLibrary" without a space. The design-study docs
+  site keeps its older copies of the dossiers.

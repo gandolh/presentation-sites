@@ -1072,3 +1072,13 @@ plum frames, Surrealism as arches with upward shadows and photos seen through sh
 earth colours. `npm run check` exit 0; the build makes 191 pages. Ready for deploy.
 
 [Brief](briefs/done/33-design-study-library-maximalism-surrealism-bohemian.md).
+
+## [2026-12-04] brief 34 | design-study: library pages for Ethereal, Skeuomorphism and Neumorphism, and Skeuomorphism's desk
+
+Skeuomorphism's feed and posts now sit on a walnut desk drawn in CSS, with paper cards and a pager that is a physical
+toggle. Three more styles got `library: true`, a `Library.astro` and a route: Ethereal as blooms on mist veils,
+Skeuomorphism as the era's glossy controls on paper, Neumorphism as raised and pressed controls on one surface.
+Measured against the pixels under them, Ethereal's and Neumorphism's quiet colours and Neumorphism's accent missed their
+recorded floors, so those tokens were darkened. `npm run check` exit 0; the build makes 194 pages. Ready for deploy.
+
+[Brief](briefs/done/34-design-study-library-ethereal-skeuomorphism-neumorphism.md).
