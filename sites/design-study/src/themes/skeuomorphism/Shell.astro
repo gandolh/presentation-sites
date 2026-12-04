@@ -12,19 +12,19 @@ interface Props {
   style: Style;
   title: string;
   description?: string;
-  postSlug?: string;
+  subpath?: string;
 }
 
-const { style, title, description, postSlug } = Astro.props;
+const { style, title, description, subpath } = Astro.props;
 
-const MarkTag = postSlug ? "p" : "h1";
+const MarkTag = subpath ? "p" : "h1";
 ---
 
 <Document
   slug={style.slug}
   title={title}
   description={description}
-  postSlug={postSlug}
+  subpath={subpath}
   themeColor={meta.themeColor}
   scheme={meta.scheme}
 >
@@ -33,7 +33,10 @@ const MarkTag = postSlug ? "p" : "h1";
       <header class="sk-head">
         <MarkTag class="sk-head__mark"><a href={withBase("/skeuomorphism/")}>{site.name}</a></MarkTag>
         <p class="sk-head__style">{style.name} &middot; {style.era}</p>
-        <p class="sk-head__links"><a class="sk-btn" href={withBase("/")}>All Styles</a></p>
+        <p class="sk-head__links">
+          <a class="sk-btn" href={withBase("/")}>All Styles</a>
+          {style.library && <a class="sk-btn" href={withBase(`/${style.slug}/library/`)}>Library</a>}
+        </p>
       </header>
 
       <main>

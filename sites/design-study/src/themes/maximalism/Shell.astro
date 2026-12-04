@@ -2,7 +2,7 @@
 import Document from "../../layouts/Document.astro";
 import { site } from "../../content/site";
 import { withBase } from "@sites/kit";
-import type { Style } from "../../content/styles";
+import { styles, type Style } from "../../content/styles";
 import { meta } from "./meta";
 
 import "@fontsource-variable/playfair-display/wght.css";
@@ -13,19 +13,19 @@ interface Props {
   style: Style;
   title: string;
   description?: string;
-  postSlug?: string;
+  subpath?: string;
 }
 
-const { style, title, description, postSlug } = Astro.props;
+const { style, title, description, subpath } = Astro.props;
 
-const MarkTag = postSlug ? "p" : "h1";
+const MarkTag = subpath ? "p" : "h1";
 ---
 
 <Document
   slug={style.slug}
   title={title}
   description={description}
-  postSlug={postSlug}
+  subpath={subpath}
   themeColor={meta.themeColor}
   scheme={meta.scheme}
 >
@@ -37,7 +37,8 @@ const MarkTag = postSlug ? "p" : "h1";
           <span class="mx-chip">{style.name}</span>
           <span class="mx-chip mx-chip--alt">{style.era}</span>
           <span class="mx-chip">More is more</span>
-          <a class="mx-chip mx-chip--link" href={withBase("/")}>All 14 &rarr;</a>
+          <a class="mx-chip mx-chip--link" href={withBase("/")}>All {styles.length} &rarr;</a>
+          {style.library && <a class="mx-chip mx-chip--link" href={withBase(`/${style.slug}/library/`)}>Library</a>}
         </div>
       </header>
 

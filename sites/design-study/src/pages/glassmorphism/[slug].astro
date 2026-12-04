@@ -14,6 +14,6 @@ const { post } = Astro.props;
 const { style, title, description } = postPage("glassmorphism", post);
 ---
 
-<Shell style={style} title={title} description={description} postSlug={post.slug}>
+<Shell style={style} title={title} description={description} subpath={post.slug}>
   <PostView post={post} />
 </Shell>

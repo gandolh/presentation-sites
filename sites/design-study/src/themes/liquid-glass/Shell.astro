@@ -2,7 +2,7 @@
 import Document from "../../layouts/Document.astro";
 import { site } from "../../content/site";
 import { withBase } from "@sites/kit";
-import type { Style } from "../../content/styles";
+import { styles, type Style } from "../../content/styles";
 import { meta } from "./meta";
 
 import "@fontsource-variable/inter/wght.css";
@@ -12,19 +12,19 @@ interface Props {
   style: Style;
   title: string;
   description?: string;
-  postSlug?: string;
+  subpath?: string;
 }
 
-const { style, title, description, postSlug } = Astro.props;
+const { style, title, description, subpath } = Astro.props;
 
-const MarkTag = postSlug ? "p" : "h1";
+const MarkTag = subpath ? "p" : "h1";
 ---
 
 <Document
   slug={style.slug}
   title={title}
   description={description}
-  postSlug={postSlug}
+  subpath={subpath}
   themeColor={meta.themeColor}
   scheme={meta.scheme}
 >
@@ -33,7 +33,8 @@ const MarkTag = postSlug ? "p" : "h1";
       <header class="lg-head lg-glass">
         <MarkTag class="lg-head__mark"><a href={withBase("/liquid-glass/")}>{site.name}</a></MarkTag>
         <p class="lg-head__style">{style.name} &middot; {style.era}</p>
-        <a class="lg-capsule" href={withBase("/")}>All 14 styles</a>
+        <a class="lg-capsule" href={withBase("/")}>All {styles.length} styles</a>
+        {style.library && <a class="lg-capsule" href={withBase(`/${style.slug}/library/`)}>Library</a>}
       </header>
 
       <main>

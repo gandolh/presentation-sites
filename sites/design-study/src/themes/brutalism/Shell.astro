@@ -12,19 +12,19 @@ interface Props {
   style: Style;
   title: string;
   description?: string;
-  postSlug?: string;
+  subpath?: string;
 }
 
-const { style, title, description, postSlug } = Astro.props;
+const { style, title, description, subpath } = Astro.props;
 
-const MarkTag = postSlug ? "p" : "h1";
+const MarkTag = subpath ? "p" : "h1";
 ---
 
 <Document
   slug={style.slug}
   title={title}
   description={description}
-  postSlug={postSlug}
+  subpath={subpath}
   themeColor={meta.themeColor}
   scheme={meta.scheme}
 >
@@ -48,6 +48,7 @@ const MarkTag = postSlug ? "p" : "h1";
         <span>ERA: {style.era}</span>
         <span>DOCS: {posts.length}</span>
         <span><a href={withBase("/")}>../index</a></span>
+        {style.library && <span><a href={withBase(`/${style.slug}/library/`)}>Library</a></span>}
       </p>
     </header>
 

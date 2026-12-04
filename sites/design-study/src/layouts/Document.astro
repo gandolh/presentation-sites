@@ -8,7 +8,7 @@ interface Props {
   slug: string;
   title: string;
   description?: string;
-  postSlug?: string;
+  subpath?: string;
   themeColor: string;
   scheme?: "light" | "dark";
 }
@@ -17,7 +17,7 @@ const {
   slug,
   title,
   description = site.description,
-  postSlug,
+  subpath,
   themeColor,
   scheme = "light",
 } = Astro.props;
@@ -45,6 +45,6 @@ const {
 
   <body data-theme={slug}>
     <slot />
-    <Switcher slug={slug} postSlug={postSlug} />
+    <Switcher slug={slug} subpath={subpath} />
   </body>
 </html>

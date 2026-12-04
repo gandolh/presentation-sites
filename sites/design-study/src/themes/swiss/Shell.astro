@@ -2,7 +2,8 @@
 import Document from "../../layouts/Document.astro";
 import { site } from "../../content/site";
 import { withBase } from "@sites/kit";
-import type { Style } from "../../content/styles";
+import { styles, type Style } from "../../content/styles";
+import { countWord } from "../../lib/count";
 import { meta } from "./meta";
 
 import "@fontsource-variable/inter/wght.css";
@@ -12,19 +13,19 @@ interface Props {
   style: Style;
   title: string;
   description?: string;
-  postSlug?: string;
+  subpath?: string;
 }
 
-const { style, title, description, postSlug } = Astro.props;
+const { style, title, description, subpath } = Astro.props;
 
-const MarkTag = postSlug ? "p" : "h1";
+const MarkTag = subpath ? "p" : "h1";
 ---
 
 <Document
   slug={style.slug}
   title={title}
   description={description}
-  postSlug={postSlug}
+  subpath={subpath}
   themeColor={meta.themeColor}
   scheme={meta.scheme}
 >
@@ -44,7 +45,8 @@ const MarkTag = postSlug ? "p" : "h1";
     <footer class="swiss-grid swiss-foot">
       <p>{site.name} — {style.name}, {style.era}. Fictional content, set as a control.</p>
       <nav>
-        <a href={withBase("/")}>All fourteen styles</a>
+        <a href={withBase("/")}>All {countWord(styles.length)} styles</a>
+        {style.library && <a href={withBase(`/${style.slug}/library/`)}>Library</a>}
       </nav>
     </footer>
   </div>

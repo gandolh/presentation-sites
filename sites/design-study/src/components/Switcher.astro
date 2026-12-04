@@ -1,26 +1,26 @@
 ---
 import { withBase } from "@sites/kit";
-import { styles, neighbours, styleBySlug } from "../content/styles";
+import { styles, neighbours, styleBySlug, type Style } from "../content/styles";
 
 interface Props {
   slug: string;
-  postSlug?: string;
+  subpath?: string;
 }
 
-const { slug, postSlug } = Astro.props;
+const { slug, subpath } = Astro.props;
 
 const current = styleBySlug.get(slug)!;
 const { prev, next } = neighbours(slug);
 
-const href = (themeSlug: string) =>
-  withBase(postSlug ? `/${themeSlug}/${postSlug}/` : `/${themeSlug}/`);
+const href = (style: Style) =>
+  withBase(subpath && (subpath !== "library" || style.library) ? `/${style.slug}/${subpath}/` : `/${style.slug}/`);
 
 const index = styles.findIndex((s) => s.slug === slug) + 1;
 ---
 
 <div class="sw">
   <nav class="sw__bar" aria-label="Design style">
-    <a class="sw__step" href={href(prev.slug)} rel="prev" data-sw-prev>
+    <a class="sw__step" href={href(prev)} rel="prev" data-sw-prev>
       <span class="sw__arrow" aria-hidden="true">&#8592;</span>
       <span class="sw__step-label">{prev.name}</span>
     </a>
@@ -33,7 +33,7 @@ const index = styles.findIndex((s) => s.slug === slug) + 1;
       </span>
     </button>
 
-    <a class="sw__step sw__step--next" href={href(next.slug)} rel="next" data-sw-next>
+    <a class="sw__step sw__step--next" href={href(next)} rel="next" data-sw-next>
       <span class="sw__step-label">{next.name}</span>
       <span class="sw__arrow" aria-hidden="true">&#8594;</span>
     </a>
@@ -41,7 +41,7 @@ const index = styles.findIndex((s) => s.slug === slug) + 1;
 
   <dialog class="sw__sheet" data-sw-sheet aria-label="Choose a design style">
     <div class="sw__sheet-head">
-      <p class="sw__sheet-title">Fourteen renderings of one blog</p>
+      <p class="sw__sheet-title">{styles.length} renderings of one blog</p>
       <button class="sw__close" type="button" data-sw-close aria-label="Close">&#215;</button>
     </div>
     <ul class="sw__list">
@@ -50,7 +50,7 @@ const index = styles.findIndex((s) => s.slug === slug) + 1;
           <li>
             <a
               class="sw__item"
-              href={href(style.slug)}
+              href={href(style)}
               aria-current={style.slug === slug ? "page" : undefined}
             >
               <span class="sw__item-name">{style.name}</span>

@@ -12,19 +12,19 @@ interface Props {
   style: Style;
   title: string;
   description?: string;
-  postSlug?: string;
+  subpath?: string;
 }
 
-const { style, title, description, postSlug } = Astro.props;
+const { style, title, description, subpath } = Astro.props;
 
-const MarkTag = postSlug ? "p" : "h1";
+const MarkTag = subpath ? "p" : "h1";
 ---
 
 <Document
   slug={style.slug}
   title={title}
   description={description}
-  postSlug={postSlug}
+  subpath={subpath}
   themeColor={meta.themeColor}
   scheme={meta.scheme}
 >
@@ -33,7 +33,10 @@ const MarkTag = postSlug ? "p" : "h1";
       <header class="bo-head">
         <MarkTag class="bo-head__mark"><a href={withBase("/bohemian/")}>{site.name}</a></MarkTag>
         <p class="bo-head__rule">{style.name}</p>
-        <p class="bo-head__links"><a href={withBase("/")}>return to the index</a></p>
+        <p class="bo-head__links">
+          <a href={withBase("/")}>return to the index</a>
+          {style.library && <a href={withBase(`/${style.slug}/library/`)}>Library</a>}
+        </p>
       </header>
 
       <main>

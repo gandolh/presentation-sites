@@ -35,3 +35,12 @@ export function postPage(slug: StyleSlug, post: Post) {
     description: post.dek,
   };
 }
+
+export function libraryPage(slug: StyleSlug) {
+  const s = style(slug);
+  return {
+    style: s,
+    title: `Library — ${site.name} (${s.name})`,
+    description: `${site.name}'s components and screens, rendered in ${s.name}.`,
+  };
+}

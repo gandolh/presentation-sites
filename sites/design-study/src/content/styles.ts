@@ -19,6 +19,7 @@ export type Style = {
   name: string;
   era: string;
   blurb: string;
+  library?: boolean;
 };
 
 export const styles: Style[] = [
