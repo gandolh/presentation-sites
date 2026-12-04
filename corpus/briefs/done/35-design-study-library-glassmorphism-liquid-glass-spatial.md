@@ -137,3 +137,47 @@ fix only the surfaces.
   - Liquid Glass rebuilt light with floating chrome;
   - Spatial rebuilt as one window with ornaments;
   - Glassmorphism kept as the card grid.
+
+## Outcome (2026-12-04)
+
+Done, Ready for deploy (`node cli.ts design-study deploy`). Nine commits: `1d42f1e` Liquid Glass, `cd9c333` Spatial
+UI, `7f41c6d` Glassmorphism's frost, `b16ce29` `3552bc1` `3744cee` the three library pages, `5092215` the library
+required, `45dbac8` and `a61c434` the dossiers.
+
+- **Liquid Glass.** A light ground (`#eef1f6`), one 44rem column, photos plain with a 1.25rem radius. The only glass is
+  two capsules: the fixed top toolbar (wordmark, Library, All 14 styles) and the bottom tab bar (the pager on the feed,
+  the carousel controls on a post), which shrinks from full width to a compact capsule over the first 12rem of scroll
+  (a scroll-driven animation, with a rAF fallback). The lens is an inline SVG filter (noise masked by a radial gradient,
+  two `feDisplacementMap`s at 60 and 67 for the hue split at the rim), applied as `backdrop-filter: url(#lg-lens)` only
+  when a script finds support and the engine isn't Gecko; otherwise `blur(12px) saturate(180%)`. An opaque tint floor
+  (`rgb(248 250 253 / 0.62)`) holds the text. The theme's own `Carousel.tsx` and `PostCarousel.astro` are gone; it uses
+  the shared carousel.
+- **Spatial UI.** One window at the resting level, 60rem at most, holding the posts as two-column rows. The tab-bar
+  ornament is a vertical capsule off the leading edge, sticky and vertically centred, with three icon-and-label buttons;
+  the pager is the toolbar ornament, overlapping the window's bottom edge by half its height. At 48rem or narrower the
+  tab bar turns horizontal under the window and sticks above the Switcher, so while scrolling it floats over the
+  window's lower rows and at the end of the page it rests under the window. The ornaments carry an opaque floor
+  (`rgb(13 15 20 / 0.78)`) under the lifted level.
+- **Glassmorphism** keeps its card grid. Its frost had never rendered in Chrome: Lightning CSS keeps only the last of a
+  `backdrop-filter` / `-webkit-backdrop-filter` pair, and Chrome 156 ignores the prefixed one, so every pair now writes
+  `-webkit-` first. A second minifier trap: it merges `animation-timeline` into the `animation` shorthand, which Chrome
+  drops, so write the longhands. No other theme uses `backdrop-filter`.
+- **Library pages.** Glassmorphism: frosted panes over orbs. Liquid Glass: the controls are the glass (capsule buttons,
+  a glass-lozenge switch thumb, a slider thumb that lenses the track, a segmented control), the screens are white, and
+  the landing's nav and the reading list's bottom bar are capsules; the page widens to 72rem. Spatial UI: windows for the
+  entries and screens, the landing links and the settings side nav as ornaments, a lifted bottom bar, controls 2.75rem
+  or taller.
+- **The library required.** The `library` flag and its type are gone from `styles.ts`; check-routes requires
+  `Library.astro` and `library.astro` of all fourteen styles; every Shell shows its Library link; the Switcher keeps the
+  subpath for every style. README.md and DESIGN.md lose their sentences about the flag and about Spatial's own carousel.
+- **Checks.** `npm run check` exit 0. `npm run design-study:build` exit 0 with 197 pages, one `<h1>` on each. No
+  horizontal overflow at 390, 1280 and 1440 on the trio's feeds, posts and library pages. The fixture check finds all
+  155 leaves on each library page, no duplicate ids and no untyped button. Capsule contrast measured on the pixels with
+  the lens on: 962 runs over backdrops from 0.007 to 0.973 luminance, no enabled label below 4.5:1, the lowest 7.18:1.
+  The lens draws in Chrome 156 (capsule pixels differ from the blur; the hue split shows at the rim). check-routes
+  exits 1 with a library file removed. Firefox wasn't run (not installed): the gate skips Gecko
+  (`src/themes/liquid-glass/Shell.astro:79`) and the capsules keep the blur (`src/themes/liquid-glass/theme.css:83-84`).
+  Safari is untested.
+- **Left as found.** A post's disabled carousel arrow reads about 2:1 on the Liquid Glass tab bar (disabled controls
+  are outside WCAG's floor). Bohemian's Shell still prints "indexLibrary". The design-study docs site keeps its older
+  copies of the dossiers.

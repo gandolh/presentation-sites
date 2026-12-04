@@ -1082,3 +1082,15 @@ Measured against the pixels under them, Ethereal's and Neumorphism's quiet colou
 recorded floors, so those tokens were darkened. `npm run check` exit 0; the build makes 194 pages. Ready for deploy.
 
 [Brief](briefs/done/34-design-study-library-ethereal-skeuomorphism-neumorphism.md).
+
+## [2026-12-04] brief 35 | design-study: library pages for the glass trio, Liquid Glass and Spatial UI rebuilt, the library required
+
+Liquid Glass is rebuilt light: plain photos in one column under two floating capsules, a top toolbar and a bottom tab
+bar that shrinks as the page scrolls. The capsules lens what passes under them through an SVG backdrop filter in
+Chromium and fall back to a blur elsewhere, over an opaque tint that keeps their text at 7.1:1 or more. Spatial UI is
+rebuilt as one window with a tab-bar ornament and a pager ornament. Glassmorphism keeps its card grid, and its frost now
+renders in Chrome: the CSS minifier had kept only the `-webkit-` line. The three styles got library pages, so every
+style has one; the `library` flag is gone and check-routes requires the pages. `npm run check` exit 0; the build makes
+197 pages. Ready for deploy.
+
+[Brief](briefs/done/35-design-study-library-glassmorphism-liquid-glass-spatial.md).
