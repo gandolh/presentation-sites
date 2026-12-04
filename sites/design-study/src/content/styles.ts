@@ -69,6 +69,7 @@ export const styles: Style[] = [
     era: "1924 — ongoing",
     blurb:
       "The layout dreams. Impossible scale, floating cutouts, elements that escape the frame they were given.",
+    library: true,
   },
   {
     slug: "bohemian",

@@ -106,3 +106,5 @@ a light image but would need re-checking against dark photography.
 
 `src/themes/surrealism/` — the aperture shapes are per-`nth-child` in
 `theme.css`, so the rhythm never repeats within a page of four.
+
+The library page (`src/themes/surrealism/Library.astro`) keeps the calm serif grammar: panels and the phone are arches, photos are seen through a circle, an arch or a keyhole, every shadow falls upward, and the only thing that leaves its frame is one decorative orb on the landing screen, never a control.
