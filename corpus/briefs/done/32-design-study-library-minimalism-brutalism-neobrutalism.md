@@ -72,3 +72,20 @@ All settled.
 
 - Asked 2026-12-02 (owner): "Act as a mockup library for each style".
 - Controller's call (owner may overrule): Brutalism's controls stay browser defaults.
+
+## Outcome (2026-12-04)
+
+Done, Ready for deploy (`node cli.ts design-study deploy`). One commit, `d66057e`.
+
+- **Pages.** `/minimalism/library/`, `/brutalism/library/` and `/neo-brutalism/library/`, each a `Library.astro` plus
+  a route and the `library: true` flag. The fixture check finds every word of `library.ts` on each page, one `<h1>`,
+  no duplicate ids and no untyped button.
+- **Minimalism.** One column, no boxes; controls are underlines and text at one weight. The phone keeps a hairline.
+- **Brutalism.** Controls are the browser's own; focus is an outline and pressed the visited colour. The frames are
+  1px boxes headed by `landing.html`, `pricing.html`, `sign-in.html`, `settings.html` and `saved.html`, printed from a
+  `data-file` attribute.
+- **NeoBrutalism.** 3px outlines, zero-blur shadows, pressed controls move into the shadow; only badges rotate.
+- **Checks.** `npm run check` exit 0. `npm run design-study:build` exit 0 with 188 pages. No horizontal overflow at
+  390, 1280 and 1440 px and one `<h1>` on each page. A contrast probe over every text node found nothing under 4.5:1
+  (3:1 large); its one hit on Minimalism is the hidden fallback text inside `<progress>`. The Switcher lists all five
+  library pages. Shots are in the run's scratch folder, `ps32/`.

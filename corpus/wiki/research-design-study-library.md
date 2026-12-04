@@ -183,7 +183,7 @@ and the root README's screenshot are owner steps.
 1. [31](../briefs/done/31-design-study-library-seam-and-the-pilot-swiss-and-claymorphism.md): the seam, the fixture,
    the PRODUCT.md and DESIGN.md lines, and Swiss's library page, then an owner look stop, then Claymorphism's page,
    with both fixes.
-2. [32](../briefs/todo/32-design-study-library-minimalism-brutalism-neobrutalism.md),
+2. [32](../briefs/done/32-design-study-library-minimalism-brutalism-neobrutalism.md),
    [33](../briefs/todo/33-design-study-library-maximalism-surrealism-bohemian.md),
    [34](../briefs/todo/34-design-study-library-ethereal-skeuomorphism-neumorphism.md),
    [35](../briefs/todo/35-design-study-library-glassmorphism-liquid-glass-spatial.md): the other twelve, three per

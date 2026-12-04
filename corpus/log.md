@@ -1056,3 +1056,11 @@ Research only; nothing under `sites/` changed.
 - **Checks.** `npm run check` exit 0, and the build makes 185 pages. Ready for deploy.
 
 [Brief](briefs/done/31-design-study-library-seam-and-the-pilot-swiss-and-claymorphism.md).
+
+## [2026-12-04] brief 32 | design-study: library pages for Minimalism, Brutalism and NeoBrutalism
+
+Three more styles got `library: true`, a `Library.astro` and a route, drawn from the same fixture: Minimalism as one
+column of underlines, Brutalism with browser-default controls and file-named frames, NeoBrutalism with 3px outlines and
+offset shadows. `npm run check` exit 0; the build makes 188 pages. Ready for deploy.
+
+[Brief](briefs/done/32-design-study-library-minimalism-brutalism-neobrutalism.md).
