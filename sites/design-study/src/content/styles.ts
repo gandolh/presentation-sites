@@ -125,6 +125,7 @@ export const styles: Style[] = [
     era: "Apple, 2025",
     blurb:
       "Glass that bends light. Real-time refraction, specular highlights that track motion, chrome that morphs.",
+    library: true,
   },
   {
     slug: "spatial",
