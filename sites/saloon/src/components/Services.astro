@@ -154,8 +154,14 @@ import { waLink } from "../content/site";
     min-height: 2.75rem;
     font-weight: 600;
     color: var(--color-on-surface);
+    text-decoration-line: underline;
     text-decoration-color: var(--color-gold-ink);
     text-underline-offset: 3px;
+    transition: text-decoration-color var(--dur-quick) var(--ease-house);
+  }
+
+  .menu__foot a:hover {
+    text-decoration-color: var(--color-on-surface);
   }
 
   .menu__nowrap {

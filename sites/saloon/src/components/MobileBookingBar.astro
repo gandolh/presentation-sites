@@ -74,12 +74,28 @@ import { site, waLink } from "../content/site";
     background-color: var(--color-surface-container-lowest);
     color: var(--color-on-surface);
     text-decoration: none;
+    transition:
+      background-color var(--dur-quick) var(--ease-house),
+      border-color var(--dur-quick) var(--ease-house),
+      transform var(--dur-base) var(--ease-house);
+  }
+
+  .mbb__call:hover {
+    border-color: var(--color-on-surface);
+    background-color: var(--color-surface);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mbb__call:active {
+      transform: translateY(1px);
+    }
   }
 
   :global(.js-fab) #mobile-booking-bar {
     transition:
-      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 320ms ease-out;
+      transform var(--dur-slow) var(--ease-house),
+      opacity var(--dur-slow) var(--ease-house),
+      visibility var(--dur-slow) var(--ease-house);
   }
 
   :global(.js-fab) #mobile-booking-bar[data-state="hidden"] {
@@ -91,7 +107,9 @@ import { site, waLink } from "../content/site";
 
   @media (prefers-reduced-motion: reduce) {
     :global(.js-fab) #mobile-booking-bar {
-      transition: opacity 200ms ease-out;
+      transition:
+        opacity 200ms var(--ease-house),
+        visibility 200ms var(--ease-house);
     }
 
     :global(.js-fab) #mobile-booking-bar[data-state="hidden"] {

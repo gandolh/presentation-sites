@@ -74,10 +74,14 @@ const links = [
     font-weight: 500;
     color: var(--color-on-surface-variant);
     text-decoration: none;
+    transition:
+      background-color var(--dur-quick) var(--ease-house),
+      color var(--dur-quick) var(--ease-house);
   }
 
   .site-header__nav a:hover {
     color: var(--color-on-surface);
+    background-color: var(--color-surface-container);
   }
 
   .site-header__pill {

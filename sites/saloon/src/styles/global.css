@@ -49,7 +49,7 @@
   --color-gold-ink: #7a6118;
   --color-cream: #fbf7f2;
   --color-whatsapp: #118040;
-  --color-whatsapp-deep: #0e7a37;
+  --color-whatsapp-deep: #0b6a31;
   --color-on-whatsapp: #fffcfb;
   --color-on-whatsapp-wash: rgb(255 252 251 / 0.16);
   --color-inverse-wash: rgb(255 252 251 / 0.1);
@@ -80,6 +80,7 @@
 
   --shadow-card: 0 1px 2px rgb(36 25 20 / 0.06), 0 12px 32px -16px rgb(36 25 20 / 0.22);
   --shadow-glow: 0 8px 20px -8px rgb(17 128 64 / 0.55);
+  --shadow-glow-hover: 0 12px 26px -8px rgb(17 128 64 / 0.6);
 
   --z-index-header: 20;
   --z-index-dock: 30;
@@ -88,6 +89,21 @@
 }
 
 @layer base {
+  :root {
+    --ease-house: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-quick: 160ms;
+    --dur-base: 240ms;
+    --dur-slow: 320ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --dur-quick: 0s;
+      --dur-base: 0s;
+      --dur-slow: 0s;
+    }
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5.25rem;
@@ -274,20 +290,23 @@
     white-space: nowrap;
     text-decoration: none;
     transition:
-      background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-      color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      background-color var(--dur-base) var(--ease-house),
+      color var(--dur-base) var(--ease-house),
+      border-color var(--dur-base) var(--ease-house),
+      box-shadow var(--dur-base) var(--ease-house),
+      transform var(--dur-base) var(--ease-house);
     cursor: pointer;
     border: none;
   }
 
-  .btn:active {
+  .btn:active,
+  .btn-whatsapp:active {
     transform: translateY(1px);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .btn:active {
+    .btn:active,
+    .btn-whatsapp:active {
       transform: none;
     }
   }
@@ -296,20 +315,36 @@
     background-color: var(--color-whatsapp);
     color: var(--color-on-whatsapp);
     box-shadow: var(--shadow-glow);
+    transition:
+      background-color var(--dur-base) var(--ease-house),
+      box-shadow var(--dur-base) var(--ease-house),
+      transform var(--dur-base) var(--ease-house);
   }
 
   .btn-whatsapp:hover {
     background-color: var(--color-whatsapp-deep);
+    box-shadow: var(--shadow-glow-hover);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn-whatsapp:hover:not(:active) {
+      transform: translateY(-1px);
+    }
   }
 
   .btn-line {
     background-color: var(--color-surface-container-lowest);
     color: var(--color-on-surface);
     border: 1.5px solid var(--color-outline);
+    transition:
+      background-color var(--dur-quick) var(--ease-house),
+      border-color var(--dur-quick) var(--ease-house),
+      transform var(--dur-base) var(--ease-house);
   }
 
   .btn-line:hover {
     border-color: var(--color-on-surface);
+    background-color: var(--color-surface);
   }
 
   .btn-line:active {
@@ -363,6 +398,7 @@
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
     white-space: nowrap;
+    transition: text-decoration-color var(--dur-quick) var(--ease-house);
   }
 
   .link:hover {
@@ -375,7 +411,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .link svg {
-      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+      transition: transform var(--dur-base) var(--ease-house);
     }
 
     .link:hover svg {
@@ -455,8 +491,8 @@
     opacity: 0;
     transform: translateY(14px);
     transition:
-      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 600ms var(--ease-house),
+      transform 600ms var(--ease-house);
   }
 
   .js-reveal .reveal.is-visible {

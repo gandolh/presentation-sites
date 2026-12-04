@@ -40,7 +40,7 @@ export function Drawer({
             initialFocus={initialFocus}
             finalFocus={finalFocus}
             className={
-              "group outline-none [transform:translateY(var(--drawer-swipe-movement-y))] motion-safe:transition-[opacity,transform] motion-safe:duration-300 data-swiping:duration-0 data-starting-style:opacity-0 data-starting-style:[transform:translateY(-12px)] data-ending-style:opacity-0 data-ending-style:[transform:translateY(-8px)] " +
+              "group outline-none [transform:translateY(var(--drawer-swipe-movement-y))] motion-safe:transition-[opacity,transform] motion-safe:duration-(--dur-slow) motion-safe:ease-(--ease-house) data-swiping:duration-0 data-starting-style:opacity-0 data-starting-style:[transform:translateY(-12px)] data-ending-style:opacity-0 data-ending-style:[transform:translateY(-8px)] " +
               popupClassName
             }
           >

@@ -67,13 +67,17 @@ const { title, description = `${title} · ${site.name}`, updated = site.legal.do
     font-size: var(--text-label);
     font-weight: 600;
     color: var(--color-on-surface-variant);
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition:
+      color var(--dur-quick) var(--ease-house),
+      text-decoration-color var(--dur-quick) var(--ease-house);
   }
 
   .legal-header__back:hover {
     color: var(--color-on-surface);
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    text-decoration-color: currentColor;
   }
 
   .legal-main {
@@ -143,6 +147,7 @@ const { title, description = `${title} · ${site.name}`, updated = site.legal.do
     color: var(--color-primary);
     text-decoration: underline;
     text-underline-offset: 2px;
+    transition: color var(--dur-quick) var(--ease-house);
   }
   .legal-prose a:hover {
     color: var(--color-on-surface);

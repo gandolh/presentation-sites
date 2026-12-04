@@ -140,12 +140,14 @@ const legalLinks = [
     font-size: var(--text-label);
     line-height: var(--text-label--line-height);
     color: var(--color-inverse-on-surface);
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--dur-quick) var(--ease-house);
   }
 
   .footer__link:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    text-decoration-color: currentColor;
   }
 
   .num {
@@ -171,6 +173,7 @@ const legalLinks = [
     height: 2.75rem;
     border-radius: 50%;
     color: var(--color-inverse-on-surface);
+    transition: background-color var(--dur-quick) var(--ease-house);
   }
 
   .footer__social a:hover {

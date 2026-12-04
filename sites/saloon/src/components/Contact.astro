@@ -112,9 +112,15 @@ import { hoursTable, site, waLink } from "../content/site";
     text-decoration: none;
   }
 
-  a.big:hover {
+  a.big {
     text-decoration: underline;
+    text-decoration-color: transparent;
     text-underline-offset: 4px;
+    transition: text-decoration-color var(--dur-quick) var(--ease-house);
+  }
+
+  a.big:hover {
+    text-decoration-color: currentColor;
   }
 
   .num {

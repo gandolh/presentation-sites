@@ -12,7 +12,7 @@ const links = [
 ];
 
 const rise =
-  "motion-safe:[transition:opacity_420ms_cubic-bezier(0.22,1,0.36,1)_calc(80ms+var(--i)*45ms),translate_420ms_cubic-bezier(0.22,1,0.36,1)_calc(80ms+var(--i)*45ms),color_150ms] group-data-starting-style:translate-y-[10px] group-data-starting-style:opacity-0";
+  "motion-safe:[transition:opacity_420ms_var(--ease-house)_calc(80ms+var(--i)*45ms),translate_420ms_var(--ease-house)_calc(80ms+var(--i)*45ms),color_var(--dur-quick)_var(--ease-house),background-color_var(--dur-base)_var(--ease-house)] group-data-starting-style:translate-y-[10px] group-data-starting-style:opacity-0";
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -35,19 +35,19 @@ export default function MobileMenu() {
         <button
           type="button"
           aria-label="Deschide meniul"
-          className="min-[901px]:hidden inline-flex items-center justify-center w-12 h-12 justify-self-end rounded-full text-on-surface hover:bg-surface-container transition-colors"
+          className="min-[901px]:hidden inline-flex items-center justify-center w-12 h-12 justify-self-end rounded-full text-on-surface hover:bg-surface-container transition-colors duration-(--dur-quick) ease-(--ease-house)"
         >
           <List size={28} weight="light" aria-hidden="true" />
         </button>
       }
       viewportClassName="fixed inset-0 z-50"
-      popupClassName="flex h-full flex-col bg-surface-container-high shadow-(--shadow-card) motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]"
+      popupClassName="flex h-full flex-col bg-surface-container-high shadow-(--shadow-card)"
     >
       <div className="flex items-center justify-between px-5 py-3 border-b border-outline-variant">
         <span className="wordmark text-2xl">Unghii by Ana</span>
         <DrawerClose
           aria-label="Închide meniul"
-          className="inline-flex items-center justify-center w-11 h-11 rounded-full text-on-surface hover:bg-surface-container-lowest transition-colors"
+          className="inline-flex items-center justify-center w-11 h-11 rounded-full text-on-surface hover:bg-surface-container-lowest transition-colors duration-(--dur-quick) ease-(--ease-house)"
         >
           <X size={22} weight="light" aria-hidden="true" />
         </DrawerClose>

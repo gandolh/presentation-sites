@@ -60,7 +60,11 @@ const faqJsonLd = {
   }
 
   .faq__list {
-    overflow: hidden;
+    --faq-corner: calc(var(--radius-xl) - 1px);
+  }
+
+  .faq__item {
+    interpolate-size: allow-keywords;
   }
 
   .faq__item + .faq__item {
@@ -77,6 +81,23 @@ const faqJsonLd = {
     font-weight: 600;
     cursor: pointer;
     list-style: none;
+    transition: background-color var(--dur-quick) var(--ease-house);
+  }
+
+  .faq__item:first-child summary {
+    border-start-start-radius: var(--faq-corner);
+    border-start-end-radius: var(--faq-corner);
+  }
+
+  .faq__item:last-child:not([open]) summary {
+    border-end-start-radius: var(--faq-corner);
+    border-end-end-radius: var(--faq-corner);
+  }
+
+  @media (hover: hover) {
+    .faq__item summary:hover {
+      background-color: var(--color-surface);
+    }
   }
 
   .faq__item summary::-webkit-details-marker {
@@ -86,11 +107,26 @@ const faqJsonLd = {
   .faq__item :global(.faq__icon) {
     flex: none;
     color: var(--color-primary);
-    transition: transform 300ms;
+    transition: transform var(--dur-base) var(--ease-house);
   }
 
   .faq__item[open] :global(.faq__icon) {
     transform: rotate(45deg);
+  }
+
+  .faq__item::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      block-size var(--dur-slow) var(--ease-house),
+      opacity var(--dur-base) var(--ease-house),
+      content-visibility var(--dur-slow) var(--ease-house) allow-discrete;
+  }
+
+  .faq__item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
   }
 
   .faq__item p {
@@ -129,18 +165,16 @@ const faqJsonLd = {
   }
 
   @media (max-width: 760px) {
+    .faq__list {
+      --faq-corner: calc(1.25rem - 1px);
+    }
+
     .faq__item summary {
       padding-inline: 1.25rem;
     }
 
     .faq__item p {
       padding-inline: 1.25rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .faq__item :global(.faq__icon) {
-      transition: none;
     }
   }
 </style>

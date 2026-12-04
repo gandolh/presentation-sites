@@ -87,6 +87,7 @@ import { withBase } from "@sites/kit";
   .good a {
     font-weight: 600;
     color: var(--color-on-surface);
+    text-decoration-line: underline;
   }
 
   .wa-card {
@@ -145,10 +146,21 @@ import { withBase } from "@sites/kit";
     font-weight: 600;
     color: var(--color-on-surface);
     text-decoration: none;
+    transition:
+      background-color var(--dur-quick) var(--ease-house),
+      border-color var(--dur-quick) var(--ease-house),
+      transform var(--dur-base) var(--ease-house);
   }
 
   .call-wide:hover {
     border-color: var(--color-on-surface);
+    background-color: var(--color-surface);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .call-wide:active {
+      transform: translateY(1px);
+    }
   }
 
   @media (max-width: 900px) {
