@@ -1,7 +1,7 @@
 ---
 import { withBase } from "@sites/kit";
 import { POSTS_PER_PAGE, type Post } from "../../content/posts";
-import PostCarousel from "./PostCarousel.astro";
+import PostCarousel from "../../components/PostCarousel.astro";
 import Pager from "../../components/Pager.astro";
 
 interface Props {
@@ -20,7 +20,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 <ol class="lg-feed" data-ds-feed data-per-page={POSTS_PER_PAGE}>
   {
     posts.map((post) => (
-      <li class="ds-feed__item lg-glass">
+      <li class="ds-feed__item">
         <div class="lg-card__figure">
           <PostCarousel post={post} />
         </div>

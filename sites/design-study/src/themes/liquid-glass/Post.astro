@@ -1,6 +1,6 @@
 ---
 import type { Post } from "../../content/posts";
-import PostCarousel from "./PostCarousel.astro";
+import PostCarousel from "../../components/PostCarousel.astro";
 
 interface Props {
   post: Post;
@@ -15,7 +15,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 });
 ---
 
-<article class="lg-article lg-glass">
+<article class="lg-article">
   <div class="lg-article__figure">
     <PostCarousel post={post} />
   </div>

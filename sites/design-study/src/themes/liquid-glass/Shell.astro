@@ -18,6 +18,13 @@ interface Props {
 const { style, title, description, subpath } = Astro.props;
 
 const MarkTag = subpath ? "p" : "h1";
+
+const edge = `data:image/svg+xml,${encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'>" +
+    "<radialGradient id='e' cx='.5' cy='.5' r='.5'>" +
+    "<stop offset='.55' stop-color='#000'/><stop offset='1' stop-color='#fff'/>" +
+    "</radialGradient><rect width='100' height='100' fill='url(#e)'/></svg>",
+)}`;
 ---
 
 <Document
@@ -29,21 +36,66 @@ const MarkTag = subpath ? "p" : "h1";
   scheme={meta.scheme}
 >
   <div class="ds-page">
+    <svg class="lg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+      <filter id="lg-lens" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="7" result="noise" />
+        <feColorMatrix in="noise" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="field" />
+        <feImage href={edge} preserveAspectRatio="none" result="edge" />
+        <feComposite in="field" in2="edge" operator="arithmetic" k1="1" k2="0" k3="-0.5" k4="0.5" result="warp" />
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="60" xChannelSelector="R" yChannelSelector="G" result="bent" />
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="67" xChannelSelector="R" yChannelSelector="G" result="bent-red" />
+        <feColorMatrix in="bent-red" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red" />
+        <feColorMatrix in="bent" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="green-blue" />
+        <feComposite in="red" in2="green-blue" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="split" />
+        <feColorMatrix in="split" type="saturate" values="1.8" />
+      </filter>
+    </svg>
+
+    <header class="lg-toolbar lg-bar">
+      <MarkTag class="lg-toolbar__mark"><a href={withBase("/liquid-glass/")}>{site.name}</a></MarkTag>
+      <nav class="lg-toolbar__nav" aria-label={site.name}>
+        <a class="lg-toolbar__link" href={withBase(`/${style.slug}/library/`)}>Library</a>
+        <a class="lg-toolbar__link" href={withBase("/")}>All {styles.length} styles</a>
+      </nav>
+    </header>
+
     <div class="lg-wrap">
-      <header class="lg-head lg-glass">
-        <MarkTag class="lg-head__mark"><a href={withBase("/liquid-glass/")}>{site.name}</a></MarkTag>
-        <p class="lg-head__style">{style.name} &middot; {style.era}</p>
-        <a class="lg-capsule" href={withBase("/")}>All {styles.length} styles</a>
-        {style.library && <a class="lg-capsule" href={withBase(`/${style.slug}/library/`)}>Library</a>}
-      </header>
+      <p class="lg-kicker">{style.name} &middot; {style.era}</p>
 
       <main>
         <slot />
       </main>
 
-      <footer class="lg-foot lg-glass">
+      <footer class="lg-foot">
         <p>{site.name} &mdash; a blur says something is behind it; a refraction says this has thickness.</p>
       </footer>
     </div>
   </div>
 </Document>
+
+<script>
+  const root = document.documentElement;
+
+  if (CSS.supports("backdrop-filter", "url(#lg-lens)") && !CSS.supports("-moz-appearance", "none")) {
+    root.classList.add("lg-lens");
+  }
+
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!CSS.supports("animation-timeline", "scroll()") && !still) {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = root.scrollHeight - window.innerHeight;
+      const y = window.scrollY;
+      root.style.setProperty("--lg-sweep", String(max > 0 ? Math.min(1, y / max) : 0.5));
+      root.style.setProperty("--lg-shrink", String(Math.min(1, y / 192)));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+  }
+</script>
