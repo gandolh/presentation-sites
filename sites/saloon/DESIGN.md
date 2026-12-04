@@ -31,7 +31,7 @@ foot, the signature underline, the focus ring in its text-safe shade.
 | Blush (menu head, loyalty panel, header pill) | `--color-blush` | `#f4d6d0` |
 | Blush deep (hover only) | `--color-blush-deep` | `#e8a6a0` |
 | Gold (rule, never text) | `--color-gold` | `#c9a961` |
-| Gold ink (prices, numerals, focus ring) | `--color-gold-ink` | `#7a6118` |
+| Gold ink (prices, numerals, focus ring, the menu foot link's underline) | `--color-gold-ink` | `#7a6118` |
 | Subtitles | `--color-secondary` | `#6f561a` |
 | Notice band | `--color-secondary-container` / `on-` | `#f6e4bd` / `#5a4512` |
 | WhatsApp | `--color-whatsapp` / `-deep` (hover) / `on-whatsapp` | `#118040` / `#0b6a31` / `#fffcfb` |
@@ -46,8 +46,8 @@ blush. No gradient text, no side-stripe borders, no glassmorphism, no grain.
 ### Contrast
 
 Minimums: 4.5:1 for text under 24 px (18.66 px bold), 3:1 for larger text, icons,
-control edges and the focus ring. Gold ink is text on the card and the ground
-only: on the band it is 4.47:1 and on blush 4.33:1, so there it is the focus ring
+control edges and the focus ring. Gold ink is text (and the menu card's foot-link
+underline) on the card and the ground only: on the band it is 4.47:1 and on blush 4.33:1, so there it is the focus ring
 and nothing else. The light look is the only theme; there is no dark mode to
 check.
 
@@ -124,8 +124,8 @@ is the exception.
 - **Touch:** `touch-action: manipulation` and no tap highlight; the 1 px press gives the feedback. Keep the pair together.
 - **One curve, three durations.** Custom properties on `:root` in `global.css`: `--ease-house: cubic-bezier(0.22, 1, 0.36, 1)`; `--dur-quick` 160 ms for colour, underline and background on hover; `--dur-base` 240 ms for buttons, icons and the arrow; `--dur-slow` 320 ms for the FAQ answer, the dock slide and the menu Drawer. Every transition uses them. Five designed motions keep their own timing on the house curve: the scroll reveal (600 ms, 70 ms stagger), the signature underline in About (900 ms after 250 ms), the phone menu's links (420 ms, 45 ms stagger), the dock's 200 ms fade under reduced motion, and the gallery zoom (500 ms). In Tailwind class strings write `duration-(--dur-quick) ease-(--ease-house)`, never a bare `transition-colors`, whose default duration and ease are neither.
 - **Reduced motion.** Under `prefers-reduced-motion: reduce` the three durations are `0s`, so colour changes are instant, and nothing moves: no reveal, no smooth scroll, no zoom, no arrow slide, no lift or press, the answers open at full height; the dock fades instead of sliding.
-- **The FAQ.** Native `<details>`, no script. `::details-content` with `interpolate-size: allow-keywords` on `.faq__item`: closed, the answer is `block-size: 0`, `opacity: 0`, `overflow: clip`; open, `auto` and `1`. Height and `content-visibility` (with `allow-discrete`, so closing animates too) run over `--dur-slow`, opacity over `--dur-base`. Chromium animates both ways; Firefox and Safari fade and snap the height; a browser without `::details-content` toggles at once. Find-in-page still opens a matching answer. Several answers may be open. The plus turns 45° over `--dur-base`; the question row tints to `--color-surface` on hover (hover-capable pointers only, so a tap leaves no tint) over `--dur-quick`.
-- **Buttons.** Green (`.btn-whatsapp`, and the booking card `.wa-card`): hover to `--color-whatsapp-deep`, the glow grows to `--shadow-glow-hover`, and a 1 px lift on hover-capable pointers, all over `--dur-base`. Outlined (`.btn-line`, `.call-wide`, the dock's call): hover inks the edge and fills with `--color-surface` over `--dur-quick`. Rose-brown `.btn-primary` hovers to the footer brown, the header pill to blush deep, over `--dur-base`. Press: a 1 px drop on every button, over `--dur-base`. Focus: the ring.
+- **The FAQ.** Native `<details>`, no script. `::details-content` with `interpolate-size: allow-keywords` on `.faq__item`: closed, the answer is `block-size: 0`, `opacity: 0`, `overflow: clip`; open, `auto` and `1`. Height and `content-visibility` (with `allow-discrete`, so closing animates too) run over `--dur-slow`, opacity over `--dur-base`. Chromium animates both ways; Firefox and Safari fade and snap the height; a browser without `::details-content` toggles at once (MDN, read 2026-12-04: `::details-content` Chrome 131, Firefox 143, Safari 18.4; `interpolate-size` Chrome 129, Safari preview only, Firefox none). Find-in-page still opens a matching answer. Several answers may be open. The plus turns 45° over `--dur-base`; the question row tints to `--color-surface` on hover (hover-capable pointers only, so a tap leaves no tint) over `--dur-quick`.
+- **Buttons.** Green (`.btn-whatsapp`, and the booking card `.wa-card`): hover to `--color-whatsapp-deep`, the glow grows to `--shadow-glow-hover`, and a 1 px lift on hover-capable pointers, all over `--dur-base`. Outlined (`.btn-line`, `.call-wide`, the dock's call): hover inks the edge and fills with `--color-surface` over `--dur-quick`; the dock's call only on hover-capable pointers, since the dock is a phone control. Rose-brown `.btn-primary` hovers to the footer brown, the header pill to blush deep, over `--dur-base`. Press: a 1 px drop on every button, over `--dur-base`. Focus: the ring.
 - **Links.** `.link` fades its underline from `outline-variant` to ink over `--dur-quick`, and its arrow nudges 2 px over `--dur-base`. The header nav fades in a `--color-surface-container` pill and ink text. Footer, Contact and the legal header's back link fade an underline in from transparent; the social icons fade their wash. Links inside a sentence (the menu card's foot, Bun de știut, the legal text) are underlined at rest.
 - **Gallery:** the photo zooms to 1.02 over 500 ms only under `(hover: hover) and (pointer: fine)`, so a tap never leaves it zoomed.
 - **The dock** slides out and back over `--dur-slow`, and `visibility` rides the same transition, so it hides at the end of the slide, not before it.

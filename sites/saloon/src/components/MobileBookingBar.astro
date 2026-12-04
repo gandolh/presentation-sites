@@ -80,9 +80,11 @@ import { site, waLink } from "../content/site";
       transform var(--dur-base) var(--ease-house);
   }
 
-  .mbb__call:hover {
-    border-color: var(--color-on-surface);
-    background-color: var(--color-surface);
+  @media (hover: hover) {
+    .mbb__call:hover {
+      border-color: var(--color-on-surface);
+      background-color: var(--color-surface);
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
