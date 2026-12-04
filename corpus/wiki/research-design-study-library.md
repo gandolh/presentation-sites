@@ -184,7 +184,7 @@ and the root README's screenshot are owner steps.
    the PRODUCT.md and DESIGN.md lines, and Swiss's library page, then an owner look stop, then Claymorphism's page,
    with both fixes.
 2. [32](../briefs/done/32-design-study-library-minimalism-brutalism-neobrutalism.md),
-   [33](../briefs/todo/33-design-study-library-maximalism-surrealism-bohemian.md),
+   [33](../briefs/done/33-design-study-library-maximalism-surrealism-bohemian.md),
    [34](../briefs/todo/34-design-study-library-ethereal-skeuomorphism-neumorphism.md),
    [35](../briefs/todo/35-design-study-library-glassmorphism-liquid-glass-spatial.md): the other twelve, three per
    brief. 35 carries the glass trio's fixes and makes the library required for every style.

@@ -64,3 +64,20 @@ All settled.
 
 - Asked 2026-12-02 (owner): "Act as a mockup library for each style".
 - Controller's call (owner may overrule): in Surrealism, no control escapes its frame.
+
+## Outcome (2026-12-04)
+
+Done, Ready for deploy (`node cli.ts design-study deploy`). Three commits: `abd10ec`, `ac8df71`, `e76b910`.
+
+- **Pages.** `/maximalism/library/`, `/surrealism/library/` and `/bohemian/library/`, each a `Library.astro`, a route and
+  the `library: true` flag. The fixture check finds every word of `library.ts` on each page, one `<h1>`, no duplicate ids
+  and no untyped button.
+- **Maximalism.** Plum boxes with hard offset shadows that tilt under a degree and overlap; Playfair Display italic for
+  headings, Archivo for controls; screen text holds 64ch and 1.6.
+- **Surrealism.** Arch panels, photos through a circle, an arch or a keyhole, every shadow falls upward. The one escaping
+  element is a decorative orb on the landing frame; no control leaves its frame. Focus is an ink ring.
+- **Bohemian.** Paper grain, arches on photos, primary buttons and tabs, earth colours only. Focus is the clay ring
+  (3.7:1 on the sand ground); filled buttons use a deeper clay (`#8f4425`) because white on `#b5623c` is 4.4:1.
+- **Checks.** `npm run check` exit 0. `npm run design-study:build` exit 0 with 191 pages. No horizontal overflow at 390,
+  1280 and 1440 px, one `<h1>` on each page, and a contrast probe over every text node found nothing under 4.5:1 (3:1
+  large). Shots are in the run's scratch folder, `ps33/`.

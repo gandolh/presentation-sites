@@ -1064,3 +1064,11 @@ column of underlines, Brutalism with browser-default controls and file-named fra
 offset shadows. `npm run check` exit 0; the build makes 188 pages. Ready for deploy.
 
 [Brief](briefs/done/32-design-study-library-minimalism-brutalism-neobrutalism.md).
+
+## [2026-12-04] brief 33 | design-study: library pages for Maximalism, Surrealism and Bohemian
+
+Three more styles got `library: true`, a `Library.astro` and a route from the same fixture: Maximalism as tilted, overlapping
+plum frames, Surrealism as arches with upward shadows and photos seen through shapes, Bohemian as paper grain, arches and
+earth colours. `npm run check` exit 0; the build makes 191 pages. Ready for deploy.
+
+[Brief](briefs/done/33-design-study-library-maximalism-surrealism-bohemian.md).
