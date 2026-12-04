@@ -1,0 +1,11 @@
+---
+import Shell from "../../themes/claymorphism/Shell.astro";
+import Library from "../../themes/claymorphism/Library.astro";
+import { libraryPage } from "../../lib/routes";
+
+const { style, title, description } = libraryPage("claymorphism");
+---
+
+<Shell style={style} title={title} description={description} subpath="library">
+  <Library />
+</Shell>

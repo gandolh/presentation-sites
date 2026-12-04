@@ -100,6 +100,7 @@ export const styles: Style[] = [
     era: "2021",
     blurb:
       "Inflated and friendly. Huge radii, pastel fills, a puffy double shadow that reads as modelling clay.",
+    library: true,
   },
   {
     slug: "glassmorphism",
