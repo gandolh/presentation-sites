@@ -23,7 +23,7 @@ const defaults = {
   name: "BavAuto Gorj",
   tagline: "Specialiști BMW. Atelier de familie în Târgu-Jiu.",
   description:
-    "Atelier independent specializat BMW în Târgu-Jiu — afacere de familie. Diagnoză, mecanică, revizii și codări, cu devize clare și termene respectate.",
+    "Atelier independent specializat BMW în Târgu-Jiu, afacere de familie. Diagnoză, mecanică, revizii și codări, cu devize clare și termene respectate.",
   city: "Târgu-Jiu",
   county: "Gorj",
   country: "România",

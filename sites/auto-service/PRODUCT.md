@@ -46,6 +46,8 @@ motorsport heritage is worn proudly, never borrowed dishonestly (no roundel).
 Emotional goal: a BMW owner thinks "finally, people who actually love these cars
 as much as I do, and won't take me for a ride."
 
+2026-12-02 (owner): less narrative. A line carries a fact a BMW owner can check, or it goes.
+
 ## Anti-references
 
 - **Cold corporate dealership.** No glossy official-BMW-dealer gloss, no distant

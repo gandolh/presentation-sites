@@ -589,8 +589,8 @@
     color: var(--color-on-surface-variant);
     max-width: 600px;
   }
-  .slede strong {
-    color: var(--color-on-surface);
+  #proc-title + .panel {
+    margin-top: 28px;
   }
   .svcwrap {
     position: relative;
@@ -666,9 +666,6 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 48px;
     align-items: start;
-  }
-  .why .slede {
-    max-width: 440px;
   }
   .rows {
     list-style: none;
@@ -1205,6 +1202,9 @@
     }
     .slede {
       margin-bottom: 24px;
+    }
+    #proc-title + .panel {
+      margin-top: 24px;
     }
     .call {
       min-height: 64px;
