@@ -77,6 +77,7 @@ export const styles: Style[] = [
     era: "c. 2015 — ongoing",
     blurb:
       "Handmade warmth. Terracotta and clay, arch shapes, paper grain, type that looks written rather than set.",
+    library: true,
   },
   {
     slug: "ethereal",

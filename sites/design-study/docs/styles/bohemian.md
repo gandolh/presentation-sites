@@ -107,3 +107,5 @@ risk, so italics are confined to 16px and above.
 `src/themes/bohemian/` — the arch is applied to the figure *and* to the
 carousel viewport and image, so the crop follows the frame rather than showing
 square corners behind it.
+
+The library page (`src/themes/bohemian/Library.astro`) uses paper grain, arch silhouettes on the photos, the primary buttons and the tabs, and earth colours only; focus rings are the clay colour (3:1 or more on the sand and linen grounds) and filled buttons use a deeper clay so their text clears 4.5:1.

@@ -1,0 +1,11 @@
+---
+import Shell from "../../themes/bohemian/Shell.astro";
+import Library from "../../themes/bohemian/Library.astro";
+import { libraryPage } from "../../lib/routes";
+
+const { style, title, description } = libraryPage("bohemian");
+---
+
+<Shell style={style} title={title} description={description} subpath="library">
+  <Library />
+</Shell>
