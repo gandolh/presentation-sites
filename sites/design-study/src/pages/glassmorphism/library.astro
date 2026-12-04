@@ -1,0 +1,11 @@
+---
+import Shell from "../../themes/glassmorphism/Shell.astro";
+import Library from "../../themes/glassmorphism/Library.astro";
+import { libraryPage } from "../../lib/routes";
+
+const { style, title, description } = libraryPage("glassmorphism");
+---
+
+<Shell style={style} title={title} description={description} subpath="library">
+  <Library />
+</Shell>

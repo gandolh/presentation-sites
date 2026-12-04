@@ -117,6 +117,7 @@ export const styles: Style[] = [
     era: "2020",
     blurb:
       "Frosted panes stacked in depth. Background blur and a hairline highlight stand in for hierarchy.",
+    library: true,
   },
   {
     slug: "liquid-glass",
