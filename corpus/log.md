@@ -1003,3 +1003,14 @@ Added a state test to `e2e/saloon.spec.ts` (hover, keyboard focus, open FAQ answ
 both viewports): no pair under its minimum, no token changed; lowest text 4.91, icon 3.68, edge 3.41, ring 4.33.
 DESIGN.md has the contrast table, the gold-ink rule and the figure-dash range line. The saloon site's four unslop rows and
 owner call 2's six lines are built; the bots wait. Ready for deploy.
+
+## [2026-12-04] done | 26 saloon, a designer's polish and smoother interactions, the FAQ first
+
+impeccable's critique ran single-context. It scored 21/28: authored for the salon, with generic motion. Built: eight
+polish items, the five fixed ones and three picks. The FAQ answers grow open and fold shut through `::details-content`.
+Every transition runs on `--ease-house` and three durations (160/240/320 ms, `0s` under reduced motion). The green hover
+deepens to `#0b6a31` with a lift and a larger glow. Links, the nav pill, the outlined buttons, the gallery and the phone
+menu fade on the same curve. The picks: the FAQ card no longer clips the focus ring, the menu foot and Bun de știut
+links get their approved underline back, and the dock slides out as it slides in. The lowest contrast ratios are
+unchanged, and 39 saloon e2e tests pass. Ready for deploy; one owner question (a scroll spy for the nav).
+[Brief](briefs/done/26-saloon-designer-polish-and-smoother-interactions.md).

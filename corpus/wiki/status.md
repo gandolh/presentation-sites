@@ -1,6 +1,6 @@
 ---
 summary: Where each site stands (updated 2026-11-28: saloon, auto-service, subcort and tractari are redesigned and live since the 2026-11-28 rollout; tavi, a new English watch site, is built (briefs 09-21; the README, PRODUCT.md, DESIGN.md, social card and docs site are done): its workspace, page frame, checks, part table, the hero, the contents band and the footer exist, the rollout put them live, chapter 1 runs on the chapter engine with its Wind and Take apart, chapters 3 and 4 are drawn by a clock-driven frame loop, the 3D movement replaces the drawing on the hero and in chapter 5, chapter 5 takes it apart in seven steps with labels, a parts list on phones and turning, chapter 6 draws Tavi's bench and tools from a tool table, and a Sound toggle ticks a synthesised beat while chapter 5's Wind runs the spring down), the recent work per area, and what this root corpus does versus the per-site docs. The living dashboard: start here after a break.
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 
 # Status — 2026-11-02
@@ -13,7 +13,7 @@ Since brief 22 (2026-11-25) design-study, subcort, tractari and tavi cut three.j
 
 subcort's home plate 02 has four step pictures since brief 24 (2026-12-02, a proof of concept for anidoodle and sprite-gen): isometric cutaways of one tent corner in one yard, each a still that a silent 4 s film draws in once, with a pixel crew looping in steps 1, 2 and 4; the sources and how to redraw them are in `design/subcort-art/`. Waits on `node cli.ts subcort deploy`, then the owner's keep or remove and the minutes each tool took.
 
-saloon's contrast is measured in every state (hover, focus, open FAQ, phone menu, dock) and the site's copy is unslopped (brief 25, 2026-12-04, Ready for deploy): no token changed, `e2e/saloon.spec.ts` holds the state test; brief 26 does the designer polish and the transitions.
+saloon's contrast is measured in every state (hover, focus, open FAQ, phone menu, dock) and the site's copy is unslopped (brief 25, 2026-12-04, Ready for deploy): no token changed, `e2e/saloon.spec.ts` holds the state test. Brief 26 (2026-12-04, Ready for deploy) adds the polish: the FAQ answers animate open and shut, one curve and three durations run every transition (DESIGN.md, "Interaction & Motion"), the green hover shows (`#0b6a31`), and the FAQ focus ring, two inline underlines and the dock's slide-out are fixed.
 
 An unslop research pass (brief 23, 2026-12-01) found 37 word changes and 1 look change across the five sites and the saloon's bots, with 8 owner calls; nothing is built, and [todos/unslop-the-ui.md](../todos/unslop-the-ui.md) waits for the owner's go on [ai-tells.md](ai-tells.md).
 
