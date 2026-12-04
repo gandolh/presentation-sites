@@ -1,6 +1,6 @@
 ---
 summary: Swiss/International Typographic Style — the twelve-column grid, objective typography, one red, and grayscale hard-cropped photography, with the reusable image recipe.
-updated: 2026-08-23
+updated: 2026-12-04
 ---
 
 # Swiss Design
@@ -40,6 +40,10 @@ the defaults.
 The red is the only chromatic element and appears three or four times per page
 at most: an eyebrow, an active state, a rule terminal.
 
+The library page departs from that count. It is a sheet of states, and red is
+Swiss's only accent, so the red marks the hover, focus and pressed states, the
+entry numbers, "Most chosen", the progress fill and the errors.
+
 ## Typography
 
 Inter or Helvetica. Body 16px/1.5. Tracking −0.006em at body, −0.035em at
@@ -57,7 +61,9 @@ refuses metaphor.
 Twelve columns, 1.25rem gutter, margins clamped 1.25–4rem. Elements span named
 column ranges (`1 / span 5`, `7 / span 6`) rather than percentages. Baseline
 rhythm on an 8px unit. On narrow viewports it collapses to six columns, never
-to a single stacked flow — the grid stays visible.
+to a single stacked flow — the grid stays visible. On a phone a feed entry keeps
+all six: the photograph spans columns 1 to 4, the index number and date sit in
+5 and 6 beside it, and the title and dek run across 1 to 6.
 
 ## Motion
 
@@ -98,9 +104,16 @@ Two cautions: the grey must not go below `#767676` on white, and the tight
 display tracking becomes hard to read below about 1.5rem, so it is applied only
 at display sizes here.
 
+The red measures 4.99:1 on white, and white on the red the same, so the
+library's red error text and its white-on-red primary button pass at body size.
+
 ## How it's built here
 
 `src/themes/swiss/` — `.swiss-grid` is applied by name to every section, so the
 grid is legible in the markup as well as on screen. The feed figure is capped
 at 22rem because an uncapped 4:5 image at five columns runs ~660px tall against
 three lines of text and stops reading as one entry.
+
+`Library.astro` draws the library on the same grid: twelve numbered entries,
+each state in its own column (two per row on a phone), the tabs two per row on
+a desktop and one on a phone, then the five screens in hairline frames.

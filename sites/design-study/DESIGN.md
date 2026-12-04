@@ -11,8 +11,8 @@ Three things are shared and deliberately style-free.
 
 ### The switcher
 
-Fixed to the bottom of every one of the 183 pages. It is the instrument, not
-the specimen, so it:
+Fixed to the bottom of every page. It is the instrument, not the specimen, so
+it:
 
 - lives **outside `.ds-page`**, as a direct child of `<body>`, where no theme
   rule can select into it;
@@ -29,10 +29,11 @@ preview — an index must not start looking like the thing it indexes.
 
 ### base.css
 
-The only global stylesheet. It holds exactly two things: a reset thin enough
-that Brutalism can still get browser defaults back, and the *structural*
-carousel rules — the geometry the Embla island needs in order to be a carousel
-at all. Everything decorative is a theme's business.
+The only global stylesheet. It holds exactly three things: a reset thin enough
+that Brutalism can still get browser defaults back, the *structural* carousel
+rules — the geometry the Embla island needs in order to be a carousel at all —
+and the library page's phone frame geometry. Everything decorative is a theme's
+business.
 
 ## The seams a theme plugs into
 
@@ -43,15 +44,41 @@ at all. Everything decorative is a theme's business.
 | `.ds-feed__item` | One feed entry. The pager toggles `hidden` on these. |
 | `.ds-pager__*` | The feed pager's markup; each theme draws its own. |
 | `[data-theme]` | On `<html>` and `<body>`, for the page background. |
+| `Library.astro`, `/<slug>/library/` | The theme's library page. It draws `src/content/library.ts` and nothing else. |
+| `[data-demo-state]` | A sheet specimen's `hover`, `focus` or `active`, styled exactly as the live state. |
 
 Astro island props must be serialisable, so **the styling seam is CSS, not
 JSX**. There are no render-prop slots; a theme that needs a different carousel
 *mechanism* (spatial, liquid-glass) ships its own component instead.
 
+## The library page
+
+`/<slug>/library/` renders the fixture in `src/content/library.ts`: the `<h1>`
+"Library", a sheet of twelve components, each in rest, hover, focus, pressed
+and disabled, then five screens (Landing, Pricing, Sign in, Account settings,
+Reading list). Specimens are real controls with their labels, and disabled ones
+are really disabled. Each screen is a `<figure>` with a `<figcaption>` at the
+page's width up to 72rem; the reading list sits in a phone frame exactly
+390 × 844 that scrolls inside itself and fills the width of a 390 px viewport.
+`src/lib/library-controls.ts` makes the switches, tabs and slider respond.
+
+A style opts in with `library: true` in `styles.ts`; `check-routes` then
+requires its `Library.astro` and `src/pages/<slug>/library.astro`. From a
+library page the switcher goes to the neighbour's library page, or to its feed
+when the neighbour has none.
+
 ## Typography across the study
 
-Eight families, chosen so that no two adjacent styles in the gallery share one,
-and each loaded only by the theme that uses it:
+Each family is loaded only by the theme that uses it. Neighbours share one only
+where the table shows it:
+
+- Minimalism and Swiss;
+- NeoBrutalism and Maximalism;
+- Maximalism and Surrealism;
+- Neumorphism and Claymorphism;
+- the glass trio (Inter standing in for Apple's SF, which has no web licence).
+
+A new style takes a face neither neighbour uses.
 
 | Theme | Family |
 |---|---|

@@ -1,6 +1,6 @@
 ---
 summary: Claymorphism — the opposing-inset shadow recipe that makes surfaces read as inflated, why it keeps its contrast where neumorphism loses it, and the pastel-wash image recipe.
-updated: 2026-08-23
+updated: 2026-12-04
 ---
 
 # Claymorphism
@@ -27,13 +27,15 @@ Three shadows, and the two insets must oppose each other:
 ```css
 box-shadow:
   26px 26px 52px rgb(139 92 246 / 0.28),      /* big, far, COLOURED cast */
-  inset -7px -7px 14px rgb(139 92 246 / 0.22), /* underside darkening    */
+  inset -7px -7px 14px rgb(139 92 246 / 0.32), /* underside darkening    */
   inset  7px  7px 14px rgb(255 255 255 / 0.95);/* top-left inflation      */
 ```
 
-Two inset shadows in opposition are what make the surface read as *puffy*
-rather than merely rounded. The cast shadow is tinted with the accent hue, not
-black — a black cast shadow drops it straight back into neumorphism.
+Two inset shadows in opposition are what make the surface read as *puffy* rather
+than merely rounded. The underside sits at 0.32 (0.28 in the small variant), up
+from 0.22, so the puff still reads on a 390 px phone. The cast shadow is tinted
+with the accent hue, not black — a black cast shadow drops it straight back into
+neumorphism.
 
 ## Defining traits
 
@@ -47,14 +49,22 @@ black — a black cast shadow drops it straight back into neumorphism.
 | Role | Value |
 |---|---|
 | Ground | `#ecdcf8` → `#ffe9f3` (radial washes) |
-| Card | `#ffffff` |
+| Lilac | `#e6dcff`, the header card, the article and the first of each four feed cards |
 | Mint | `#cdf3e4` |
 | Lemon | `#fdf0c4` |
 | Peach | `#ffdcd1` |
-| Lilac | `#e6dcff` |
-| Ink | `#3a2b52` (9.6:1 on white) |
-| Quiet | `#6c5b8a` (5.3:1) |
-| Violet | `#8b5cf6` |
+| Sky | `#d9f2ff`, the information alert |
+| Well | `#f4eeff`, inputs, tracks and the meta pill |
+| Muted | `#e9e3f1`, disabled controls |
+| Ink | `#3a2b52` (9.74:1 on lilac, its lowest fill) |
+| Quiet | `#6c5b8a` (4.58:1 on lilac, its lowest fill) |
+| Violet | `#8b5cf6`, large text and marks only (3.24:1 on lilac) |
+| Violet ink | `#6d28d9`, primary buttons, selection and links (5.43:1 on lilac; white on it 7.1:1) |
+| Error | `#9f1239` (6.12:1 on lilac, its lowest fill) |
+
+No surface is white. Every card, pill and frame takes a pastel, so the puff
+always has a colour to darken. White is left to the recipe's highlight, the tick
+in a checked box and the carousel's unselected dots.
 
 ## Typography
 
@@ -115,8 +125,12 @@ shadow` · `soft global illumination` · `matte clay with subsurface scatter` ·
 
 **The accessible member of the soft-3D family**, and the contrast with
 neumorphism is the useful lesson: identical shadow technique, opposite outcome,
-because the objects are a different colour from the ground. Ink on white is
-9.6:1; ink on the pastel fills stays above 7:1.
+because the objects are a different colour from the ground. Measured on every
+fill (ground, lilac, mint, lemon, peach, sky, well, muted): ink stays at 9.74:1
+or more, quiet text at 4.58:1 or more, violet ink at 5.43:1 or more and the
+error red at 6.12:1 or more. The bright violet is 3.24:1 on lilac, so it colours
+only large text: the wordmark, a hovered card title and the article's
+subheads.
 
 Two cautions: the huge radii can clip descenders on text set too close to a
 corner (keep 1.25rem+ of padding), and `scale(0.9)` on press moves the focus
@@ -125,5 +139,8 @@ detach it.
 
 ## How it's built here
 
-`src/themes/claymorphism/` — see the header comment in `theme.css` for the
-shadow recipe stated as a formula rather than a value.
+`src/themes/claymorphism/` — the recipe lives once, as `--cl-clay` and
+`--cl-clay-sm` at the top of `theme.css`, and every surface takes one of the
+two. `Library.astro` draws the library as clay: the sheet's entries cycle lilac,
+lemon, mint and peach, controls sit as pills in the well, pressed specimens
+squash, and the reading list's phone frame floats its bottom bar.

@@ -33,29 +33,32 @@ src/
   content/
     styles.ts     the 14 styles — single source of truth for routing
     posts.ts      the 12 posts, as structured blocks (not markdown strings)
+    library.ts    every word and value a library page shows
     images.ts     the repo-standard mock/real image pipeline
     site.ts       the fictional publication
   themes/<slug>/
     Shell.astro   page chrome; imports this theme's fonts + CSS
     Feed.astro    the paginated index
     Post.astro    carousel first, then the body
+    Library.astro the mockup library, once styles.ts flags the style
     theme.css     everything visual, scoped under .ds-page
     meta.ts       swatch + scheme for the neutral gallery
     Carousel.tsx  OPTIONAL — only spatial/ and liquid-glass/ ship one
-  pages/<slug>/   two thin route files per theme (see below)
+  pages/<slug>/   thin route files per theme (see below)
   components/     the shared carousel island, pager and neutral switcher
 ```
 
 ### Three decisions worth knowing before you edit
 
-**1. Route files are deliberately repetitive.** There are 28 near-identical
-four-line files under `src/pages/<slug>/`. A single `[theme]` route resolving
-components from a registry was tried first and measured: every page ended up
-linking every theme's stylesheet, because Astro collects CSS from a page's
-whole module graph whether or not a component renders. Static imports are what
-keep a visitor to `/swiss/` from downloading Maximalism's fonts.
+**1. Route files are deliberately repetitive.** The files under
+`src/pages/<slug>/` are near-identical four-line files. A single `[theme]` route
+resolving components from a registry was tried first and measured: every page
+ended up linking every theme's stylesheet, because Astro collects CSS from a
+page's whole module graph whether or not a component renders. Static imports
+are what keep a visitor to `/swiss/` from downloading Maximalism's fonts.
 `scripts/check-routes.mjs` runs on `prebuild` and fails if a style in
-`styles.ts` has no theme directory or route files.
+`styles.ts` has no theme directory or route files, or is flagged `library: true`
+without its `Library.astro` and `library.astro`.
 
 **2. Themes scope everything under `.ds-page`.** The neutral switcher lives
 outside it, as a direct child of `<body>`, so no theme rule can reach it. Break
@@ -82,10 +85,11 @@ real photography into `public/images/real/`, list the names in
 
 ## The written study
 
-The site carries no commentary — it is a skin gallery on purpose. The analysis
-lives in **[docs/styles/](docs/styles/)**, one dossier per language, each with
-a copy-pasteable **image treatment** recipe and a bag of **prompt descriptors**
-for generating imagery in that style. See
+The site carries no commentary, on purpose. It is a skin gallery and a mockup
+library. A library page labels what it shows ("Buttons", "Pricing") and explains
+nothing. The analysis lives in **[docs/styles/](docs/styles/)**, one dossier per
+language, each with a copy-pasteable **image treatment** recipe and a bag of
+**prompt descriptors** for generating imagery in that style. See
 [docs/styles/README.md](docs/styles/README.md).
 
 ## Navigation

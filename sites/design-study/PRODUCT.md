@@ -25,8 +25,9 @@ unremarkable: a blog *about design* would put its thumb on the scale.
 
 ## What it must do
 
-- Render the **same twelve posts and the same eighteen photographs** in all
-  fourteen themes. If the content diverges, the study stops meaning anything.
+- Render the same twelve posts, the same eighteen photographs and the same
+  mockup library in every theme. If the content diverges, the study stops
+  meaning anything.
 - Let a reader move between themes **without losing their place**.
 - Keep each theme's cost to itself — one theme's fonts must not load on
   another's page.
@@ -37,8 +38,9 @@ unremarkable: a blog *about design* would put its thumb on the scale.
 ## What it deliberately does not do
 
 - **No on-page commentary.** No critique drawer, no "about this style" panel.
-  The site is a skin gallery; the analysis lives in `docs/styles/`. This was an
-  explicit decision, not an omission.
+  The site is a skin gallery and a mockup library. A library page labels what it
+  shows ("Buttons", "Pricing") and explains nothing. The analysis lives in
+  `docs/styles/`. This was an explicit decision, not an omission.
 - **No real content.** Fictional posts, generated placeholders, `noindex` on
   every page. Fourteen duplicates of the same twelve articles is exactly what a
   search engine treats as spam.
@@ -48,14 +50,17 @@ unremarkable: a blog *about design* would put its thumb on the scale.
 
 ## The control variables
 
-Three things are identical across all fourteen renderings, and changing any of
-them would invalidate the comparison:
+Four things are identical across every rendering, and changing any of them
+would invalidate the comparison:
 
 1. The posts — text, order, dates, authors, tags.
 2. The photographs — the same eighteen source files, addressed by logical name.
    Themes may *treat* them (duotone, halftone, sepia, bloom); they may not
    substitute them.
 3. The post page structure — carousel first, body second.
+4. The mockup library: the same twelve components in the same states and the
+   same five screens, with every word and value from `src/content/library.ts`.
+   A theme draws them; it may not add, drop or reword one.
 
 Everything else is a theme's own business, including layout, grid, markup and
 whether it ships any JavaScript at all.
