@@ -40,7 +40,7 @@ Promoted to brief 27 on 2026-12-02.
 
 ### saloon site
 
-Promoted to brief 25 on 2026-12-02.
+Done 2026-12-04 in brief 25, together with owner call 2's six lines.
 
 | File and line | Today | Proposed | Pattern |
 |---|---|---|---|

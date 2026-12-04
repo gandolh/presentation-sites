@@ -31,7 +31,7 @@ copy and bot replies and in auto-service's about text. The board drew nearly all
 owner calls, not changes. The look has one small change and one owner call about a type ramp.
 
 - **auto-service:** 6 Change (dashes), 1 Owner call (4 warm lines); look: 1 hit (a grid), Keep.
-- **saloon site:** 4 Change; look: no change; Owner call 2.
+- **saloon site:** 4 Change; look: no change; Owner call 2. Built in brief 25 (2026-12-04).
 - **saloon bots:** 21 Change (16 dashes, 5 chatbot openers); Owner calls 3, 4, 5.
 - **subcort:** 3 Change; look: 1 Change, 12 hits in Owner call 8.
 - **tractari:** 2 Change; look: 5 drawn glows, halos and tiles, all Keep.
@@ -122,7 +122,7 @@ Slop test: the controls are the ones a visitor of that business expects; no inve
    | `sites/auto-service/src/pages/despre.astro:25` | `care repară BMW-uri pentru că asta le place cu adevărat. Atât.` | care repară BMW-uri. | 27 |
 
 2. **Saloon claims and warmth (drawn).** Keep Ana's tagline `Unghii care vorbesc despre tine` (`site.ts:22`, also her
-   ad) and her sign-off. Recommended: rewrite only what nobody can check; keep the first-person warmth (`About.astro:15` `Pun suflet în fiecare set de unghii`, `Loyalty.astro:21` `Ne ținem evidența, tu te bucuri de unghii frumoase.`).
+   ad) and her sign-off. Answered 2026-12-02 and built in brief 25: the six claims are rewritten, the first-person warmth stays (`About.astro:15` `Pun suflet în fiecare set de unghii`, `Loyalty.astro:21` `Ne ținem evidența, tu te bucuri de unghii frumoase.`).
 
    | file:line | Today | Proposed | Pattern |
    |---|---|---|---|

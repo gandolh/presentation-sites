@@ -211,17 +211,24 @@ test("contrast holds in every state the floor spec skips", async ({ page }, info
 
   const rows: StateRow[] = [];
   const measure = async (target: Locator, who: string, state: string, edge: boolean, ring: boolean) => {
-    await target.evaluate((el, flags) => {
-      const w = window as unknown as Record<string, unknown>;
-      w["__target"] = el;
-      w["__edge"] = flags.edge;
-      w["__ring"] = flags.ring;
-    }, { edge, ring });
+    await target.evaluate(
+      (el, flags) => {
+        const w = window as unknown as Record<string, unknown>;
+        w["__target"] = el;
+        w["__edge"] = flags.edge;
+        w["__ring"] = flags.ring;
+      },
+      { edge, ring },
+    );
     const found = await page.evaluate<Omit<StateRow, "state">[]>(MEASURE);
     for (const f of found) rows.push({ ...f, who: `${who} | ${f.who}`, state });
   };
 
-  const check = async (target: Locator, who: string, opts: { edge?: boolean; hover?: boolean; keepScroll?: boolean }) => {
+  const check = async (
+    target: Locator,
+    who: string,
+    opts: { edge?: boolean; hover?: boolean; keepScroll?: boolean },
+  ) => {
     if (!opts.keepScroll) await target.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
     await page.mouse.move(1, 1);
     await measure(target, who, "rest", opts.edge ?? false, false);

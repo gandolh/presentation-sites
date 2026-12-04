@@ -62,3 +62,9 @@ and Manrope (`@fontsource/manrope` 5.3.0, weights 400-700), self-hosted.
 Contrast, from the scripted run over the built pages (`SITES=saloon npx
 playwright test -c e2e floor-contrast`): the lowest text pair is 4.91:1 and the
 lowest icon pair 3.68:1.
+
+The states the floor spec skips (hover, keyboard focus, open FAQ answers, the
+phone menu, the docked bar) are measured by `e2e/saloon.spec.ts`: the lowest
+text pair stays 4.91:1, the lowest icon 3.68:1, the lowest control edge 3.41:1
+and the lowest focus ring 4.33:1. No token changed; the table is in
+[../DESIGN.md](../DESIGN.md), "Contrast".

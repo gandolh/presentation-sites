@@ -43,6 +43,45 @@ and the only filled button on the page; the call button and Instagram are
 outlined; the loyalty panel's button is rose-brown because green would clash on
 blush. No gradient text, no side-stripe borders, no glassmorphism, no grain.
 
+### Contrast
+
+Minimums: 4.5:1 for text under 24 px (18.66 px bold), 3:1 for larger text, icons,
+control edges and the focus ring. Gold ink is text on the card and the ground
+only: on the band it is 4.47:1 and on blush 4.33:1, so there it is the focus ring
+and nothing else. The light look is the only theme; there is no dark mode to
+check.
+
+Measured with the built page (`e2e/saloon.spec.ts`, "contrast holds in every
+state the floor spec skips", at 1280 × 800 and 390 × 844, reduced motion, no
+transition caught halfway). Each cell is the lowest ratio of that kind across
+the states named.
+
+| Pair | Ratio | Where |
+|---|---|---|
+| ink on ground, band, card, blush | 14.31, 12.95, 16.80, 12.56 | body, headings |
+| muted on ground, band, card, blush | 7.83, 7.09, 9.19, 6.87 | ledes, answers, help card |
+| gold ink on card | 5.79 | prices, hygiene numerals |
+| secondary on card, band | 6.81, 5.25 | menu subtitles, "Bun de știut" |
+| rose-brown on card | 6.33 | FAQ plus (icon), signature |
+| `#fffcfb` on WhatsApp green, rest and hover | 4.91, 5.33 | green buttons, the dock, the booking card's lines |
+| WhatsApp card icon on green | 3.68 rest, 3.93 hover | icon, needs 3:1 |
+| ink on blush-deep (pill hover) | 8.49 | header pill |
+| inverse text on footer, rest, focus, hover | 11.52 | footer links |
+| footer social icon on its hover wash | 8.37 | icon |
+| `.btn-line` edge on card or band | 3.41 rest and focus, 12.95 hover | Instagram, Sună-mă |
+| `.call-wide` edge | 3.77 rest and focus, 14.31 hover | booking call button |
+| open FAQ answer (muted on card) | 9.19 | all six answers |
+| FAQ plus icon, open | 6.33 | needs 3:1 |
+| FAQ help card text, link | 6.87, 12.56 | |
+| header nav links, rest, hover | 7.83, 14.31 | desktop |
+| phone menu links, drawer, close icon | 12.56, 13.16 | 390 px |
+| docked bar label and icon | 4.91 | 390 px |
+| focus ring (gold ink) on ground, card, blush | 4.94, 5.79, 4.33 | every control |
+| focus ring in the phone menu | 4.54 | drawer surface |
+| focus ring on the footer (inverse text) | 11.52 | footer links, social |
+
+No pair fell under its minimum in any state, so no token changed.
+
 ## Typography
 
 Fraunces (`--font-display`, variable, `@fontsource-variable/fraunces` 5.3.0, the
@@ -61,8 +100,9 @@ self-hosted. Sentence case everywhere: no uppercase, no tracked capitals.
 The `--text-*` tokens in `@theme` carry these sizes. The Fraunces file has no
 `SOFT` axis, so `"SOFT" 30` has no effect; optical size follows the font size.
 `text-wrap: balance` on h1-h3 and `pretty` on paragraphs and list items, so
-`WhatsApp.` never orphans. No dashes in rendered copy (hyphens only); the legal
-pages' text is the exception.
+`WhatsApp.` never orphans. Ranges take the figure dash U+2012 with no spaces
+(`Luni‒Vineri`, `10:00‒16:00`); no em or en dash in copy; the legal pages' text
+is the exception.
 
 ## Layout
 
