@@ -34,7 +34,7 @@ const MarkTag = subpath ? "p" : "h1";
         <MarkTag class="cl-head__mark"><a href={withBase("/claymorphism/")}>{site.name}</a></MarkTag>
         <p class="cl-head__style">{style.name}</p>
         <a class="cl-blob" href={withBase("/")}>All {styles.length} styles</a>
-        {style.library && <a class="cl-blob" href={withBase(`/${style.slug}/library/`)}>Library</a>}
+        <a class="cl-blob" href={withBase(`/${style.slug}/library/`)}>Library</a>
       </header>
 
       <main>

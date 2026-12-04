@@ -35,7 +35,7 @@ const MarkTag = subpath ? "p" : "h1";
         <p class="sk-head__style">{style.name} &middot; {style.era}</p>
         <p class="sk-head__links">
           <a class="sk-btn" href={withBase("/")}>All Styles</a>
-          {style.library && <a class="sk-btn" href={withBase(`/${style.slug}/library/`)}>Library</a>}
+          <a class="sk-btn" href={withBase(`/${style.slug}/library/`)}>Library</a>
         </p>
       </header>
 

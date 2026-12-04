@@ -38,7 +38,7 @@ const MarkTag = subpath ? "p" : "h1";
           <span class="mx-chip mx-chip--alt">{style.era}</span>
           <span class="mx-chip">More is more</span>
           <a class="mx-chip mx-chip--link" href={withBase("/")}>All {styles.length} &rarr;</a>
-          {style.library && <a class="mx-chip mx-chip--link" href={withBase(`/${style.slug}/library/`)}>Library</a>}
+          <a class="mx-chip mx-chip--link" href={withBase(`/${style.slug}/library/`)}>Library</a>
         </div>
       </header>
 

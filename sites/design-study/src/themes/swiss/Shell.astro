@@ -46,7 +46,7 @@ const MarkTag = subpath ? "p" : "h1";
       <p>{site.name} — {style.name}, {style.era}. Fictional content, set as a control.</p>
       <nav>
         <a href={withBase("/")}>All {countWord(styles.length)} styles</a>
-        {style.library && <a href={withBase(`/${style.slug}/library/`)}>Library</a>}
+        <a href={withBase(`/${style.slug}/library/`)}>Library</a>
       </nav>
     </footer>
   </div>

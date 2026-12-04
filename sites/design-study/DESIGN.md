@@ -40,7 +40,7 @@ business.
 | Seam | Contract |
 |---|---|
 | `.ds-page` | The theme's root. **All** theme CSS is scoped under it. |
-| `.ds-carousel__*` | Documented DOM contract, restyled by every theme; two themes replace the component. |
+| `.ds-carousel__*` | Documented DOM contract, restyled by every theme; Spatial replaces the component. |
 | `.ds-feed__item` | One feed entry. The pager toggles `hidden` on these. |
 | `.ds-pager__*` | The feed pager's markup; each theme draws its own. |
 | `[data-theme]` | On `<html>` and `<body>`, for the page background. |
@@ -49,7 +49,7 @@ business.
 
 Astro island props must be serialisable, so **the styling seam is CSS, not
 JSX**. There are no render-prop slots; a theme that needs a different carousel
-*mechanism* (spatial, liquid-glass) ships its own component instead.
+*mechanism* (spatial) ships its own component instead.
 
 ## The library page
 
@@ -62,10 +62,9 @@ page's width up to 72rem; the reading list sits in a phone frame exactly
 390 × 844 that scrolls inside itself and fills the width of a 390 px viewport.
 `src/lib/library-controls.ts` makes the switches, tabs and slider respond.
 
-A style opts in with `library: true` in `styles.ts`; `check-routes` then
-requires its `Library.astro` and `src/pages/<slug>/library.astro`. From a
-library page the switcher goes to the neighbour's library page, or to its feed
-when the neighbour has none.
+Every style has one: `check-routes` requires each style's `Library.astro` and
+`src/pages/<slug>/library.astro`, and from a library page the switcher goes to
+the neighbour's library page.
 
 ## Typography across the study
 
@@ -97,8 +96,9 @@ A new style takes a face neither neighbour uses.
 The fourteen themes share one photo set and differ in how they treat it. That
 is where the shared source stops being a limitation and becomes the point — the
 full table lives in each dossier's **Image treatment** section, and ranges from
-Swiss's `grayscale(1)` to Brutalism's SVG threshold plus dot screen to Liquid
-Glass's four-layer refraction stack.
+Swiss's `grayscale(1)` to Brutalism's SVG threshold plus dot screen, and to
+Liquid Glass, which leaves its photos untouched and lenses its two capsules
+instead.
 
 Every treatment is CSS or inline SVG. **The markup and the `src` never change.**
 

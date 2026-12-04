@@ -40,10 +40,10 @@ src/
     Shell.astro   page chrome; imports this theme's fonts + CSS
     Feed.astro    the paginated index
     Post.astro    carousel first, then the body
-    Library.astro the mockup library, once styles.ts flags the style
+    Library.astro the mockup library
     theme.css     everything visual, scoped under .ds-page
     meta.ts       swatch + scheme for the neutral gallery
-    Carousel.tsx  OPTIONAL — only spatial/ and liquid-glass/ ship one
+    Carousel.tsx  OPTIONAL — only spatial/ ships one
   pages/<slug>/   thin route files per theme (see below)
   components/     the shared carousel island, pager and neutral switcher
 ```
@@ -57,8 +57,8 @@ ended up linking every theme's stylesheet, because Astro collects CSS from a
 page's whole module graph whether or not a component renders. Static imports
 are what keep a visitor to `/swiss/` from downloading Maximalism's fonts.
 `scripts/check-routes.mjs` runs on `prebuild` and fails if a style in
-`styles.ts` has no theme directory or route files, or is flagged `library: true`
-without its `Library.astro` and `library.astro`.
+`styles.ts` has no theme directory, route files, `Library.astro` or
+`library.astro`.
 
 **2. Themes scope everything under `.ds-page`.** The neutral switcher lives
 outside it, as a direct child of `<body>`, so no theme rule can reach it. Break

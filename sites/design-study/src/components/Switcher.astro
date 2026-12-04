@@ -12,8 +12,7 @@ const { slug, subpath } = Astro.props;
 const current = styleBySlug.get(slug)!;
 const { prev, next } = neighbours(slug);
 
-const href = (style: Style) =>
-  withBase(subpath && (subpath !== "library" || style.library) ? `/${style.slug}/${subpath}/` : `/${style.slug}/`);
+const href = (style: Style) => withBase(subpath ? `/${style.slug}/${subpath}/` : `/${style.slug}/`);
 
 const index = styles.findIndex((s) => s.slug === slug) + 1;
 ---

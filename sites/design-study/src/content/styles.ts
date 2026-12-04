@@ -19,7 +19,6 @@ export type Style = {
   name: string;
   era: string;
   blurb: string;
-  library?: boolean;
 };
 
 export const styles: Style[] = [
@@ -29,7 +28,6 @@ export const styles: Style[] = [
     era: "1960s — ongoing",
     blurb:
       "Remove until only the argument is left. Space does the work that decoration would have done.",
-    library: true,
   },
   {
     slug: "swiss",
@@ -37,7 +35,6 @@ export const styles: Style[] = [
     era: "1950s Basel & Zürich",
     blurb:
       "The grid is the design. Objective typography, flush-left, ranged on a baseline nobody is allowed to break.",
-    library: true,
   },
   {
     slug: "brutalism",
@@ -45,7 +42,6 @@ export const styles: Style[] = [
     era: "Web, c. 2014",
     blurb:
       "Unstyled HTML as a position. Default fonts, raw links, visible structure, zero comfort.",
-    library: true,
   },
   {
     slug: "neo-brutalism",
@@ -53,7 +49,6 @@ export const styles: Style[] = [
     era: "c. 2020",
     blurb:
       "Brutalism after it got a colourist. Hard black outlines, flat offset shadows, primary blocks that shout.",
-    library: true,
   },
   {
     slug: "maximalism",
@@ -61,7 +56,6 @@ export const styles: Style[] = [
     era: "c. 2018 — ongoing",
     blurb:
       "More, deliberately. Clashing type, layered pattern, saturated collage — abundance treated as a design system.",
-    library: true,
   },
   {
     slug: "surrealism",
@@ -69,7 +63,6 @@ export const styles: Style[] = [
     era: "1924 — ongoing",
     blurb:
       "The layout dreams. Impossible scale, floating cutouts, elements that escape the frame they were given.",
-    library: true,
   },
   {
     slug: "bohemian",
@@ -77,7 +70,6 @@ export const styles: Style[] = [
     era: "c. 2015 — ongoing",
     blurb:
       "Handmade warmth. Terracotta and clay, arch shapes, paper grain, type that looks written rather than set.",
-    library: true,
   },
   {
     slug: "ethereal",
@@ -85,7 +77,6 @@ export const styles: Style[] = [
     era: "c. 2021",
     blurb:
       "Light with the edges taken off. Bloom, low contrast, thin serifs, everything one step from dissolving.",
-    library: true,
   },
   {
     slug: "skeuomorphism",
@@ -93,7 +84,6 @@ export const styles: Style[] = [
     era: "2007 — 2013",
     blurb:
       "Pixels pretending to be objects. Stitched leather, bevels, gloss, and a drop shadow under everything.",
-    library: true,
   },
   {
     slug: "neumorphism",
@@ -101,7 +91,6 @@ export const styles: Style[] = [
     era: "2019",
     blurb:
       "One surface, extruded. Twin light and dark shadows push controls out of the background — or press them in.",
-    library: true,
   },
   {
     slug: "claymorphism",
@@ -109,7 +98,6 @@ export const styles: Style[] = [
     era: "2021",
     blurb:
       "Inflated and friendly. Huge radii, pastel fills, a puffy double shadow that reads as modelling clay.",
-    library: true,
   },
   {
     slug: "glassmorphism",
@@ -117,7 +105,6 @@ export const styles: Style[] = [
     era: "2020",
     blurb:
       "Frosted panes stacked in depth. Background blur and a hairline highlight stand in for hierarchy.",
-    library: true,
   },
   {
     slug: "liquid-glass",
@@ -125,7 +112,6 @@ export const styles: Style[] = [
     era: "Apple, 2025",
     blurb:
       "Glass that bends light. Real-time refraction, specular highlights that track motion, chrome that morphs.",
-    library: true,
   },
   {
     slug: "spatial",
@@ -133,7 +119,6 @@ export const styles: Style[] = [
     era: "visionOS, 2023",
     blurb:
       "Flat surfaces given a z-axis. Panels float at measured depths, lit by an ambient room that is not there.",
-    library: true,
   },
 ];
 

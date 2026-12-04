@@ -35,7 +35,7 @@ const MarkTag = subpath ? "p" : "h1";
         <p class="bo-head__rule">{style.name}</p>
         <p class="bo-head__links">
           <a href={withBase("/")}>return to the index</a>
-          {style.library && <a href={withBase(`/${style.slug}/library/`)}>Library</a>}
+          <a href={withBase(`/${style.slug}/library/`)}>Library</a>
         </p>
       </header>
 

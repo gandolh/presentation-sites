@@ -12,17 +12,13 @@ if (!array) {
 }
 
 const blocks = [...array[1].matchAll(/\{([\s\S]*?)\n {2}\}/g)].map((m) => m[1]);
-const entries = blocks.map((block) => ({
-  slug: block.match(/slug: "([^"]+)"/)?.[1],
-  library: /\blibrary: true\b/.test(block),
-}));
-const slugs = entries.map((entry) => entry.slug);
+const slugs = blocks.map((block) => block.match(/slug: "([^"]+)"/)?.[1]);
 if (slugs.some((slug) => !slug)) {
   console.error("check-routes: a style block in styles.ts has no slug");
   process.exit(1);
 }
 
-const required = ({ slug, library }) => [
+const required = (slug) => [
   `src/themes/${slug}/Shell.astro`,
   `src/themes/${slug}/Feed.astro`,
   `src/themes/${slug}/Post.astro`,
@@ -30,12 +26,13 @@ const required = ({ slug, library }) => [
   `src/themes/${slug}/theme.css`,
   `src/pages/${slug}/index.astro`,
   `src/pages/${slug}/[slug].astro`,
-  ...(library ? [`src/themes/${slug}/Library.astro`, `src/pages/${slug}/library.astro`] : []),
+  `src/themes/${slug}/Library.astro`,
+  `src/pages/${slug}/library.astro`,
 ];
 
 const missing = [];
-for (const entry of entries) {
-  for (const file of required(entry)) {
+for (const slug of slugs) {
+  for (const file of required(slug)) {
     if (!existsSync(join(root, file))) missing.push(file);
   }
 }
@@ -46,5 +43,4 @@ if (missing.length) {
   process.exit(1);
 }
 
-const libraries = entries.filter((entry) => entry.library).length;
-console.log(`check-routes: ${slugs.length} styles (${libraries} with a library page), all theme and route files present`);
+console.log(`check-routes: ${slugs.length} styles, all theme, route and library files present`);

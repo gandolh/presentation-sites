@@ -35,7 +35,7 @@ const MarkTag = subpath ? "p" : "h1";
         <p class="nb-badge">{style.name}</p>
         <nav class="nb-head__links">
           <a href={withBase("/")}>Index</a>
-          {style.library && <a href={withBase(`/${style.slug}/library/`)}>Library</a>}
+          <a href={withBase(`/${style.slug}/library/`)}>Library</a>
         </nav>
       </header>
 

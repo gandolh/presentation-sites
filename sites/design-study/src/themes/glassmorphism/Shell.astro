@@ -34,7 +34,7 @@ const MarkTag = subpath ? "p" : "h1";
         <MarkTag class="gl-head__mark"><a href={withBase("/glassmorphism/")}>{site.name}</a></MarkTag>
         <p class="gl-head__style">{style.name} &middot; {style.era}</p>
         <a class="gl-chip" href={withBase("/")}>All {styles.length} styles</a>
-        {style.library && <a class="gl-chip" href={withBase(`/${style.slug}/library/`)}>Library</a>}
+        <a class="gl-chip" href={withBase(`/${style.slug}/library/`)}>Library</a>
       </header>
 
       <main>

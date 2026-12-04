@@ -48,7 +48,7 @@ const MarkTag = subpath ? "p" : "h1";
         <span>ERA: {style.era}</span>
         <span>DOCS: {posts.length}</span>
         <span><a href={withBase("/")}>../index</a></span>
-        {style.library && <span><a href={withBase(`/${style.slug}/library/`)}>Library</a></span>}
+        <span><a href={withBase(`/${style.slug}/library/`)}>Library</a></span>
       </p>
     </header>
 

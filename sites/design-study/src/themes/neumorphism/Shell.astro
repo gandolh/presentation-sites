@@ -34,7 +34,7 @@ const MarkTag = subpath ? "p" : "h1";
         <MarkTag class="nu-head__mark"><a href={withBase("/neumorphism/")}>{site.name}</a></MarkTag>
         <p class="nu-head__style">{style.name}</p>
         <a class="nu-pill" href={withBase("/")}>All styles</a>
-        {style.library && <a class="nu-pill" href={withBase(`/${style.slug}/library/`)}>Library</a>}
+        <a class="nu-pill" href={withBase(`/${style.slug}/library/`)}>Library</a>
       </header>
 
       <main>
