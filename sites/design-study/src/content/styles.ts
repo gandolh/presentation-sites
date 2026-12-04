@@ -133,6 +133,7 @@ export const styles: Style[] = [
     era: "visionOS, 2023",
     blurb:
       "Flat surfaces given a z-axis. Panels float at measured depths, lit by an ambient room that is not there.",
+    library: true,
   },
 ];
 
