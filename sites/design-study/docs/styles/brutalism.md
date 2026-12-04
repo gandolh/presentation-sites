@@ -120,3 +120,5 @@ contrast that cannot fail because there are only two colours.
 `src/themes/brutalism/` — the SVG filter is declared once per document in
 `Shell.astro`. See [neo-brutalism.md](neo-brutalism.md) for the descendant that
 kept the outlines and threw away the argument.
+
+The library page (`src/themes/brutalism/Library.astro`) leaves every control as the browser draws it; `data-demo-state` gets an outline for focus and the visited colour for pressed, and each frame is a 1px box headed by its file name.

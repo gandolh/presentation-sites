@@ -103,3 +103,5 @@ even when they look like body text.
 `src/themes/minimalism/` — see `theme.css`. The whole file is under 300 lines
 because there is very little to declare. Compare with [swiss.md](swiss.md):
 same restraint, opposite instincts about the grid.
+
+The library page (`src/themes/minimalism/Library.astro`) draws the same fixture as one column with no boxes: space separates the entries, controls are underlines and text at one weight.

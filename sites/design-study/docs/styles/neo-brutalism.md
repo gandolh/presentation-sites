@@ -111,3 +111,5 @@ wrapper.
 `src/themes/neo-brutalism/` — the shadow pair lives in `--nb-shadow` /
 `--nb-shadow-sm` and every block reuses it, so the offset never drifts between
 components. Compare [brutalism.md](brutalism.md).
+
+The library page (`src/themes/neo-brutalism/Library.astro`) uses 3px outlines and the same zero-blur shadows; a pressed control moves into its shadow, and only badges rotate.

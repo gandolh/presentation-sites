@@ -29,6 +29,7 @@ export const styles: Style[] = [
     era: "1960s — ongoing",
     blurb:
       "Remove until only the argument is left. Space does the work that decoration would have done.",
+    library: true,
   },
   {
     slug: "swiss",
@@ -44,6 +45,7 @@ export const styles: Style[] = [
     era: "Web, c. 2014",
     blurb:
       "Unstyled HTML as a position. Default fonts, raw links, visible structure, zero comfort.",
+    library: true,
   },
   {
     slug: "neo-brutalism",
@@ -51,6 +53,7 @@ export const styles: Style[] = [
     era: "c. 2020",
     blurb:
       "Brutalism after it got a colourist. Hard black outlines, flat offset shadows, primary blocks that shout.",
+    library: true,
   },
   {
     slug: "maximalism",
