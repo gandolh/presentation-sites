@@ -8,7 +8,7 @@ export type OpeningHours = {
 
 const HOURS: OpeningHours[] = [
   {
-    label: "Luni - Vineri",
+    label: "Luni‒Vineri",
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     opens: "09:00",
     closes: "19:00",
@@ -20,7 +20,7 @@ const HOURS: OpeningHours[] = [
 const defaults = {
   name: "Unghii by Ana",
   tagline: "Unghii care vorbesc despre tine",
-  description: "Manichiură personalizată lângă Târgu-Jiu, dedicată fiecărei cliente în parte.",
+  description: "Manichiură personalizată lângă Târgu-Jiu.",
   city: "Târgu-Jiu",
   county: "Gorj",
   country: "România",
@@ -82,7 +82,7 @@ export const site = {
 
 export const hoursTable = site.hours.map((h) => ({
   day: h.label,
-  value: h.closed ? "Închis" : `${h.opens} - ${h.closes}`,
+  value: h.closed ? "Închis" : `${h.opens}‒${h.closes}`,
 }));
 
 export const openingHoursSpecification = site.hours.flatMap((h) =>

@@ -10,11 +10,11 @@ export const faq: FaqItem[] = [
   },
   {
     q: "Cât rezistă manichiura semipermanentă?",
-    a: "În medie 2-3 săptămâni, în funcție de ritmul de creștere al unghiilor și de activitatea zilnică. Pentru construcția cu gel, rezistența este de obicei mai mare.",
+    a: "În medie 2‒3 săptămâni, în funcție de ritmul de creștere al unghiilor și de activitatea zilnică. Pentru construcția cu gel, rezistența este de obicei mai mare.",
   },
   {
     q: "Ce produse folosești?",
-    a: "Lucrez doar cu produse premium, profesionale, și pun accent pe igienă impecabilă: instrumentar sterilizat și consumabile de unică folosință acolo unde e cazul.",
+    a: "Lucrez cu produse profesionale. Instrumentarul este sterilizat, iar consumabilele sunt de unică folosință acolo unde e cazul.",
   },
   {
     q: "Cât durează o programare?",

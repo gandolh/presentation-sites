@@ -1,7 +1,7 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { isPhone, siteOf } from "./floor.js";
+import { COLOR_MATHS, isPhone, siteOf } from "./floor.js";
 
 test.beforeEach(({ browserName: _browser }, info) => {
   test.skip(siteOf(info) !== "saloon", "saloon's own spec");
@@ -156,6 +156,173 @@ test.describe("the clip check", () => {
       await context.close();
     });
   }
+});
+
+interface StateRow {
+  who: string;
+  state: string;
+  kind: "text" | "icon" | "edge" | "ring";
+  ratio: number;
+  need: number;
+}
+
+const MEASURE = `(() => {
+  ${COLOR_MATHS}
+  const el = window.__target;
+  const rows = [];
+  const visible = (n) => { const r = n.getBoundingClientRect(); const cs = getComputedStyle(n); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none"; };
+  const label = (n) => n.tagName.toLowerCase() + (typeof n.className === "string" && n.className ? "." + n.className.split(" ")[0] : "") + ":" + (n.textContent || "").trim().slice(0, 24);
+  for (const n of [el, ...el.querySelectorAll("*")]) {
+    if (!visible(n)) continue;
+    const cs = getComputedStyle(n);
+    const own = [...n.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim().length > 0);
+    if (own) {
+      const bg = backdrop(n);
+      const size = parseFloat(cs.fontSize);
+      const large = size >= 24 || (size >= 18.66 && parseInt(cs.fontWeight, 10) >= 700);
+      rows.push({ who: label(n), kind: "text", ratio: ratio(over(rgba(cs.color), bg), bg), need: large ? 3 : 4.5 });
+    }
+    if (n.tagName.toLowerCase() === "svg") {
+      const bg = backdrop(n);
+      rows.push({ who: label(n.parentElement) + " svg", kind: "icon", ratio: ratio(over(rgba(cs.color), bg), bg), need: 3 });
+    }
+  }
+  const outer = backdrop(el.parentElement);
+  const cs = getComputedStyle(el);
+  if (window.__edge && parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== "none") {
+    rows.push({ who: label(el), kind: "edge", ratio: ratio(over(rgba(cs.borderTopColor), outer), outer), need: 3 });
+  }
+  if (window.__ring) {
+    const drawn = cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) > 0;
+    rows.push({ who: label(el), kind: "ring", ratio: drawn ? ratio(over(rgba(cs.outlineColor), outer), outer) : 0, need: 3 });
+  }
+  return rows;
+})()`;
+
+test("contrast holds in every state the floor spec skips", async ({ page }, info) => {
+  test.setTimeout(180_000);
+  const phone = isPhone(info);
+  await page.emulateMedia(REDUCED);
+  await ready(page);
+  await page.addStyleTag({
+    content: "*,*::before,*::after{transition:none !important;animation:none !important}",
+  });
+  await page.waitForFunction(() => document.querySelector('astro-island[component-url*="MobileMenu"][ssr]') === null);
+
+  const rows: StateRow[] = [];
+  const measure = async (target: Locator, who: string, state: string, edge: boolean, ring: boolean) => {
+    await target.evaluate((el, flags) => {
+      const w = window as unknown as Record<string, unknown>;
+      w["__target"] = el;
+      w["__edge"] = flags.edge;
+      w["__ring"] = flags.ring;
+    }, { edge, ring });
+    const found = await page.evaluate<Omit<StateRow, "state">[]>(MEASURE);
+    for (const f of found) rows.push({ ...f, who: `${who} | ${f.who}`, state });
+  };
+
+  const check = async (target: Locator, who: string, opts: { edge?: boolean; hover?: boolean; keepScroll?: boolean }) => {
+    if (!opts.keepScroll) await target.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.mouse.move(1, 1);
+    await measure(target, who, "rest", opts.edge ?? false, false);
+    if (opts.hover && !phone) {
+      const b = (await target.boundingBox())!;
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+      await measure(target, who, "hover", opts.edge ?? false, false);
+      await page.mouse.move(1, 1);
+    }
+    await page.keyboard.press("Tab");
+    await target.focus();
+    await measure(target, who, "focus", opts.edge ?? false, true);
+    await target.blur();
+  };
+
+  const each = async (selector: string, who: string, opts: { edge?: boolean; hover?: boolean; all?: boolean }) => {
+    const loc = page.locator(selector);
+    const n = await loc.count();
+    let done = 0;
+    for (let i = 0; i < n; i++) {
+      const one = loc.nth(i);
+      if (!(await one.isVisible())) continue;
+      await check(one, `${who} #${i + 1}`, opts);
+      done++;
+      if (!opts.all) break;
+    }
+    return done;
+  };
+
+  const seen: Record<string, number> = {};
+  for (const [name, selector, edge] of [
+    ["btn-whatsapp", "main .btn-whatsapp, .wa-card", false],
+    ["btn-line", ".btn-line", true],
+    ["btn-primary", ".btn-primary", false],
+    ["btn-pill", ".btn-pill", false],
+    ["call-wide", ".call-wide", true],
+  ] as const) {
+    seen[name] = await each(selector, name, { edge, hover: true, all: true });
+  }
+  seen["link"] = await each(".link", "link", { hover: true, all: true });
+  seen["nav"] = await each(".site-header__nav a", "header nav", { hover: true, all: true });
+  seen["footer"] = await each(".footer__link", "footer link", { hover: true, all: true });
+  seen["footer social"] = await each(".footer__social a", "footer social", { hover: true, all: true });
+  if (phone) expect(seen["nav"], "the header nav is hidden on the phone").toBe(0);
+  else expect(seen["nav"]).toBeGreaterThan(0);
+  expect(seen["btn-whatsapp"]).toBeGreaterThan(0);
+  expect(seen["btn-line"]).toBeGreaterThan(0);
+  expect(seen["btn-primary"]).toBeGreaterThan(0);
+  expect(seen["call-wide"]).toBeGreaterThan(0);
+  expect(seen["link"]).toBeGreaterThan(0);
+  expect(seen["footer"]).toBeGreaterThan(0);
+
+  await page.locator("details").evaluateAll((all) => all.forEach((d) => ((d as HTMLDetailsElement).open = true)));
+  const items = page.locator(".faq__item");
+  const count = await items.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i++) {
+    const item = items.nth(i);
+    await item.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await measure(item, `faq item ${i + 1} open`, "open", false, false);
+    await check(item.locator("summary"), `faq summary ${i + 1}`, { hover: true, keepScroll: true });
+  }
+  await measure(page.locator(".faq__help"), "faq help card", "rest", false, false);
+
+  if (phone) {
+    const dock = page.locator("#mobile-booking-bar");
+    await page.evaluate(() => window.scrollTo({ top: 1400, behavior: "instant" }));
+    await expect(dock).toHaveAttribute("data-state", "shown");
+    await measure(dock, "docked bar", "rest", false, false);
+    await check(page.locator(".mbb__cta"), "dock whatsapp", { keepScroll: true });
+    await check(page.locator(".mbb__call"), "dock call", { keepScroll: true });
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.getByRole("button", { name: "Deschide meniul" }).click();
+    const drawer = page.getByRole("dialog");
+    await expect(drawer).toBeVisible();
+    await measure(drawer, "phone menu", "open", false, false);
+    const links = drawer.locator("a");
+    for (let i = 0; i < (await links.count()); i++) {
+      await check(links.nth(i), `menu link ${i + 1}`, { keepScroll: true, edge: false });
+    }
+    await check(page.getByRole("button", { name: "Închide meniul" }), "menu close", { keepScroll: true });
+  }
+
+  const label = info.project.name;
+  const lowest = (kind: StateRow["kind"]) => rows.filter((r) => r.kind === kind).sort((a, b) => a.ratio - b.ratio)[0];
+  for (const kind of ["text", "icon", "edge", "ring"] as const) {
+    const r = lowest(kind);
+    console.log(
+      `${label} states: lowest ${kind} ${r ? `${r.ratio.toFixed(2)}:1 (${r.state}, ${r.who})` : "none measured"}`,
+    );
+  }
+  if (process.env["CONTRAST_ROWS"]) {
+    console.log(`${label} rows ${JSON.stringify(rows)}`);
+  }
+  expect(rows.filter((r) => r.kind === "ring").length, "focus rings were measured").toBeGreaterThan(0);
+  expect(rows.filter((r) => r.kind === "edge").length, "control edges were measured").toBeGreaterThan(0);
+  const failures = rows
+    .filter((r) => r.ratio < r.need)
+    .map((r) => `${r.kind} ${r.state} ${r.who}: ${r.ratio.toFixed(2)} < ${r.need}`);
+  expect(failures).toEqual([]);
 });
 
 test("shots: every screen once per width", async ({ browser, baseURL }) => {
