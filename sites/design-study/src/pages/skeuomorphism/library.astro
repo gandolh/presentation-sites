@@ -1,0 +1,11 @@
+---
+import Shell from "../../themes/skeuomorphism/Shell.astro";
+import Library from "../../themes/skeuomorphism/Library.astro";
+import { libraryPage } from "../../lib/routes";
+
+const { style, title, description } = libraryPage("skeuomorphism");
+---
+
+<Shell style={style} title={title} description={description} subpath="library">
+  <Library />
+</Shell>

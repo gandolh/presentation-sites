@@ -125,5 +125,15 @@ also very slightly reduces effective contrast on small text — worth checking a
 `src/themes/skeuomorphism/` — `.sk-raised` is the one raised-panel recipe, the
 paper, and every surface on the desk reuses it, so the light direction cannot
 drift.
+
+The library page (`src/themes/skeuomorphism/Library.astro`) puts every
+component and screen on that paper, and draws the era's controls: glossy
+buttons and segmented tabs with the hard 50% cut, Aqua blue for the primary
+action and the selected tab, a recessed text field, a toggle switch printing
+ON and OFF, a slider with a brushed-metal knob, grouped table rows for the
+settings and sign-in screens, and each screen in a window with a brushed title
+bar. Text is letterpressed on light surfaces and engraved on dark ones (the
+leather bar, the dialog, the phone's navigation and tab bars). Pressing is
+instant: the gloss inverts and the shadow goes inset.
 Compare [neumorphism.md](neumorphism.md), which kept the shadows and threw away
 the materials.

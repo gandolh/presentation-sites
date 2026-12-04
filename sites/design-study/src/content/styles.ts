@@ -93,6 +93,7 @@ export const styles: Style[] = [
     era: "2007 — 2013",
     blurb:
       "Pixels pretending to be objects. Stitched leather, bevels, gloss, and a drop shadow under everything.",
+    library: true,
   },
   {
     slug: "neumorphism",
