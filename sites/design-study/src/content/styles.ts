@@ -101,6 +101,7 @@ export const styles: Style[] = [
     era: "2019",
     blurb:
       "One surface, extruded. Twin light and dark shadows push controls out of the background — or press them in.",
+    library: true,
   },
   {
     slug: "claymorphism",

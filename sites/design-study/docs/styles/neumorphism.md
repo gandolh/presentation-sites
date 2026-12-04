@@ -1,6 +1,6 @@
 ---
 summary: Neumorphism — the two-shadow system, why it is the least accessible style here, and the two deliberate departures this theme makes to stay usable.
-updated: 2026-08-23
+updated: 2026-12-04
 ---
 
 # Neumorphism
@@ -33,8 +33,8 @@ A single surface colour, and two derived from it.
 | Light | `#ffffff` |
 | Dark | `#b9c2d4` |
 | Ink | `#3d4457` (7.2:1) |
-| Quiet | `#656d82` (4.6:1) |
-| Accent | `#5b6b9c` |
+| Quiet | `#5f677c` (4.6:1) |
+| Accent | `#556491` (4.8:1) |
 
 The light and dark values must be equidistant from the surface in luminance, or
 the extrusion looks lit from an impossible angle.
@@ -114,3 +114,12 @@ interface in sunlight would not.
 the "single sheet" premise is enforced by construction: a component cannot
 invent a third depth. Compare [claymorphism.md](claymorphism.md), which fakes
 depth the same way and keeps its contrast.
+
+The library page (`src/themes/neumorphism/Library.astro`) is the style's home.
+Controls at rest push out of the surface, hover pushes them further, pressed
+and selected ones press in, and fields, tracks and tab trays are pressed
+wells. Both departures hold there: body text at 7.2:1 or more and the accent
+focus ring on every control. Disabled controls are flat, with no shadow and a
+hairline in the dark tone, and their text stays at the quiet colour's 4.6:1.
+Text inside a pressed well is darker than the quiet colour, because the inset
+shadow darkens the ground under it.
