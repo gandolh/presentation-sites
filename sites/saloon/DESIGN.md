@@ -34,7 +34,7 @@ foot, the signature underline, the focus ring in its text-safe shade.
 | Gold ink (prices, numerals, focus ring) | `--color-gold-ink` | `#7a6118` |
 | Subtitles | `--color-secondary` | `#6f561a` |
 | Notice band | `--color-secondary-container` / `on-` | `#f6e4bd` / `#5a4512` |
-| WhatsApp | `--color-whatsapp` / `-deep` / `on-whatsapp` | `#118040` / `#0e7a37` / `#fffcfb` |
+| WhatsApp | `--color-whatsapp` / `-deep` (hover) / `on-whatsapp` | `#118040` / `#0b6a31` / `#fffcfb` |
 | Footer | `--color-inverse-surface` and its `inverse-on-surface*`, `-wash`, `-line` | `#3b2e28` |
 
 **Rules.** Gold is never text; `gold-ink` carries text and the ring. Blush deep
@@ -63,24 +63,27 @@ the states named.
 | gold ink on card | 5.79 | prices, hygiene numerals |
 | secondary on card, band | 6.81, 5.25 | menu subtitles, "Bun de știut" |
 | rose-brown on card | 6.33 | FAQ plus (icon), signature |
-| `#fffcfb` on WhatsApp green, rest and hover | 4.91, 5.33 | green buttons, the dock, the booking card's lines |
-| WhatsApp card icon on green | 3.68 rest, 3.93 hover | icon, needs 3:1 |
+| `#fffcfb` on WhatsApp green, rest and hover | 4.91, 6.59 | green buttons, the dock, the booking card's lines |
+| WhatsApp card icon on green | 3.68 rest, 4.63 hover | icon, needs 3:1 |
 | ink on blush-deep (pill hover) | 8.49 | header pill |
 | inverse text on footer, rest, focus, hover | 11.52 | footer links |
 | footer social icon on its hover wash | 8.37 | icon |
 | `.btn-line` edge on card or band | 3.41 rest and focus, 12.95 hover | Instagram, Sună-mă |
 | `.call-wide` edge | 3.77 rest and focus, 14.31 hover | booking call button |
+| `.btn-line`, `.call-wide` label on the hover fill (ground) | 14.31, muted number 7.83 | |
 | open FAQ answer (muted on card) | 9.19 | all six answers |
+| FAQ question on its hover tint (ground), plus icon | 14.31, 5.39 | desktop |
 | FAQ plus icon, open | 6.33 | needs 3:1 |
 | FAQ help card text, link | 6.87, 12.56 | |
-| header nav links, rest, hover | 7.83, 14.31 | desktop |
+| header nav links, rest, hover (on the `surface-container` pill) | 7.83, 13.30 | desktop |
 | phone menu links, drawer, close icon | 12.56, 13.16 | 390 px |
 | docked bar label and icon | 4.91 | 390 px |
 | focus ring (gold ink) on ground, card, blush | 4.94, 5.79, 4.33 | every control |
 | focus ring in the phone menu | 4.54 | drawer surface |
 | focus ring on the footer (inverse text) | 11.52 | footer links, social |
 
-No pair fell under its minimum in any state, so no token changed.
+No pair fell under its minimum in any state. The hover green deepened from `#0e7a37` to `#0b6a31` on 2026-12-04 so
+the hover shows (1.34:1 from rest; it was 1.08); the lowest ratios stayed where they were.
 
 ## Typography
 
@@ -116,14 +119,21 @@ is the exception.
 
 ## Interaction & Motion
 
-- **Focus ring:** `2px solid var(--color-gold-ink)` at a 3 px offset on `:focus-visible`, declared with `:where(...)` (specificity 0); on the footer the ring takes `inverse-on-surface`. Never `outline: none`.
+- **Focus ring:** `2px solid var(--color-gold-ink)` at a 3 px offset on `:focus-visible`, declared with `:where(...)` (specificity 0); on the footer the ring takes `inverse-on-surface`. Never `outline: none`. No container clips it: the FAQ card has no `overflow: hidden`, its first and last rows round their own corners instead.
 - **Targets:** 44 px and up on every control, 52 px on buttons.
-- **Touch:** `touch-action: manipulation` and no tap highlight; `.btn:active` gives the press feedback. Keep the pair together.
-- **One motion curve:** `cubic-bezier(0.22, 1, 0.36, 1)`. Scroll reveals use `IntersectionObserver` and enhance an already visible default; `Base.astro` force-reveals after 2.5 s so a bot never captures a blank page. Every motion has a `prefers-reduced-motion` path (no reveal, no smooth scroll, no zoom, no arrow slide).
+- **Touch:** `touch-action: manipulation` and no tap highlight; the 1 px press gives the feedback. Keep the pair together.
+- **One curve, three durations.** Custom properties on `:root` in `global.css`: `--ease-house: cubic-bezier(0.22, 1, 0.36, 1)`; `--dur-quick` 160 ms for colour, underline and background on hover; `--dur-base` 240 ms for buttons, icons and the arrow; `--dur-slow` 320 ms for the FAQ answer, the dock slide and the menu Drawer. Every transition uses them. Five designed motions keep their own timing on the house curve: the scroll reveal (600 ms, 70 ms stagger), the signature underline in About (900 ms after 250 ms), the phone menu's links (420 ms, 45 ms stagger), the dock's 200 ms fade under reduced motion, and the gallery zoom (500 ms). In Tailwind class strings write `duration-(--dur-quick) ease-(--ease-house)`, never a bare `transition-colors`, whose default duration and ease are neither.
+- **Reduced motion.** Under `prefers-reduced-motion: reduce` the three durations are `0s`, so colour changes are instant, and nothing moves: no reveal, no smooth scroll, no zoom, no arrow slide, no lift or press, the answers open at full height; the dock fades instead of sliding.
+- **The FAQ.** Native `<details>`, no script. `::details-content` with `interpolate-size: allow-keywords` on `.faq__item`: closed, the answer is `block-size: 0`, `opacity: 0`, `overflow: clip`; open, `auto` and `1`. Height and `content-visibility` (with `allow-discrete`, so closing animates too) run over `--dur-slow`, opacity over `--dur-base`. Chromium animates both ways; Firefox and Safari fade and snap the height; a browser without `::details-content` toggles at once. Find-in-page still opens a matching answer. Several answers may be open. The plus turns 45° over `--dur-base`; the question row tints to `--color-surface` on hover (hover-capable pointers only, so a tap leaves no tint) over `--dur-quick`.
+- **Buttons.** Green (`.btn-whatsapp`, and the booking card `.wa-card`): hover to `--color-whatsapp-deep`, the glow grows to `--shadow-glow-hover`, and a 1 px lift on hover-capable pointers, all over `--dur-base`. Outlined (`.btn-line`, `.call-wide`, the dock's call): hover inks the edge and fills with `--color-surface` over `--dur-quick`. Rose-brown `.btn-primary` hovers to the footer brown, the header pill to blush deep, over `--dur-base`. Press: a 1 px drop on every button, over `--dur-base`. Focus: the ring.
+- **Links.** `.link` fades its underline from `outline-variant` to ink over `--dur-quick`, and its arrow nudges 2 px over `--dur-base`. The header nav fades in a `--color-surface-container` pill and ink text. Footer, Contact and the legal header's back link fade an underline in from transparent; the social icons fade their wash. Links inside a sentence (the menu card's foot, Bun de știut, the legal text) are underlined at rest.
+- **Gallery:** the photo zooms to 1.02 over 500 ms only under `(hover: hover) and (pointer: fine)`, so a tap never leaves it zoomed.
+- **The dock** slides out and back over `--dur-slow`, and `visibility` rides the same transition, so it hides at the end of the slide, not before it.
+- Scroll reveals use `IntersectionObserver` and enhance an already visible default; `Base.astro` force-reveals after 2.5 s so a bot never captures a blank page.
 
 ## Shape & Elevation
 
-Radii 8, 16, 24 and full (`--radius`, `-lg`, `-xl`, `-full`). Buttons and the pill are full; cards are 24 (20 on phones) except the help card and small panels at 16. Elevation is `--shadow-card` (cards, menu, islands, FAQ, header pill, dock) and `--shadow-glow` (the green booking buttons).
+Radii 8, 16, 24 and full (`--radius`, `-lg`, `-xl`, `-full`). Buttons and the pill are full; cards are 24 (20 on phones) except the help card and small panels at 16. Elevation is `--shadow-card` (cards, menu, islands, FAQ, header pill, dock) and `--shadow-glow` (the green booking buttons), which grows to `--shadow-glow-hover` on hover.
 
 ## Components
 
