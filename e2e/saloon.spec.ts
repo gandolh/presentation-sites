@@ -158,6 +158,58 @@ test.describe("the clip check", () => {
   }
 });
 
+test.describe("the FAQ answers", () => {
+  const openSecond = (page: Page) =>
+    page.evaluate(async () => {
+      const item = document.querySelectorAll<HTMLDetailsElement>(".faq__item")[1];
+      const summary = item?.querySelector("summary");
+      if (!item || !summary) throw new Error("no second question");
+      const height = () => item.getBoundingClientRect().height;
+      const closed = height();
+      summary.click();
+      const atOnce = height();
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      return { closed, atOnce, settled: height(), open: item.open };
+    });
+
+  test("under reduced motion, opening a question shows the whole answer at once", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, viewport: { width: 1280, height: 800 }, ...REDUCED });
+    const page = await context.newPage();
+    await ready(page);
+    const r = await openSecond(page);
+    expect(r.open).toBe(true);
+    expect(r.settled).toBeGreaterThan(r.closed + 40);
+    expect(r.atOnce, "full height in the same frame").toBe(r.settled);
+    await context.close();
+  });
+
+  test("with motion, the answer grows from the question's height", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    await ready(page);
+    const r = await openSecond(page);
+    expect(r.open).toBe(true);
+    expect(r.atOnce, "the opening starts closed").toBeLessThan(r.closed + 1);
+    expect(r.settled).toBeGreaterThan(r.closed + 40);
+    await context.close();
+  });
+
+  test("a question opens without scripts", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({
+      baseURL,
+      viewport: { width: 390, height: 844 },
+      javaScriptEnabled: false,
+    });
+    const page = await context.newPage();
+    await page.goto("/");
+    const item = page.locator(".faq__item").nth(2);
+    await item.locator("summary").click();
+    await expect(item).toHaveAttribute("open", "");
+    await expect(item.locator("p")).toBeVisible();
+    await context.close();
+  });
+});
+
 interface StateRow {
   who: string;
   state: string;
