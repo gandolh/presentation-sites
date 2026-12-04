@@ -110,3 +110,5 @@ cognitive-load reasons this style is a poor fit for anything transactional.
 `src/themes/maximalism/` — note the comment block at the top of `theme.css`
 naming the four rules, and `.mx-article__body`, which is deliberately the
 calmest element in the file.
+
+The library page (`src/themes/maximalism/Library.astro`) keeps the deep ground: entries and frames are plum boxes with hard offset shadows that tilt a fraction of a degree and overlap, Playfair Display italic carries the headings and Archivo the controls, and the screens' text holds the 64ch, 1.6 measure.

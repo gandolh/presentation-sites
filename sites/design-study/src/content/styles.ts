@@ -61,6 +61,7 @@ export const styles: Style[] = [
     era: "c. 2018 — ongoing",
     blurb:
       "More, deliberately. Clashing type, layered pattern, saturated collage — abundance treated as a design system.",
+    library: true,
   },
   {
     slug: "surrealism",
