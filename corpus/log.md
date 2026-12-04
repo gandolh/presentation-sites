@@ -1014,3 +1014,11 @@ menu fade on the same curve. The picks: the FAQ card no longer clips the focus r
 links get their approved underline back, and the dock slides out as it slides in. The lowest contrast ratios are
 unchanged, and 39 saloon e2e tests pass. Ready for deploy; one owner question (a scroll spy for the nav).
 [Brief](briefs/done/26-saloon-designer-polish-and-smoother-interactions.md).
+
+## [2026-12-04] done | 27 auto-service, the copy unslopped and cut to the facts
+
+The six dash rows and 13 copy rows are in (About, Why us, Process, Services, FAQ, Contact, the services, about and
+contact pages); owner call 1 is answered (cut) and K2 no longer covers auto-service's ledes. The Why us and Process ledes
+are gone, with the two CSS rules they left unused; the Process heading got its own gap above the panel. PRODUCT.md has the
+dated "less narrative" line. No number, price, hour, name or model changed. Ready for deploy. Owner: which warranty is
+true, 12 luni or minim 2 ani for parts.

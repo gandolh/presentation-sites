@@ -111,8 +111,8 @@ Slop test: the controls are the ones a visitor of that business expects; no inve
 
 ## Owner calls
 
-1. **Auto-service's warm lines (drawn word for word).** Choose: keep, or cut the filler. Recommended: cut; each cut
-   keeps the fact. `pasionați` is on the brief's puffery list.
+1. **Auto-service's warm lines (drawn word for word).** Answered 2026-12-02 (owner): cut, and built in brief 27 with
+   the ledes that only said how the shop feels. `pasionați` was on the brief's puffery list.
 
    | file:line | Today | Proposed | Pattern |
    |---|---|---|---|
@@ -164,7 +164,7 @@ Slop test: the controls are the ones a visitor of that business expects; no inve
 - **K1 Facts and names:** hours, phones, prices, addresses, `BavAuto Gorj`, `Unghii by Ana`, `AXA Tractări`, `BMW AG`, ANPC,
   legal names and the demo banners (`Site demonstrativ…`, a disclosure the board drew).
 - **K2 Drawn, plain copy:** every other string the twins show word for word (hero ledes, FAQ answers, process steps,
-  coverage lines). Includes the honest hedges `probabil o rezolvăm` and `orientativ`.
+  coverage lines); auto-service's ledes left it on 2026-12-02 (brief 27). Includes the honest hedges `probabil o rezolvăm` and `orientativ`.
 - **K3 Typography that is correct:** `„BMW”`, `„Încarcă harta”` (Romanian quotes), `EU–US` and `nr. 28–30` (number ranges), the
   legal pages' numbered clauses, `·` in page titles (`Contact · BavAuto Gorj`), the capital wordmark `SUBCORT`
   (`Nav.astro:24`, drawn), the prefilled `Bună ziua!` greetings.

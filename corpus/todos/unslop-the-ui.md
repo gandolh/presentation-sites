@@ -27,7 +27,7 @@ text starts; a code form like `${site.name}` is shown as the source writes it.
 
 ### auto-service: meta descriptions and the home link's label
 
-Promoted to brief 27 on 2026-12-02.
+Done 2026-12-04 in brief 27, together with owner call 1's four lines and the ledes cut to facts.
 
 | File and line | Today | Proposed | Pattern |
 |---|---|---|---|

@@ -124,3 +124,15 @@ All settled. None of them is open.
 - Controller's calls (owner may overrule): the hero lede stays as the promise; row 8 names distribuție, VANOS and
   codări in place of "lucrările pe care nu le face oricine"; the Why us and Process ledes go entirely, where a
   shortened sentence was the alternative.
+
+## Outcome (2026-12-04)
+
+Built, Ready for deploy. The six dash rows and rows 1 to 13 are in word for word; the step 3 grep prints only
+`Icon.astro:57`. The Why us and Process ledes were removed with their elements, and the two CSS rules they left unused
+(`.slede strong`, `.why .slede`) are gone; Process's h2 got `#proc-title + .panel` (28 px, 24 px on phones) so it sits
+at the gap the other headings have. Shots before and after were taken at 1280 and 390 for the four pages and looked at.
+PRODUCT.md has the dated line. No number, price, hour, name or model changed. The mock build, the auto-service e2e
+(24 passed, 282 skipped, before and after), `npm run check` and the corpus lint all exit 0.
+
+Owner items: which warranty is true, `12 luni` (trust table, `Process.astro`) or `minim 2 ani` for parts (`faq.ts:17`);
+both left as they were. `Trei oameni` and `Nouă lucrări` still type numbers the code holds.

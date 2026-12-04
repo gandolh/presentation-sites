@@ -15,6 +15,8 @@ subcort's home plate 02 has four step pictures since brief 24 (2026-12-02, a pro
 
 saloon's contrast is measured in every state (hover, focus, open FAQ, phone menu, dock) and the site's copy is unslopped (brief 25, 2026-12-04, Ready for deploy): no token changed, `e2e/saloon.spec.ts` holds the state test. Brief 26 (2026-12-04, Ready for deploy) adds the polish: the FAQ answers animate open and shut, one curve and three durations run every transition (DESIGN.md, "Interaction & Motion"), the green hover shows (`#0b6a31`), and the FAQ focus ring, two inline underlines and the dock's slide-out are fixed.
 
+auto-service's copy is cut to facts a BMW owner can check (brief 27, 2026-12-04, Ready for deploy): six dash rows, owner call 1 and 13 lede rows; the Why us and Process ledes are gone. Open for the owner: the trust table says `Garanție 12 luni`, the FAQ says `minim 2 ani` for parts.
+
 An unslop research pass (brief 23, 2026-12-01) found 37 word changes and 1 look change across the five sites and the saloon's bots, with 8 owner calls; nothing is built, and [todos/unslop-the-ui.md](../todos/unslop-the-ui.md) waits for the owner's go on [ai-tells.md](ai-tells.md).
 
 saloon is redesigned as "Menu beside the work" (brief 06, 2026-11-13): a blush-cream ground with raised cards and bands, the Services menu card beside the photo on the first screen, a phone booking bar docked from the first paint (WhatsApp and call), a gold-ink focus ring; Fraunces and Manrope pinned at 5.3.0; saloon's own Playwright spec is `e2e/saloon.spec.ts`. Waits on a deploy.
