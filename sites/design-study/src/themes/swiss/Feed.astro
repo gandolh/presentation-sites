@@ -30,13 +30,16 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
         </div>
 
         <div class="swiss-card__body">
-          <p class="swiss-card__index">{String(i + 1).padStart(2, "0")}</p>
+          <div class="swiss-card__marks">
+            <p class="swiss-card__index">{String(i + 1).padStart(2, "0")}</p>
+            <p class="swiss-card__date">{dateFormat.format(new Date(post.date))}</p>
+          </div>
           <h2 class="swiss-card__title">
             <a href={withBase(`/swiss/${post.slug}/`)}>{post.title}</a>
           </h2>
           <p class="swiss-card__dek">{post.dek}</p>
           <p class="swiss-card__meta">
-            <b>{post.author}</b> — {dateFormat.format(new Date(post.date))} —{" "}
+            <b>{post.author}</b><span class="swiss-card__meta-date"> — {dateFormat.format(new Date(post.date))}</span> —{" "}
             {post.tags.join(", ")}
           </p>
         </div>

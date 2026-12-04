@@ -108,3 +108,18 @@ video {
 .ds-feed__item[hidden] {
   display: none;
 }
+
+
+.ds-lib__phone {
+  inline-size: 390px;
+  block-size: 844px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 30rem) {
+  .ds-lib__phone {
+    inline-size: min(390px, 100vw);
+    margin-inline: calc((100% - min(390px, 100vw)) / 2);
+  }
+}

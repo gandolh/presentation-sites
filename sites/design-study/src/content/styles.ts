@@ -36,6 +36,7 @@ export const styles: Style[] = [
     era: "1950s Basel & Zürich",
     blurb:
       "The grid is the design. Objective typography, flush-left, ranged on a baseline nobody is allowed to break.",
+    library: true,
   },
   {
     slug: "brutalism",
