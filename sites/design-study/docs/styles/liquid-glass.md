@@ -149,9 +149,9 @@ background` · `chromatic fringe at the rim` · `specular streak highlight` ·
    black or lighter than white, so the floor's worst cases are pure black
    (the tint alone gives `#9a9b9d`, ink at 6.7:1) and pure white (ink at
    18:1). Measured on the pixels, with the lens on, scrolling every photo of
-   the three feed pages and two posts under both capsules at 1280 and 390 px:
-   every enabled label holds 7.2:1 or more over backdrops from near-black to
-   near-white. A disabled arrow sits at 40% opacity and reads about 2:1, which
+   the three feed pages (at 1280 and 390 px) and two posts under both
+   capsules: every enabled label holds 7.1:1 or more (the lowest pixel read
+   7.18:1) over backdrops from near-black to near-white. A disabled arrow sits at 40% opacity and reads about 2:1, which
    WCAG exempts.
 2. **The travelling highlight and the shrinking tab bar are motion.** Both are
    tied to scroll rather than running on their own, and
