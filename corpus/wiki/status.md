@@ -13,6 +13,8 @@ Since brief 22 (2026-11-25) design-study, subcort, tractari and tavi cut three.j
 
 subcort's home plate 02 has four step pictures since brief 24 (2026-12-02, a proof of concept for anidoodle and sprite-gen): isometric cutaways of one tent corner in one yard, each a still that a silent 4 s film draws in once, with a pixel crew looping in steps 1, 2 and 4; the sources and how to redraw them are in `design/subcort-art/`. Waits on `node cli.ts subcort deploy`, then the owner's keep or remove and the minutes each tool took.
 
+saloon's contrast is measured in every state (hover, focus, open FAQ, phone menu, dock) and the site's copy is unslopped (brief 25, 2026-12-04, Ready for deploy): no token changed, `e2e/saloon.spec.ts` holds the state test; brief 26 does the designer polish and the transitions.
+
 An unslop research pass (brief 23, 2026-12-01) found 37 word changes and 1 look change across the five sites and the saloon's bots, with 8 owner calls; nothing is built, and [todos/unslop-the-ui.md](../todos/unslop-the-ui.md) waits for the owner's go on [ai-tells.md](ai-tells.md).
 
 saloon is redesigned as "Menu beside the work" (brief 06, 2026-11-13): a blush-cream ground with raised cards and bands, the Services menu card beside the photo on the first screen, a phone booking bar docked from the first paint (WhatsApp and call), a gold-ink focus ring; Fraunces and Manrope pinned at 5.3.0; saloon's own Playwright spec is `e2e/saloon.spec.ts`. Waits on a deploy.

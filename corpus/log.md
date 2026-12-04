@@ -996,3 +996,10 @@ The owner's message of 2026-12-02 asked for four of the sites. Six briefs, none 
   uses anidoodle's ballpoint recipe in the site's blued steel and shows no part from the movement or tool tables.
 
 sprite-gen draws nothing on BavAuto or tavi. Both are controller's calls with the alternatives written in the briefs.
+
+## [2026-12-04] done | 25 saloon, the contrast re-checked in every state and the copy unslopped
+
+Added a state test to `e2e/saloon.spec.ts` (hover, keyboard focus, open FAQ answers, help card, phone menu, docked bar,
+both viewports): no pair under its minimum, no token changed; lowest text 4.91, icon 3.68, edge 3.41, ring 4.33.
+DESIGN.md has the contrast table, the gold-ink rule and the figure-dash range line. The saloon site's four unslop rows and
+owner call 2's six lines are built; the bots wait. Ready for deploy.

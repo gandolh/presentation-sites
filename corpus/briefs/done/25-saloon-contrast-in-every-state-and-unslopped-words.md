@@ -151,3 +151,33 @@ All settled. None of them is open.
 - Asked 2026-12-02 (owner): "re-check the contrast and unslop it." The go for the saloon site's rows.
 - Controller's calls (owner may overrule): owner call 2 takes brief 23's recommendation (claims out, warmth kept); the
   bots wait; ranges take the figure dash, overriding DESIGN.md's "hyphens only".
+
+## Outcome (2026-12-04)
+
+Built, Ready for deploy. No pair fell under its minimum in any state, so no token changed. The new test is "contrast
+holds in every state the floor spec skips" in `e2e/saloon.spec.ts`: it measures label, fill, control edge and focus ring
+for the five button variants, `.link`, the header nav, the footer links, every open FAQ answer with its summary, the help
+card, the docked bar and the phone menu (hover on desktop only, keyboard focus, no transition running). DESIGN.md has the
+"Contrast" table, the gold-ink rule and the new range line; `docs/tokens.md` says no token changed. The ten copy rows are in
+(the step 5 grep prints nothing); the bots are untouched.
+
+Lowest ratios (both projects agree; minimums 4.5 for text, 3 for icons, edges, rings):
+
+| Kind | Rest | Hover | Focus | Element |
+|---|---|---|---|---|
+| Text | 4.91 | 5.33 | 4.91 | `#fffcfb` on WhatsApp green (hero button, booking card, dock) |
+| Icon | 3.68 | 3.93 | 3.68 | the WhatsApp icon in the booking card's tile |
+| Edge | 3.41 | 12.95 | 3.41 | `.btn-line` (Instagram, Sună-mă); `.call-wide` 3.77 |
+| Ring | none | none | 4.33 | gold ink on blush (loyalty button, FAQ help link); 4.54 in the phone menu |
+
+Text in the other states: open FAQ answers 9.19, help card 6.87, header nav 7.83, phone menu links 12.56, footer 11.52.
+Before the change the floor spec read 4.91 text and 3.68 icon; after, the same.
+
+Commits: `7cefc39` (state test and the ten copy rows), `2603884` (DESIGN.md, tokens.md, todo and wiki records),
+`98e2ce8` (Prettier on one line). Shots before and after (home first screen, 1280 and 390, light) were taken into the
+scratch folder; only the ten strings moved, and nothing else on the page changed.
+
+**Owner steps:** `node cli.ts saloon deploy` from the vps-deploy checkout.
+
+**For brief 26:** the state test turns transitions off and uses reduced motion, so a new hover or focus style is measured
+as its end state; keep the minimums above. The WhatsApp hover is still only 1.08 against its rest colour.
