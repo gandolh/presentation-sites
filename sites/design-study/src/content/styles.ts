@@ -85,6 +85,7 @@ export const styles: Style[] = [
     era: "c. 2021",
     blurb:
       "Light with the edges taken off. Bloom, low contrast, thin serifs, everything one step from dissolving.",
+    library: true,
   },
   {
     slug: "skeuomorphism",

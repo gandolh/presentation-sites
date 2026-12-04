@@ -1,6 +1,6 @@
 ---
 summary: Ethereal — masks instead of edges, bloom instead of shadow, a light serif on pale washes, and the honest contrast compromise the style forces.
-updated: 2026-08-23
+updated: 2026-12-04
 ---
 
 # Ethereal
@@ -36,8 +36,8 @@ the page. Every technical choice serves the absence of edges.
 | Blush | `#fbeef2` |
 | Lavender | `#c9b6e4` |
 | Sky | `#bcd6ec` |
-| Ink | `#4a4458` (7.4:1 on mist) |
-| Quiet | `#6f6880` (4.9:1 — the palest text permitted) |
+| Ink | `#4a4458` (8.5:1 on mist) |
+| Quiet | `#655e76` (5.6:1 on mist, 4.9:1 or more over the washes — the palest text permitted) |
 
 ## Typography
 
@@ -99,8 +99,9 @@ background` · `no hard shadow` · `weightless`
 **The theme most likely to fail WCAG if handled carelessly**, and the one place
 in this study where a deliberate compromise was made and should be named. The
 style's instinct is pale-grey-on-pale-lavender text at perhaps 2.5:1. This
-theme instead pins body text to `#4a4458` (7.4:1) and refuses to let any text
-colour go below `#6f6880` (4.9:1). Only decorative type — the wordmark's glow —
+theme instead pins body text to `#4a4458` (8.5:1) and refuses to let any text
+fall below 4.9:1 against what is actually under it, washes included, which is
+why the quiet colour is `#655e76`. Only decorative type — the wordmark's glow —
 is allowed to be pale. Purists would say it is no longer ethereal enough. The
 alternative is a page a partially-sighted reader cannot use.
 
@@ -109,5 +110,13 @@ so focus rings on interactive images can appear detached.
 
 ## How it's built here
 
-`src/themes/ethereal/` — see the header comment, which states the contrast
-compromise in the file itself rather than only here.
+`src/themes/ethereal/` — the contrast compromise is the two custom properties
+`--et-ink` and `--et-quiet`; every text colour in the theme is one of them.
+
+The library page (`src/themes/ethereal/Library.astro`) draws every control as a
+pill of lavender wash, a hairline that dissolves at both ends, or plain text.
+Hover and focus bloom; pressing tightens the bloom; disabled controls lose it
+and take a dashed hairline. The focus ring is `#8a76b0` (3.6:1 on mist) inside
+a bloom, and photos feather to nothing at their edges. Each component and
+screen floats on a mist veil whose edge is its own glow, so text holds 4.9:1
+whatever wash drifts under it.
