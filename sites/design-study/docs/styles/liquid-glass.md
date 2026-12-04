@@ -1,6 +1,6 @@
 ---
-summary: Liquid Glass — refraction rather than blur, the feDisplacementMap chain, scroll as the honest analogue for device tilt, and what this implementation approximates.
-updated: 2026-08-23
+summary: Liquid Glass — refraction rather than blur, glass only on the controls (two floating capsules over a light, photo-forward page), the backdrop lens built from feTurbulence and feDisplacementMap, its browser support (Chromium lenses, Firefox blurs, Safari untested), and the opaque tint floor that holds the capsules' contrast.
+updated: 2026-12-04
 ---
 
 # Liquid Glass
@@ -21,6 +21,13 @@ behind this*; a displacement says *this is a physical object with a thickness*.
 Everything else — the capsules, the morphing chrome, the concentric radii —
 follows from treating the panel as a lens rather than a filter.
 
+The second half of the idea is *where* the glass goes. Apple describes the
+material as one that "reflects and refracts its surroundings", and the controls
+as "a distinct functional layer that sits above apps"
+([Apple newsroom, 2025-06-09](https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/)).
+Glass is for controls; content stays content. A glass card around a photo is
+Glassmorphism with a new name.
+
 ## Defining traits
 
 - **Refraction.** Content behind the panel is displaced, not just blurred, and
@@ -31,105 +38,159 @@ follows from treating the panel as a lens rather than a filter.
 - **Edge lensing with chromatic dispersion.** A slight hue split at the rim.
   This is what stops a glass effect reading as a plain blur.
 - **Morphing chrome.** Controls change shape rather than colour — a dot
-  stretches into a capsule when selected.
+  stretches into a capsule when selected, and the tab bar shrinks to bring
+  focus to the content as the page scrolls.
 - **Concentric radii.** Inner radius = outer radius − padding, so nested
   corners stay parallel instead of drifting.
 
+## Layout and composition
+
+**A light page of photos under two floating capsules.** Nothing else is glass.
+
+- **The ground** is a pale cool grey. The feed is one column, 44rem at most:
+  each photo runs edge to edge across the column, with its title, dek and byline
+  on the ground below it. The post page is the same column, photo first.
+- **The top toolbar** is a capsule 3.25rem tall (radius 1.625rem), fixed 1rem
+  from the top. It holds the wordmark, Library and All 14 styles.
+- **The bottom tab bar** is a capsule of the same height, floating 1rem above
+  the switcher. On the feed it holds the pager; on a post it holds the
+  carousel's arrows and dots. It is full column width at the top of the page
+  and shrinks to a compact capsule over the first 12rem of scroll (19rem wide
+  on the feed, 11rem on a post), growing back as the page returns to the top.
+- **Concentric radii.** Items inside a capsule are 2.5rem tall with a 1.25rem
+  radius: the capsule's 1.625rem radius minus its 0.375rem padding.
+- **Morphing.** The selected carousel dot stretches from 7px to a 20px capsule,
+  and the current page grows from a 2.5rem circle into a 3.5rem ink capsule.
+
 ## Palette
 
-Very dark, so the highlights have somewhere to be bright.
+Light, so the photos carry the colour and the glass reads as a material over
+them.
 
 | Role | Value |
 |---|---|
-| Void | `#0b1020` |
-| Ground | `#2a4bd8`, `#0f9bb8`, `#7c2fd6` (fixed radial washes) |
-| Ink | `#f2f5ff` |
-| Quiet | `#a9b4d0` (7.9:1 on the glass) |
-| Blue | `#5ac8fa` |
-| Hairline | `rgb(255 255 255 / 0.22)` |
+| Ground | `#eef1f6` |
+| Ink | `#10131a` (16.4:1 on the ground) |
+| Quiet | `#4f5869` (6.3:1 on the ground) |
+| Blue | `#0a5bc0` (5.7:1 on the ground, 6.4:1 under white text) |
+| Hairline | `rgb(16 19 26 / 0.12)` |
+| Capsule tint floor | `rgb(248 250 253 / 0.62)` |
 
 ## Typography
 
-SF Pro, with Inter as the substitute. 600 for headings at −0.04em tracking;
+SF Pro, with Inter as the substitute. 700 for headings at −0.04em tracking;
 body 17px/1.62 at −0.011em. Apple's optical-size behaviour means display type
 tracks much tighter than body — the two tracking values are not decorative.
 
 ## Image treatment
 
-**The reusable recipe, and the most technically involved in the study.** Four
-stacked layers:
+**None, on purpose.** The photos render plain: no filter, no fringe, no
+highlight, only a 1.25rem radius. A refraction on content would contradict
+Apple's model, where the lens belongs to the controls above it. Every effect
+lives on the two capsules.
 
-```css
-/* 1. refraction — a very low-frequency turbulence drives a displacement map */
-```
+**The lens.** One inline SVG filter in `Shell.astro`, applied to the capsules
+as a backdrop filter:
+
 ```html
-<filter id="lg-refract" color-interpolation-filters="sRGB">
-  <feTurbulence type="fractalNoise" baseFrequency="0.003 0.009"
-                numOctaves="2" seed="7" result="warp"/>
-  <feDisplacementMap in="SourceGraphic" in2="warp" scale="16"
-                     xChannelSelector="R" yChannelSelector="G"/>
+<filter id="lg-lens" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+  <!-- a low-frequency noise field, made opaque -->
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="7" result="noise"/>
+  <feColorMatrix in="noise" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0 1" result="field"/>
+  <!-- a radial mask: black in the middle, white at the rim -->
+  <feImage href="data:image/svg+xml,…radialGradient…" preserveAspectRatio="none" result="edge"/>
+  <!-- 0.5 + mask × (noise − 0.5): no displacement in the middle, full at the rim -->
+  <feComposite in="field" in2="edge" operator="arithmetic" k1="1" k2="0" k3="-0.5" k4="0.5" result="warp"/>
+  <!-- green and blue bend by 60, red by 67: a 1–2px hue split where the bend is strongest -->
+  <feDisplacementMap in="SourceGraphic" in2="warp" scale="60" xChannelSelector="R" yChannelSelector="G" result="bent"/>
+  <feDisplacementMap in="SourceGraphic" in2="warp" scale="67" xChannelSelector="R" yChannelSelector="G" result="bent-red"/>
+  <!-- keep red from one, green and blue from the other, add them, saturate -->
+  …
+  <feColorMatrix in="split" type="saturate" values="1.8"/>
 </filter>
 ```
+
 ```css
-.image  { filter: url("#lg-refract") saturate(1.2) contrast(1.05); }
-
-/* 2. chromatic fringe — the same photo, nudged and hue-shifted, masked to the rim */
-.fringe { filter: url("#lg-refract") hue-rotate(24deg) saturate(2.2);
-          translate: 3px 0; mix-blend-mode: screen; opacity: .55;
-          mask-image: radial-gradient(ellipse 74% 74% at 50% 50%,
-                                      transparent 58%, #000 100%); }
-
-/* 3. the travelling specular band, position driven by scroll */
-.specular { background: linear-gradient(104deg,
-              transparent calc(var(--lg-sweep) * 100% - 26%),
-              rgb(255 255 255/.42) calc(var(--lg-sweep) * 100% - 6%),
-              rgb(255 255 255/.06) calc(var(--lg-sweep) * 100% + 4%),
-              transparent calc(var(--lg-sweep) * 100% + 22%));
-            mix-blend-mode: screen; }
-
-/* 4. rim */
-.rim { box-shadow: inset 0 1px 0 rgb(255 255 255/.6),
-                   inset 0 0 0 1px rgb(255 255 255/.16),
-                   inset 0 -14px 30px rgb(0 0 0/.28); }
+/* every engine: a plain frost */
+.capsule { backdrop-filter: blur(12px) saturate(180%); }
+/* only where a script found url() support: the lens */
+.lg-lens .capsule { backdrop-filter: url("#lg-lens"); }
 ```
 
-**What this approximates, honestly.** The npm liquid-glass packages generate a
-*signed-distance field* for the lens shape and feed that to the displacement
-map, which produces true lens geometry. This generates a smooth noise field
-instead — cheaper, and closer to "liquid" than "lens". It was hand-rolled
-rather than taken as a dependency because the technique is ~60 lines and the
-packages are young and single-purpose.
+The dispersion falls out of the mask: the two displacement scales differ by 7,
+so the red channel parts from green and blue only where the mask lets the
+noise through, which is at the rim. The middle of a capsule shows the backdrop
+unbent and unblurred: clear glass, not frost.
 
-**For generating images in this style:** thick optical glass over a vivid
-scene; visible refraction bending what is behind it; chromatic aberration at
-the edges; a sharp specular streak across the surface; deep blue and violet
-light sources; wet, molten, liquid glass; caustics; very dark background with
-bright highlights.
+**The specular highlight** is the old `--lg-sweep` band, now a background layer
+on both capsules. `--lg-sweep` is a registered `<number>` animated from 0 to 1
+by a scroll-driven animation on the root scroller, so the light stays put and
+the band crosses the glass as the page moves under it.
+
+**For generating images in this style:** a bright, airy scene seen through
+clear optical glass; refraction bending what sits behind a rounded capsule;
+a thin chromatic fringe at the rim; a soft specular streak; light grey and
+white ground; photographic content with natural colour; no frost, no heavy
+blur.
 
 ## Prompt descriptors
 
-`thick optical glass` · `refraction bending the background` · `chromatic
-aberration at edges` · `specular streak highlight` · `caustics` · `molten
-liquid glass` · `deep blue and violet light` · `dark background, bright
-highlights` · `wet, glossy, dimensional` · `lensed distortion`
+`clear optical glass` · `floating capsule controls` · `refraction bending the
+background` · `chromatic fringe at the rim` · `specular streak highlight` ·
+`light airy ground` · `photo-forward` · `concentric rounded corners` ·
+`content under glass, not glass around content`
 
 ## Accessibility
 
-Inherits every glassmorphism contrast risk and adds two:
+1. **The capsules float over body copy.** That is the layout Apple ships, so
+   the text on a capsule needs a floor that no backdrop can break: an opaque
+   tint, `rgb(248 250 253 / 0.62)`, painted over whatever the lens or the blur
+   produces. Neither a displacement nor a blur can make a pixel darker than
+   black or lighter than white, so the floor's worst cases are pure black
+   (the tint alone gives `#9a9b9d`, ink at 6.7:1) and pure white (ink at
+   18:1). Measured on the pixels, with the lens on, scrolling every photo of
+   the three feed pages and two posts under both capsules at 1280 and 390 px:
+   every enabled label holds 7.2:1 or more over backdrops from near-black to
+   near-white. A disabled arrow sits at 40% opacity and reads about 2:1, which
+   WCAG exempts.
+2. **The travelling highlight and the shrinking tab bar are motion.** Both are
+   tied to scroll rather than running on their own, and
+   `prefers-reduced-motion` switches both animations off: the highlight rests
+   mid-capsule and the tab bar stays full width.
 
-1. **Refraction distorts text behind the panel.** Never place a glass panel
-   over body copy — only over imagery or a gradient.
-2. **The travelling specular band is motion.** Here it is scroll-driven rather
-   than autonomous, and `prefers-reduced-motion` freezes it mid-sweep rather
-   than removing it — the highlight is part of the material, only its travel
-   is motion.
+Cost is real: an SVG backdrop filter re-renders whatever passes under the
+capsule on every scrolled frame. Two capsules are the budget; nothing else on
+the page is glass.
 
-Cost is also real: `filter: url()` plus `backdrop-filter` plus a duplicated
-image per slide is three expensive passes. Budget it.
+## Browser support
+
+| Engine | What the capsules do |
+|---|---|
+| Chromium | Lens. `CSS.supports("backdrop-filter", "url(#lg-lens)")` is true, the script adds `.lg-lens`, and the capsules refract (checked in Chrome 156: the capsule pixels differ from the blurred version, and the hue split shows at the rim). |
+| Firefox | Blur. The script skips Gecko outright (`CSS.supports("-moz-appearance", "none")`), because `CSS.supports` alone may report the url() value as supported where it does not draw, so the default `blur(12px) saturate(180%)` stays. Not run here: no Firefox on the build machine. |
+| Safari | Untested (no Apple device). If it reports url() support, it takes the lens; if it then draws nothing, the tint floor still holds the text. |
+
+The scroll-driven animations (`animation-timeline: scroll(root)`) run where
+`@supports (animation-timeline: scroll())` passes; elsewhere a small rAF-throttled
+scroll listener in `Shell.astro` sets `--lg-sweep` and `--lg-shrink` on the root
+instead.
 
 ## How it's built here
 
-`src/themes/liquid-glass/Carousel.tsx` — one of only two themes that replaces
-the shared carousel rather than restyling it. The `--lg-sweep` custom property
-is recomputed from `getBoundingClientRect()` on a rAF-throttled passive scroll
-listener.
+`src/themes/liquid-glass/` uses the shared carousel island. `Shell.astro` holds
+the lens filter, the toolbar and the script that sets `.lg-lens` and, without
+scroll-driven animations, drives the two custom properties. `theme.css` draws
+both capsules from one rule (`.lg-bar`, the pager and a post's carousel
+controls, which become the fixed tab bar), and the tab bar's width is
+`full − (full − compact) × --lg-shrink`.
+
+The library page (`src/themes/liquid-glass/Library.astro`) makes the controls
+the glass. Buttons are capsules: clear glass with a bright rim and a soft drop
+shadow, primary tinted blue, and pressing swells the capsule and clears it, the
+way iOS 26 controls flex under a finger. The switch thumb is a glass lozenge
+that grows and turns clear while pressed. The slider's thumb lenses the track:
+inside the lozenge the 4px track shows as a 6px band with a red and a cyan
+fringe. The segmented control's selection is a white lozenge on a grey track.
+The screens are opaque white content surfaces; on them the landing's nav is a
+glass toolbar capsule and the reading list's bottom bar floats as a glass tab
+bar over the list.

@@ -1,6 +1,6 @@
 ---
-summary: Spatial UI — depth as hierarchy, the three-level depth ladder, why controls are oversized, and the only theme in the study that renders real 3D.
-updated: 2026-08-23
+summary: Spatial UI — depth as hierarchy, the three-level depth ladder, one window with a tab-bar and a toolbar ornament instead of a page of cards, why controls are oversized, and the only theme in the study that renders real 3D.
+updated: 2026-12-04
 ---
 
 # Spatial UI
@@ -59,6 +59,32 @@ Radii 20–30px. `backdrop-filter: blur(30px) saturate(150%)`. Hover **lifts
 toward the viewer** (`translate: 0 -6px`) rather than changing colour — the
 spatial equivalent of a highlight. Minimum control size 2.75–3rem.
 
+## Layout and composition
+
+**One window, two ornaments.** visionOS puts an app in a window and floats its
+controls off the window's edges as ornaments. It does not lay out a page of
+cards, so neither does this theme.
+
+- **The window** sits at the resting level, up to 60rem wide and centred. On
+  the feed it holds a title bar (the wordmark and the style line) and the
+  posts as a list: the photo on the left, the title and dek on the right. Each
+  row is an ambient-level platter that lifts toward the viewer on hover. The
+  post page is the same window with the 3D carousel and the body.
+- **The tab-bar ornament** is a vertical capsule at the lifted level, 1rem off
+  the window's leading edge. It holds Feed, Library and All 14 styles as
+  icon-and-label buttons 3.5rem tall, and stays centred in the viewport while
+  the window scrolls (`position: sticky`). It has its own grid column, mirrored
+  by an empty one on the far side, so the window stays centred. At 48rem and
+  narrower it turns into a horizontal capsule under the window, and sticks 1rem
+  above the switcher while the window scrolls past.
+- **The toolbar ornament** is a horizontal capsule at the lifted level that
+  holds the pager. It sits centred on the window's bottom edge, half over it.
+
+Both ornaments lay the lifted level over an opaque floor,
+`rgb(13 15 20 / 0.78)`: on a phone the tab bar floats over the window's photos,
+and its labels need a dark ground under them. The ladder keeps its three
+levels.
+
 ## Motion
 
 `cubic-bezier(0.32, 0.72, 0, 1)` at 220–320ms — Apple's standard spatial curve,
@@ -114,5 +140,17 @@ Two further consequences of `client:only="react"`, which r3f requires:
 ## How it's built here
 
 `src/themes/spatial/Carousel.tsx` and `theme.css`. The depth ladder is three
-sets of custom properties; `.sp-panel` and `.sp-panel--lifted` are the only two
-surface classes in the file.
+sets of custom properties: `.sp-window` is the resting level, the tab bar
+(`.sp-tabs`) and the pager are the lifted level, and the feed's rows are the
+ambient level. `Shell.astro` holds the window and the tab bar; the library page
+has no outer window, because its screens are windows of their own.
+
+The library page (`src/themes/spatial/Library.astro`) puts every component
+entry and every screen in a resting-level window. The landing's links and the
+account settings' section list are ornaments on the window's top edge, half
+over it (at 34rem and narrower the settings list moves inside the window), and
+the reading list's bottom bar floats inside the phone at the lifted level.
+Controls keep the 2.75–3rem minimum: buttons, fields and tabs are capsules at
+least 2.75rem tall, hover lifts them 3px toward the viewer with the lifted
+shadow, pressed sets them back to the ambient level, and disabled ones sit at
+the ambient level in the quiet colour.

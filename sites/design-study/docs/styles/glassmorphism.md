@@ -1,6 +1,6 @@
 ---
 summary: Glassmorphism — backdrop-filter as the whole style, why the ground must be busy, and the contrast fix that most real examples skip.
-updated: 2026-08-23
+updated: 2026-12-04
 ---
 
 # Glassmorphism
@@ -101,3 +101,11 @@ scrolling feed will drop frames on low-end hardware — worth budgeting.
 draws the lit top edge as a single bright hairline. Compare
 [liquid-glass.md](liquid-glass.md), which is what happens when the blur becomes
 a refraction.
+
+Since Liquid Glass went light and Spatial UI became one window, this is the
+study's only dark frosted card grid. Every rule writes `-webkit-backdrop-filter`
+before `backdrop-filter`: in the other order the build's CSS minifier kept only
+the prefixed line, which Chrome ignores, and the panes lost their frost. The
+library page (`src/themes/glassmorphism/Library.astro`) draws each component
+entry and each screen as a frosted pane over the orbs, with three orbs of its
+own behind every screen so the frost has something to blur.
