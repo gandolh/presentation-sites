@@ -111,7 +111,8 @@ so focus rings on interactive images can appear detached.
 ## How it's built here
 
 `src/themes/ethereal/` — the contrast compromise is the two custom properties
-`--et-ink` and `--et-quiet`; every text colour in the theme is one of them.
+`--et-ink` and `--et-quiet`. The only other text colour is the library's error
+rose, `#8c3b5a`, at 6:1 or more on its grounds.
 
 The library page (`src/themes/ethereal/Library.astro`) draws every control as a
 pill of lavender wash, a hairline that dissolves at both ends, or plain text.
