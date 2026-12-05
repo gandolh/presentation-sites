@@ -1131,3 +1131,14 @@ Pixel files. `npm run check` exit 0; the build makes 267 pages; the docs site bu
 request's review. Ready for deploy.
 
 [Brief](briefs/done/38-design-study-y2k-chrome-and-pixel-art-themes.md).
+
+## [2026-12-05] brief 39 | design-study: renamed "Nineteen Renderings"
+
+The study is "Nineteen Renderings" now: "One blog, nineteen design languages." The name and the prose moved from
+fourteen to nineteen in the site's README, PRODUCT.md, DESIGN.md and `site.ts`, the docs site (267 pages, all nineteen
+styles listed, "The nineteen" in the sidebar), the corpus's design-styles, overview and status pages, and the root
+README's caption. The counts in code already came from `styles.length`. The brief's grep returns only Glassmorphism's
+"Fourteen blurred panels", the dated research history, and `count.ts`'s number-to-word table. `npm run check` exit 0;
+267 pages; the docs site builds. Owner steps: the vps-deploy stack's title, the root README's screenshot, the deploy.
+
+[Brief](briefs/done/39-design-study-renamed-nineteen-renderings.md).
