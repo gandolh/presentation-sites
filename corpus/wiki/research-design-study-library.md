@@ -190,7 +190,7 @@ and the root README's screenshot are owner steps.
    brief. 35 carries the glass trio's fixes and makes the library required for every style.
 3. [36](../briefs/done/36-design-study-painterly-anime-theme.md): Painterly Anime;
    [37](../briefs/done/37-design-study-bento-grid-and-material-3-expressive-themes.md): Bento Grid and Material 3
-   Expressive; [38](../briefs/todo/38-design-study-y2k-chrome-and-pixel-art-themes.md): Y2K Chrome and Pixel Art. Each
+   Expressive; [38](../briefs/done/38-design-study-y2k-chrome-and-pixel-art-themes.md): Y2K Chrome and Pixel Art. Each
    is a full theme with an owner look stop on its first page.
 4. [39](../briefs/todo/39-design-study-renamed-nineteen-renderings.md): the rename.
 

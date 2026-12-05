@@ -1119,3 +1119,15 @@ Google Sans Flex each load only on their own theme. `npm run check` exit 0; the 
 builds. The owner's look moved to the pull request's review. Ready for deploy.
 
 [Brief](briefs/done/37-design-study-bento-grid-and-material-3-expressive-themes.md).
+
+## [2026-12-05] brief 38 | design-study: Y2K Chrome and Pixel Art
+
+The last two of the five new styles. Y2K Chrome is millennium silver: chrome bars and pills with two hard highlights,
+foil panels, lilac bubble buttons, sparkles, Unbounded over a Verdana body, a sticky rail from 64rem, and photos in a
+chrome bezel with foil dodged over them. Pixel Art is Sweetie 16 and nothing else: Pixelify Sans, boxes edged by hard
+4px shadows, hand-drawn 12 × 12 icons, a pause-menu cursor, and photos pixelated by an SVG filter at 6px cells and
+posterised to four levels. Each face loads only on its own theme; a script found no colour outside the sixteen in the
+Pixel files. `npm run check` exit 0; the build makes 267 pages; the docs site builds. The owner's look moved to the pull
+request's review. Ready for deploy.
+
+[Brief](briefs/done/38-design-study-y2k-chrome-and-pixel-art-themes.md).
