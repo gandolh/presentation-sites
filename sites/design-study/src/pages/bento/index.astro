@@ -1,0 +1,11 @@
+---
+import Shell from "../../themes/bento/Shell.astro";
+import Feed from "../../themes/bento/Feed.astro";
+import { feedPage } from "../../lib/routes";
+
+const { style, posts, title, description } = feedPage("bento");
+---
+
+<Shell style={style} title={title} description={description}>
+  <Feed posts={posts} />
+</Shell>

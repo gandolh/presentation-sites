@@ -1,0 +1,52 @@
+---
+import Document from "../../layouts/Document.astro";
+import { site } from "../../content/site";
+import { withBase } from "@sites/kit";
+import { styles, type Style } from "../../content/styles";
+import { meta } from "./meta";
+
+import "@fontsource-variable/google-sans-flex/rond.css";
+import "./theme.css";
+
+interface Props {
+  style: Style;
+  title: string;
+  description?: string;
+  subpath?: string;
+}
+
+const { style, title, description, subpath } = Astro.props;
+
+const MarkTag = subpath ? "p" : "h1";
+const here = (on: boolean) => (on ? "page" : undefined);
+---
+
+<Document
+  slug={style.slug}
+  title={title}
+  description={description}
+  subpath={subpath}
+  themeColor={meta.themeColor}
+  scheme={meta.scheme}
+>
+  <div class="ds-page">
+    <header class="m3-appbar">
+      <p class="m3-appbar__chip">{style.name} &middot; {style.era}</p>
+      <MarkTag class="m3-appbar__mark"><a href={withBase("/material-expressive/")}>{site.name}</a></MarkTag>
+    </header>
+
+    <main class="m3-main">
+      <slot />
+    </main>
+
+    <footer class="m3-foot">
+      <p>{site.name} &mdash; colour, shape and motion carry the hierarchy.</p>
+    </footer>
+
+    <nav class="m3-toolbar" aria-label={site.name}>
+      <a href={withBase("/material-expressive/")} aria-current={here(!subpath)}>Feed</a>
+      <a href={withBase(`/${style.slug}/library/`)} aria-current={here(subpath === "library")}>Library</a>
+      <a href={withBase("/")}>All {styles.length} styles</a>
+    </nav>
+  </div>
+</Document>

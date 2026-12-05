@@ -1,0 +1,11 @@
+---
+import Shell from "../../themes/material-expressive/Shell.astro";
+import Feed from "../../themes/material-expressive/Feed.astro";
+import { feedPage } from "../../lib/routes";
+
+const { style, posts, title, description } = feedPage("material-expressive");
+---
+
+<Shell style={style} title={title} description={description}>
+  <Feed posts={posts} />
+</Shell>

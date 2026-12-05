@@ -1,0 +1,11 @@
+---
+import Shell from "../../themes/material-expressive/Shell.astro";
+import Library from "../../themes/material-expressive/Library.astro";
+import { libraryPage } from "../../lib/routes";
+
+const { style, title, description } = libraryPage("material-expressive");
+---
+
+<Shell style={style} title={title} description={description} subpath="library">
+  <Library />
+</Shell>

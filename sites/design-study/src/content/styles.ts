@@ -1,6 +1,7 @@
 export type StyleSlug =
   | "minimalism"
   | "swiss"
+  | "bento"
   | "brutalism"
   | "neo-brutalism"
   | "maximalism"
@@ -11,6 +12,7 @@ export type StyleSlug =
   | "skeuomorphism"
   | "neumorphism"
   | "claymorphism"
+  | "material-expressive"
   | "glassmorphism"
   | "liquid-glass"
   | "spatial";
@@ -36,6 +38,13 @@ export const styles: Style[] = [
     era: "1950s Basel & Zürich",
     blurb:
       "The grid is the design. Objective typography, flush-left, ranged on a baseline nobody is allowed to break.",
+  },
+  {
+    slug: "bento",
+    name: "Bento Grid",
+    era: "c. 2022 — ongoing",
+    blurb:
+      "Everything in tiles. Mixed sizes on one dense grid, one idea per tile, the biggest tile for the biggest idea.",
   },
   {
     slug: "brutalism",
@@ -106,6 +115,12 @@ export const styles: Style[] = [
     era: "2021",
     blurb:
       "Inflated and friendly. Huge radii, pastel fills, a puffy double shadow that reads as modelling clay.",
+  },
+  {
+    slug: "material-expressive",
+    name: "Material 3 Expressive",
+    era: "Google, 2025",
+    blurb: "Bold tonal colour, shapes that morph, springy motion and emphasised type.",
   },
   {
     slug: "glassmorphism",

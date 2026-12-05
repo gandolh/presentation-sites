@@ -1,0 +1,56 @@
+---
+import Document from "../../layouts/Document.astro";
+import { site } from "../../content/site";
+import { withBase } from "@sites/kit";
+import { styles, type Style } from "../../content/styles";
+import { meta } from "./meta";
+
+import "@fontsource-variable/geist/wght.css";
+import "./theme.css";
+
+interface Props {
+  style: Style;
+  title: string;
+  description?: string;
+  subpath?: string;
+}
+
+const { style, title, description, subpath } = Astro.props;
+
+const MarkTag = subpath ? "p" : "h1";
+---
+
+<Document
+  slug={style.slug}
+  title={title}
+  description={description}
+  subpath={subpath}
+  themeColor={meta.themeColor}
+  scheme={meta.scheme}
+>
+  <div class="ds-page">
+    <div class="bn-wrap">
+      <header class="bn-grid bn-head">
+        <div class="bn-tile bn-head__mark-tile">
+          <MarkTag class="bn-head__mark"><a href={withBase("/bento/")}>{site.name}</a></MarkTag>
+        </div>
+        <div class="bn-tile bn-head__style">
+          <p class="bn-head__name">{style.name}</p>
+          <p class="bn-head__era">{style.era}</p>
+        </div>
+        <nav class="bn-tile bn-head__nav" aria-label={site.name}>
+          <a href={withBase(`/${style.slug}/library/`)}>Library</a>
+          <a href={withBase("/")}>All {styles.length} styles</a>
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="bn-tile bn-foot">
+        <p>{site.name} &mdash; one idea per tile, and the biggest tile for the biggest idea.</p>
+      </footer>
+    </div>
+  </div>
+</Document>

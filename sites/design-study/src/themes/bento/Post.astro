@@ -1,0 +1,70 @@
+---
+import type { Post } from "../../content/posts";
+import PostCarousel from "../../components/PostCarousel.astro";
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<article class="bn-grid bn-article">
+  <div class="bn-tile bn-article__media">
+    <PostCarousel post={post} />
+  </div>
+
+  <header class="bn-tile bn-article__head">
+    <h1 class="bn-article__title">{post.title}</h1>
+    <p class="bn-article__dek">{post.dek}</p>
+  </header>
+
+  <p class="bn-tile bn-tile--dark bn-article__byline">
+    <span class="bn-article__label">Written by</span>
+    <span class="bn-article__author">{post.author}</span>
+    <time datetime={post.date}>{dateFormat.format(new Date(post.date))}</time>
+  </p>
+
+  <div class="bn-tile bn-article__tags">
+    <p class="bn-article__label">Filed under</p>
+    <ul>
+      {post.tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+  </div>
+
+  <div class="bn-tile bn-article__body">
+    {
+      post.body.map((block) => {
+        switch (block.type) {
+          case "h2":
+            return <h2>{block.text}</h2>;
+          case "quote":
+            return (
+              <blockquote>
+                <p>{block.text}</p>
+                {block.cite && <footer>{block.cite}</footer>}
+              </blockquote>
+            );
+          case "list":
+            return (
+              <ul>
+                {block.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            );
+          case "aside":
+            return <p class="bn-aside">{block.text}</p>;
+          default:
+            return <p>{block.text}</p>;
+        }
+      })
+    }
+  </div>
+</article>

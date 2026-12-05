@@ -1,0 +1,610 @@
+---
+import { img } from "../../content/images";
+import { postBySlug } from "../../content/posts";
+import { library, type ControlState } from "../../content/library";
+
+const { sheet, screens } = library;
+const { landing, pricing, signIn, settings, phone } = screens;
+
+function savedPost(slug: string) {
+  const post = postBySlug.get(slug);
+  const photo = post?.images[0];
+  if (!post || !photo) throw new Error(`library.ts names a post with no photo: ${slug}`);
+  return { slug, title: post.title, author: post.author, photo: img(photo) };
+}
+
+const hero = savedPost(landing.heroPost);
+const saved = phone.posts.map(savedPost);
+
+const demo = (state: ControlState) => (state === "rest" || state === "disabled" ? undefined : state);
+const isOff = (state: ControlState) => state === "disabled";
+const firstOther = (items: string[], selected: string) => items.find((item) => item !== selected);
+---
+
+<div class="ds-lib bn-lib">
+  <header class="bn-lib__head">
+    <h1 class="bn-lib__title">{library.heading}</h1>
+  </header>
+
+  <section class="bn-lib__section" aria-labelledby="lib-components">
+    <div class="bn-lib__section-head">
+      <h2 id="lib-components">{sheet.heading}</h2>
+    </div>
+
+    <div class="bn-lib__sheet">
+      <section class="bn-lib__entry" aria-labelledby="lib-buttons">
+        <h3 class="bn-lib__name" id="lib-buttons">{sheet.buttons.name}</h3>
+        <div class="bn-lib__cells">
+          {
+            sheet.states.map((state) => (
+              <div class="bn-lib__cell">
+                <p class="bn-lib__state">{state.label}</p>
+                <div class="bn-lib__stack">
+                  <button
+                    type="button"
+                    class="bn-lib__btn bn-lib__btn--primary"
+                    data-demo-state={demo(state.key)}
+                    disabled={isOff(state.key)}
+                  >
+                    {sheet.buttons.primary}
+                  </button>
+                  <button
+                    type="button"
+                    class="bn-lib__btn bn-lib__btn--secondary"
+                    data-demo-state={demo(state.key)}
+                    disabled={isOff(state.key)}
+                  >
+                    {sheet.buttons.secondary}
+                  </button>
+                  <button
+                    type="button"
+                    class="bn-lib__btn bn-lib__btn--quiet"
+                    data-demo-state={demo(state.key)}
+                    disabled={isOff(state.key)}
+                  >
+                    {sheet.buttons.quiet}
+                  </button>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="bn-lib__entry" aria-labelledby="lib-text-field">
+        <h3 class="bn-lib__name" id="lib-text-field">{sheet.textField.name}</h3>
+        <div class="bn-lib__cells">
+          {
+            sheet.textField.states.map((state) => (
+              <div class="bn-lib__cell">
+                <p class="bn-lib__state">{state.label}</p>
+                <div class="bn-lib__field">
+                  <label for={`lib-email-${state.key}`}>{sheet.textField.label}</label>
+                  <input
+                    id={`lib-email-${state.key}`}
+                    class="bn-lib__input"
+                    type="email"
+                    autocomplete="off"
+                    placeholder={sheet.textField.placeholder}
+                    value={state.key === "filled" ? sheet.textField.value : undefined}
+                    data-demo-state={state.key === "focus" ? "focus" : undefined}
+                    aria-invalid={state.key === "error" ? "true" : undefined}
+                    aria-describedby={state.key === "error" ? "lib-email-error-message" : undefined}
+                    disabled={state.key === "disabled"}
+                  />
+                  {state.key === "error" && (
+                    <p class="bn-lib__error" id="lib-email-error-message">
+                      {sheet.textField.error}
+                    </p>
+                  )}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="bn-lib__entry" aria-labelledby="lib-select">
+        <h3 class="bn-lib__name" id="lib-select">{sheet.select.name}</h3>
+        <div class="bn-lib__cells">
+          {
+            sheet.states.map((state) => (
+              <div class="bn-lib__cell">
+                <p class="bn-lib__state">{state.label}</p>
+                <div class="bn-lib__field">
+                  <label for={`lib-frequency-${state.key}`}>{sheet.select.label}</label>
+                  <select
+                    id={`lib-frequency-${state.key}`}
+                    class="bn-lib__input bn-lib__select"
+                    data-demo-state={demo(state.key)}
+                    disabled={isOff(state.key)}
+                  >
+                    {sheet.select.options.map((option) => (
+                      <option>{option}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="bn-lib__entry" aria-labelledby="lib-checkbox">
+        <h3 class="bn-lib__name" id="lib-checkbox">{sheet.checkbox.name}</h3>
+        <div class="bn-lib__cells">
+          {
+            sheet.states.map((state) => (
+              <div class="bn-lib__cell">
+                <p class="bn-lib__state">{state.label}</p>
+                <div class="bn-lib__stack">
+                  {[false, true].map((checked) => (
+                    <label class="bn-lib__choice">
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        data-demo-state={demo(state.key)}
+                        disabled={isOff(state.key)}
+                      />
+                      <span>{sheet.checkbox.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="bn-lib__entry" aria-labelledby="lib-radio-group">
+        <h3 class="bn-lib__name" id="lib-radio-group">{sheet.radioGroup.name}</h3>
+        <div class="bn-lib__cells">
+          {
+            sheet.states.map((state) => {
+              const target =
+                state.key === "focus"
+                  ? sheet.radioGroup.selected
+                  : firstOther(sheet.radioGroup.options, sheet.radioGroup.selected);
+              return (
+                <div class="bn-lib__cell">
+                  <p class="bn-lib__state">{state.label}</p>
+                  <fieldset class="bn-lib__fieldset" disabled={isOff(state.key)}>
+                    <legend>{sheet.radioGroup.legend}</legend>
+                    {sheet.radioGroup.options.map((option) => (
+                      <label class="bn-lib__choice">
+                        <input
+                          type="radio"
+                          name={`lib-reading-size-${state.key}`}
+                          checked={option === sheet.radioGroup.selected}
+                          data-demo-state={option === target ? demo(state.key) : undefined}
+                        />
+                        <span>{option}</span>
+                      </label>
+                    ))}
+                  </fieldset>
+                </div>
+              );
+            })
+          }
+        </div>
+      </section>
+
+      <section class="bn-lib__entry" aria-labelledby="lib-switch">
+        <h3 class="bn-lib__name" id="lib-switch">{sheet.switch.name}</h3>
+        <div class="bn-lib__cells">
+          {
+            sheet.states.map((state) => (
+              <div class="bn-lib__cell">
+                <p class="bn-lib__state">{state.label}</p>
+                <div class="bn-lib__stack">
+                  {[false, true].map((on) => (
+                    <button
+                      type="button"
+                      role="switch"
+                      class="bn-lib__switch"
+                      aria-checked={on ? "true" : "false"}
+                      data-demo-state={demo(state.key)}
+                      disabled={isOff(state.key)}
+                    >
+                      <span class="bn-lib__track" aria-hidden="true" />
+                      <span>{sheet.switch.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="bn-lib__entry" aria-labelledby="lib-slider">
+        <h3 class="bn-lib__name" id="lib-slider">{sheet.slider.name}</h3>
+        <div class="bn-lib__cells">
+          {
+            sheet.states.map((state) => (
+              <div class="bn-lib__cell">
+                <p class="bn-lib__state">{state.label}</p>
+                <div class="bn-lib__field">
+                  <label for={`lib-text-size-${state.key}`}>{sheet.slider.label}</label>
+                  <div class="bn-lib__range">
+                    <input
+                      id={`lib-text-size-${state.key}`}
+                      type="range"
+                      min={sheet.slider.min}
+                      max={sheet.slider.max}
+                      value={sheet.slider.value}
+                      data-demo-state={demo(state.key)}
+                      disabled={isOff(state.key)}
+                    />
+                    <output for={`lib-text-size-${state.key}`}>{sheet.slider.value}</output>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="bn-lib__entry" aria-labelledby="lib-tabs">
+        <h3 class="bn-lib__name" id="lib-tabs">{sheet.tabs.name}</h3>
+        <div class="bn-lib__cells bn-lib__cells--wide">
+          {
+            sheet.states.map((state) => {
+              const target = firstOther(sheet.tabs.items, sheet.tabs.selected);
+              return (
+                <div class="bn-lib__cell">
+                  <p class="bn-lib__state">{state.label}</p>
+                  <div class="bn-lib__tabs" role="tablist" aria-labelledby="lib-tabs">
+                    {sheet.tabs.items.map((item) => (
+                      <button
+                        type="button"
+                        role="tab"
+                        class="bn-lib__tab"
+                        aria-selected={item === sheet.tabs.selected ? "true" : "false"}
+                        data-demo-state={item === target ? demo(state.key) : undefined}
+                        disabled={isOff(state.key)}
+                      >
+                        {item}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })
+          }
+        </div>
+      </section>
+
+      <section class="bn-lib__entry" aria-labelledby="lib-badges">
+        <h3 class="bn-lib__name" id="lib-badges">{sheet.badges.name}</h3>
+        <div class="bn-lib__solo bn-lib__people">
+          <ul class="bn-lib__badges">
+            {sheet.badges.badges.map((badge) => <li class="bn-lib__badge">{badge}</li>)}
+          </ul>
+          <ul class="bn-lib__avatars">
+            {sheet.badges.avatars.map((initials) => <li class="bn-lib__avatar">{initials}</li>)}
+          </ul>
+          <ul class="bn-lib__avatars bn-lib__avatars--group">
+            {sheet.badges.avatars.map((initials) => <li class="bn-lib__avatar">{initials}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="bn-lib__entry" aria-labelledby="lib-alerts">
+        <h3 class="bn-lib__name" id="lib-alerts">{sheet.alerts.name}</h3>
+        <div class="bn-lib__solo bn-lib__alerts">
+          {
+            sheet.alerts.items.map((alert) => (
+              <p class="bn-lib__alert" data-tone={alert.tone}>
+                {alert.text}
+              </p>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="bn-lib__entry" aria-labelledby="lib-progress">
+        <h3 class="bn-lib__name" id="lib-progress">{sheet.progress.name}</h3>
+        <div class="bn-lib__solo bn-lib__meter">
+          <label for="lib-progress-bar">{sheet.progress.label}</label>
+          <progress id="lib-progress-bar" max={sheet.progress.max} value={sheet.progress.value}>
+            {sheet.progress.text}
+          </progress>
+          <p class="bn-lib__meter-text">{sheet.progress.text}</p>
+        </div>
+      </section>
+
+      <section class="bn-lib__entry" aria-labelledby="lib-dialog">
+        <h3 class="bn-lib__name" id="lib-dialog">{sheet.dialog.name}</h3>
+        <div class="bn-lib__solo">
+          <dialog open class="bn-lib__dialog" aria-labelledby="lib-dialog-title">
+            <h4 class="bn-lib__dialog-title" id="lib-dialog-title">{sheet.dialog.title}</h4>
+            <p>{sheet.dialog.body}</p>
+            <div class="bn-lib__row">
+              <button type="button" class="bn-lib__btn bn-lib__btn--primary">{sheet.dialog.keep}</button>
+              <button type="button" class="bn-lib__btn bn-lib__btn--secondary">{sheet.dialog.cancel}</button>
+            </div>
+          </dialog>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="bn-lib__section" aria-labelledby="lib-screens">
+    <div class="bn-lib__section-head">
+      <h2 id="lib-screens">{screens.heading}</h2>
+    </div>
+
+    <div class="bn-lib__frames">
+      <figure class="bn-lib__frame">
+        <figcaption>{landing.caption}</figcaption>
+        <div class="bn-lib__screen bn-lib__landing">
+          <div class="bn-lib__bar">
+            <p class="bn-lib__brand">{landing.brand}</p>
+            <ul class="bn-lib__links">
+              {landing.nav.map((item) => <li><a>{item}</a></li>)}
+            </ul>
+          </div>
+
+          <div class="bn-lib__hero">
+            <div class="bn-lib__hero-text">
+              <h3 class="bn-lib__display">{landing.heading}</h3>
+              <p class="bn-lib__sub">{landing.sub}</p>
+            </div>
+            <div class="bn-lib__signup">
+              <div class="bn-lib__field">
+                <label for="lib-landing-email">{landing.email.label}</label>
+                <input
+                  id="lib-landing-email"
+                  class="bn-lib__input"
+                  type="email"
+                  autocomplete="off"
+                  placeholder={landing.email.placeholder}
+                />
+              </div>
+              <button type="button" class="bn-lib__btn bn-lib__btn--primary">{landing.action}</button>
+            </div>
+          </div>
+
+          <img class="ds-lib__photo bn-lib__hero-photo" src={hero.photo} alt={hero.title} loading="lazy" />
+
+          <ul class="bn-lib__features">
+            {
+              landing.features.map((feature) => (
+                <li>
+                  <h4>{feature.title}</h4>
+                  <p>{feature.text}</p>
+                </li>
+              ))
+            }
+          </ul>
+
+          <blockquote class="bn-lib__quote">
+            <p>{landing.quote.text}</p>
+            <footer>{landing.quote.cite}</footer>
+          </blockquote>
+
+          <p class="bn-lib__foot">{landing.footer}</p>
+        </div>
+      </figure>
+
+      <figure class="bn-lib__frame">
+        <figcaption>{pricing.caption}</figcaption>
+        <div class="bn-lib__screen bn-lib__pricing">
+          <h3 class="bn-lib__display" id="lib-pricing-title">{pricing.heading}</h3>
+          <div class="bn-lib__tabs bn-lib__periods" role="tablist" aria-labelledby="lib-pricing-title">
+            {
+              pricing.periods.map((period) => (
+                <button
+                  type="button"
+                  role="tab"
+                  class="bn-lib__tab"
+                  aria-selected={period === pricing.selected ? "true" : "false"}
+                >
+                  {period}
+                </button>
+              ))
+            }
+          </div>
+
+          <ul class="bn-lib__plans">
+            {
+              pricing.plans.map((plan) => (
+                <li class="bn-lib__plan" data-featured={plan.badge ? "true" : undefined}>
+                  <div class="bn-lib__plan-head">
+                    <h4>{plan.name}</h4>
+                    {plan.badge && <p class="bn-lib__plan-badge">{plan.badge}</p>}
+                  </div>
+                  <p class="bn-lib__price">{plan.monthly}</p>
+                  {plan.yearly && <p class="bn-lib__price-alt">{plan.yearly}</p>}
+                  <ul class="bn-lib__plan-features">
+                    {plan.features.map((feature) => (
+                      <li>{feature}</li>
+                    ))}
+                  </ul>
+                  <button
+                    type="button"
+                    class:list={[
+                      "bn-lib__btn",
+                      plan.badge ? "bn-lib__btn--primary" : "bn-lib__btn--secondary",
+                    ]}
+                  >
+                    {plan.action}
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="bn-lib__faqs">
+            {
+              pricing.faqs.map((faq) => (
+                <details>
+                  <summary>{faq.question}</summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </figure>
+
+      <figure class="bn-lib__frame">
+        <figcaption>{signIn.caption}</figcaption>
+        <div class="bn-lib__screen bn-lib__signin">
+          <h3 class="bn-lib__display">{signIn.heading}</h3>
+          <div class="bn-lib__signin-form">
+            <p class="bn-lib__alert" data-tone="error">{signIn.error}</p>
+            <div class="bn-lib__field">
+              <label for="lib-signin-email">{signIn.email}</label>
+              <input id="lib-signin-email" class="bn-lib__input" type="email" autocomplete="off" />
+            </div>
+            <div class="bn-lib__field">
+              <label for="lib-signin-password">{signIn.password}</label>
+              <input id="lib-signin-password" class="bn-lib__input" type="password" autocomplete="off" />
+            </div>
+            <label class="bn-lib__choice">
+              <input type="checkbox" />
+              <span>{signIn.remember}</span>
+            </label>
+            <div class="bn-lib__row">
+              <button type="button" class="bn-lib__btn bn-lib__btn--primary">{signIn.action}</button>
+              <a class="bn-lib__link">{signIn.forgot}</a>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="bn-lib__frame">
+        <figcaption>{settings.caption}</figcaption>
+        <div class="bn-lib__screen bn-lib__settings">
+          <ul class="bn-lib__side">
+            {
+              settings.nav.map((item) => (
+                <li>
+                  <a aria-current={item === settings.current ? "page" : undefined}>{item}</a>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="bn-lib__panels">
+            <section class="bn-lib__panel" aria-labelledby="lib-settings-profile">
+              <h3 id="lib-settings-profile">{settings.profile.heading}</h3>
+              <div class="bn-lib__field">
+                <label for="lib-settings-name">{settings.profile.name.label}</label>
+                <input
+                  id="lib-settings-name"
+                  class="bn-lib__input"
+                  type="text"
+                  autocomplete="off"
+                  value={settings.profile.name.value}
+                />
+              </div>
+              <div class="bn-lib__field">
+                <label for="lib-settings-email">{settings.profile.email.label}</label>
+                <input
+                  id="lib-settings-email"
+                  class="bn-lib__input"
+                  type="email"
+                  autocomplete="off"
+                  value={settings.profile.email.value}
+                />
+              </div>
+              <div class="bn-lib__field">
+                <label for="lib-settings-bio">{settings.profile.bio.label}</label>
+                <textarea id="lib-settings-bio" class="bn-lib__input" rows="3">{settings.profile.bio.value}</textarea>
+              </div>
+              <div class="bn-lib__row">
+                <button type="button" class="bn-lib__btn bn-lib__btn--primary">
+                  {settings.profile.action}
+                </button>
+              </div>
+            </section>
+
+            <section class="bn-lib__panel" aria-labelledby="lib-settings-notifications">
+              <h3 id="lib-settings-notifications">{settings.notifications.heading}</h3>
+              {
+                settings.notifications.switches.map((item) => (
+                  <button type="button" role="switch" class="bn-lib__switch" aria-checked={item.on ? "true" : "false"}>
+                    <span class="bn-lib__track" aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </button>
+                ))
+              }
+            </section>
+
+            <section class="bn-lib__panel" aria-labelledby="lib-settings-membership">
+              <h3 id="lib-settings-membership">{settings.membership.heading}</h3>
+              <p class="bn-lib__plan-name">{settings.membership.plan}</p>
+              <div class="bn-lib__meter">
+                <label for="lib-settings-progress">{settings.membership.progress.label}</label>
+                <progress
+                  id="lib-settings-progress"
+                  max={settings.membership.progress.max}
+                  value={settings.membership.progress.value}
+                >
+                  {settings.membership.progress.text}
+                </progress>
+                <p class="bn-lib__meter-text">{settings.membership.progress.text}</p>
+              </div>
+              <div class="bn-lib__row">
+                <button type="button" class="bn-lib__btn bn-lib__btn--secondary">
+                  {settings.membership.action}
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="bn-lib__frame bn-lib__frame--phone">
+        <figcaption id="lib-phone-caption">{phone.caption}</figcaption>
+        <div class="ds-lib__phone bn-lib__phone" tabindex="0" role="region" aria-labelledby="lib-phone-caption">
+          <div class="bn-lib__appbar">
+            <h3 id="lib-phone-title">{phone.appBar}</h3>
+            <div class="bn-lib__tabs" role="tablist" aria-labelledby="lib-phone-title">
+              {
+                phone.tabs.map((tab) => (
+                  <button type="button" role="tab" class="bn-lib__tab" aria-selected={tab === phone.selected ? "true" : "false"}>
+                    {tab}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <ul class="bn-lib__saved">
+            {
+              saved.map((post) => (
+                <li>
+                  <img class="ds-lib__photo" src={post.photo} alt="" loading="lazy" />
+                  <div>
+                    <h4>{post.title}</h4>
+                    <p>{post.author}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+
+          <ul class="bn-lib__bottombar">
+            {
+              phone.bottomBar.map((item) => (
+                <li>
+                  <a aria-current={item === phone.current ? "page" : undefined}>{item}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { wireLibraryControls } from "../../lib/library-controls";
+
+  wireLibraryControls();
+</script>
