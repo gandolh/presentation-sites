@@ -38,93 +38,93 @@ export const TEMPLATE_BODIES: Record<TemplateName, string> = {
 
 export function greeting(): string {
   return [
-    "Bună și bine ai venit la Ana Saloon! 💅",
+    "Bună și bine ai venit la Unghii by Ana!",
     "",
-    "Suntem salonul tău de manichiură din Târgu-Jiu. Cu ce te putem ajuta?",
+    "Sunt Ana și fac manichiură în Târgu-Jiu. Cu ce te pot ajuta?",
     "",
     "1️⃣ Servicii",
     "2️⃣ Prețuri",
     "3️⃣ Programare",
     "4️⃣ Locație & program",
     "",
-    "Scrie cuvântul (de ex. „Programare”) sau cifra. Oricând poți vorbi direct cu Ana. 🌸",
+    "Scrie cuvântul (de ex. „Programare”) sau cifra. Oricând îți pot răspunde și personal.",
   ].join("\n");
 }
 
 export function servicesReply(): string {
   return [
-    "Iată ce îți pregătim cu drag la Ana Saloon: 💖",
+    "Serviciile de la Unghii by Ana:",
     "",
-    "• Manichiură (clasică & semipermanentă) — îngrijită, rezistentă până la 3 săptămâni.",
-    "• Unghii cu gel — construcție pe tipsuri sau șablon, aspect impecabil.",
-    "• Nail Art — French, babyboomer, ombre, pictură manuală, adaptate stilului tău.",
+    "• Manichiură (clasică & semipermanentă): îngrijită, rezistentă până la 3 săptămâni.",
+    "• Unghii cu gel: construcție pe tipsuri sau șablon, aspect impecabil.",
+    "• Nail Art: French, babyboomer, ombre, pictură manuală, adaptate stilului tău.",
     "",
-    "Vrei să te programezi? Scrie „Programare”. 🌸",
+    "Vrei să te programezi? Scrie „Programare”.",
   ].join("\n");
 }
 
 export function pricesReply(): string {
   return [
-    "Prețurile noastre orientative: 🌸",
+    "Prețuri orientative:",
     "",
-    "• Manichiură — de la 80 lei",
-    "• Unghii cu gel — de la 150 lei",
-    "• Nail Art — de la 20 lei / unghie",
+    "• Manichiură: de la 80 lei",
+    "• Unghii cu gel: de la 150 lei",
+    "• Nail Art: de la 20 lei / unghie",
     "",
-    "Prețul final depinde de design și lungime. Spune-ne ce îți dorești și îți zicem exact. 💅",
+    "Prețul final depinde de design și lungime. Spune-mi ce îți dorești și îți zic exact.",
   ].join("\n");
 }
 
 export function bookingReply(): string {
   return [
-    "Ce frumos, abia așteptăm să te răsfățăm! 💅",
+    "Bine, hai să stabilim programarea.",
     "",
-    "Spune-ne, te rugăm:",
+    "Spune-mi:",
     "• ce serviciu îți dorești,",
     "• ziua și ora care ți-ar conveni.",
     "",
-    "Ana verifică disponibilitatea și îți confirmă imediat aici. 🌸",
+    "Verific disponibilitatea și îți confirm imediat aici.",
   ].join("\n");
 }
 
 export function locationReply(): string {
   return [
-    "Ne găsești în Târgu-Jiu, județul Gorj. 📍",
+    "Mă găsești în Târgu-Jiu, județul Gorj.",
     "",
     "Program:",
-    "• Luni – Vineri: 09:00 – 19:00",
-    "• Sâmbătă: 10:00 – 16:00",
+    "• Luni‒Vineri: 09:00‒19:00",
+    "• Sâmbătă: 10:00‒16:00",
     "• Duminică: închis",
     "",
-    "Pentru adresa exactă și hartă, intră pe site-ul nostru. Te așteptăm cu drag! 💖",
+    "Pentru adresa exactă și hartă, intră pe site. Te aștept cu drag!",
   ].join("\n");
 }
 
 export function awayReply(): string {
   return [
-    "Mulțumim pentru mesaj! 🌙 Momentan suntem închiși, dar revenim cât de curând.",
+    "Mulțumesc pentru mesaj! Acum sunt în afara programului și îți răspund cât de curând.",
     "",
-    "Program: Luni–Vineri 09:00–19:00, Sâmbătă 10:00–16:00.",
-    "Lasă-ne aici ziua și ora dorite, iar Ana îți răspunde de îndată ce deschidem. 💅",
+    "Program: Luni‒Vineri 09:00‒19:00, Sâmbătă 10:00‒16:00.",
+    "Lasă-mi aici ziua și ora dorite și îți răspund de îndată ce deschid.",
   ].join("\n");
 }
 
 export function handoffReply(): string {
-  return "Am notat și i-am transmis Anei. Îți răspunde personal cât de repede poate. 💖";
+  return "Am notat. Îți răspund eu, Ana, cât de repede pot.";
 }
 
 export function fallbackReply(): string {
   return [
-    "Hmm, nu sunt sigură că am înțeles. 🌸",
+    "Nu am înțeles mesajul.",
     "",
     "Poți scrie: Servicii, Prețuri, Programare sau Locație.",
-    "Sau, dacă preferi, Ana îți răspunde personal — spune-ne doar cu ce te putem ajuta.",
+    "Sau, dacă preferi, îți răspund personal. Spune-mi doar cu ce te pot ajuta.",
   ].join("\n");
 }
 
 export function optOutReply(): string {
   return [
-    "Am înțeles, nu îți mai trimitem mesaje. 🌸",
-    "Dacă te răzgândești, ne poți scrie oricând „START”. Toate cele bune de la Ana Saloon! 💖",
+    "Am înțeles, nu îți mai trimit mesaje.",
+    "Dacă te răzgândești, scrie-mi oricând „START”. Toate cele bune de la Unghii by Ana!",
   ].join("\n");
 }

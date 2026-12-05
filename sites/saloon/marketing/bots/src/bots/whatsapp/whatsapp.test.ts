@@ -142,7 +142,7 @@ test("inbound STOP opts the user out and sends one warm acknowledgement", async 
   const reply = log.whatsappMessages[0];
   assert.ok(reply);
   assert.equal(reply.kind, "service");
-  assert.match(reply.text, /nu îți mai trimitem mesaje/i);
+  assert.match(reply.text, /nu îți mai trimit mesaje/i);
   assert.equal(log.whatsappTemplates.length, 0);
 });
 

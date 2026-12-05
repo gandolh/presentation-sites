@@ -111,29 +111,29 @@ export function detectIntent(rawText: string): ReplyIntent {
   return "fallback";
 }
 
-const HUMAN_HANDOFF = "Dacă vrei să vorbești direct cu Ana, scrie-ne aici și revenim cu drag.";
+const HUMAN_HANDOFF = "Dacă vrei să vorbești direct cu mine, scrie-mi aici și revin cu drag.";
 
 const REPLIES: Record<Exclude<ReplyIntent, "stop">, string> = {
   greeting:
-    "Bună și bine ai venit la Ana Saloon! 💅 Spune-mi cu ce te pot ajuta: " +
+    "Bună și bine ai venit la Unghii by Ana! Spune-mi cu ce te pot ajuta: " +
     "Servicii, Prețuri, Programare sau Locație. " +
     `Pentru o programare, scrie-mi pe WhatsApp: ${WHATSAPP_BOOKING_URL}`,
   servicii:
-    "La Ana Saloon te răsfățăm cu: manichiură semipermanentă, construcție gel " +
-    "și nail art — totul îngrijit, cu produse de calitate. " +
+    "La Unghii by Ana te răsfăț cu: manichiură semipermanentă, construcție gel " +
+    "și nail art, totul îngrijit, cu produse de calitate. " +
     `Vrei o programare? Hai pe WhatsApp: ${WHATSAPP_BOOKING_URL}`,
   preturi:
     "Prețurile diferă în funcție de serviciu și model. Îți pregătesc cu drag o " +
-    "ofertă potrivită pentru tine — spune-mi ce îți dorești. " +
+    "ofertă potrivită pentru tine. Spune-mi ce îți dorești. " +
     `Pentru detalii și programare: ${WHATSAPP_BOOKING_URL}`,
   programare:
-    "Ce bine, abia aștept să te văd! ✨ Programările le facem rapid pe WhatsApp, " +
-    `într-un singur loc: ${WHATSAPP_BOOKING_URL} — îți confirm slotul acolo.`,
+    "Programările le fac rapid pe WhatsApp, " +
+    `într-un singur loc: ${WHATSAPP_BOOKING_URL}. Îți confirm slotul acolo.`,
   locatie:
-    "Ne găsești în Târgu-Jiu, Gorj. Îți trimit harta și detaliile exacte pe " +
+    "Mă găsești în Târgu-Jiu, Gorj. Îți trimit harta și detaliile exacte pe " +
     `WhatsApp când stabilim programarea: ${WHATSAPP_BOOKING_URL}`,
   program:
-    "Program: Luni–Vineri 09:00–19:00, Sâmbătă 10:00–16:00, Duminică închis. " +
+    "Program: Luni‒Vineri 09:00‒19:00, Sâmbătă 10:00‒16:00, Duminică închis. " +
     `Pentru un slot liber, scrie-mi pe WhatsApp: ${WHATSAPP_BOOKING_URL}`,
   fallback:
     "Mulțumesc pentru mesaj! Te pot ajuta cu Servicii, Prețuri, Programare sau " +
@@ -141,13 +141,13 @@ const REPLIES: Record<Exclude<ReplyIntent, "stop">, string> = {
 };
 
 export const AWAY_MESSAGE =
-  "Mulțumesc pentru mesaj! 🌙 Acum suntem în afara programului " +
-  "(Luni–Vineri 09:00–19:00, Sâmbătă 10:00–16:00). Îți răspundem de îndată ce " +
-  `deschidem. Între timp, poți lăsa o programare pe WhatsApp: ${WHATSAPP_BOOKING_URL}`;
+  "Mulțumesc pentru mesaj! Acum sunt în afara programului " +
+  "(Luni‒Vineri 09:00‒19:00, Sâmbătă 10:00‒16:00). Îți răspund de îndată ce " +
+  `deschid. Între timp, poți lăsa o programare pe WhatsApp: ${WHATSAPP_BOOKING_URL}`;
 
 export const STOP_ACK =
-  "Am notat — nu îți mai trimitem mesaje automate. Dacă vrei o programare " +
-  `oricând, suntem aici pe WhatsApp: ${WHATSAPP_BOOKING_URL}. O zi frumoasă! 🤍`;
+  "Am notat. Nu îți mai trimit mesaje automate. Dacă vrei o programare " +
+  `oricând, sunt aici pe WhatsApp: ${WHATSAPP_BOOKING_URL}. O zi frumoasă!`;
 
 export function replyFor(intent: ReplyIntent): string {
   if (intent === "stop") return STOP_ACK;

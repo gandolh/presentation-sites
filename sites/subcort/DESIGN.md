@@ -35,6 +35,10 @@ typography:
     fontWeight: 650
     lineHeight: "40px at 1280, 32px at 390"
     letterSpacing: "-0.01em"
+  big:
+    fontFamily: "Commissioner Variable, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    note: "24 px, the contact page's phone and e-mail lines (`.big`). Added 2026-12-05, no visual change."
   title:
     fontFamily: "Commissioner Variable, system-ui, sans-serif"
     fontSize: "1.25rem"
@@ -50,6 +54,10 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.625
+  small:
+    fontFamily: "Commissioner Variable, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    note: "15 px, the footer's sub line, links and address, the band numbers (in Plex Mono), the plates' small print and the legal pages. Added 2026-12-05, no visual change."
   label:
     fontFamily: "Commissioner Variable, system-ui, sans-serif"
     fontSize: "0.875rem"
@@ -188,9 +196,12 @@ Commissioner's latin-ext file maps ș and ț to the comma-below glyphs Romanian
 needs.
 
 The ladder is the `--text-*` tokens: `display` 52/56 650 (34/38 on a phone),
-`h2` 36/40 650 (28/32), `title` 20/26 600, `lede` 18/28 (17/26), `body` 16/26,
-`label` 14/20 500 in sentence case, `figure` Plex Mono 17/24 600. Labels are
-never uppercase or tracked.
+`h2` 36/40 650 (28/32), `big` 24 (the contact page's phone and e-mail lines),
+`title` 20/26 600, `lede` 18/28 (17/26), `body` 16/26, `small` 15 (the footer,
+the band numbers, the plates' small print and the legal pages), `label` 14/20 500
+in sentence case, `figure` Plex Mono 17/24 600. Labels are never uppercase or
+tracked. `big` and `small` were in the CSS before they were here; the unslop
+pass of 2026-12-05 wrote them down.
 
 **The Measurement-in-Mono Rule.** A number with a unit, a range, or a sheet
 code is set in Plex Mono with tabular figures. Language is Commissioner.

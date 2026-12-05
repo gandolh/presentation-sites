@@ -7,7 +7,7 @@ const defaults = {
   shortName: "AXA",
   tagline: "Tractări auto pe platformă, non-stop, în toată Oltenia.",
   description:
-    "AXA Tractări asigură tractări auto pe platformă omologată, non-stop, în Gorj, Dolj, Vâlcea, Olt și Mehedinți. Intervenție rapidă, prețuri transparente. Sunați 24/7.",
+    "AXA Tractări asigură tractări auto pe platformă omologată, non-stop, în Gorj, Dolj, Vâlcea, Olt și Mehedinți. Intervenție rapidă, prețuri transparente. Sună 24/7.",
   city: "Târgu-Jiu",
   county: "Gorj",
   region: "Oltenia",
