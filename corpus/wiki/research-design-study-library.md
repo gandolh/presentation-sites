@@ -129,7 +129,7 @@ colours such as celeste blue and olive green, on wet paper for the gradations, l
 The prototype ran on all eighteen placeholders. It displaces the photo with low-frequency turbulence, posterises
 luminance only (per-channel posterising banded the hues), adds paper grain and a deckled edge, and draws the clouds in
 SVG. The recipe, the palette with measured contrast, and the dossier draft are in
-[brief 36](../briefs/todo/36-design-study-painterly-anime-theme.md).
+[brief 36](../briefs/done/36-design-study-painterly-anime-theme.md).
 
 **Order in `styles.ts`**:
 
@@ -188,7 +188,7 @@ and the root README's screenshot are owner steps.
    [34](../briefs/done/34-design-study-library-ethereal-skeuomorphism-neumorphism.md),
    [35](../briefs/done/35-design-study-library-glassmorphism-liquid-glass-spatial.md): the other twelve, three per
    brief. 35 carries the glass trio's fixes and makes the library required for every style.
-3. [36](../briefs/todo/36-design-study-painterly-anime-theme.md): Painterly Anime;
+3. [36](../briefs/done/36-design-study-painterly-anime-theme.md): Painterly Anime;
    [37](../briefs/todo/37-design-study-bento-grid-and-material-3-expressive-themes.md): Bento Grid and Material 3
    Expressive; [38](../briefs/todo/38-design-study-y2k-chrome-and-pixel-art-themes.md): Y2K Chrome and Pixel Art. Each
    is a full theme with an owner look stop on its first page.

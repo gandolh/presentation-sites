@@ -1094,3 +1094,16 @@ style has one; the `library` flag is gone and check-routes requires the pages. `
 197 pages. Ready for deploy.
 
 [Brief](briefs/done/35-design-study-library-glassmorphism-liquid-glass-spatial.md).
+
+## [2026-12-05] brief 36 | design-study: Painterly Anime, a new style
+
+The first of the five new styles. A painted sky band opens every page: a sky gradient, cumulus drawn as SVG ellipses
+through turbulence and displacement and drifting 2% over a minute (still under reduced motion), two meadow bands. The
+feed is one column of wide entries, the photo left and the text right on one baseline, each with a small landscape
+motif. The photos are posterised on luminance only, with a deckled frame and paper grain. The library's controls are
+painted bodies behind their labels, so the edges wobble and the text never does. M PLUS Rounded 1c loads on this
+theme only. The dossier credits the studio's background art and Kazuo Oga, and its prompt descriptors name neither.
+`npm run check` exit 0; the build makes 211 pages; the docs site builds. The owner's look moved to the pull request's
+review. Ready for deploy.
+
+[Brief](briefs/done/36-design-study-painterly-anime-theme.md).
