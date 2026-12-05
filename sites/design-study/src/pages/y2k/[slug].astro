@@ -1,0 +1,19 @@
+---
+import type { Post } from "../../content/posts";
+import Shell from "../../themes/y2k/Shell.astro";
+import PostView from "../../themes/y2k/Post.astro";
+import { postPaths, postPage } from "../../lib/routes";
+
+export const getStaticPaths = postPaths;
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { style, title, description } = postPage("y2k", post);
+---
+
+<Shell style={style} title={title} description={description} subpath={post.slug}>
+  <PostView post={post} />
+</Shell>

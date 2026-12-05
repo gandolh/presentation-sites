@@ -4,11 +4,13 @@ export type StyleSlug =
   | "bento"
   | "brutalism"
   | "neo-brutalism"
+  | "pixel"
   | "maximalism"
   | "surrealism"
   | "bohemian"
   | "painterly-anime"
   | "ethereal"
+  | "y2k"
   | "skeuomorphism"
   | "neumorphism"
   | "claymorphism"
@@ -61,6 +63,13 @@ export const styles: Style[] = [
       "Brutalism after it got a colourist. Hard black outlines, flat offset shadows, primary blocks that shout.",
   },
   {
+    slug: "pixel",
+    name: "Pixel Art",
+    era: "1980s consoles, revived 2026",
+    blurb:
+      "Everything on a grid of square pixels. Bitmap type, stepped corners, a sixteen-colour palette.",
+  },
+  {
     slug: "maximalism",
     name: "Maximalism",
     era: "c. 2018 — ongoing",
@@ -94,6 +103,13 @@ export const styles: Style[] = [
     era: "c. 2021",
     blurb:
       "Light with the edges taken off. Bloom, low contrast, thin serifs, everything one step from dissolving.",
+  },
+  {
+    slug: "y2k",
+    name: "Y2K Chrome",
+    era: "c. 1998 — 2004, revived 2026",
+    blurb:
+      "Millennium optimism in silver. Chrome type, holographic foil, bubbly bevels and sparkles.",
   },
   {
     slug: "skeuomorphism",

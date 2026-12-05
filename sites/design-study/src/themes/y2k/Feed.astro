@@ -1,0 +1,43 @@
+---
+import { withBase } from "@sites/kit";
+import { POSTS_PER_PAGE, type Post } from "../../content/posts";
+import PostCarousel from "../../components/PostCarousel.astro";
+import Pager from "../../components/Pager.astro";
+import Sparkle from "./Sparkle.astro";
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+---
+
+<ol class="y2-feed" data-ds-feed data-per-page={POSTS_PER_PAGE}>
+  {
+    posts.map((post, i) => (
+      <li class="ds-feed__item y2-panel y2-entry">
+        {i % 2 === 0 && <Sparkle class="y2-spark--entry" />}
+        <div class="y2-entry__media y2-bezel">
+          <PostCarousel post={post} />
+        </div>
+        <div class="y2-entry__text">
+          <p class="y2-entry__date">{dateFormat.format(new Date(post.date))}</p>
+          <h2 class="y2-entry__title">
+            <a href={withBase(`/y2k/${post.slug}/`)}>{post.title}</a>
+          </h2>
+          <p class="y2-entry__dek">{post.dek}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<div class="y2-pager">
+  <Pager />
+</div>

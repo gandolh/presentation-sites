@@ -1,0 +1,20 @@
+---
+import { iconRects, type IconName } from "./icons";
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg
+  class:list={["pix-icon", className]}
+  viewBox="0 0 12 12"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+>
+  {iconRects(name).map(({ x, y, w }) => <rect x={x} y={y} width={w} height="1" />)}
+</svg>
