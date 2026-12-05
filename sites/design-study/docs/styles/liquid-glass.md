@@ -51,7 +51,7 @@ Glassmorphism with a new name.
   each photo runs edge to edge across the column, with its title, dek and byline
   on the ground below it. The post page is the same column, photo first.
 - **The top toolbar** is a capsule 3.25rem tall (radius 1.625rem), fixed 1rem
-  from the top. It holds the wordmark, Library and All 14 styles.
+  from the top. It holds the wordmark, Library and All N styles.
 - **The bottom tab bar** is a capsule of the same height, floating 1rem above
   the switcher. On the feed it holds the pager; on a post it holds the
   carousel's arrows and dots. It is full column width at the top of the page

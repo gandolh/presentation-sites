@@ -1,0 +1,153 @@
+---
+import Document from "../../layouts/Document.astro";
+import { site } from "../../content/site";
+import { withBase } from "@sites/kit";
+import type { Style } from "../../content/styles";
+import { meta } from "./meta";
+
+import "@fontsource/m-plus-rounded-1c/latin-400.css";
+import "@fontsource/m-plus-rounded-1c/latin-700.css";
+import "@fontsource/m-plus-rounded-1c/latin-ext-400.css";
+import "@fontsource/m-plus-rounded-1c/latin-ext-700.css";
+import "./theme.css";
+
+interface Props {
+  style: Style;
+  title: string;
+  description?: string;
+  subpath?: string;
+}
+
+const { style, title, description, subpath } = Astro.props;
+
+const MarkTag = subpath ? "p" : "h1";
+
+/** One cumulus heap: a shadow layer in the low sky, then the cloud on top, both run through #pa-cloud. */
+const clouds = [
+  { x: 150, y: 92, s: 1 },
+  { x: 520, y: 58, s: 0.7 },
+  { x: 860, y: 120, s: 1.15 },
+  { x: 1180, y: 70, s: 0.8 },
+];
+const puffs = [
+  { cx: 0, cy: 0, rx: 120, ry: 40 },
+  { cx: -60, cy: -24, rx: 62, ry: 44 },
+  { cx: 22, cy: -46, rx: 74, ry: 58 },
+  { cx: 92, cy: -18, rx: 58, ry: 40 },
+];
+---
+
+<Document
+  slug={style.slug}
+  title={title}
+  description={description}
+  subpath={subpath}
+  themeColor={meta.themeColor}
+  scheme={meta.scheme}
+>
+  <div class="ds-page">
+    <svg class="pa-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="pa-cloud" x="-30%" y="-60%" width="160%" height="220%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="70" xChannelSelector="R" yChannelSelector="G" />
+          <feGaussianBlur stdDeviation="2.5" />
+        </filter>
+        <filter id="pa-paint" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="noise" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="7"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="wobble"
+          />
+          <feGaussianBlur in="wobble" stdDeviation="0.8" result="soft" />
+          <feColorMatrix
+            in="soft"
+            type="matrix"
+            values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"
+            result="luma"
+          />
+          <feComponentTransfer in="luma" result="steps">
+            <feFuncR type="discrete" tableValues="0.14 0.30 0.46 0.62 0.78 0.92" />
+            <feFuncG type="discrete" tableValues="0.14 0.30 0.46 0.62 0.78 0.92" />
+            <feFuncB type="discrete" tableValues="0.14 0.30 0.46 0.62 0.78 0.92" />
+          </feComponentTransfer>
+          <feBlend in="steps" in2="soft" mode="luminosity" result="poster" />
+          <feColorMatrix in="poster" type="saturate" values="1.12" result="painted" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="1" seed="2" result="bristle" />
+          <feDisplacementMap in="painted" in2="bristle" scale="2.5" xChannelSelector="R" yChannelSelector="B" />
+        </filter>
+        <filter id="pa-deckle" x="-4%" y="-4%" width="108%" height="108%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="11" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="pa-deckle-light" x="-4%" y="-8%" width="108%" height="116%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="11" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <header class="pa-sky">
+      <div class="pa-sky__clouds" aria-hidden="true">
+        <svg viewBox="0 0 1400 220" preserveAspectRatio="xMidYMid slice" focusable="false">
+          {
+            clouds.map((cloud) => (
+              <g transform={`translate(${cloud.x} ${cloud.y}) scale(${cloud.s})`} filter="url(#pa-cloud)">
+                <g class="pa-sky__shade" transform="translate(6 14)">
+                  {puffs.map((p) => (
+                    <ellipse cx={p.cx} cy={p.cy} rx={p.rx} ry={p.ry} />
+                  ))}
+                </g>
+                <g class="pa-sky__puff">
+                  {puffs.map((p) => (
+                    <ellipse cx={p.cx} cy={p.cy} rx={p.rx * 0.94} ry={p.ry * 0.9} />
+                  ))}
+                </g>
+              </g>
+            ))
+          }
+        </svg>
+      </div>
+
+      <div class="pa-sky__inner">
+        <p class="pa-sky__links">
+          <a href={withBase("/")}>return to the index</a>
+          <a href={withBase(`/${style.slug}/library/`)}>Library</a>
+        </p>
+        <div class="pa-sky__title">
+          <MarkTag class="pa-sky__mark"><a href={withBase("/painterly-anime/")}>{site.name}</a></MarkTag>
+          <p class="pa-sky__style">{style.name}</p>
+        </div>
+      </div>
+
+      <svg class="pa-sky__meadow" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path
+          class="pa-sky__hill"
+          d="M0 58 C 120 40, 210 30, 330 44 S 560 72, 700 50 S 930 18, 1060 34 S 1300 64, 1440 40 L 1440 120 L 0 120 Z"
+        />
+        <path
+          class="pa-sky__field"
+          d="M0 86 C 160 70, 280 92, 420 80 S 650 60, 800 76 S 1040 98, 1180 82 S 1360 70, 1440 78 L 1440 120 L 0 120 Z"
+        />
+        <path
+          class="pa-sky__edge"
+          d="M0 112 C 90 108, 170 114, 260 110 S 430 106, 520 111 S 700 115, 800 110 S 990 105, 1080 111 S 1290 115, 1440 109 L 1440 120 L 0 120 Z"
+        />
+      </svg>
+    </header>
+
+    <div class="pa-wrap">
+      <main>
+        <slot />
+      </main>
+
+      <footer class="pa-foot">
+        <p>Painted on paper, one wash at a time. {site.name} &mdash; {style.era}.</p>
+      </footer>
+    </div>
+  </div>
+</Document>

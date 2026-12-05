@@ -1,0 +1,62 @@
+---
+import { withBase } from "@sites/kit";
+import { POSTS_PER_PAGE, type Post } from "../../content/posts";
+import PostCarousel from "../../components/PostCarousel.astro";
+import Pager from "../../components/Pager.astro";
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+
+/**
+ * Tile sizes by position, never by content: a 2 × 2 photo tile, two 1 × 1 text tiles, a 2 × 1 photo tile, repeated.
+ * Four posts fill two rows of four exactly, so each page of the pager is one whole pattern.
+ */
+const PATTERN = ["big", "text", "text", "wide"] as const;
+const kindOf = (i: number) => PATTERN[i % PATTERN.length] ?? "text";
+---
+
+<ol class="bn-grid bn-feed" data-ds-feed data-per-page={POSTS_PER_PAGE}>
+  {
+    posts.map((post, i) => {
+      const kind = kindOf(i);
+      const href = withBase(`/bento/${post.slug}/`);
+      const date = <p class="bn-post__date">{dateFormat.format(new Date(post.date))}</p>;
+      return (
+        <li class:list={["ds-feed__item", "bn-tile", "bn-post", `bn-post--${kind}`]}>
+          {kind !== "text" && (
+            <div class="bn-post__media">
+              <PostCarousel post={post} />
+            </div>
+          )}
+          <div class="bn-post__text">
+            {kind === "text" && date}
+            <h2 class="bn-post__title">
+              <a href={href}>{post.title}</a>
+            </h2>
+            {kind === "wide" && <p class="bn-post__dek">{post.dek}</p>}
+            {kind !== "text" && date}
+          </div>
+        </li>
+      );
+    })
+  }
+</ol>
+
+<div class="bn-grid bn-tail">
+  <p class="bn-tile bn-tile--dark bn-count">
+    <span class="bn-count__n">{posts.length}</span>
+    <span class="bn-count__label">posts</span>
+  </p>
+  <div class="bn-tile bn-tail__pager">
+    <Pager />
+  </div>
+</div>

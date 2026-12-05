@@ -1,15 +1,20 @@
 export type StyleSlug =
   | "minimalism"
   | "swiss"
+  | "bento"
   | "brutalism"
   | "neo-brutalism"
+  | "pixel"
   | "maximalism"
   | "surrealism"
   | "bohemian"
+  | "painterly-anime"
   | "ethereal"
+  | "y2k"
   | "skeuomorphism"
   | "neumorphism"
   | "claymorphism"
+  | "material-expressive"
   | "glassmorphism"
   | "liquid-glass"
   | "spatial";
@@ -37,6 +42,13 @@ export const styles: Style[] = [
       "The grid is the design. Objective typography, flush-left, ranged on a baseline nobody is allowed to break.",
   },
   {
+    slug: "bento",
+    name: "Bento Grid",
+    era: "c. 2022 — ongoing",
+    blurb:
+      "Everything in tiles. Mixed sizes on one dense grid, one idea per tile, the biggest tile for the biggest idea.",
+  },
+  {
     slug: "brutalism",
     name: "Brutalism",
     era: "Web, c. 2014",
@@ -49,6 +61,13 @@ export const styles: Style[] = [
     era: "c. 2020",
     blurb:
       "Brutalism after it got a colourist. Hard black outlines, flat offset shadows, primary blocks that shout.",
+  },
+  {
+    slug: "pixel",
+    name: "Pixel Art",
+    era: "1980s consoles, revived 2026",
+    blurb:
+      "Everything on a grid of square pixels. Bitmap type, stepped corners, a sixteen-colour palette.",
   },
   {
     slug: "maximalism",
@@ -72,11 +91,25 @@ export const styles: Style[] = [
       "Handmade warmth. Terracotta and clay, arch shapes, paper grain, type that looks written rather than set.",
   },
   {
+    slug: "painterly-anime",
+    name: "Painterly Anime",
+    era: "Animation backgrounds, 1980s — ongoing",
+    blurb:
+      "Poster-colour skies and meadows. Flat painted shapes, soft wobbling edges, paper under everything.",
+  },
+  {
     slug: "ethereal",
     name: "Ethereal",
     era: "c. 2021",
     blurb:
       "Light with the edges taken off. Bloom, low contrast, thin serifs, everything one step from dissolving.",
+  },
+  {
+    slug: "y2k",
+    name: "Y2K Chrome",
+    era: "c. 1998 — 2004, revived 2026",
+    blurb:
+      "Millennium optimism in silver. Chrome type, holographic foil, bubbly bevels and sparkles.",
   },
   {
     slug: "skeuomorphism",
@@ -98,6 +131,12 @@ export const styles: Style[] = [
     era: "2021",
     blurb:
       "Inflated and friendly. Huge radii, pastel fills, a puffy double shadow that reads as modelling clay.",
+  },
+  {
+    slug: "material-expressive",
+    name: "Material 3 Expressive",
+    era: "Google, 2025",
+    blurb: "Bold tonal colour, shapes that morph, springy motion and emphasised type.",
   },
   {
     slug: "glassmorphism",

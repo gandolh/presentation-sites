@@ -1,0 +1,11 @@
+---
+import Shell from "../../themes/painterly-anime/Shell.astro";
+import Library from "../../themes/painterly-anime/Library.astro";
+import { libraryPage } from "../../lib/routes";
+
+const { style, title, description } = libraryPage("painterly-anime");
+---
+
+<Shell style={style} title={title} description={description} subpath="library">
+  <Library />
+</Shell>

@@ -2,7 +2,7 @@
 
 ## What it is
 
-A UI/UX study, shipped as a working site. One blog is rendered fourteen times,
+A UI/UX study, shipped as a working site. One blog is rendered nineteen times,
 once per design language, with the content held constant so that everything
 that changes between renderings is design.
 
@@ -12,7 +12,7 @@ unremarkable: a blog *about design* would put its thumb on the scale.
 
 ## Who it is for
 
-1. **Someone choosing a direction.** Fourteen styles applied to identical
+1. **Someone choosing a direction.** Nineteen styles applied to identical
    content, switchable in one keystroke, with position preserved — so the same
    post can be compared across all of them rather than judged from a mood board.
 2. **Someone building in one of them.** Every theme is a complete, working
@@ -42,7 +42,7 @@ unremarkable: a blog *about design* would put its thumb on the scale.
   shows ("Buttons", "Pricing") and explains nothing. The analysis lives in
   `docs/styles/`. This was an explicit decision, not an omission.
 - **No real content.** Fictional posts, generated placeholders, `noindex` on
-  every page. Fourteen duplicates of the same twelve articles is exactly what a
+  every page. Nineteen duplicates of the same twelve articles is exactly what a
   search engine treats as spam.
 - **No theme-neutral "best practice" flattening.** Where a style's own rules
   produce a bad interface — brutalism's full-window measure, neumorphism's

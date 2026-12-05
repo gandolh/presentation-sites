@@ -1,0 +1,65 @@
+---
+import Document from "../../layouts/Document.astro";
+import { site } from "../../content/site";
+import { withBase } from "@sites/kit";
+import { styles, type Style } from "../../content/styles";
+import { meta } from "./meta";
+import Sparkle from "./Sparkle.astro";
+
+import "@fontsource-variable/unbounded/wght.css";
+import "./theme.css";
+
+interface Props {
+  style: Style;
+  title: string;
+  description?: string;
+  subpath?: string;
+}
+
+const { style, title, description, subpath } = Astro.props;
+
+const MarkTag = subpath ? "p" : "h1";
+const here = (on: boolean) => (on ? "page" : undefined);
+---
+
+<Document
+  slug={style.slug}
+  title={title}
+  description={description}
+  subpath={subpath}
+  themeColor={meta.themeColor}
+  scheme={meta.scheme}
+>
+  <div class="ds-page">
+    <div class="y2-wrap">
+      <header class="y2-bar y2-head">
+        <Sparkle class="y2-spark--head-a" />
+        <Sparkle class="y2-spark--head-b" />
+        <MarkTag class="y2-mark"><a href={withBase("/y2k/")}>{site.name}</a></MarkTag>
+        <p class="y2-head__style">
+          <span class="y2-head__name">{style.name}</span>
+          <span class="y2-head__era">{style.era}</span>
+        </p>
+      </header>
+
+      <div class="y2-body">
+        <nav class="y2-rail" aria-label={site.name}>
+          <a class="y2-pill" href={withBase("/y2k/")} aria-current={here(!subpath)}>Feed</a>
+          <a class="y2-pill" href={withBase(`/${style.slug}/library/`)} aria-current={here(subpath === "library")}
+            >Library</a
+          >
+          <a class="y2-pill" href={withBase("/")}>All {styles.length} styles</a>
+        </nav>
+
+        <main class="y2-main">
+          <slot />
+        </main>
+      </div>
+
+      <footer class="y2-bar y2-foot">
+        <Sparkle class="y2-spark--foot" />
+        <p>{site.name} &mdash; best viewed at 1024 &times; 768, in silver.</p>
+      </footer>
+    </div>
+  </div>
+</Document>

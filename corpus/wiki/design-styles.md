@@ -1,13 +1,15 @@
 ---
-summary: Where the repo's design-language reference lives and how to reuse it — fourteen per-style dossiers under sites/design-study/docs/styles/, each carrying a CSS image-treatment recipe and prompt descriptors for generating imagery in that style.
-updated: 2026-08-23
+summary: Where the repo's design-language reference lives and how to reuse it — nineteen per-style dossiers under sites/design-study/docs/styles/, each carrying a CSS image-treatment recipe and prompt descriptors for generating imagery in that style.
+updated: 2026-12-05
 ---
 
 # Design-language reference
 
-This repo now carries a worked reference for fourteen interface design
-languages, built as `sites/design-study` — one fictional blog rendered fourteen
-times with the content held constant.
+This repo now carries a worked reference for nineteen interface design
+languages, built as `sites/design-study` ("Nineteen Renderings") — one fictional
+blog rendered nineteen times with the content held constant. Each style also has
+a library page: the same twelve components and five screens, drawn in that
+style.
 
 The **site** is a skin gallery and carries no commentary, by decision. The
 **written study** is the reusable artefact and lives with the code it describes:
@@ -17,7 +19,7 @@ The **site** is a skin gallery and carries no commentary, by decision. The
 
 ## Why the dossiers are not in this corpus
 
-Fourteen pages here would blow the retrieval budget in
+Nineteen pages here would blow the retrieval budget in
 [CLAUDE.md](../CLAUDE.md) (2–3 wiki pages), swamp the generated catalog in
 [index.md](../index.md), and duplicate per-site content, which this corpus is
 not supposed to do. So the corpus keeps one pointer — this page — and the
@@ -37,14 +39,18 @@ is built. Two are the **reuse payload**:
 - **Prompt descriptors** — a compact bag of concrete visual terms for an image
   model: subject, lighting, palette, texture, framing.
 
+The dossiers written from 2026-12-05 on also name their nearest neighbours in
+the study and cite their dated sources.
+
 Those two sections exist because the intended second use of this work is
 **generating Instagram-ratio post imagery in a chosen style**, not only styling
 web pages. Treat a dossier as an image brief, not just a CSS reference.
 
-## The fourteen
+## The nineteen
 
-Minimalism · Swiss Design · Brutalism · NeoBrutalism · Maximalism · Surrealism ·
-Bohemian · Ethereal · Skeuomorphism · Neumorphism · Claymorphism ·
+Minimalism · Swiss Design · Bento Grid · Brutalism · NeoBrutalism · Pixel Art ·
+Maximalism · Surrealism · Bohemian · Painterly Anime · Ethereal · Y2K Chrome ·
+Skeuomorphism · Neumorphism · Claymorphism · Material 3 Expressive ·
 Glassmorphism · Liquid Glass · Spatial UI.
 
 Canonical order and slugs live in

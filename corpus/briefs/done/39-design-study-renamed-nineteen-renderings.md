@@ -88,3 +88,38 @@ All settled.
 ## Owner decisions
 
 - Controller's call (owner may overrule): "Nineteen Renderings".
+
+## Outcome (2026-12-05)
+
+Done, Ready for deploy (`node cli.ts design-study deploy`), with the vps-deploy stack edit and the README screenshot
+retake as owner steps.
+
+- **Commits.** `7ce3b48` the rename; plus the close.
+- **What changed.** `site.ts` (`description`, `studyName`, `studyDescription`), the site's README, `PRODUCT.md` and
+  `DESIGN.md`, `docs/styles/README.md`, the docs site's `docusaurus.config.ts`, `package.json` description,
+  `sidebars.ts` ("The nineteen") and `docs/index.mdx` (267 pages, all nineteen styles in `styles.ts` order), the corpus's
+  `design-styles.md` (summary, intro, the retrieval-budget line, "The nineteen" list, and a line that the newer dossiers
+  name their neighbours and sources), `overview.md`'s row, `status.md`'s design-study row, and the root README's caption
+  ("one blog in 19 styles") and alt text. The landing's `<title>` was already built from `studyName` and
+  `styles.length`, so `src/pages/index.astro` needed no edit.
+- **Beyond the list.** The re-run grep also found "All 14 styles" in `docs/styles/spatial.md` and `liquid-glass.md`;
+  both now say "All N styles", as the newer dossiers do.
+- **One exception to the grep.** The first run also returns `src/lib/count.ts`'s `14: "fourteen"`. It is brief 31's
+  number-to-word table (14 to 20) behind Swiss's "All nineteen styles", code rather than prose, and not among this
+  brief's files, so it stays.
+- **The alt text** describes the screenshot the owner retakes ("Nineteen Renderings", cards starting Minimalism, Swiss
+  Design, Bento Grid). Until the retake, the image still shows the old title.
+- **Checks run.**
+  - Both grep runs: the first returns only `glassmorphism.md`'s panel line and `count.ts`; the second only the dated
+    history in `research-design-study-library.md`.
+  - `npm run check` exit 0; `bash corpus/lint.sh` exit 0 (with `--index` to refresh the catalog's summary).
+  - `npm run design-study:build` exit 0, 267 pages; `npm run design-study:docs` exit 0, 23 pages synced.
+  - In the build: the landing's `<title>` reads "Nineteen Renderings — one blog, 19 design languages" and its `<h1>`
+    "Nineteen Renderings"; 112 pages say "All 19 styles" and Swiss's 14 "All nineteen styles"; the Switcher's sheet
+    title reads "19 renderings of one blog" on all 266 theme pages and its count "/19".
+- **Checks skipped.** None of the brief's.
+- **Owner steps.**
+  - In vps-deploy, `stacks/design-study.ts`: the `title` "Nineteen Renderings", the `description` "Nineteen Renderings
+    — one blog in 19 design languages", and the `routeNotes` "14" to "19". Commit it there.
+  - Retake the root README's design-study screenshot with `docs/images/shots.md`'s recipe.
+  - `node cli.ts design-study deploy`.

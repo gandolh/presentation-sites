@@ -2,7 +2,7 @@
   "name": "@sites/design-study-docs",
   "version": "1.0.0",
   "private": true,
-  "description": "Fourteen Renderings documentation site — narrative rendered from the site's own markdown, diagrams compiled by archify, built with Docusaurus.",
+  "description": "Nineteen Renderings documentation site — narrative rendered from the site's own markdown, diagrams compiled by archify, built with Docusaurus.",
   "scripts": {
     "sync-corpus": "node scripts/sync-corpus.mjs",
     "diagrams": "node scripts/build-diagrams.mjs",
