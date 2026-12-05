@@ -1,0 +1,12 @@
+---
+/** A 4-point sparkle: decoration only, so always aria-hidden. */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg class:list={["y2-spark", className]} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M12 0C12.9 8.1 15.9 11.1 24 12C15.9 12.9 12.9 15.9 12 24C11.1 15.9 8.1 12.9 0 12C8.1 11.1 11.1 8.1 12 0Z" />
+</svg>

@@ -181,3 +181,48 @@ Everything in the wiring list above, plus `corpus/briefs/`, `corpus/log.md` and 
   - the name "Painterly Anime";
   - M PLUS Rounded 1c;
   - prompt descriptors without the studio's name.
+
+## Outcome (2026-12-05)
+
+Done, Ready for deploy (`node cli.ts design-study deploy`). The owner's look at step 3 was not taken. The owner told the
+session to go full auto, so the shots were sent in the session and the look moved to the pull request's review.
+
+- **Commits.** `998787d` the theme (feed, post and library); `d2e4b73` the dossier and the docs wiring; plus the close.
+- **The page.** A sky band opens every page: the gradient, four cumulus heaps (a sky-low shade under a cloud layer,
+  through `#pa-cloud`: turbulence 0.012 with 4 octaves, displacement 70, blur 2.5), two meadow bands and a wobbling paper
+  edge. The cloud layer drifts 2% over 60 s and back, and has `animation: none` under reduced motion. The wordmark sits
+  in sky ink on the sky middle. The navigation sits on a small cloud, because sky ink on sky top is large-text only.
+  The feed is one column, the photo left at 23rem (4:5), the text right, with `align-items: last baseline`, stacking
+  under 48rem. The motifs are CSS background SVGs on the text's `::before`, cycling by `:nth-child`. A post shows the
+  carousel first, in the painted frame, and the body in a 38rem measure.
+- **The image treatment** is the brief's recipe, with `color-interpolation-filters="sRGB"` so the luminance steps are
+  even. `#pa-paint` is on `.ds-carousel__image` and `.ds-lib__photo`. `#pa-deckle` is on the carousel viewport (6px
+  radius), and is chained after `#pa-paint` on the library photos. The paper grain sits on each slide's `::after`, not
+  the viewport's, because the viewport scrolls natively before hydration and the grain would scroll away.
+- **The library.** Every control with a label (buttons, tabs, badges, the plan badge, the current nav link) draws its
+  body in a `::before` behind the text, under `#pa-deckle-light` (scale 2), with a 2px outline and uneven corners. So the
+  edge wobbles and the label never does. Checkboxes, radios and the switch track take the light deckle directly. Inputs
+  and selects keep a straight edge with uneven corners. "Ink-brown" was read as the palette's ink `#2e3a2f`, since the
+  palette has no brown. Primary buttons are meadow deep with paper text. Focus is a 3px meadow-deep ring offset by 3px.
+  The phone frame's app bar is a strip of sky, centred, because the shared frame clips 16px on each side at 390px.
+- **The font.** `@fontsource/m-plus-rounded-1c` 5.3.0, latin and latin-ext at 400 and 700. The container's npm 10.9.9
+  rewrote the lockfile and dropped its `libc` fields, so only the font's two lockfile entries were kept, added by hand.
+  `npm ls` resolves the package.
+- **The paper** grain is on `[data-theme="painterly-anime"]`, not on `.ds-page`, so the Switcher's spacer below the
+  theme matches it.
+- **Checks run.**
+  - `npm run check` exit 0.
+  - `npm run design-study:build` exit 0, 211 pages.
+  - `npm run design-study:docs` exit 0, 19 pages synced.
+  - The feed, the twelve posts and the library at 390 and 1440: one `<h1>` each, no horizontal overflow, no duplicate
+    id, no untyped button, no page error.
+  - The library page's text is identical to Bohemian's (`textContent`).
+  - `/swiss/` and `/bohemian/` request no M PLUS file; `/painterly-anime/` requests the four.
+  - With reduced motion the cloud layer's animation is `none` and it doesn't move in 3 s; without it, it moves.
+  - The contrast pairs in use, from the tokens: ink on paper 10.38, meadow deep on paper 5.43, quiet on paper 4.95,
+    sky ink on sky middle 6.46 and on cloud 10.92, paper on meadow deep 5.43, ink on sky low 9.20, quiet on cloud 5.36,
+    roof red on cloud 4.67 (badge edges and the plan badge only).
+- **Checks skipped.** Firefox and Safari (not installed); the SVG filters are standard, but their cost on a slow phone
+  isn't measured. Contrast was computed from the tokens, not sampled from the painted pixels.
+- **Owner steps.** The look (shots sent in the session: the feed at 1280 × 800 and 390 × 844, a post, the library);
+  then `node cli.ts design-study deploy`.

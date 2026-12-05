@@ -71,7 +71,7 @@ cards, so neither does this theme.
   row is an ambient-level platter that lifts toward the viewer on hover. The
   post page is the same window with the 3D carousel and the body.
 - **The tab-bar ornament** is a vertical capsule at the lifted level, 1rem off
-  the window's leading edge. It holds Feed, Library and All 14 styles as
+  the window's leading edge. It holds Feed, Library and All N styles as
   icon-and-label buttons 3.5rem tall, and stays centred in the viewport while
   the window scrolls (`position: sticky`). It has its own grid column, mirrored
   by an empty one on the far side, so the window stays centred. At 48rem and

@@ -1,0 +1,11 @@
+---
+import Shell from "../../themes/painterly-anime/Shell.astro";
+import Feed from "../../themes/painterly-anime/Feed.astro";
+import { feedPage } from "../../lib/routes";
+
+const { style, posts, title, description } = feedPage("painterly-anime");
+---
+
+<Shell style={style} title={title} description={description}>
+  <Feed posts={posts} />
+</Shell>

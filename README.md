@@ -11,7 +11,7 @@ Websites for small businesses in Gorj, Romania, one static Astro site per busine
 <tr>
 <td width="33%" valign="top"><img src="docs/images/subcort-home.webp" alt="Subcort home page: the headline 'Un spațiu pregătit, oriunde ai nevoie de el.' on a white card over a sage grid, a line drawing of a marquee tent, and a strip of tent sizes below it"><br><b>Event tent rental</b> demo, Gorj<br><code>/subcort/</code></td>
 <td width="33%" valign="top"><img src="docs/images/churchix-home.webp" alt="Parish home page built on Churchix: the parish name in a large burgundy serif, the next service, and this week's schedule"><br><b>Orthodox parish</b> on the Churchix platform<br><code>/churchix/</code></td>
-<td width="33%" valign="top"><img src="docs/images/design-study-home.webp" alt="Fourteen Renderings index page: the title on a dark background above a grid of style cards, starting with Minimalism, Swiss Design and Brutalism"><br><b>Design study</b>: one blog in 14 styles<br><code>/design-study/</code></td>
+<td width="33%" valign="top"><img src="docs/images/design-study-home.webp" alt="Nineteen Renderings index page: the title on a dark background above a grid of style cards, starting with Minimalism, Swiss Design and Bento Grid"><br><b>Design study</b>: one blog in 19 styles<br><code>/design-study/</code></td>
 </tr>
 </table>
 

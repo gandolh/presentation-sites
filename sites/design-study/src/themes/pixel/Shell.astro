@@ -1,0 +1,96 @@
+---
+import Document from "../../layouts/Document.astro";
+import { site } from "../../content/site";
+import { withBase } from "@sites/kit";
+import { styles, type Style } from "../../content/styles";
+import { meta } from "./meta";
+import Icon from "./Icon.astro";
+import { iconMask } from "./icons";
+
+import "@fontsource-variable/pixelify-sans/wght.css";
+import "./theme.css";
+
+interface Props {
+  style: Style;
+  title: string;
+  description?: string;
+  subpath?: string;
+}
+
+const { style, title, description, subpath } = Astro.props;
+
+const MarkTag = subpath ? "p" : "h1";
+const here = (on: boolean) => (on ? "page" : undefined);
+
+/** The icons CSS needs (the carousel's arrows, the checks), as masks drawn from the same grids as <Icon>. */
+const iconVars = {
+  "--pix-arrow": iconMask("arrow"),
+  "--pix-check": iconMask("check"),
+  "--pix-star": iconMask("star"),
+  "--pix-bookmark": iconMask("bookmark"),
+};
+---
+
+<Document
+  slug={style.slug}
+  title={title}
+  description={description}
+  subpath={subpath}
+  themeColor={meta.themeColor}
+  scheme={meta.scheme}
+>
+  <div class="ds-page" style={iconVars}>
+    <svg class="pix-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <!--
+        Pixelate: flatten the photo onto paper, sample one 2 × 2 dot per 6px cell, tile the samples, then dilate each
+        dot to fill its cell. Then lift the saturation a little and posterise each channel to four steps taken from
+        Sweetie 16's own channel values, so the photo reads as the palette.
+      -->
+      <filter id="pix-pixelate" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feFlood flood-color="#f4f4f4" result="paper"></feFlood>
+        <feComposite in="SourceGraphic" in2="paper" operator="over" result="flat"></feComposite>
+        <feFlood x="2" y="2" width="2" height="2" flood-color="#f4f4f4"></feFlood>
+        <feComposite width="6" height="6"></feComposite>
+        <feTile result="dots"></feTile>
+        <feComposite in="flat" in2="dots" operator="in"></feComposite>
+        <feMorphology operator="dilate" radius="2"></feMorphology>
+        <feColorMatrix type="saturate" values="1.25"></feColorMatrix>
+        <feComponentTransfer>
+          <feFuncR type="discrete" tableValues="0.10 0.36 0.69 0.94"></feFuncR>
+          <feFuncG type="discrete" tableValues="0.10 0.36 0.69 0.94"></feFuncG>
+          <feFuncB type="discrete" tableValues="0.10 0.36 0.69 0.94"></feFuncB>
+        </feComponentTransfer>
+      </filter>
+    </svg>
+
+    <div class:list={["pix-wrap", subpath === "library" && "pix-wrap--wide"]}>
+      <header class="pix-box pix-head">
+        <p class="pix-head__style">
+          <Icon name="star" class="pix-head__star" />
+          <span>{style.name}</span>
+          <span class="pix-head__era">{style.era}</span>
+        </p>
+        <MarkTag class="pix-mark"><a href={withBase("/pixel/")}>{site.name}</a></MarkTag>
+        <nav class="pix-menu" aria-label={site.name}>
+          <a href={withBase("/pixel/")} aria-current={here(!subpath)}>
+            <Icon name="arrow" class="pix-menu__cursor" />Feed
+          </a>
+          <a href={withBase(`/${style.slug}/library/`)} aria-current={here(subpath === "library")}>
+            <Icon name="arrow" class="pix-menu__cursor" />Library
+          </a>
+          <a href={withBase("/")}>
+            <Icon name="arrow" class="pix-menu__cursor" />All {styles.length} styles
+          </a>
+        </nav>
+      </header>
+
+      <main class="pix-main">
+        <slot />
+      </main>
+
+      <footer class="pix-foot">
+        <p>{site.name} &mdash; sixteen colours, one grid, no smoothing.</p>
+      </footer>
+    </div>
+  </div>
+</Document>

@@ -1094,3 +1094,51 @@ style has one; the `library` flag is gone and check-routes requires the pages. `
 197 pages. Ready for deploy.
 
 [Brief](briefs/done/35-design-study-library-glassmorphism-liquid-glass-spatial.md).
+
+## [2026-12-05] brief 36 | design-study: Painterly Anime, a new style
+
+The first of the five new styles. A painted sky band opens every page: a sky gradient, cumulus drawn as SVG ellipses
+through turbulence and displacement and drifting 2% over a minute (still under reduced motion), two meadow bands. The
+feed is one column of wide entries, the photo left and the text right on one baseline, each with a small landscape
+motif. The photos are posterised on luminance only, with a deckled frame and paper grain. The library's controls are
+painted bodies behind their labels, so the edges wobble and the text never does. M PLUS Rounded 1c loads on this
+theme only. The dossier credits the studio's background art and Kazuo Oga, and its prompt descriptors name neither.
+`npm run check` exit 0; the build makes 211 pages; the docs site builds. The owner's look moved to the pull request's
+review. Ready for deploy.
+
+[Brief](briefs/done/36-design-study-painterly-anime-theme.md).
+
+## [2026-12-05] brief 37 | design-study: Bento Grid and Material 3 Expressive
+
+Two more of the five new styles. Bento Grid puts everything in flat white tiles of mixed sizes on one dense grid: each
+page of four posts is a 2 × 2 photo tile, two text tiles and a 2 × 1 photo tile, then a dark tile counting the posts
+beside the pager. Material 3 Expressive is a tonal scheme of flat containers with photos cut into a cookie, a clover, a
+pill and a soft square, one overshooting spring for every transition, pressed controls that morph their corners, and a
+floating toolbar; its library draws M3's own segmented button, switch, wavy progress and dialog on a scrim. Geist and
+Google Sans Flex each load only on their own theme. `npm run check` exit 0; the build makes 239 pages; the docs site
+builds. The owner's look moved to the pull request's review. Ready for deploy.
+
+[Brief](briefs/done/37-design-study-bento-grid-and-material-3-expressive-themes.md).
+
+## [2026-12-05] brief 38 | design-study: Y2K Chrome and Pixel Art
+
+The last two of the five new styles. Y2K Chrome is millennium silver: chrome bars and pills with two hard highlights,
+foil panels, lilac bubble buttons, sparkles, Unbounded over a Verdana body, a sticky rail from 64rem, and photos in a
+chrome bezel with foil dodged over them. Pixel Art is Sweetie 16 and nothing else: Pixelify Sans, boxes edged by hard
+4px shadows, hand-drawn 12 × 12 icons, a pause-menu cursor, and photos pixelated by an SVG filter at 6px cells and
+posterised to four levels. Each face loads only on its own theme; a script found no colour outside the sixteen in the
+Pixel files. `npm run check` exit 0; the build makes 267 pages; the docs site builds. The owner's look moved to the pull
+request's review. Ready for deploy.
+
+[Brief](briefs/done/38-design-study-y2k-chrome-and-pixel-art-themes.md).
+
+## [2026-12-05] brief 39 | design-study: renamed "Nineteen Renderings"
+
+The study is "Nineteen Renderings" now: "One blog, nineteen design languages." The name and the prose moved from
+fourteen to nineteen in the site's README, PRODUCT.md, DESIGN.md and `site.ts`, the docs site (267 pages, all nineteen
+styles listed, "The nineteen" in the sidebar), the corpus's design-styles, overview and status pages, and the root
+README's caption. The counts in code already came from `styles.length`. The brief's grep returns only Glassmorphism's
+"Fourteen blurred panels", the dated research history, and `count.ts`'s number-to-word table. `npm run check` exit 0;
+267 pages; the docs site builds. Owner steps: the vps-deploy stack's title, the root README's screenshot, the deploy.
+
+[Brief](briefs/done/39-design-study-renamed-nineteen-renderings.md).

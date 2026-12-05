@@ -1,0 +1,11 @@
+---
+import Shell from "../../themes/pixel/Shell.astro";
+import Feed from "../../themes/pixel/Feed.astro";
+import { feedPage } from "../../lib/routes";
+
+const { style, posts, title, description } = feedPage("pixel");
+---
+
+<Shell style={style} title={title} description={description}>
+  <Feed posts={posts} />
+</Shell>

@@ -1,0 +1,11 @@
+---
+import Shell from "../../themes/y2k/Shell.astro";
+import Library from "../../themes/y2k/Library.astro";
+import { libraryPage } from "../../lib/routes";
+
+const { style, title, description } = libraryPage("y2k");
+---
+
+<Shell style={style} title={title} description={description} subpath="library">
+  <Library />
+</Shell>

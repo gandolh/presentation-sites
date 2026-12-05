@@ -141,3 +141,63 @@ The wiring for `y2k` and `pixel`, plus `corpus/briefs/`, `corpus/log.md` and `co
   - the two styles;
   - their faces, palettes and structures;
   - hand-written pixel icons instead of a sprite-gen run.
+
+## Outcome (2026-12-05)
+
+Done, Ready for deploy (`node cli.ts design-study deploy`). The owner's look at step 3 was not taken. The owner told the
+session to go full auto, so the shots were sent in the session and the look moved to the pull request's review.
+
+- **Commits.** `ef7e920` both themes (feeds, posts, libraries); `2a41242` both dossiers and the docs wiring; plus the
+  close.
+- **Y2K Chrome.** As decided: the silver ground with a lilac and a cyan haze, Unbounded for display over a Verdana body,
+  a chrome header bar with two sparkles, the rail of pills sticky on foil from 64rem and a row below, posts as foil
+  panels with a bevel, every other one with a sparkle. The chrome is a nine-stop gradient with hard highlights at 48%
+  and 86%; the wordmark's metal sits in `@supports (background-clip: text)` over an ink fill. The pager is two chrome
+  pills around round chrome beads. The library draws a lilac-bubble primary, chrome secondary and underlined quiet
+  button, white wells, chrome beads for checkboxes and radios, grooves with a chrome ball for the switch and slider, a
+  chrome tab strip, and the dialog as a window with a chrome title bar. One deviation: the foil overlay sits on each
+  carousel slide's `::after`, not the frame's, so it covers the photo and not the controls. The viewport is opaque
+  (`#eef0f4`) and the slide isolated, because the placeholders are partly transparent and the bezel's chrome showed
+  through as a band.
+- **Pixel Art.** As decided: Pixelify Sans everywhere with smoothing and ligatures off (its "fi" ligature read as "A"),
+  Sweetie 16 only, boxes edged by four hard 4px box-shadows, photo viewports cut by a stepped `clip-path`, a 2 × 2
+  dither along the header's foot, a menu with an arrow cursor, the feed as dialogue boxes with the photo left from
+  40rem. The four icons are 12 × 12 string grids in `icons.ts`, drawn as `<rect>` runs by `Icon.astro` and as CSS masks
+  through `iconMask()`. Deviations:
+  - the library page is 60rem wide, not 40rem: at 40rem its state columns and tabs spilled;
+  - the pager keeps the shared page numbers, plain, between the two boxed buttons;
+  - the pixelate filter flattens the photo onto `#f4f4f4` first and lifts saturation 1.25 before posterising, with the
+    same four levels (`0.10 0.36 0.69 0.94`, from the palette's own channel values) on every channel. Unequal tables
+    and the placeholders' transparency shifted hues (a green sphere, pink skies) on the contact sheet;
+  - focus is the stepped yellow ring on boxes and buttons, a yellow block on links, and a 4px yellow outline offset by
+    4px on the switch, slider and tabs, whose shapes the ring would hide;
+  - the phone frame draws its edge with an inset outline, not the box margin, which broke the shared frame's centring
+    at 390. Both themes pad the phone's app bar, list and bottom bar by 1.75rem at 30rem and under.
+- **The fonts.** `@fontsource-variable/unbounded` and `@fontsource-variable/pixelify-sans`, both 5.3.0, `wght.css`. The
+  lockfile took only the two fonts' entries, as in briefs 36 and 37.
+- **Checks run.**
+  - `npm run check` exit 0.
+  - `npm run design-study:build` exit 0, 267 pages.
+  - `npm run design-study:docs` exit 0, 23 pages synced.
+  - Both feeds, all twelve posts each and both library pages, from the build at 390 and 1440: one `<h1>` each, no
+    horizontal overflow, no duplicate id, no untyped button, no page error. Both library pages' text is identical to
+    Bohemian's.
+  - Fonts: Unbounded loads only on `/y2k/` pages and Pixelify Sans only on `/pixel/` pages; neither loads on the index,
+    NeoBrutalism, Maximalism, Ethereal, Skeuomorphism or Liquid Glass.
+  - Pixel's palette: a script read every colour literal in `src/themes/pixel/` (8 files) and found none outside Sweetie
+    16, and no `rgb()` or `hsl()`.
+  - Pixel's floor: no visible text under 14px on the feed, a post or the library, at 390 and 1440.
+  - Y2K's link blue: it colours text only on the library's panels (the quiet buttons and one link). Sampled from the
+    rendered pixels behind them, 5.77:1 or more. Nothing in link blue sits on the ground.
+  - Under reduced motion no element on either feed or library has a transition or an animation.
+  - At 390, Y2K beside Liquid Glass and Skeuomorphism, and Pixel beside Brutalism and NeoBrutalism, differ in structure,
+    not only colour.
+  - The pixelate filter on all eighteen placeholders in one contact sheet.
+  - Contrast from the tokens. Y2K: quiet 5.09 on the ground's dark end, ink on lilac 6.94, ink on the chrome's darkest
+    stop 6.14, disabled 4.75, error 7.72, success 7.14. Pixel: quiet on the box 5.0, white on blue 5.31, white on red
+    5.18, ground on green 6.52 and on sky 6.43, disabled 4.80; slate (3.12) carries no text.
+- **Checks skipped.** Firefox and Safari (not installed): `@property`, `background-clip: text`, `mix-blend-mode` and an
+  SVG filter on an `<img>` through `filter: url()` are untested there.
+- **Owner steps.** The look: shots sent in the session (both feeds at 1280 × 800, each theme at 390 beside its
+  neighbours, the contact sheet, and a post and the library of each at 1280 × 800). Then `node cli.ts design-study
+  deploy`.

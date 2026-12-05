@@ -1,0 +1,1931 @@
+/*
+ * Pixel Art. Every colour below is one of Sweetie 16 (GrafxKid, Lospec):
+ * #1a1c2c #5d275d #b13e53 #ef7d57 #ffcd75 #a7f070 #38b764 #257179
+ * #29366f #3b5dc9 #41a6f6 #73eff7 #f4f4f4 #94b0c2 #566c86 #333c57
+ * No radius, no blur, no gradient: edges are 4px steps, drawn with hard box-shadows and clip-path polygons.
+ */
+
+/* The ring and the shade are set on one element at a time; a focused frame must not ring every box inside it. */
+@property --pix-ring {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --pix-shade {
+  syntax: "*";
+  inherits: false;
+}
+
+[data-theme="pixel"] {
+  background: #1a1c2c;
+}
+
+.ds-page {
+  --pix-ground: #1a1c2c;
+  --pix-box: #29366f;
+  --pix-ink: #f4f4f4;
+  --pix-quiet: #94b0c2;
+  --pix-yellow: #ffcd75;
+  --pix-cyan: #73eff7;
+  --pix-plum: #5d275d;
+  --pix-slate: #566c86;
+  /* The focus ring: a 4px yellow step outside the 4px edge, its corners filled so the ring steps too. */
+  --pix-focus:
+    0 -8px 0 0 #ffcd75, 0 8px 0 0 #ffcd75, -8px 0 0 0 #ffcd75, 8px 0 0 0 #ffcd75, -4px -4px 0 0 #ffcd75,
+    4px -4px 0 0 #ffcd75, -4px 4px 0 0 #ffcd75, 4px 4px 0 0 #ffcd75;
+  /* A 2 × 2 checker dither over a solid band, 8px cells: navy into blue. */
+  --pix-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='16' shape-rendering='crispEdges'%3E%3Crect width='8' height='16' fill='%233b5dc9'/%3E%3Crect width='4' height='4' fill='%2329366f'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%2329366f'/%3E%3C/svg%3E");
+
+  font-family: "Pixelify Sans Variable", "Pixelify Sans", ui-monospace, monospace;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--pix-ink);
+  padding: clamp(0.75rem, 3vw, 2rem) clamp(0.75rem, 3vw, 1.5rem) 3rem;
+  -webkit-font-smoothing: none;
+  /* Pixelify's "fi" ligature reads as "A" at text sizes. */
+  font-variant-ligatures: none;
+}
+
+.ds-page a {
+  color: var(--pix-cyan);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.ds-page a:focus-visible {
+  outline: none;
+  background: #ffcd75;
+  box-shadow: 0 0 0 4px #ffcd75;
+  color: #1a1c2c;
+}
+
+.ds-page :focus-visible {
+  outline: 4px solid #ffcd75;
+  outline-offset: 4px;
+}
+
+.pix-defs {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+}
+
+.pix-icon {
+  display: inline-block;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  fill: currentColor;
+  flex: none;
+}
+
+.pix-wrap {
+  inline-size: min(40rem, 100%);
+  margin-inline: auto;
+}
+
+/* The library sheet needs room for its three state columns. */
+.pix-wrap--wide {
+  inline-size: min(60rem, 100%);
+}
+
+/* The box: a flat fill inside a 4px edge whose corners step in by one pixel. */
+.pix-box {
+  --pix-edge: #f4f4f4;
+  margin: 4px;
+  background: var(--pix-box);
+  box-shadow:
+    0 -4px 0 0 var(--pix-edge),
+    0 4px 0 0 var(--pix-edge),
+    -4px 0 0 0 var(--pix-edge),
+    4px 0 0 0 var(--pix-edge);
+}
+
+/* The header: the style line, the wordmark, the menu, a dithered band along the foot. */
+.pix-head {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.25rem clamp(1rem, 4vw, 1.75rem) 2.25rem;
+  background:
+    var(--pix-dither) left bottom / 8px 16px repeat-x,
+    var(--pix-box);
+}
+
+.pix-head__style {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.6rem;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--pix-quiet);
+}
+
+.pix-head__style span:first-of-type {
+  font-weight: 700;
+  color: var(--pix-ink);
+}
+
+.pix-head__star {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  color: #ffcd75;
+}
+
+.pix-mark {
+  margin: 0;
+  font-size: clamp(3.25rem, 14vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pix-mark a {
+  color: #ffcd75;
+  text-decoration: none;
+  text-shadow: 4px 4px 0 #b13e53;
+}
+
+/* The menu: plain items, the current one carrying the cursor, like a game's pause menu. */
+.pix-menu {
+  display: grid;
+  justify-items: start;
+  margin-block-start: 0.5rem;
+}
+
+@media (min-width: 40rem) {
+  .pix-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+}
+
+.pix-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 2.75rem;
+  color: var(--pix-ink);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.pix-menu__cursor {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  color: #ffcd75;
+  visibility: hidden;
+}
+
+.pix-menu a:is(:hover, [aria-current="page"]) {
+  color: #ffcd75;
+}
+
+.pix-menu a:is(:hover, :focus-visible, [aria-current="page"]) .pix-menu__cursor {
+  visibility: visible;
+}
+
+.pix-menu a:focus-visible .pix-menu__cursor {
+  color: #1a1c2c;
+}
+
+.pix-main {
+  margin-block: 1.75rem;
+}
+
+/* The feed: dialogue boxes, one column; from 40rem the photo sits left like a speaker's portrait. */
+.pix-feed {
+  display: grid;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pix-entry {
+  display: grid;
+  gap: 0.25rem 1.25rem;
+  padding: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .pix-entry {
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-content: start;
+  }
+
+  .pix-entry .pix-frame {
+    grid-row: 1 / span 3;
+  }
+}
+
+.pix-entry__date {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  color: var(--pix-quiet);
+}
+
+.pix-entry__title {
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pix-entry__title a {
+  color: #ffcd75;
+  text-decoration: none;
+}
+
+.pix-entry__title a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+}
+
+.pix-entry__dek {
+  margin: 0.5rem 0 0;
+}
+
+/* The photo: pixelated by the filter, its viewport cut with 4px stepped corners. */
+.pix-frame .ds-carousel__viewport {
+  background: #f4f4f4;
+  clip-path: polygon(
+    0 8px,
+    4px 8px,
+    4px 4px,
+    8px 4px,
+    8px 0,
+    calc(100% - 8px) 0,
+    calc(100% - 8px) 4px,
+    calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    8px calc(100% - 4px),
+    4px calc(100% - 4px),
+    4px calc(100% - 8px),
+    0 calc(100% - 8px)
+  );
+}
+
+.pix-frame .ds-carousel__image {
+  filter: url(#pix-pixelate);
+  image-rendering: pixelated;
+}
+
+.pix-frame .ds-carousel__controls {
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block-start: 0.75rem;
+  font-size: 1rem;
+  color: var(--pix-quiet);
+}
+
+.ds-page .ds-carousel__nav {
+  --pix-edge: #f4f4f4;
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  margin: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #3b5dc9;
+  color: var(--pix-ink);
+  box-shadow:
+    inset -4px -4px 0 0 #29366f,
+    0 -4px 0 0 var(--pix-edge),
+    0 4px 0 0 var(--pix-edge),
+    -4px 0 0 0 var(--pix-edge),
+    4px 0 0 0 var(--pix-edge),
+    var(--pix-ring, 0 0 0 0 #1a1c2c);
+}
+
+.ds-page .ds-carousel__nav span {
+  display: none;
+}
+
+.ds-page .ds-carousel__nav::before {
+  content: "";
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  background: currentColor;
+  mask: var(--pix-arrow) center / 1.5rem 1.5rem no-repeat;
+}
+
+.ds-page .ds-carousel__nav--prev::before {
+  transform: scaleX(-1);
+}
+
+.ds-page .ds-carousel__nav:hover:not([disabled]) {
+  background: #41a6f6;
+  color: #1a1c2c;
+}
+
+.ds-page .ds-carousel__nav:active:not([disabled]) {
+  box-shadow:
+    inset 4px 4px 0 0 #29366f,
+    0 -4px 0 0 var(--pix-edge),
+    0 4px 0 0 var(--pix-edge),
+    -4px 0 0 0 var(--pix-edge),
+    4px 0 0 0 var(--pix-edge),
+    var(--pix-ring, 0 0 0 0 #1a1c2c);
+}
+
+.ds-page .ds-carousel__nav[disabled] {
+  --pix-edge: #566c86;
+  background: #333c57;
+  color: #94b0c2;
+  box-shadow:
+    0 -4px 0 0 var(--pix-edge),
+    0 4px 0 0 var(--pix-edge),
+    -4px 0 0 0 var(--pix-edge),
+    4px 0 0 0 var(--pix-edge);
+}
+
+.ds-page .ds-carousel__dots {
+  gap: 0.375rem;
+}
+
+.ds-page .ds-carousel__dot {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #566c86;
+}
+
+.ds-page .ds-carousel__dot[aria-selected="true"] {
+  background: #ffcd75;
+}
+
+.ds-page :is(.ds-carousel__nav, .ds-carousel__dot, .ds-pager__nav, .ds-pager__page):focus-visible {
+  outline: none;
+  --pix-ring: var(--pix-focus);
+}
+
+.ds-page .ds-carousel__dot:focus-visible {
+  box-shadow: 0 0 0 4px #ffcd75;
+}
+
+/* The pager: two boxed buttons, the page numbers plain between them. */
+.pix-pager {
+  margin-block-start: 2rem;
+}
+
+.ds-page .ds-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ds-page .ds-pager__nav {
+  --pix-edge: #f4f4f4;
+  min-block-size: 3rem;
+  margin: 4px;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 0;
+  background: #29366f;
+  font: inherit;
+  font-weight: 700;
+  color: #ffcd75;
+  cursor: pointer;
+  box-shadow:
+    inset -4px -4px 0 0 #1a1c2c,
+    0 -4px 0 0 var(--pix-edge),
+    0 4px 0 0 var(--pix-edge),
+    -4px 0 0 0 var(--pix-edge),
+    4px 0 0 0 var(--pix-edge),
+    var(--pix-ring, 0 0 0 0 #1a1c2c);
+}
+
+.ds-page .ds-pager__nav:hover:not(:disabled) {
+  background: #3b5dc9;
+}
+
+.ds-page .ds-pager__nav:disabled {
+  --pix-edge: #566c86;
+  background: #1a1c2c;
+  color: #94b0c2;
+  cursor: default;
+  box-shadow:
+    0 -4px 0 0 var(--pix-edge),
+    0 4px 0 0 var(--pix-edge),
+    -4px 0 0 0 var(--pix-edge),
+    4px 0 0 0 var(--pix-edge);
+}
+
+.ds-page .ds-pager__pages {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-page .ds-pager__page {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--pix-ink);
+  cursor: pointer;
+  box-shadow: var(--pix-ring, 0 0 0 0 #1a1c2c);
+}
+
+.ds-page .ds-pager__page[aria-current="true"] {
+  background: #ffcd75;
+  color: #1a1c2c;
+}
+
+/* The post: the photo boxed, then the title box, then the body box. */
+.pix-article {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.pix-article__figure {
+  justify-self: center;
+  inline-size: min(calc(100% - 8px), 24rem);
+  padding: 1rem;
+}
+
+.pix-article__head,
+.pix-article__body {
+  padding: clamp(1rem, 4vw, 1.75rem);
+}
+
+.pix-article__title {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffcd75;
+}
+
+.pix-article__dek {
+  margin: 0.75rem 0 0;
+  font-size: 1.25rem;
+}
+
+.pix-article__meta {
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+  color: var(--pix-quiet);
+}
+
+.pix-article__body > :first-child {
+  margin-block-start: 0;
+}
+
+.pix-article__body > :last-child {
+  margin-block-end: 0;
+}
+
+.pix-article__body h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #73eff7;
+}
+
+.pix-article__body ul {
+  padding: 0;
+  list-style: none;
+}
+
+.pix-article__body li {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.pix-article__body li::before {
+  content: "";
+  flex: none;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  margin-block-start: 0.55em;
+  background: #ffcd75;
+}
+
+.pix-article__body blockquote {
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  background: #1a1c2c;
+  box-shadow:
+    inset 8px 0 0 0 #ffcd75,
+    0 -4px 0 0 #566c86,
+    0 4px 0 0 #566c86,
+    -4px 0 0 0 #566c86,
+    4px 0 0 0 #566c86;
+  padding-inline-start: 1.75rem;
+}
+
+.pix-article__body blockquote p {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.4;
+}
+
+.pix-article__body blockquote footer {
+  margin-block-start: 0.5rem;
+  font-size: 1rem;
+  color: var(--pix-quiet);
+}
+
+.pix-aside {
+  padding: 0.9rem 1.1rem;
+  background: #5d275d;
+  box-shadow:
+    0 -4px 0 0 #b13e53,
+    0 4px 0 0 #b13e53,
+    -4px 0 0 0 #b13e53,
+    4px 0 0 0 #b13e53;
+}
+
+.pix-foot {
+  font-size: 1rem;
+  color: var(--pix-quiet);
+  text-align: center;
+}
+
+.pix-foot p {
+  margin: 0;
+}
+
+
+/* The library page: the shared structure, then pixel's own skin. */
+
+.pix-lib__head {
+  margin-block-end: var(--lib-gap-lg);
+}
+
+.pix-lib__title {
+  margin: 0;
+}
+
+.pix-lib__section {
+  margin-block-start: var(--lib-gap-lg);
+}
+
+.pix-lib__section-head h2 {
+  margin: 0 0 var(--lib-gap);
+}
+
+.pix-lib__sheet,
+.pix-lib__frames {
+  display: grid;
+  gap: var(--lib-gap-lg);
+}
+
+.pix-lib__entry,
+.pix-lib__frame {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.pix-lib__name {
+  margin: 0 0 var(--lib-gap);
+}
+
+.pix-lib__cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--lib-gap);
+}
+
+.pix-lib__cells--wide {
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+.pix-lib__cell {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.pix-lib__state {
+  margin: 0;
+}
+
+.pix-lib__stack {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.pix-lib__field {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.pix-lib__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  font: inherit;
+}
+
+.pix-lib__error,
+.pix-lib__alert,
+.pix-lib__meter-text {
+  margin: 0;
+}
+
+.pix-lib__choice,
+.pix-lib__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: inherit;
+}
+
+.pix-lib__fieldset {
+  display: grid;
+  gap: 0.5rem;
+  min-inline-size: 0;
+}
+
+.pix-lib__range {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pix-lib__range input {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.pix-lib__tabs,
+.pix-lib__row,
+.pix-lib__badges,
+.pix-lib__avatars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pix-lib__badges,
+.pix-lib__avatars,
+.pix-lib__links,
+.pix-lib__features,
+.pix-lib__plans,
+.pix-lib__plan-features,
+.pix-lib__side,
+.pix-lib__saved,
+.pix-lib__bottombar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pix-lib__people {
+  display: grid;
+  gap: 1rem;
+}
+
+.pix-lib__alerts,
+.pix-lib__meter {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pix-lib__dialog {
+  position: static;
+  inset: auto;
+  margin: 0;
+  max-inline-size: 28rem;
+  box-sizing: border-box;
+}
+
+.pix-lib__dialog > p {
+  margin-block: 0.5rem 1rem;
+}
+
+.pix-lib__dialog-title {
+  margin: 0;
+}
+
+.pix-lib__screen {
+  display: grid;
+  gap: var(--lib-gap);
+  box-sizing: border-box;
+  min-inline-size: 0;
+}
+
+.pix-lib__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.pix-lib__brand,
+.pix-lib__display,
+.pix-lib__sub,
+.pix-lib__foot {
+  margin: 0;
+}
+
+.pix-lib__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.pix-lib__hero {
+  display: grid;
+  gap: var(--lib-gap);
+}
+
+.pix-lib__signup {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.pix-lib__hero-photo {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.pix-lib__features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--lib-gap);
+}
+
+.pix-lib__features h4,
+.pix-lib__features p,
+.pix-lib__plan h4,
+.pix-lib__plan p,
+.pix-lib__quote p,
+.pix-lib__quote footer,
+.pix-lib__panel h3,
+.pix-lib__saved h4,
+.pix-lib__saved p {
+  margin: 0;
+}
+
+.pix-lib__quote {
+  margin: 0;
+}
+
+.pix-lib__plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--lib-gap);
+}
+
+.pix-lib__plan {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  justify-items: start;
+  min-inline-size: 0;
+}
+
+.pix-lib__plan-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pix-lib__plan-features {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.pix-lib__faqs {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.pix-lib__faqs p {
+  margin: 0.5rem 0 0;
+}
+
+.pix-lib__signin-form {
+  display: grid;
+  gap: 0.75rem;
+  max-inline-size: 22rem;
+}
+
+.pix-lib__settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lib-gap);
+}
+
+.pix-lib__side {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+  gap: 0.5rem 1.25rem;
+}
+
+.pix-lib__panels {
+  display: grid;
+  flex: 1 1 16rem;
+  gap: var(--lib-gap);
+  min-inline-size: 0;
+}
+
+.pix-lib__panel {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.pix-lib__panel > * {
+  max-inline-size: 100%;
+}
+
+.pix-lib__panel .pix-lib__field,
+.pix-lib__panel .pix-lib__meter {
+  justify-self: stretch;
+}
+
+.pix-lib__plan-name {
+  margin: 0;
+}
+
+.pix-lib__frame--phone {
+  display: grid;
+  justify-items: center;
+}
+
+.pix-lib__phone {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.pix-lib__appbar {
+  position: sticky;
+  inset-block-start: 0;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+.pix-lib__appbar h3 {
+  margin: 0;
+}
+
+.pix-lib__saved {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+}
+
+.pix-lib__saved li {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.pix-lib__saved img {
+  inline-size: 5rem;
+  block-size: 5rem;
+  object-fit: cover;
+}
+
+.pix-lib__bottombar {
+  position: sticky;
+  inset-block-end: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0.75rem;
+}
+
+
+.pix-lib {
+  --lib-gap: 1.25rem;
+  --lib-gap-lg: 2.5rem;
+  --pix-blocks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23f4f4f4'/%3E%3C/svg%3E");
+  --pix-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' shape-rendering='crispEdges'%3E%3Crect width='12' height='2' fill='%23f4f4f4'/%3E%3Crect x='2' y='2' width='8' height='2' fill='%23f4f4f4'/%3E%3Crect x='4' y='4' width='4' height='2' fill='%23f4f4f4'/%3E%3C/svg%3E");
+}
+
+/*
+ * Everything with an edge: a 4px step on each side, an optional inner shade, and the focus ring outside. Inside
+ * :where(), so each element's own --pix-edge and --pix-shade below win.
+ */
+.pix-lib :where(
+    .pix-lib__head,
+    .pix-lib__entry,
+    .pix-lib__frame,
+    .pix-lib__btn,
+    .pix-lib__input,
+    .pix-lib__tabs,
+    .pix-lib__alert,
+    .pix-lib__dialog,
+    .pix-lib__features li,
+    .pix-lib__plan,
+    .pix-lib__panel,
+    .pix-lib__faqs details,
+    .pix-lib__saved li,
+    .pix-lib__fieldset,
+    .pix-lib__bar,
+    .pix-lib__quote,
+    .pix-lib__track,
+    .pix-lib__choice input
+  ) {
+  --pix-edge: #f4f4f4;
+  margin: 4px;
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    var(--pix-shade, 0 0 0 0 #1a1c2c),
+    0 -4px 0 0 var(--pix-edge),
+    0 4px 0 0 var(--pix-edge),
+    -4px 0 0 0 var(--pix-edge),
+    4px 0 0 0 var(--pix-edge),
+    var(--pix-ring, 0 0 0 0 #1a1c2c);
+}
+
+.pix-lib :is(button, input, select, textarea, summary, [role="region"]):is(:focus-visible, [data-demo-state="focus"]) {
+  outline: none;
+  --pix-ring: var(--pix-focus);
+}
+
+.pix-lib :is(.pix-lib__switch, .pix-lib__range input, .pix-lib__tab, summary):is(
+    :focus-visible,
+    [data-demo-state="focus"]
+  ) {
+  outline: 4px solid #ffcd75;
+  outline-offset: 4px;
+}
+
+.pix-lib a:is(:focus-visible, [data-demo-state="focus"]) {
+  outline: none;
+  background: #ffcd75;
+  box-shadow: 0 0 0 4px #ffcd75;
+  color: #1a1c2c;
+}
+
+.pix-lib__head {
+  padding: 1.25rem clamp(1rem, 4vw, 1.75rem);
+  background: #29366f;
+}
+
+.pix-lib__title {
+  font-size: clamp(2.5rem, 10vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #ffcd75;
+  text-shadow: 4px 4px 0 #b13e53;
+}
+
+.pix-lib__section-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #73eff7;
+}
+
+.pix-lib__section-head h2::before {
+  content: "";
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  background: #73eff7;
+  mask: var(--pix-arrow) center / contain no-repeat;
+}
+
+.pix-lib__entry,
+.pix-lib__frame {
+  background: #29366f;
+}
+
+.pix-lib__entry {
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.pix-lib__frame {
+  overflow: hidden;
+}
+
+.pix-lib__name {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffcd75;
+}
+
+.pix-lib__state {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94b0c2;
+}
+
+.pix-lib button,
+.pix-lib select,
+.pix-lib input,
+.pix-lib textarea,
+.pix-lib summary {
+  font: inherit;
+  color: #f4f4f4;
+}
+
+.pix-lib button,
+.pix-lib select,
+.pix-lib summary {
+  cursor: pointer;
+}
+
+.pix-lib label,
+.pix-lib legend {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Buttons: a flat fill, a darker step along the right and the foot; pressed, the step moves to the top and left. */
+.pix-lib__btn {
+  --pix-shade: inset -4px -4px 0 0 #333c57;
+  min-block-size: 2.75rem;
+  padding: 0 1.25rem 4px 1rem;
+  background: #3b5dc9;
+  font-weight: 700;
+}
+
+.pix-lib button.pix-lib__btn--primary {
+  --pix-shade: inset -4px -4px 0 0 #ef7d57;
+  background: #ffcd75;
+  color: #1a1c2c;
+}
+
+.pix-lib button.pix-lib__btn--secondary {
+  color: #f4f4f4;
+}
+
+.pix-lib .pix-lib__btn--quiet {
+  --pix-edge: #29366f;
+  --pix-shade: 0 0 0 0 #29366f;
+  background: #29366f;
+}
+
+.pix-lib button.pix-lib__btn--quiet {
+  color: #73eff7;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.pix-lib__btn:is(:hover, [data-demo-state="hover"]) {
+  background: #41a6f6;
+  color: #1a1c2c;
+}
+
+.pix-lib button.pix-lib__btn--primary:is(:hover, [data-demo-state="hover"]) {
+  background: #f4f4f4;
+}
+
+.pix-lib button.pix-lib__btn--quiet:is(:hover, [data-demo-state="hover"]) {
+  background: #29366f;
+  color: #f4f4f4;
+}
+
+.pix-lib__btn:is(:active, [data-demo-state="active"]) {
+  --pix-shade: inset 4px 4px 0 0 #333c57;
+  padding: 4px 1rem 0 1.25rem;
+}
+
+.pix-lib button.pix-lib__btn--primary:is(:active, [data-demo-state="active"]) {
+  --pix-shade: inset 4px 4px 0 0 #ef7d57;
+}
+
+.pix-lib button.pix-lib__btn--quiet:is(:active, [data-demo-state="active"]) {
+  --pix-shade: 0 0 0 0 #29366f;
+}
+
+.pix-lib :is(button, input, select):disabled {
+  cursor: not-allowed;
+}
+
+.pix-lib button.pix-lib__btn:disabled {
+  --pix-edge: #566c86;
+  --pix-shade: 0 0 0 0 #333c57;
+  background: #333c57;
+  color: #94b0c2;
+  text-decoration: none;
+}
+
+.pix-lib button.pix-lib__btn--quiet:disabled {
+  --pix-edge: #29366f;
+  background: #29366f;
+}
+
+/* The field: the ground colour in a slate edge; hovered or active, the edge lights. */
+.pix-lib__input {
+  --pix-edge: #94b0c2;
+  min-block-size: 2.75rem;
+  padding: 0 0.75rem;
+  background: #1a1c2c;
+}
+
+textarea.pix-lib__input {
+  padding-block: 0.6rem;
+}
+
+.pix-lib__input::placeholder {
+  color: #94b0c2;
+  opacity: 1;
+}
+
+.pix-lib__input:is(:hover, [data-demo-state="hover"]) {
+  --pix-edge: #f4f4f4;
+}
+
+.pix-lib__input:is(:active, [data-demo-state="active"]) {
+  --pix-edge: #73eff7;
+}
+
+.pix-lib__input:disabled {
+  --pix-edge: #566c86;
+  background: #333c57;
+  color: #94b0c2;
+}
+
+.pix-lib__input[aria-invalid="true"] {
+  --pix-edge: #ef7d57;
+}
+
+.pix-lib__select {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  background: var(--pix-down) right 0.9rem center / 12px 8px no-repeat, #1a1c2c;
+}
+
+.pix-lib__select:disabled {
+  background: var(--pix-down) right 0.9rem center / 12px 8px no-repeat, #333c57;
+}
+
+.pix-lib__error {
+  justify-self: start;
+  padding: 0.15rem 0.5rem;
+  background: #b13e53;
+  font-size: 1rem;
+  color: #f4f4f4;
+}
+
+/* Checkbox and radio: a boxed square. Checked, the checkbox fills yellow with the pixel check; the radio gets a
+   yellow centre. */
+.pix-lib__choice input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  background: #1a1c2c;
+}
+
+.pix-lib__choice input:checked {
+  background: #ffcd75;
+}
+
+.pix-lib__choice input[type="checkbox"]:checked::after {
+  content: "";
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  background: #1a1c2c;
+  mask: var(--pix-check) center / contain no-repeat;
+}
+
+.pix-lib__choice input[type="radio"]:checked {
+  --pix-shade: inset 0 0 0 4px #1a1c2c;
+}
+
+.pix-lib__choice input:is(:hover, [data-demo-state="hover"]) {
+  --pix-edge: #73eff7;
+}
+
+.pix-lib__choice input:is(:active, [data-demo-state="active"]) {
+  background: #ffcd75;
+}
+
+.pix-lib__choice input:disabled {
+  --pix-edge: #566c86;
+  background: #333c57;
+}
+
+.pix-lib__choice input[type="radio"]:disabled:checked {
+  --pix-shade: inset 0 0 0 4px #333c57;
+  background: #94b0c2;
+}
+
+.pix-lib__choice input[type="checkbox"]:disabled:checked {
+  background: #94b0c2;
+}
+
+.pix-lib__choice:has(input:disabled),
+.pix-lib__fieldset:disabled {
+  color: #94b0c2;
+}
+
+.pix-lib__fieldset {
+  --pix-edge: #566c86;
+  padding: 0.5rem 1rem 1rem;
+}
+
+.pix-lib__fieldset legend {
+  padding-inline: 0.35rem;
+  background: #29366f;
+}
+
+/* The switch: a boxed track with a square thumb; on, the track turns yellow and the thumb jumps across. */
+.pix-lib__switch {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  text-align: start;
+}
+
+.pix-lib__track {
+  position: relative;
+  flex: none;
+  inline-size: 3rem;
+  block-size: 1.5rem;
+  background: #1a1c2c;
+}
+
+.pix-lib__track::after {
+  content: "";
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-start: 4px;
+  inline-size: 1rem;
+  background: #94b0c2;
+}
+
+.pix-lib__switch[aria-checked="true"] .pix-lib__track {
+  background: #ffcd75;
+}
+
+.pix-lib__switch[aria-checked="true"] .pix-lib__track::after {
+  inset-inline-start: calc(100% - 1rem - 4px);
+  background: #1a1c2c;
+}
+
+.pix-lib__switch:is(:hover, [data-demo-state="hover"]) .pix-lib__track {
+  --pix-edge: #73eff7;
+}
+
+.pix-lib__switch:is(:active, [data-demo-state="active"]) .pix-lib__track::after {
+  inline-size: 1.5rem;
+}
+
+.pix-lib__switch[aria-checked="true"]:is(:active, [data-demo-state="active"]) .pix-lib__track::after {
+  inset-inline-start: calc(100% - 1.5rem - 4px);
+}
+
+.pix-lib__switch:disabled {
+  color: #94b0c2;
+}
+
+.pix-lib__switch:disabled .pix-lib__track {
+  --pix-edge: #566c86;
+  background: #333c57;
+}
+
+.pix-lib__switch:disabled .pix-lib__track::after {
+  background: #566c86;
+}
+
+/* The slider: a slate bar and a tall yellow block for a handle. */
+.pix-lib__range input[type="range"] {
+  appearance: none;
+  block-size: 2.25rem;
+  background: none;
+  cursor: pointer;
+}
+
+.pix-lib__range input[type="range"]::-webkit-slider-runnable-track {
+  block-size: 0.5rem;
+  background: #566c86;
+}
+
+.pix-lib__range input[type="range"]::-moz-range-track {
+  block-size: 0.5rem;
+  background: #566c86;
+}
+
+.pix-lib__range input[type="range"]::-moz-range-progress {
+  block-size: 0.5rem;
+  background: #ffcd75;
+}
+
+.pix-lib__range input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: 1rem;
+  block-size: 1.75rem;
+  margin-block-start: -0.625rem;
+  border: 0;
+  border-radius: 0;
+  background: #ffcd75;
+  box-shadow: inset -4px -4px 0 0 #ef7d57, 0 0 0 4px #f4f4f4;
+}
+
+.pix-lib__range input[type="range"]::-moz-range-thumb {
+  inline-size: 1rem;
+  block-size: 1.75rem;
+  border: 0;
+  border-radius: 0;
+  background: #ffcd75;
+  box-shadow: inset -4px -4px 0 0 #ef7d57, 0 0 0 4px #f4f4f4;
+}
+
+.pix-lib__range input[type="range"]:is(:hover, [data-demo-state="hover"])::-webkit-slider-thumb {
+  background: #f4f4f4;
+}
+
+.pix-lib__range input[type="range"]:is(:hover, [data-demo-state="hover"])::-moz-range-thumb {
+  background: #f4f4f4;
+}
+
+.pix-lib__range input[type="range"]:is(:active, [data-demo-state="active"])::-webkit-slider-thumb {
+  box-shadow: inset 4px 4px 0 0 #ef7d57, 0 0 0 4px #73eff7;
+}
+
+.pix-lib__range input[type="range"]:is(:active, [data-demo-state="active"])::-moz-range-thumb {
+  box-shadow: inset 4px 4px 0 0 #ef7d57, 0 0 0 4px #73eff7;
+}
+
+.pix-lib__range input[type="range"]:disabled::-webkit-slider-thumb {
+  background: #566c86;
+  box-shadow: 0 0 0 4px #333c57;
+}
+
+.pix-lib__range input[type="range"]:disabled::-moz-range-thumb {
+  background: #566c86;
+  box-shadow: 0 0 0 4px #333c57;
+}
+
+.pix-lib__range input[type="range"]:disabled::-webkit-slider-runnable-track {
+  background: #333c57;
+}
+
+.pix-lib__range input[type="range"]:disabled::-moz-range-track {
+  background: #333c57;
+}
+
+.pix-lib__range output {
+  min-inline-size: 2.5ch;
+  font-weight: 700;
+  color: #ffcd75;
+}
+
+/* Tabs: one boxed strip; the selected tab yellow with the check. */
+.pix-lib__tabs {
+  gap: 0;
+  flex-wrap: nowrap;
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 8px);
+  background: #1a1c2c;
+}
+
+.pix-lib__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-block-size: 2.5rem;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pix-lib__tab + .pix-lib__tab {
+  box-shadow: inset 4px 0 0 0 #566c86;
+}
+
+.pix-lib__tab[aria-selected="true"] {
+  background: #ffcd75;
+  color: #1a1c2c;
+}
+
+.pix-lib__tab[aria-selected="true"]::before {
+  content: "";
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: currentColor;
+  mask: var(--pix-check) center / contain no-repeat;
+}
+
+.pix-lib__tab:is(:hover, [data-demo-state="hover"]):not([aria-selected="true"]) {
+  background: #3b5dc9;
+}
+
+.pix-lib__tab:is(:active, [data-demo-state="active"]) {
+  background: #41a6f6;
+  color: #1a1c2c;
+}
+
+.pix-lib__tab:disabled {
+  color: #94b0c2;
+}
+
+.pix-lib__tab[aria-selected="true"]:disabled {
+  background: #333c57;
+  color: #94b0c2;
+}
+
+/* Badges, avatars, alerts. */
+.pix-lib__badges {
+  gap: 0.75rem;
+}
+
+.pix-lib__badge {
+  padding: 0 0.6rem;
+  background: #38b764;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a1c2c;
+}
+
+.pix-lib__badge:first-child {
+  background: #ffcd75;
+}
+
+.pix-lib__badge:last-child {
+  background: #41a6f6;
+}
+
+.pix-lib__avatar {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  background: #b13e53;
+  font-weight: 700;
+  color: #f4f4f4;
+  clip-path: polygon(
+    0 8px,
+    4px 8px,
+    4px 4px,
+    8px 4px,
+    8px 0,
+    calc(100% - 8px) 0,
+    calc(100% - 8px) 4px,
+    calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    8px calc(100% - 4px),
+    4px calc(100% - 4px),
+    4px calc(100% - 8px),
+    0 calc(100% - 8px)
+  );
+}
+
+.pix-lib__avatar:nth-child(2) {
+  background: #257179;
+}
+
+.pix-lib__avatar:nth-child(3) {
+  background: #5d275d;
+}
+
+.pix-lib__avatars--group {
+  gap: 0;
+}
+
+.pix-lib__avatars--group .pix-lib__avatar + .pix-lib__avatar {
+  margin-inline-start: -0.25rem;
+}
+
+.pix-lib__alert {
+  padding: 0.6rem 0.9rem;
+  background: #1a1c2c;
+}
+
+.pix-lib__alert[data-tone="success"] {
+  --pix-edge: #38b764;
+}
+
+.pix-lib__alert[data-tone="error"] {
+  --pix-edge: #ef7d57;
+}
+
+/* Progress: blocks filling a boxed bar, like a loading meter. */
+.pix-lib__meter progress {
+  appearance: none;
+  inline-size: calc(100% - 8px);
+  block-size: 1.5rem;
+  margin: 4px;
+  padding: 4px;
+  border: 0;
+  background: #1a1c2c;
+  box-shadow:
+    0 -4px 0 0 #f4f4f4,
+    0 4px 0 0 #f4f4f4,
+    -4px 0 0 0 #f4f4f4,
+    4px 0 0 0 #f4f4f4;
+}
+
+.pix-lib__meter progress::-webkit-progress-bar {
+  background: #1a1c2c;
+}
+
+.pix-lib__meter progress::-webkit-progress-value {
+  background: #ffcd75;
+  mask: var(--pix-blocks) left center / 12px 8px repeat-x;
+}
+
+.pix-lib__meter progress::-moz-progress-bar {
+  background: #ffcd75;
+  mask: var(--pix-blocks) left center / 12px 8px repeat-x;
+}
+
+.pix-lib__meter-text {
+  font-size: 1rem;
+  color: #94b0c2;
+}
+
+/* The dialog: a yellow-edged box on a dithered scrim. */
+.pix-lib__solo:has(> .pix-lib__dialog) {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 5vw, 2.5rem) clamp(0.75rem, 3vw, 1.5rem);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%231a1c2c'/%3E%3Crect width='4' height='4' fill='%23333c57'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%23333c57'/%3E%3C/svg%3E")
+    0 0 / 8px 8px;
+}
+
+.pix-lib__dialog {
+  --pix-edge: #ffcd75;
+  padding: 1.25rem;
+  background: #29366f;
+  color: #f4f4f4;
+}
+
+.pix-lib__dialog-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffcd75;
+}
+
+.pix-lib__dialog .pix-lib__row {
+  justify-content: flex-end;
+}
+
+/* The screens. */
+.pix-lib__frame > figcaption {
+  padding: 0.75rem 1.25rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #94b0c2;
+}
+
+.pix-lib__screen {
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.pix-lib__bar {
+  padding: 0.25rem 0.9rem;
+  background: #1a1c2c;
+}
+
+.pix-lib__brand {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #ffcd75;
+}
+
+.pix-lib__links a,
+.pix-lib__link,
+.pix-lib__side a,
+.pix-lib__bottombar a {
+  font-weight: 700;
+  color: #f4f4f4;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pix-lib__link {
+  color: #73eff7;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.pix-lib__side a,
+.pix-lib__bottombar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.pix-lib__side a::before,
+.pix-lib__bottombar a::before {
+  content: "";
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  background: #ffcd75;
+  mask: var(--pix-arrow) center / contain no-repeat;
+  visibility: hidden;
+}
+
+.pix-lib__side a[aria-current="page"],
+.pix-lib__bottombar a[aria-current="page"] {
+  color: #ffcd75;
+}
+
+.pix-lib__side a[aria-current="page"]::before,
+.pix-lib__bottombar a[aria-current="page"]::before {
+  visibility: visible;
+}
+
+/* The settings menu is a vertical game menu, the cursor on the current item. */
+.pix-lib__side {
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+  gap: 0.75rem;
+}
+
+.pix-lib__display {
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #ffcd75;
+}
+
+.pix-lib__sub {
+  font-size: 1.125rem;
+  color: #94b0c2;
+}
+
+.pix-lib .ds-lib__photo {
+  filter: url(#pix-pixelate);
+  image-rendering: pixelated;
+}
+
+.pix-lib__hero-photo {
+  clip-path: polygon(
+    0 8px,
+    4px 8px,
+    4px 4px,
+    8px 4px,
+    8px 0,
+    calc(100% - 8px) 0,
+    calc(100% - 8px) 4px,
+    calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    8px calc(100% - 4px),
+    4px calc(100% - 4px),
+    4px calc(100% - 8px),
+    0 calc(100% - 8px)
+  );
+}
+
+.pix-lib__features li,
+.pix-lib__plan,
+.pix-lib__panel {
+  padding: 1rem 1.1rem;
+  background: #1a1c2c;
+}
+
+.pix-lib__features h4,
+.pix-lib__plan h4,
+.pix-lib__panel h3,
+.pix-lib__saved h4,
+.pix-lib__appbar h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pix-lib__features h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pix-lib__features h4::before {
+  content: "";
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: #ffcd75;
+  mask: var(--pix-star) center / contain no-repeat;
+}
+
+.pix-lib__quote {
+  --pix-edge: #566c86;
+  --pix-shade: inset 8px 0 0 0 #ffcd75;
+  padding: 1rem 1.25rem 1rem 1.75rem;
+  background: #1a1c2c;
+}
+
+.pix-lib__quote p {
+  font-size: 1.375rem;
+  line-height: 1.35;
+}
+
+.pix-lib__quote footer {
+  margin-block-start: 0.4rem;
+  font-size: 1rem;
+  color: #94b0c2;
+}
+
+.pix-lib__foot {
+  font-size: 1rem;
+  color: #94b0c2;
+}
+
+.pix-lib__plan[data-featured="true"] {
+  --pix-edge: #ffcd75;
+  background: #29366f;
+}
+
+.pix-lib__plan-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0 0.5rem;
+  background: #ffcd75;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a1c2c;
+}
+
+.pix-lib__plan-badge::before {
+  content: "";
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  background: #1a1c2c;
+  mask: var(--pix-star) center / contain no-repeat;
+}
+
+.pix-lib__price {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #ffcd75;
+}
+
+.pix-lib__price-alt {
+  margin: 0;
+  font-size: 1rem;
+  color: #94b0c2;
+}
+
+.pix-lib__plan-features {
+  padding-inline-start: 0;
+}
+
+.pix-lib__plan-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pix-lib__plan-features li::before {
+  content: "";
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: #a7f070;
+  mask: var(--pix-check) center / contain no-repeat;
+}
+
+.pix-lib__plan .pix-lib__btn {
+  justify-self: start;
+}
+
+.pix-lib__faqs details {
+  --pix-edge: #566c86;
+  padding: 0.5rem 0.9rem;
+  background: #1a1c2c;
+}
+
+.pix-lib__faqs summary {
+  font-weight: 700;
+  list-style: none;
+}
+
+.pix-lib__faqs summary::-webkit-details-marker {
+  display: none;
+}
+
+.pix-lib__faqs summary::before {
+  content: "";
+  display: inline-block;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  margin-inline-end: 0.5rem;
+  background: #ffcd75;
+  mask: var(--pix-arrow) center / contain no-repeat;
+}
+
+.pix-lib__faqs details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.pix-lib__plan-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffcd75;
+}
+
+/* The phone: a boxed handset, the reading list in boxes, each with a pixel bookmark. */
+/* The phone keeps base.css's centring margins, so its edge is an outline drawn inside, over the scrolling list. */
+.pix-lib__phone {
+  background: #1a1c2c;
+  outline: 4px solid #f4f4f4;
+  outline-offset: -4px;
+}
+
+.pix-lib .pix-lib__phone:focus-visible {
+  outline: 4px solid #ffcd75;
+  outline-offset: -4px;
+}
+
+.pix-lib__appbar {
+  padding: 1.25rem 1rem 0.75rem;
+  background: #29366f;
+}
+
+.pix-lib__appbar h3 {
+  font-size: 1.75rem;
+  color: #ffcd75;
+}
+
+.pix-lib__bottombar {
+  background: #29366f;
+  box-shadow: 0 -4px 0 0 #f4f4f4;
+}
+
+.pix-lib__saved li {
+  --pix-edge: #566c86;
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
+  padding: 0.5rem;
+  background: #29366f;
+}
+
+.pix-lib__saved p {
+  color: #94b0c2;
+}
+
+.pix-lib__mark {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  color: #ffcd75;
+}
+
+/* At 390 the phone is as wide as the screen and its frame clips the sides, so the content steps in. */
+@media (max-width: 30rem) {
+  .pix-lib__appbar,
+  .pix-lib__saved,
+  .pix-lib__bottombar {
+    padding-inline: 1.75rem;
+  }
+}
