@@ -161,3 +161,57 @@ The wiring for `bento` and `material-expressive`, plus `corpus/briefs/`, `corpus
 - Controller's calls (owner may overrule):
   - the two styles;
   - their faces, palettes and structures.
+
+## Outcome (2026-12-05)
+
+Done, Ready for deploy (`node cli.ts design-study deploy`). The owner's look at step 3 was not taken. The owner told the
+session to go full auto, so the shots were sent in the session and the look moved to the pull request's review.
+
+- **Commits.** `06592bd` both themes (feeds, posts, libraries); `0585744` both dossiers and the docs wiring; plus the
+  close.
+- **Bento Grid.** Flat white tiles, radius 24px, gap 12px, on `#f2f2f4`; four columns from 64rem, two below,
+  `grid-auto-flow: dense`. The pattern lives in `Feed.astro` (`big`, `text`, `text`, `wide`, by index). One deviation:
+  the count tile sits after the grid, beside a 3 × 1 tile holding the pager, not inside the post pattern. Four posts
+  per page fill two rows of four exactly, so a count tile inside the pattern would leave three holes on every page.
+  The 1 × 1 text tiles stretch the title link over the tile. The 2 × 2 tile carries its title on a white tile inside
+  the photo, and the carousel's controls sit on a white chip over the photo. The post page: the carousel tile beside
+  the title tile, the byline as the dark tile and the tags as a small tile, the body across the grid. The library: the
+  heading is the dark tile; the sheet is two columns from 64rem with the buttons across both; the landing is a bento,
+  with the hero and the photo side by side, the features as tiles and the quote dark.
+- **Material 3 Expressive.** The tonal scheme as given, plus four roles the fixture needed: outline `#79747e`, a higher
+  container `#ece6f0`, and the error pair `#b3261e` and `#f9dedc` with `#410e0b`. The large app bar has no card. Cards
+  sit at a 28px radius, one column on phones and two from 64rem. The photos cycle through four shapes: the cookie (a
+  12-lobe polar curve) and the clover (four circles joined with softened notches), both the theme's own paths used as
+  CSS masks, then a pill and a 22% soft square. One `linear()` spring at 350 ms drives every transition; pressed
+  buttons, tabs, pager pages and toolbar items morph to 12px. The floating toolbar is a pill at
+  `inset-block-end: calc(3rem + 1rem)`, with the current page filled. The library draws:
+  - filled, tonal and text buttons;
+  - the outlined field;
+  - a switch whose thumb grows and carries a check;
+  - a segmented button for every tablist;
+  - a wavy determinate progress bar: the value masked by an SVG wave over a flat 4px track;
+  - a thick-track slider with a narrow bar handle;
+  - the dialog on a scrim. The scrim is scoped with `:has(> .m3-lib__dialog)`, because the shared markup's `__solo`
+    wrapper also holds the badges, alerts and progress.
+- **The fonts.** `@fontsource-variable/geist` 5.3.0 (`wght.css`) and `@fontsource-variable/google-sans-flex` 5.3.2.
+  The package ships `rond.css`, with the weight and roundness axes, so headings set `"ROND" 100`. The lockfile took only
+  the two fonts' entries, as in brief 36, because the container's npm drops the `libc` fields.
+- **Checks run.**
+  - `npm run check` exit 0.
+  - `npm run design-study:build` exit 0, 239 pages.
+  - `npm run design-study:docs` exit 0, 21 pages synced.
+  - Both feeds, all twelve posts each and both library pages at 390 and 1440: one `<h1>` each, no horizontal overflow,
+    no duplicate id, no untyped button, no page error.
+  - Both library pages' text is identical to Bohemian's.
+  - Fonts: `/swiss/` loads Inter only and `/claymorphism/` Nunito only. `/bento/` loads Geist. `/material-expressive/`
+    loads Google Sans Flex: latin, plus the math and symbols subsets for the carousel's arrows.
+  - Under reduced motion the M3 transitions compute to 1e-6 s; without it, 0.35 s on the spring.
+  - At 390, Bento, Claymorphism, Glassmorphism and M3 Expressive side by side differ in structure, not only colour.
+  - Contrast from the tokens. Bento: quiet on ground 5.72, accent on tile 5.52, white on accent 5.52. Disabled ink was
+    darkened to `#61646b` (4.88 on its fill). M3: on-variant on the container 8.13, primary on surface 7.0, white on
+    primary 7.37, the containers' pairs 13.23 and 13.25, error on surface 6.2, outline on surface 4.32 (it carries no
+    text).
+- **Checks skipped.** Firefox and Safari (not installed): the masks, `linear()` and `:has()` are in both, untested
+  here. Contrast was computed from the tokens, not sampled from the pixels.
+- **Owner steps.** The look: shots sent in the session (both feeds at 1280 × 800, and the 390 strip beside the
+  neighbours). Then `node cli.ts design-study deploy`.

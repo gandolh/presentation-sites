@@ -1107,3 +1107,15 @@ theme only. The dossier credits the studio's background art and Kazuo Oga, and i
 review. Ready for deploy.
 
 [Brief](briefs/done/36-design-study-painterly-anime-theme.md).
+
+## [2026-12-05] brief 37 | design-study: Bento Grid and Material 3 Expressive
+
+Two more of the five new styles. Bento Grid puts everything in flat white tiles of mixed sizes on one dense grid: each
+page of four posts is a 2 × 2 photo tile, two text tiles and a 2 × 1 photo tile, then a dark tile counting the posts
+beside the pager. Material 3 Expressive is a tonal scheme of flat containers with photos cut into a cookie, a clover, a
+pill and a soft square, one overshooting spring for every transition, pressed controls that morph their corners, and a
+floating toolbar; its library draws M3's own segmented button, switch, wavy progress and dialog on a scrim. Geist and
+Google Sans Flex each load only on their own theme. `npm run check` exit 0; the build makes 239 pages; the docs site
+builds. The owner's look moved to the pull request's review. Ready for deploy.
+
+[Brief](briefs/done/37-design-study-bento-grid-and-material-3-expressive-themes.md).
