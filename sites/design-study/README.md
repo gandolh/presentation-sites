@@ -2,9 +2,10 @@
 
 A UI/UX study built as a working site: **one blog, fourteen design languages**.
 The same twelve posts, the same words, the same photographs, rendered in
-Minimalism, Swiss, Bento Grid, Brutalism, NeoBrutalism, Maximalism, Surrealism,
-Bohemian, Painterly Anime, Ethereal, Skeuomorphism, Neumorphism, Claymorphism,
-Material 3 Expressive, Glassmorphism, Liquid Glass and Spatial UI.
+Minimalism, Swiss, Bento Grid, Brutalism, NeoBrutalism, Pixel Art, Maximalism,
+Surrealism, Bohemian, Painterly Anime, Ethereal, Y2K Chrome, Skeuomorphism,
+Neumorphism, Claymorphism, Material 3 Expressive, Glassmorphism, Liquid Glass
+and Spatial UI.
 
 The content is the control variable. Everything that changes between pages is
 design.

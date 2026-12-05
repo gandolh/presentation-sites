@@ -72,7 +72,6 @@ Each family is loaded only by the theme that uses it. Neighbours share one only
 where the table shows it:
 
 - Minimalism and Swiss;
-- NeoBrutalism and Maximalism;
 - Maximalism and Surrealism;
 - Neumorphism and Claymorphism;
 - the glass trio (Inter standing in for Apple's SF, which has no web licence).
@@ -85,11 +84,13 @@ A new style takes a face neither neighbour uses.
 | Bento Grid | Geist |
 | Brutalism | Times New Roman — **no webfont at all** |
 | NeoBrutalism | Archivo |
+| Pixel Art | Pixelify Sans |
 | Maximalism | Playfair Display + Archivo |
 | Surrealism | Playfair Display |
 | Bohemian | EB Garamond |
 | Painterly Anime | M PLUS Rounded 1c |
 | Ethereal | Cormorant |
+| Y2K Chrome | Unbounded for display; Verdana body — **no body webfont** |
 | Skeuomorphism | Open Sans |
 | Neumorphism, Claymorphism | Nunito |
 | Material 3 Expressive | Google Sans Flex |

@@ -21,11 +21,13 @@ the analysis lives here.
 | Bento Grid | [bento.md](bento.md) |
 | Brutalism | [brutalism.md](brutalism.md) |
 | NeoBrutalism | [neo-brutalism.md](neo-brutalism.md) |
+| Pixel Art | [pixel.md](pixel.md) |
 | Maximalism | [maximalism.md](maximalism.md) |
 | Surrealism | [surrealism.md](surrealism.md) |
 | Bohemian | [bohemian.md](bohemian.md) |
 | Painterly Anime | [painterly-anime.md](painterly-anime.md) |
 | Ethereal | [ethereal.md](ethereal.md) |
+| Y2K Chrome | [y2k.md](y2k.md) |
 | Skeuomorphism | [skeuomorphism.md](skeuomorphism.md) |
 | Neumorphism | [neumorphism.md](neumorphism.md) |
 | Claymorphism | [claymorphism.md](claymorphism.md) |
