@@ -15,7 +15,7 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'The fourteen',
+      label: 'The nineteen',
       collapsible: false,
       items: [
         { type: 'doc', id: 'wiki/styles', label: 'How they are documented' },

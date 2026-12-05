@@ -6,8 +6,8 @@ import { themes as prismThemes } from 'prism-react-renderer'
 const baseUrl = process.env.DOCS_BASE ?? '/design-study/docs/'
 
 const config: Config = {
-  title: 'Fourteen Renderings',
-  tagline: 'One blog, fourteen design languages, the content held constant so only the design varies.',
+  title: 'Nineteen Renderings',
+  tagline: 'One blog, nineteen design languages, the content held constant so only the design varies.',
   url: 'https://gandolh.ro',
   baseUrl,
   trailingSlash: true,
@@ -42,7 +42,7 @@ const config: Config = {
     colorMode: { defaultMode: 'dark', disableSwitch: true, respectPrefersColorScheme: false },
     prism: { theme: prismThemes.vsDark, darkTheme: prismThemes.vsDark },
     navbar: {
-      title: 'Fourteen Renderings',
+      title: 'Nineteen Renderings',
       items: [{ href: 'https://github.com/gandolh/presentation-sites', label: 'GitHub', position: 'right' }],
     },
   } satisfies Preset.ThemeConfig,

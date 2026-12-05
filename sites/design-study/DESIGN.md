@@ -1,6 +1,6 @@
 # DESIGN — design-study
 
-This site has no single visual system. It has fourteen, plus one piece of
+This site has no single visual system. It has nineteen, plus one piece of
 neutral chrome that must not look like any of them. This document describes the
 chrome and the seams; each theme's system is documented in its own
 `theme.css` header and in `docs/styles/<slug>.md`.
@@ -19,11 +19,11 @@ it:
 - states every property outright — font, size, colour, spacing — rather than
   inheriting anything;
 - keeps one fixed dark palette (`#1c1c1e` / `#f2f2f7` / `#8e8e93`) across all
-  fourteen themes, so it reads as browser furniture.
+  nineteen themes, so it reads as browser furniture.
 
 ### The landing gallery
 
-Same dark system chrome. Each of the fourteen cards carries a **flat
+Same dark system chrome. Each of the nineteen cards carries a **flat
 three-value swatch** (background, foreground, accent) rather than a live
 preview — an index must not start looking like the thing it indexes.
 
@@ -97,7 +97,7 @@ A new style takes a face neither neighbour uses.
 
 ## Image treatment as a design surface
 
-The fourteen themes share one photo set and differ in how they treat it. That
+The nineteen themes share one photo set and differ in how they treat it. That
 is where the shared source stops being a limitation and becomes the point — the
 full table lives in each dossier's **Image treatment** section, and ranges from
 Swiss's `grayscale(1)` to Brutalism's SVG threshold plus dot screen, and to

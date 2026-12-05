@@ -27,7 +27,7 @@ exception: English, and for a person, not a business.
 | [`subcort/`](../../sites/subcort/) | **Subcort** — demo event-tent rental site for Gorj/Oltenia. | `/subcort` |
 | [`tractari/`](../../sites/tractari/) | **AXA Tractări** — demo car-towing site. Minimalist, with a Three.js night-road hero. | `/tractari` |
 | [`tavi/`](../../sites/tavi/) | **Tavi Ceasornicaru** — an interactive watch movement you wind, slow down and take apart, drawn on warm paper, for a friend who mends wristwatches. English, light only. Built 2026-11-24 to 25 (briefs 09-20), not yet redeployed; see [decisions-tavi.md](decisions-tavi.md). | `/tavi` |
-| [`design-study/`](../../sites/design-study/) | **Fourteen Renderings** — not a marketing site but a UI/UX study: one fictional blog rendered in 14 design languages, content held constant. `noindex` by decision. | `/design-study` |
+| [`design-study/`](../../sites/design-study/) | **Nineteen Renderings** — not a marketing site but a UI/UX study: one fictional blog rendered in 19 design languages, each with a library page, content held constant. `noindex` by decision. | `/design-study` |
 | [`churchix/`](../../churchix/) | **Churchix** — a white-label *platform* for Orthodox church sites + giving. Its own npm-workspaces monorepo; the odd one out. | per-church |
 
 `churchix/` is structurally different from the rest: it is a product with shared

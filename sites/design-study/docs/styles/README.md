@@ -1,6 +1,6 @@
 # The style dossiers
 
-One file per design language, fourteen in all. Each is written to do two jobs:
+One file per design language, nineteen in all. Each is written to do two jobs:
 
 1. **Explain the style well enough to build it** — where it came from, what its
    actual rules are (as opposed to what it looks like), the palette, the type,
