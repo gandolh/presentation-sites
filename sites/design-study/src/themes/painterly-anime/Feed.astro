@@ -1,0 +1,38 @@
+---
+import { withBase } from "@sites/kit";
+import { POSTS_PER_PAGE, type Post } from "../../content/posts";
+import PostCarousel from "../../components/PostCarousel.astro";
+import Pager from "../../components/Pager.astro";
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  month: "long",
+  year: "numeric",
+});
+---
+
+<ol class="pa-feed" data-ds-feed data-per-page={POSTS_PER_PAGE}>
+  {
+    posts.map((post) => (
+      <li class="ds-feed__item pa-entry">
+        <div class="pa-entry__figure pa-frame">
+          <PostCarousel post={post} />
+        </div>
+        <div class="pa-entry__text">
+          <p class="pa-entry__meta">{dateFormat.format(new Date(post.date))}</p>
+          <h2 class="pa-entry__title">
+            <a href={withBase(`/painterly-anime/${post.slug}/`)}>{post.title}</a>
+          </h2>
+          <p class="pa-entry__dek">{post.dek}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<Pager />

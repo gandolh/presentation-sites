@@ -6,6 +6,7 @@ export type StyleSlug =
   | "maximalism"
   | "surrealism"
   | "bohemian"
+  | "painterly-anime"
   | "ethereal"
   | "skeuomorphism"
   | "neumorphism"
@@ -70,6 +71,13 @@ export const styles: Style[] = [
     era: "c. 2015 — ongoing",
     blurb:
       "Handmade warmth. Terracotta and clay, arch shapes, paper grain, type that looks written rather than set.",
+  },
+  {
+    slug: "painterly-anime",
+    name: "Painterly Anime",
+    era: "Animation backgrounds, 1980s — ongoing",
+    blurb:
+      "Poster-colour skies and meadows. Flat painted shapes, soft wobbling edges, paper under everything.",
   },
   {
     slug: "ethereal",
