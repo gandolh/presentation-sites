@@ -25,6 +25,7 @@ const PAGES = [
   { src: 'docs/styles/maximalism.md', slug: 'maximalism' },
   { src: 'docs/styles/surrealism.md', slug: 'surrealism' },
   { src: 'docs/styles/bohemian.md', slug: 'bohemian' },
+  { src: 'docs/styles/painterly-anime.md', slug: 'painterly-anime' },
   { src: 'docs/styles/ethereal.md', slug: 'ethereal' },
   { src: 'docs/styles/skeuomorphism.md', slug: 'skeuomorphism' },
   { src: 'docs/styles/neumorphism.md', slug: 'neumorphism' },

@@ -26,6 +26,7 @@ const sidebars: SidebarsConfig = {
         { type: 'doc', id: 'wiki/maximalism', label: 'Maximalism' },
         { type: 'doc', id: 'wiki/surrealism', label: 'Surrealism' },
         { type: 'doc', id: 'wiki/bohemian', label: 'Bohemian' },
+        { type: 'doc', id: 'wiki/painterly-anime', label: 'Painterly Anime' },
         { type: 'doc', id: 'wiki/ethereal', label: 'Ethereal' },
         { type: 'doc', id: 'wiki/skeuomorphism', label: 'Skeuomorphism' },
         { type: 'doc', id: 'wiki/neumorphism', label: 'Neumorphism' },

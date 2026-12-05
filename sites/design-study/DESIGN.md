@@ -87,6 +87,7 @@ A new style takes a face neither neighbour uses.
 | Maximalism | Playfair Display + Archivo |
 | Surrealism | Playfair Display |
 | Bohemian | EB Garamond |
+| Painterly Anime | M PLUS Rounded 1c |
 | Ethereal | Cormorant |
 | Skeuomorphism | Open Sans |
 | Neumorphism, Claymorphism | Nunito |

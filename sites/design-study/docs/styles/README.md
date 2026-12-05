@@ -23,6 +23,7 @@ the analysis lives here.
 | Maximalism | [maximalism.md](maximalism.md) |
 | Surrealism | [surrealism.md](surrealism.md) |
 | Bohemian | [bohemian.md](bohemian.md) |
+| Painterly Anime | [painterly-anime.md](painterly-anime.md) |
 | Ethereal | [ethereal.md](ethereal.md) |
 | Skeuomorphism | [skeuomorphism.md](skeuomorphism.md) |
 | Neumorphism | [neumorphism.md](neumorphism.md) |
