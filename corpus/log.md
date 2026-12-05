@@ -1142,3 +1142,9 @@ README's caption. The counts in code already came from `styles.length`. The brie
 267 pages; the docs site builds. Owner steps: the vps-deploy stack's title, the root README's screenshot, the deploy.
 
 [Brief](briefs/done/39-design-study-renamed-nineteen-renderings.md).
+
+## [2026-12-05] brief 40 | Unslop the saloon's bots, subcort, tractari and tavi
+
+The owner approved the rest of the unslop pass on 2026-12-05, each owner call at its recommendation. The saloon bots lose their dashes and decorative emoji, write ranges with the figure dash, and speak as Ana under the site's name, `Unghii by Ana`; the menu keycaps stay, and the three Meta template bodies and the ad copy wait for their first submission (owner call 4). Subcort's three dashes go, its legal pages sit on 15 px, and `DESIGN.md` writes down the `big` 24 px and `small` 15 px steps the CSS already used. Tractari's title says "non-stop" and its description "Sună 24/7."; tavi's last straight apostrophe is curly. `npm run check` exit 0; the three sites and subcort's docs build. Owner steps: the three deploys.
+
+[Brief](briefs/done/40-unslop-the-bots-subcort-tractari-and-tavi.md).

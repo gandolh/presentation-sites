@@ -1,7 +1,7 @@
 ---
 title: Unslop the business sites' text and look
 created: 2026-12-01
-status: open
+status: promoted (briefs 25, 27 and 40)
 tags: [unslop, owner]
 ---
 
@@ -12,7 +12,8 @@ Brief 23 (research only) wrote both. Nothing below is built. A row marks what a 
 
 Promoted in part on 2026-12-02, on the owner's "unslop it" for the saloon site and auto-service: the "saloon
 site" rows go to brief 25 (with owner call 2) and the "auto-service" rows to brief 27 (with owner call 1). The
-bots, subcort, tractari, tavi and the look row still wait.
+bots, subcort, tractari, tavi and the look row went to
+[brief 40](../briefs/done/40-unslop-the-bots-subcort-tractari-and-tavi.md) on 2026-12-05, with owner calls 3 to 8.
 
 Rules for the pass: proposed text keeps every fact, number and name that today's text has; ș and ț are written with the
 comma below; `„…”` quotes stay; business names, phone numbers, prices, hours and addresses stay as they are. A string

@@ -1,6 +1,6 @@
 ---
-summary: Result of brief 23 (research only, 2026-12-01) for the four Romanian business sites (auto-service, saloon with its WhatsApp bots, subcort, tractari) and the English watch site tavi - what an unslop pass over their text and look would change (37 word changes, 1 look change, 8 owner calls), what was searched, what stays and why, and what the pass would touch and cost. Read before giving the go on todos/unslop-the-ui.md.
-updated: 2026-12-01
+summary: Result of brief 23 (research only, 2026-12-01) for the four Romanian business sites (auto-service, saloon with its WhatsApp bots, subcort, tractari) and the English watch site tavi - what an unslop pass over their text and look would change (37 word changes, 1 look change, 8 owner calls), what was searched, what stays and why, and what the pass would touch and cost. Built by briefs 25, 27 and 40 (2026-12-04 and 2026-12-05) with every owner call answered.
+updated: 2026-12-05
 ---
 
 # AI tells in the business sites' text and look
@@ -8,7 +8,8 @@ updated: 2026-12-01
 Brief 23 searched the text and the look of `sites/{auto-service,saloon,subcort,tractari,tavi}/src/` and the saloon's
 WhatsApp bots for the marks of machine-made writing (the `unslop` skill's 31 patterns) and for the look tells
 impeccable's detector knows. It changed no code. The 38 proposed changes are in
-[todos/unslop-the-ui.md](../todos/unslop-the-ui.md), which waits for the owner's go. The Romanian copy was judged on the
+[todos/unslop-the-ui.md](../todos/unslop-the-ui.md); briefs 25 and 27 (2026-12-04) and
+[brief 40](../briefs/done/40-unslop-the-bots-subcort-tractari-and-tavi.md) (2026-12-05) built them. The Romanian copy was judged on the
 patterns, not the English word lists. churchix and `sites/design-study/` are out of scope.
 
 ## Summary
@@ -133,28 +134,28 @@ Slop test: the controls are the ones a visitor of that business expects; no inve
    | `sites/saloon/src/content/services.ts:21` | `pentru unghii rezistente și un aspect impecabil.` | pentru unghii rezistente. | 4 |
    | `sites/saloon/src/content/services.ts:28` | `design-uri unice, adaptate stilului tău.` | design-uri adaptate stilului tău. | 4 |
 
-3. **Emoji in the bots.** `messages.ts` has emoji on 23 lines (19 decorative, 4 menu keycaps), `replies.ts` on 4 (pattern 18);
+3. **Emoji in the bots.** Answered 2026-12-05 and built in brief 40: dropped, keycaps kept; the template bodies' marks go with call 4. `messages.ts` has emoji on 23 lines (19 decorative, 4 menu keycaps), `replies.ts` on 4 (pattern 18);
    the site has none. Choose: keep the chat tone, or drop the decorative ones. Recommended: drop them, keep the keycaps
    that the menu's `1`-`4` answers rely on (`keywords.ts:28-31`).
-4. **"cu drag", Meta templates and ad copy.** `cu drag` appears 7 times in the bots. Three `TEMPLATE_BODIES` are the templates
+4. **"cu drag", Meta templates and ad copy.** Answered 2026-12-05: rewrite at the first template submission; brief 40 left the templates and `presets.ts` as they are. `cu drag` appears 7 times in the bots. Three `TEMPLATE_BODIES` are the templates
    Meta approves by name: `messages.ts:28` (`Te așteptăm cu drag!`), `:31` (`Îți reamintim cu drag că mâine te
    așteptăm`), `:35` (`ne-ai bucura enorm cu o părere:`). Choose: rewrite at the first template submission (the bots run
    mock senders in the scaffold, so nothing is live), or keep. Recommended: rewrite then, not before. The ad copy
    `campaigns/presets.ts:25` (`Cele mai iubite manichiuri de la Ana Saloon, Târgu-Jiu.`) is outside the brief's list;
    "cele mai iubite" is a claim, so it gets the same call.
-5. **One name and one voice in the bots.** The site says `Unghii by Ana` (`sites/saloon/src/content/site.ts:21`); the bots say
+5. **One name and one voice in the bots.** Answered 2026-12-05 and built in brief 40: `Unghii by Ana` and Ana's first person in the replies; the templates follow at call 4's rewrite. The site says `Unghii by Ana` (`sites/saloon/src/content/site.ts:21`); the bots say
    `Ana Saloon` 10 times. `whatsapp/messages.ts:43` speaks as a salon (`Suntem salonul tău de manichiură din Târgu-Jiu.`),
    `responses/replies.ts:118` as Ana (`Spune-mi cu ce te pot ajuta:`), as the site does. The same answer exists twice:
    `messages.ts:92` (`Ne găsești în Târgu-Jiu, județul Gorj.`) and `replies.ts:133` (`Ne găsești în Târgu-Jiu, Gorj.`).
    Choose: the site's name and Ana's first person everywhere, or leave both sets. Recommended: one name, one voice; the
    legal name `Ana Saloon S.R.L.` stays in the legal text.
-6. **Curly apostrophes in tavi.** 24 lines in 4 files write `’` (the sketch does too); 1 line writes `'`. Unslop's pattern 19
+6. **Curly apostrophes in tavi.** Answered 2026-12-05: keep curly; brief 40 turned the one straight line. 24 lines in 4 files write `’` (the sketch does too); 1 line writes `'`. Unslop's pattern 19
    says straight. Estate-wide call; recommend keep curly. The one straight line is a Change row.
-7. **Drawn slogans.** `sites/tavi/src/components/Hero.astro:14` `Tavi loves clocks and watches.` (a feeling; the critique
+7. **Drawn slogans.** Answered 2026-12-05: keep all four. `sites/tavi/src/components/Hero.astro:14` `Tavi loves clocks and watches.` (a feeling; the critique
    praised it), `sites/tractari/src/components/Services.astro:51` `Un singur lucru, făcut bine.`,
    `sites/tractari/src/components/Process.astro:28` `Un apel, și suntem pe drum.`, `sites/subcort/src/pages/index.astro:48`
    `Un spațiu pregătit, oriunde ai nevoie de el.` Choose: keep, or reduce each to the fact. Recommended: keep all four.
-8. **Subcort's type ramp (12 detector hits).** `DESIGN.md` has no 15 px or 24 px step, and the twins draw both: 15 px
+8. **Subcort's type ramp (12 detector hits).** Answered 2026-12-05 and built in brief 40: `big` 24 px and `small` 15 px are in `DESIGN.md`. `DESIGN.md` has no 15 px or 24 px step, and the twins draw both: 15 px
    (`0.9375rem`: `components/Footer.astro:157`, `171`, `190`; `pages/corturi.astro:266`, `index.astro:258`,
    `zona.astro:96`; `styles/global.css:245`, `410`, `482`, `531`) and 24 px (`pages/contact.astro:101`, `121`). Choose: add
    the two steps to `DESIGN.md` (no visual change), or move the CSS onto the ramp (the look moves). Recommended: add them.
