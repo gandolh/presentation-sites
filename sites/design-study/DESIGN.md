@@ -82,6 +82,7 @@ A new style takes a face neither neighbour uses.
 | Theme | Family |
 |---|---|
 | Minimalism, Swiss, Glassmorphism, Liquid Glass, Spatial | Inter |
+| Bento Grid | Geist |
 | Brutalism | Times New Roman — **no webfont at all** |
 | NeoBrutalism | Archivo |
 | Maximalism | Playfair Display + Archivo |
@@ -91,6 +92,7 @@ A new style takes a face neither neighbour uses.
 | Ethereal | Cormorant |
 | Skeuomorphism | Open Sans |
 | Neumorphism, Claymorphism | Nunito |
+| Material 3 Expressive | Google Sans Flex |
 
 ## Image treatment as a design surface
 

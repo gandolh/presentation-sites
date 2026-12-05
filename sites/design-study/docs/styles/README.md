@@ -18,6 +18,7 @@ the analysis lives here.
 |---|---|
 | Minimalism | [minimalism.md](minimalism.md) |
 | Swiss Design | [swiss.md](swiss.md) |
+| Bento Grid | [bento.md](bento.md) |
 | Brutalism | [brutalism.md](brutalism.md) |
 | NeoBrutalism | [neo-brutalism.md](neo-brutalism.md) |
 | Maximalism | [maximalism.md](maximalism.md) |
@@ -28,6 +29,7 @@ the analysis lives here.
 | Skeuomorphism | [skeuomorphism.md](skeuomorphism.md) |
 | Neumorphism | [neumorphism.md](neumorphism.md) |
 | Claymorphism | [claymorphism.md](claymorphism.md) |
+| Material 3 Expressive | [material-expressive.md](material-expressive.md) |
 | Glassmorphism | [glassmorphism.md](glassmorphism.md) |
 | Liquid Glass | [liquid-glass.md](liquid-glass.md) |
 | Spatial UI | [spatial.md](spatial.md) |
