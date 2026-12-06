@@ -1,6 +1,6 @@
 # presentation-sites
 
-Websites for small businesses in Gorj, Romania, one static Astro site per business, kept together in one npm-workspaces repo. It also holds Churchix, a platform for parish sites, and a design study.
+Websites for small businesses in Gorj, Romania, one static Astro site per business, kept together in one npm-workspaces repo. It also holds Churchix, a platform for parish sites, tavi, an interactive explainer of a wristwatch movement, and a design study.
 
 <table>
 <tr>
@@ -10,12 +10,15 @@ Websites for small businesses in Gorj, Romania, one static Astro site per busine
 </tr>
 <tr>
 <td width="33%" valign="top"><img src="docs/images/subcort-home.webp" alt="Subcort home page: the headline 'Un spațiu pregătit, oriunde ai nevoie de el.' on a white card over a sage grid, a line drawing of a marquee tent, and a strip of tent sizes below it"><br><b>Event tent rental</b> demo, Gorj<br><code>/subcort/</code></td>
-<td width="33%" valign="top"><img src="docs/images/churchix-home.webp" alt="Parish home page built on Churchix: the parish name in a large burgundy serif, the next service, and this week's schedule"><br><b>Orthodox parish</b> on the Churchix platform<br><code>/churchix/</code></td>
+<td width="33%" valign="top"><img src="docs/images/churchix-home.webp" alt="Parish home page built on Churchix: the parish name in a large cream serif on a burgundy band, a card with the next service and this week's schedule, and a card for donating by bank transfer"><br><b>Orthodox parish</b> on the Churchix platform<br><code>/churchix/</code></td>
+<td width="33%" valign="top"><img src="docs/images/tavi-home.webp" alt="tavi home page on warm paper: the headline 'Six beats every second' and a Start with the mainspring button beside a labelled drawing of a watch movement from the back, with the barrel, wheel train, escape wheel and balance"><br><b>Watch movement explainer</b>, in English<br><code>/tavi/</code></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><img src="docs/images/design-study-home.webp" alt="Nineteen Renderings index page: the title on a dark background above a grid of style cards, starting with Minimalism, Swiss Design and Bento Grid"><br><b>Design study</b>: one blog in 19 styles<br><code>/design-study/</code></td>
 </tr>
 </table>
 
-**Status:** Maintenance and demos, as of the [status page](corpus/wiki/status.md) (updated 2026-11-13). All six are live on the production site. The salon, the garage, the tent site and the towing site were redesigned on 2026-11-13 and wait on a deploy, so the first four pictures above show the local builds, with placeholder photos. The two client sites, the salon and the garage, are code-complete and wait on the owners' real data, so both still show a "site în lucru" banner. The towing and tent sites are finished demos for made-up firms. Churchix is the only one with an open roadmap.
+**Status:** Maintenance and demos, as of the [status page](corpus/wiki/status.md) (updated 2026-12-05). All seven are live on the production site; the redesigns of the salon, the garage, the tent site and the towing site went live on 2026-11-28. The pictures show local builds of `main` on 2026-12-06, with placeholder photos and phone numbers, so they include copy fixes that wait on a deploy. The two client sites, the salon and the garage, are code-complete and wait on the owners' real data, so both still show a "site în lucru" banner. The towing and tent sites are finished demos for made-up firms. tavi is built but not announced yet. Churchix is the only one with an open roadmap.
 
 ## What it does
 
@@ -39,13 +42,13 @@ npm install            # once, at the root; covers every site
 npm run tractari:dev   # Astro dev server, http://localhost:4321/ by default
 ```
 
-Swap `tractari` for `saloon`, `auto-service`, `subcort` or `design-study`. The salon's and the garage's `dev` scripts ask for real photos, which are not in git, so on a fresh clone use their mock variants: `npm run saloon -- dev:mock` or `npm run auto-service -- dev:mock`. Builds, docs sites, churchix, the port flag and the checks (`npm run check`, `npm run test:e2e`): [docs/getting-started.md](docs/getting-started.md).
+Swap `tractari` for `saloon`, `auto-service`, `subcort`, `tavi` or `design-study`. The salon's and the garage's `dev` scripts ask for real photos, which are not in git, so on a fresh clone use their mock variants: `npm run saloon -- dev:mock` or `npm run auto-service -- dev:mock`. Builds, docs sites, churchix, the port flag and the checks (`npm run check`, `npm run test:e2e`): [docs/getting-started.md](docs/getting-started.md).
 
 ## Project layout
 
 | Path | What lives there |
 |---|---|
-| `sites/` | One workspace per site: `saloon`, `auto-service`, `subcort`, `tractari`, `design-study`. Each has its own README, PRODUCT.md, DESIGN.md and a Docusaurus `docs-site/` |
+| `sites/` | One workspace per site: `saloon`, `auto-service`, `subcort`, `tractari`, `tavi`, `design-study`. Each has its own README, PRODUCT.md, DESIGN.md and a Docusaurus `docs-site/` |
 | `packages/site-kit/` | `@sites/kit`, the only code the sites share |
 | `e2e/` | Playwright specs for the four business sites: the shared checks and one spec per site |
 | `churchix/` | Churchix, a white-label platform for Orthodox parish sites. Its own monorepo, not a workspace here |

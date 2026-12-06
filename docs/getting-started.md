@@ -29,7 +29,7 @@ The root `package.json` has the same set of scripts for each site:
 | `npm run <site>:docs` | Builds the site's docs site, see [Docs sites](#docs-sites) |
 | `npm run <site> -- <script>` | Any other script of that site, for example `npm run saloon -- dev:mock` |
 
-`<site>` is one of `saloon`, `auto-service`, `subcort`, `tractari`, `design-study`. The scripts select each workspace by its package name, never by path, because a path would also select the site's nested docs site. The package names are `ana-saloon`, `bavauto-gorj`, `subcort`, `tractari` and `design-study`.
+`<site>` is one of `saloon`, `auto-service`, `subcort`, `tractari`, `tavi`, `design-study`. The scripts select each workspace by its package name, never by path, because a path would also select the site's nested docs site. The package names are `ana-saloon`, `bavauto-gorj`, `subcort`, `tractari`, `tavi-ceasornicaru` and `design-study`.
 
 You can also run a site's own scripts from inside it: `cd sites/saloon && npm run dev`.
 
