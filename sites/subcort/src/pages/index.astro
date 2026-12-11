@@ -239,8 +239,11 @@ const KEY = [
   }
 
   .steps {
+    --step-pic: calc((100% - 171px) / 4);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns:
+      minmax(0, calc(var(--step-pic) + 24px))
+      repeat(3, minmax(0, calc(var(--step-pic) + 49px)));
     margin: 32px 0 0;
     padding: 0;
     list-style: none;
@@ -285,9 +288,12 @@ const KEY = [
       border-left: 0;
     }
     .steps {
-      grid-template-columns: 1fr 1fr;
+      --step-pic: calc((100% - 73px) / 2);
+      grid-template-columns:
+        minmax(0, calc(var(--step-pic) + 24px))
+        minmax(0, calc(var(--step-pic) + 49px));
     }
-    .step:nth-child(3) {
+    .step + .step:nth-child(3) {
       padding-left: 0;
       border-left: 0;
     }

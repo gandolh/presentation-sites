@@ -276,6 +276,48 @@ test.describe("the step pictures", () => {
     expect(await page.locator(".step-pic, video").count()).toBe(0);
     await context.close();
   });
+
+  test("the four pictures have one size, and each row's headings one top edge", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    await page.goto("/");
+    await page.locator(".steps .step-pic").first().waitFor();
+    for (const [width, perRow] of [
+      [1280, 4],
+      [1100, 4],
+      [1099, 2],
+      [801, 2],
+      [390, 1],
+    ] as const) {
+      await page.setViewportSize({ width, height: 800 });
+      const at = await page.evaluate(() => {
+        const rects = (selector: string) =>
+          [...document.querySelectorAll(selector)].map((el) => el.getBoundingClientRect());
+        const steps = document.querySelector(".steps")!.getBoundingClientRect();
+        return {
+          left: steps.left,
+          right: steps.right,
+          cells: rects(".steps .step").map((r) => [r.left, r.right] as const),
+          pics: rects(".steps .step-pic").map((r) => [r.width, r.height, r.left] as const),
+          heads: rects(".steps .step__head").map((r) => r.y),
+        };
+      });
+      expect(at.pics, `${width}: four pictures`).toHaveLength(4);
+      const [first, ...others] = at.pics;
+      for (const pic of others) {
+        expect(Math.abs(pic[0] - first![0]), `${width}: picture widths`).toBeLessThanOrEqual(0.5);
+        expect(Math.abs(pic[1] - first![1]), `${width}: picture heights`).toBeLessThanOrEqual(0.5);
+      }
+      for (let i = 0; i < 4; i += perRow) {
+        for (const y of at.heads.slice(i, i + perRow)) {
+          expect(Math.abs(y - at.heads[i]!), `${width}: headings in row ${i / perRow + 1}`).toBeLessThanOrEqual(0.5);
+        }
+      }
+      expect(Math.abs(first![2] - at.left), `${width}: step 01 is flush left`).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(at.cells[perRow - 1]![1] - at.right), `${width}: the row fills the plate`).toBeLessThanOrEqual(1);
+    }
+    await context.close();
+  });
 });
 
 const PAGES = ["/", "/corturi/", "/servicii/", "/zona/", "/contact/", "/termeni/"];
