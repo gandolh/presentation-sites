@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-
 export const Locale = z.enum(["ro", "en", "it", "es", "de"]);
 export type Locale = z.infer<typeof Locale>;
 

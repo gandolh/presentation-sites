@@ -1,6 +1,5 @@
 import type { Page } from "@playwright/test";
 
-
 export const ROUTES: { screen: string; path: string }[] = [
   { screen: "home", path: "/" },
   { screen: "donatii", path: "/donatii" },

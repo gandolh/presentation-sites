@@ -1,6 +1,5 @@
 import type { Page, TestInfo } from "@playwright/test";
 
-
 export function isPhone(info: TestInfo): boolean {
   return info.project.metadata["device"] === "phone";
 }

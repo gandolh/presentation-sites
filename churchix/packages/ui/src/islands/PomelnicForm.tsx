@@ -276,7 +276,6 @@ function ErrorAlert({ children }: { children: React.ReactNode }) {
   );
 }
 
-
 interface NameCardProps {
   tone: "vii" | "adormiti";
   icon: { o: string; f: string };
