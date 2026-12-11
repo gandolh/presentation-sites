@@ -1152,3 +1152,7 @@ The owner approved the rest of the unslop pass on 2026-12-05, each owner call at
 ## [2026-12-11] done | Task 41: dependency install scripts run only when approved
 
 dc510e9. house-style 1.7.0: `npm ci` fails on an install script `package.json` has not reviewed. root: denied `@swc/core`, `core-js`, `esbuild`. `sites/saloon/marketing/bots`: no dependency has an install script, so no `allowScripts` list. See [the brief](briefs/done/41-house-style-1-7-0-install-scripts-run-only-when-approved.md).
+
+## [2026-12-11] done | Task 42: saloon, the header nav marks the section you are reading
+
+849ed1d. An IntersectionObserver in `Nav.astro` puts `aria-current` on the link of the section in the reading band, in the hover look; nothing at the top of the page, Contact at the bottom. See [the brief](briefs/done/42-saloon-the-header-nav-marks-the-section-you-are-reading.md). Ready for deploy.

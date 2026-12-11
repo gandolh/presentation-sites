@@ -95,3 +95,15 @@ All settled. None is open.
 - [ ] No new token, colour, copy or section; the phone menu is unchanged.
 - [ ] `npm run check` exits 0. `SITES=saloon npx playwright test -c e2e` passes, the Floor specs and the new tests with it.
       `bash corpus/lint.sh` passes.
+
+## Outcome (2026-12-11)
+
+Built in 849ed1d, Ready for deploy, as decided, with one rule added. On a window taller than about 870 px the menu card
+(346 px from the top) already reaches the band at scroll 0, so the band rule alone marked `Servicii` at the top of the
+page, against the acceptance. The top is now an edge like the bottom: within 2 px of it nothing is marked.
+
+The edges need a scroll listener beside the observer; it only compares the edge it is at and re-marks when that changes.
+Tests (`e2e/saloon.spec.ts`): the marks with motion and under reduced motion, the hover colours on the marked link, the
+bottom, a click, a 1920 × 1080 window and a page without JavaScript; three of the four failed on the old nav. The state
+test's `header nav` rows measure the same rule, so it has no new row. `npm run check` exits 0 and the saloon's whole
+suite passes.

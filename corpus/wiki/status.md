@@ -13,6 +13,8 @@ Since brief 22 (2026-11-25) design-study, subcort, tractari and tavi cut three.j
 
 subcort's home plate 02 has four step pictures since brief 24 (2026-12-02, a proof of concept for anidoodle and sprite-gen): isometric cutaways of one tent corner in one yard, each a still that a silent 4 s film draws in once, with a pixel crew looping in steps 1, 2 and 4; the sources and how to redraw them are in `design/subcort-art/`. Waits on `node cli.ts subcort deploy`, then the owner's keep or remove and the minutes each tool took.
 
+saloon's header nav marks the section being read (brief 42, 2026-12-11, Ready for deploy): `aria-current` on one link, the hover look, nothing at the very top of the page, Contact at the bottom.
+
 saloon's contrast is measured in every state (hover, focus, open FAQ, phone menu, dock) and the site's copy is unslopped (brief 25, 2026-12-04, Ready for deploy): no token changed, `e2e/saloon.spec.ts` holds the state test. Brief 26 (2026-12-04, Ready for deploy) adds the polish: the FAQ answers animate open and shut, one curve and three durations run every transition (DESIGN.md, "Interaction & Motion"), the green hover shows (`#0b6a31`), and the FAQ focus ring, two inline underlines and the dock's slide-out are fixed.
 
 auto-service's copy is cut to facts a BMW owner can check (brief 27, 2026-12-04, Ready for deploy): six dash rows, owner call 1 and 13 lede rows; the Why us and Process ledes are gone. Open for the owner: the trust table says `Garanție 12 luni`, the FAQ says `minim 2 ani` for parts.
