@@ -13,10 +13,7 @@ const showCampaign = site.features.campaigns && Boolean(featured);
 ---
 
 <BaseLayout site={site} title="Donează" path="/donatii">
-  <PageShell
-    title="Sprijină parohia"
-    lede="Orice dar, mic sau mare, ne ajută în lucrarea liturgică și social-filantropică."
-  >
+  <PageShell title="Donează" lede="Orice dar, mic sau mare, ne ajută în lucrarea liturgică și social-filantropică.">
     <GivingChannels giving={site.giving} campaign={featured} showCampaign={showCampaign} />
   </PageShell>
 </BaseLayout>

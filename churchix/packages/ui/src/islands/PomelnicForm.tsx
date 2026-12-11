@@ -115,8 +115,8 @@ export default function PomelnicForm({ endpoint, currency = "RON" }: Props) {
         >
           <Stroke d={STROKE.info} size={22} className="mt-0.5 text-primary" />
           <p className="m-0">
-            Trimiterea pomelnicului online nu este încă disponibilă pe acest site. Vă rugăm să aduceți pomelnicul la
-            biserică sau să sunați la parohie, iar numele vor fi pomenite la Sfânta Liturghie.
+            Trimiterea pomelnicului online nu este încă disponibilă pe acest site. Aduceți pomelnicul la biserică sau
+            sunați la parohie, iar numele vor fi pomenite la Sfânta Liturghie.
           </p>
         </div>
       )}
@@ -234,7 +234,7 @@ export default function PomelnicForm({ endpoint, currency = "RON" }: Props) {
 
       <div aria-live="assertive" className="grid gap-4 empty:hidden">
         {validationError && <ErrorAlert>{validationError}</ErrorAlert>}
-        {status === "error" && <ErrorAlert>A apărut o eroare la trimitere. Vă rugăm încercați din nou.</ErrorAlert>}
+        {status === "error" && <ErrorAlert>Trimiterea nu a reușit. Încercați din nou.</ErrorAlert>}
       </div>
 
       {showSubmit && (

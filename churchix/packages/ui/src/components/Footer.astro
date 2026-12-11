@@ -16,7 +16,7 @@ const wordmark = site.shortName ?? site.name;
 const hasSocial = Boolean(c.facebook || c.youtube);
 
 const links = [
-  site.features.giving && { href: "/donatii", label: "IBAN donații" },
+  site.features.giving && { href: "/donatii", label: "Transfer bancar (IBAN)" },
   { href: "/contact", label: "Contact preot" },
   { href: "/termeni", label: "Termeni și condiții" },
   { href: "/confidentialitate", label: "Politică de confidențialitate" },
@@ -78,7 +78,7 @@ const mutedLink =
 
       {ibans.length > 0 && (
         <div class="mt-4 flex flex-col gap-1">
-          <h3 class={headingClass + " mb-1"}>Donații prin transfer</h3>
+          <h3 class={headingClass + " mb-1"}>Transfer bancar (IBAN)</h3>
           <ul class="m-0 flex list-none flex-col gap-2 p-0">
             {ibans.map((i) => (
               <li class="font-label-md text-label-md font-normal text-on-surface-variant">

@@ -16,13 +16,7 @@ const anunturi = (await getCollection("announcements")).map((e) => ({ slug: e.id
     {anunturi.length > 0 ? (
       <AnnouncementList items={anunturi} locale={locale} />
     ) : (
-      <EmptyState
-        as="h2"
-        icon="campaign"
-        title="Niciun anunț momentan"
-        message="Reveniți curând pentru noutățile parohiei."
-        class="shadow-board"
-      />
+      <EmptyState as="h2" icon="campaign" title="Niciun anunț momentan" class="shadow-board" />
     )}
   </PageShell>
 </BaseLayout>
