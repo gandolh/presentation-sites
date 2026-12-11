@@ -33,6 +33,58 @@ const links = [
   </div>
 </header>
 
+<script>
+  const linkOf = new Map<Element, HTMLAnchorElement>();
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.site-header__nav a[href^="#"]')) {
+    const section = document.getElementById(link.hash.slice(1));
+    if (section) linkOf.set(section, link);
+  }
+
+  if ("IntersectionObserver" in window && linkOf.size > 0) {
+    const sections = [...linkOf.keys()].sort((a, b) =>
+      a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+    );
+    const inBand = new Set<Element>();
+
+    const edge = () => {
+      if (window.scrollY <= 2) return "top";
+      return window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2 ? "bottom" : "none";
+    };
+    let lastEdge = edge();
+
+    const mark = () => {
+      lastEdge = edge();
+      let current: Element | undefined;
+      if (lastEdge === "bottom") current = sections.at(-1);
+      else if (lastEdge === "none") current = sections.filter((section) => inBand.has(section)).at(-1);
+      for (const [section, link] of linkOf) {
+        if (section === current) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) inBand.add(entry.target);
+          else inBand.delete(entry.target);
+        }
+        mark();
+      },
+      { rootMargin: "-84px 0px -60% 0px" },
+    );
+    for (const section of sections) observer.observe(section);
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (edge() !== lastEdge) mark();
+      },
+      { passive: true },
+    );
+  }
+</script>
+
 <style>
   .site-header {
     position: sticky;
@@ -79,7 +131,8 @@ const links = [
       color var(--dur-quick) var(--ease-house);
   }
 
-  .site-header__nav a:hover {
+  .site-header__nav a:hover,
+  .site-header__nav a[aria-current="true"] {
     color: var(--color-on-surface);
     background-color: var(--color-surface-container);
   }

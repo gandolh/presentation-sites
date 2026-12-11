@@ -251,6 +251,86 @@ const MEASURE = `(() => {
   return rows;
 })()`;
 
+test.describe("the header nav marks the section being read", () => {
+  test.beforeEach(({ browserName: _browser }, info) => {
+    test.skip(isPhone(info), "the header nav is hidden on a phone");
+  });
+
+  const marked = (page: Page) => page.locator(".site-header__nav a[aria-current]").allInnerTexts();
+
+  const scrollToHeader = (page: Page, id: string) =>
+    page.evaluate((target) => {
+      const top = document.getElementById(target)!.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({ top, behavior: "instant" });
+    }, id);
+
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    test(`one link at a time, with ${reducedMotion} motion`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion });
+      await ready(page);
+      expect(await marked(page), "the top of the page").toEqual([]);
+
+      for (const [id, label] of [
+        ["galerie", "Galerie"],
+        ["intrebari", "Întrebări"],
+        ["despre", "Despre"],
+      ] as const) {
+        await scrollToHeader(page, id);
+        await expect.poll(() => marked(page), { message: id }).toEqual([label]);
+      }
+
+      const link = page.locator('.site-header__nav a[aria-current="true"]');
+      const [own, hovered] = await link.evaluate((el) => {
+        const probe = (value: string) => {
+          const span = document.createElement("span");
+          span.style.color = `var(${value})`;
+          el.append(span);
+          const color = getComputedStyle(span).color;
+          span.remove();
+          return color;
+        };
+        return [
+          [getComputedStyle(el).color, getComputedStyle(el).backgroundColor],
+          [probe("--color-on-surface"), probe("--color-surface-container")],
+        ];
+      });
+      if (reducedMotion === "reduce") expect(own, "the hover look").toEqual(hovered);
+
+      await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+      await expect.poll(() => marked(page), { message: "the bottom" }).toEqual(["Contact"]);
+
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      await expect.poll(() => marked(page), { message: "back at the top" }).toEqual([]);
+
+      await page.locator(".site-header__nav").getByRole("link", { name: "Servicii" }).click();
+      await expect.poll(() => marked(page), { message: "after a click" }).toEqual(["Servicii"]);
+    });
+  }
+
+  test("a tall window marks nothing at the top, though the menu card is in the band", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, viewport: { width: 1920, height: 1080 }, ...REDUCED });
+    const page = await context.newPage();
+    await ready(page);
+    expect(await marked(page)).toEqual([]);
+    await page.evaluate(() => window.scrollTo({ top: 60, behavior: "instant" }));
+    await expect.poll(() => marked(page)).toEqual(["Servicii"]);
+    await context.close();
+  });
+
+  test("without JavaScript nothing is marked and the nav still renders", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({
+      baseURL,
+      viewport: { width: 1280, height: 800 },
+      javaScriptEnabled: false,
+    });
+    const page = await context.newPage();
+    await page.goto("/");
+    await expect(page.locator(".site-header__nav a")).toHaveCount(5);
+    expect(await marked(page)).toEqual([]);
+    await context.close();
+  });
+});
+
 test("contrast holds in every state the floor spec skips", async ({ page }, info) => {
   test.setTimeout(180_000);
   const phone = isPhone(info);
