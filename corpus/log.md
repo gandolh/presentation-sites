@@ -1156,3 +1156,7 @@ dc510e9. house-style 1.7.0: `npm ci` fails on an install script `package.json` h
 ## [2026-12-11] done | Task 42: saloon, the header nav marks the section you are reading
 
 849ed1d. An IntersectionObserver in `Nav.astro` puts `aria-current` on the link of the section in the reading band, in the hover look; nothing at the top of the page, Contact at the bottom. See [the brief](briefs/done/42-saloon-the-header-nav-marks-the-section-you-are-reading.md). Ready for deploy.
+
+## [2026-12-11] done | Task 43: subcort, the four step pictures get the same width
+
+b2c9c95. The columns are sized around one picture width, and step 03 loses a stray left rule at two columns. See [the brief](briefs/done/43-subcort-the-four-step-pictures-get-the-same-width.md).

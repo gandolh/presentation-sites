@@ -78,3 +78,23 @@ All settled. None is open.
 - [ ] The question of keeping or removing the pictures is untouched.
 - [ ] `npm run check` exits 0. `SITES=subcort npx playwright test -c e2e` passes, the Floor specs and the new test with it.
       `bash corpus/lint.sh` passes.
+
+## Outcome (2026-12-11)
+
+Built in b2c9c95, Ready for deploy, with the brief's column method: `--step-pic` is the shared content width, and the columns
+are sized around it at four and at two columns.
+
+| Viewport | Widths before (step 01 / others) | Now |
+|---|---|---|
+| 1280 | 247.5 / 222.5 | 228.8 all |
+| 1100 | 222.5 / 197.5 | 203.8 all |
+| 900 | 369 / 344 | 356.5 all |
+| 390 | 332 | 332 |
+
+- **One premise was wrong.** Step 03 was never reset between 801 and 1099 px: with Astro's scoping `.step + .step` beats
+  `.step:nth-child(3)`, so it sat 24 px in with a stray rule on its left. The reset is now `.step + .step:nth-child(3)`,
+  so at two columns that rule is gone; the other hairlines are where they were.
+- At 1280 step 01's narrower column wraps its heading, `Solicitare & măsurători`, onto two lines. The four headings still
+  start on one line.
+- The new test covers 1280, 1100, 1099, 801 and 390 px; it failed on the old code (25 px apart).
+- Keeping or removing the pictures stays the owner's open question from brief 24.

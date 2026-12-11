@@ -11,7 +11,7 @@ tavi (Tavi Ceasornicaru) was planned on 2026-11-24 and is built: an interactive 
 
 Since brief 22 (2026-11-25) design-study, subcort, tractari and tavi cut three.js into pieces under 500 kB with a rolldown `codeSplitting` group in each `astro.config.mjs`, so every build is free of Vite's chunk warning; all four were deployed in the owner's rollout of 2026-11-28 (`58033ea`).
 
-subcort's home plate 02 has four step pictures since brief 24 (2026-12-02, a proof of concept for anidoodle and sprite-gen): isometric cutaways of one tent corner in one yard, each a still that a silent 4 s film draws in once, with a pixel crew looping in steps 1, 2 and 4; the sources and how to redraw them are in `design/subcort-art/`. Waits on `node cli.ts subcort deploy`, then the owner's keep or remove and the minutes each tool took.
+subcort's home plate 02 has four step pictures since brief 24 (2026-12-02, a proof of concept for anidoodle and sprite-gen): isometric cutaways of one tent corner in one yard, each a still that a silent 4 s film draws in once, with a pixel crew looping in steps 1, 2 and 4; the sources and how to redraw them are in `design/subcort-art/`. Waits on `node cli.ts subcort deploy`, then the owner's keep or remove and the minutes each tool took. Since brief 43 (2026-12-11, Ready for deploy) the four pictures have one width at every viewport and each row's headings share one top edge; whether the pictures stay is still the owner's call.
 
 saloon's header nav marks the section being read (brief 42, 2026-12-11, Ready for deploy): `aria-current` on one link, the hover look, nothing at the very top of the page, Contact at the bottom.
 
