@@ -1148,3 +1148,7 @@ README's caption. The counts in code already came from `styles.length`. The brie
 The owner approved the rest of the unslop pass on 2026-12-05, each owner call at its recommendation. The saloon bots lose their dashes and decorative emoji, write ranges with the figure dash, and speak as Ana under the site's name, `Unghii by Ana`; the menu keycaps stay, and the three Meta template bodies and the ad copy wait for their first submission (owner call 4). Subcort's three dashes go, its legal pages sit on 15 px, and `DESIGN.md` writes down the `big` 24 px and `small` 15 px steps the CSS already used. Tractari's title says "non-stop" and its description "Sună 24/7."; tavi's last straight apostrophe is curly. `npm run check` exit 0; the three sites and subcort's docs build. Owner steps: the three deploys.
 
 [Brief](briefs/done/40-unslop-the-bots-subcort-tractari-and-tavi.md).
+
+## [2026-12-11] done | Task 41: dependency install scripts run only when approved
+
+dc510e9. house-style 1.7.0: `npm ci` fails on an install script `package.json` has not reviewed. root: denied `@swc/core`, `core-js`, `esbuild`. `sites/saloon/marketing/bots`: no dependency has an install script, so no `allowScripts` list. See [the brief](briefs/done/41-house-style-1-7-0-install-scripts-run-only-when-approved.md).

@@ -40,3 +40,15 @@ churchix has its own corpus and its own brief; leave `churchix/` alone. `sites/s
 - [ ] `npm ci` exits 0 in each folder with the setting on, and an approved binding loads (its tests pass).
 - [ ] `npm run check` at the root; `npm run check` in `sites/saloon/marketing/bots`: each passes.
 - [ ] `vendor/house-style/` at 1.7.0.
+
+## Outcome (2026-12-11)
+
+Built in dc510e9. `vendor/house-style/` is at 1.7.0. Each folder with a lockfile has
+`strict-allow-scripts=true`:
+
+- root: denied `@swc/core`, `core-js`, `esbuild`
+- `sites/saloon/marketing/bots`: no dependency has an install script, so no `allowScripts` list
+
+No image here. No lockfile moved.
+
+**Checks run:** `npm ci` in both folders, `npm run check` in both (exit 0). **Owner steps:** none; the next image build or install picks it up.
