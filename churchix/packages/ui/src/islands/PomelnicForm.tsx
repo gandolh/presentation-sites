@@ -126,7 +126,7 @@ export default function PomelnicForm({ endpoint, currency = "RON" }: Props) {
           tone="vii"
           icon={ICON.person}
           iconFilled
-          title="Pomelnic de Vii"
+          title="Pomelnic de vii"
           description="Scrieți numele de botez ale celor vii, pentru sănătate, mântuire și ajutor."
           placeholder="ex: Ioan, Maria, pr. Vasile (câte un nume pe rând)"
           name="nume_vii"
@@ -137,7 +137,7 @@ export default function PomelnicForm({ endpoint, currency = "RON" }: Props) {
         <NameCard
           tone="adormiti"
           icon={ICON.candle}
-          title="Pentru Adormiți"
+          title="Pentru adormiți"
           description="Scrieți numele de botez ale celor trecuți la Domnul, pentru iertarea păcatelor și odihnă veșnică."
           placeholder="ex: Vasile, Elena, Gheorghe (câte un nume pe rând)"
           name="nume_adormiti"
@@ -246,7 +246,7 @@ export default function PomelnicForm({ endpoint, currency = "RON" }: Props) {
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded border border-transparent bg-primary px-8 font-body-md text-body-md font-semibold text-on-primary transition-colors hover:bg-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:pointer-events-none disabled:border-surface-container-high disabled:bg-surface-container-high disabled:text-on-surface-variant"
           >
             <Glyph d={ICON.send} size={20} />
-            {status === "sending" ? "Se trimite…" : "Trimite Pomelnicul"}
+            {status === "sending" ? "Se trimite…" : "Trimite pomelnicul"}
           </button>
           {!hasName && (
             <p id="pf-submit-hint" className="m-0 text-center font-body-md text-body-md text-on-surface-variant">

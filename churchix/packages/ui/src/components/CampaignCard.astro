@@ -36,8 +36,8 @@ const deadlineFmt = campaign.deadline
 const isProject = variant === "project";
 const isActive = campaign.status === "active";
 const isCompleted = campaign.status === "completed";
-const ctaLabel = isProject ? "Susține Proiectul" : "Contribuie";
-const categoryLabel = isProject ? "Proiect Special" : "Campanie";
+const ctaLabel = isProject ? "Susține proiectul" : "Contribuie";
+const categoryLabel = isProject ? "Proiect special" : "Campanie";
 ---
 
 <Card
@@ -119,7 +119,7 @@ const categoryLabel = isProject ? "Proiect Special" : "Campanie";
         {isCompleted && (
           <p class="m-0 flex items-center gap-2 font-body-md text-body-md font-semibold text-primary">
             <Icon name="payments" size={20} />
-            Obiectiv atins — mulțumim!
+            Obiectiv atins, mulțumim!
           </p>
         )}
       </div>

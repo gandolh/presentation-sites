@@ -82,7 +82,7 @@ test.describe("Pomelnice", () => {
 
   test("the error and the sent state are announced with their own names", async ({ page }) => {
     await open(page, "/pomelnice");
-    const submit = page.getByRole("button", { name: "Trimite Pomelnicul" });
+    const submit = page.getByRole("button", { name: "Trimite pomelnicul" });
     await expect(submit).toBeDisabled();
     await expect(page.getByText("Adăugați cel puțin un nume pentru a putea trimite pomelnicul.")).toBeVisible();
     await page.locator("form").evaluate((f) => (f as HTMLFormElement).requestSubmit());

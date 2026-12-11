@@ -14,7 +14,7 @@ const prayerMailto = c.email ? `mailto:${c.email}?subject=${encodeURIComponent("
 ---
 
 <BaseLayout site={site} title="Contact" path="/contact">
-  <PageShell title="Contact" lede="Vă așteptăm la biserică și vă stăm la dispoziție pentru orice întrebare.">
+  <PageShell title="Contact" lede="Adresa parohiei, harta și un formular pentru cereri de rugăciune și mesaje.">
     <div class="grid grid-cols-1 items-stretch gap-4 min-[960px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[960px]:gap-6">
       <Card padding="none" radius="lg" elevation="board" class="p-5 min-[960px]:px-8 min-[960px]:py-7">
         <h2 class="m-0 mb-5 font-headline-md text-headline-md text-primary">Datele parohiei</h2>
@@ -50,7 +50,7 @@ const prayerMailto = c.email ? `mailto:${c.email}?subject=${encodeURIComponent("
             <div class="flex items-start gap-4">
               <Icon name="send" size={22} class="mt-0.5 shrink-0 text-secondary-strong" />
               <div>
-                <dt class="font-label-md text-label-md text-on-surface-variant">Email</dt>
+                <dt class="font-label-md text-label-md text-on-surface-variant">Adresă de email</dt>
                 <dd class="m-0">
                   <a
                     class="inline-flex min-h-11 items-center break-all rounded font-semibold text-primary underline decoration-1 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-lowest"
@@ -70,7 +70,7 @@ const prayerMailto = c.email ? `mailto:${c.email}?subject=${encodeURIComponent("
           <iframe
             class="block h-[320px] min-h-[320px] w-full border-0 min-[960px]:h-full"
             src={c.mapEmbedUrl}
-            title={`Hartă — ${site.name}`}
+            title={`Hartă: ${site.name}`}
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
           ></iframe>
@@ -84,12 +84,12 @@ const prayerMailto = c.email ? `mailto:${c.email}?subject=${encodeURIComponent("
         Cerere de rugăciune
       </h2>
       <p class="m-0 mb-5 font-body-md text-body-md text-on-surface-variant">
-        Ne puteți trimite o cerere de rugăciune sau un mesaj. Vom reveni cu un răspuns cât mai curând.
+        Ne puteți trimite o cerere de rugăciune sau un mesaj.
       </p>
       <Card padding="none" radius="lg" elevation="board" class="p-5 min-[960px]:p-8">
         {prayerMailto && (
           <p class="m-0 mb-5 font-body-md text-body-md text-on-surface-variant">
-            Apăsând „Trimite mesajul" se va deschide aplicația dvs. de email cu mesajul completat, gata de trimis.
+            „Trimite mesajul” deschide aplicația dvs. de email, cu mesajul completat.
           </p>
         )}
         <form
@@ -99,8 +99,8 @@ const prayerMailto = c.email ? `mailto:${c.email}?subject=${encodeURIComponent("
           method={prayerMailto ? undefined : "post"}
         >
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Field label="Nume" name="nume" autocomplete="name" required />
-            <Field label="Email" name="email" type="email" autocomplete="email" />
+            <Field label="Nume și prenume" name="nume" autocomplete="name" required />
+            <Field label="Adresă de email" name="email" type="email" autocomplete="email" />
           </div>
           <Field
             as="textarea"
@@ -108,7 +108,7 @@ const prayerMailto = c.email ? `mailto:${c.email}?subject=${encodeURIComponent("
             name="mesaj"
             rows={5}
             required
-            hint="Vă rugăm să nu includeți date sensibile (CNP, date bancare)."
+            hint="Nu includeți date sensibile (CNP, date bancare)."
           />
           <div>
             <Button type="submit" variant="primary" shape="rounded" trailingIcon="send">
@@ -123,8 +123,8 @@ const prayerMailto = c.email ? `mailto:${c.email}?subject=${encodeURIComponent("
           role="status"
           aria-live="polite"
         >
-          Aplicația dvs. de email s-a deschis cu mesajul completat. Verificați și apăsați „Trimite" în email pentru a
-          finaliza trimiterea. Mulțumim!
+          Aplicația dvs. de email s-a deschis cu mesajul completat. Verificați mesajul și apăsați „Trimite” în email ca
+          să-l trimiteți.
         </div>
       </Card>
       {prayerMailto && <script is:inline>

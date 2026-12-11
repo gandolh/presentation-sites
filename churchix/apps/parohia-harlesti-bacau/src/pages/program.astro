@@ -12,7 +12,7 @@ const schedule = (await getCollection("schedule")).map((e) => e.data);
 const programPdfUrl: string | undefined = undefined;
 ---
 
-<BaseLayout site={site} title="Program slujbe" path="/program">
+<BaseLayout site={site} title="Programul slujbelor" path="/program">
   <PageShell title="Programul slujbelor" lede="Programul săptămânal obișnuit și rânduielile speciale ale parohiei.">
     {programPdfUrl && (
       <Button

@@ -57,7 +57,7 @@ test.describe("state screenshots", () => {
       await page.addStyleTag(hideToolbar);
       await page.screenshot({ path: join(dir as string, `pomelnice-error-parish-${w}.png`), fullPage: true });
       await page.getByRole("textbox", { name: /Scrieți numele de botez ale celor vii/ }).fill("Ioan, Maria");
-      await page.getByRole("button", { name: "Trimite Pomelnicul" }).click();
+      await page.getByRole("button", { name: "Trimite pomelnicul" }).click();
       await page.screenshot({ path: join(dir as string, `pomelnice-sent-parish-${w}.png`), fullPage: true });
       await context.close();
     });

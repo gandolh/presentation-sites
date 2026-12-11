@@ -16,10 +16,10 @@ const wordmark = site.shortName ?? site.name;
 const hasSocial = Boolean(c.facebook || c.youtube);
 
 const links = [
-  site.features.giving && { href: "/donatii", label: "IBAN Donații" },
-  { href: "/contact", label: "Contact Preot" },
-  { href: "/termeni", label: "Termeni și Condiții" },
-  { href: "/confidentialitate", label: "Politică de Confidențialitate" },
+  site.features.giving && { href: "/donatii", label: "IBAN donații" },
+  { href: "/contact", label: "Contact preot" },
+  { href: "/termeni", label: "Termeni și condiții" },
+  { href: "/confidentialitate", label: "Politică de confidențialitate" },
 ].filter(Boolean) as { href: string; label: string }[];
 
 const headingClass = "mb-3 font-body-md text-body-md font-semibold text-on-surface";
@@ -97,7 +97,6 @@ const mutedLink =
         <h2 class={headingClass}>Urmărește-ne</h2>
         {c.facebook && (
           <a class:list={[mutedLink, "gap-2"]} href={c.facebook} rel="noopener noreferrer" target="_blank">
-            <Icon name="diversity_1" size={16} />
             Facebook
           </a>
         )}

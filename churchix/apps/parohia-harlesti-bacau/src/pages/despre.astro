@@ -11,10 +11,10 @@ const site = await getSite();
 const staff = (await getCollection("staff")).map((e) => e.data).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 ---
 
-<BaseLayout site={site} title="Despre parohie" path="/despre">
+<BaseLayout site={site} title="Despre parohia noastră" path="/despre">
   <PageShell
     title="Despre parohia noastră"
-    lede="Biserica „Sfinții Trei Ierarhi” din Hârlești — o scurtă istorie a comunității."
+    lede="Istoria bisericii „Sfinții Trei Ierarhi” din Hârlești și a comunității."
   >
     <Card padding="none" radius="lg" elevation="board" class="px-5 py-6 min-[960px]:px-8 min-[960px]:py-8">
       <article class="cx-prose max-w-[46rem] font-body-lg text-body-lg text-on-surface">
@@ -27,13 +27,12 @@ const staff = (await getCollection("staff")).map((e) => e.data).sort((a, b) => (
           Romanului și Bacăului, Protopopiatul Bacău.
         </p>
         <h2>Hramul</h2>
-        <p>Sfinții Trei Ierarhi: Vasile cel Mare, Grigorie Teologul și Ioan Gură de Aur — prăznuiți pe 30 ianuarie.</p>
+        <p>Sfinții Trei Ierarhi: Vasile cel Mare, Grigorie Teologul și Ioan Gură de Aur, prăznuiți pe 30 ianuarie.</p>
       </article>
     </Card>
     {staff.length > 0 && (
       <div class="mt-10 min-[960px]:mt-12">
         <h2 class="m-0 font-headline-md text-[28px] font-bold leading-9 text-primary">Conducerea parohiei</h2>
-        <p class="m-0 mt-1 font-body-md text-body-md text-on-surface-variant">Slujitorii parohiei</p>
         <ul class="m-0 mt-5 grid list-none grid-cols-1 gap-4 p-0 min-[960px]:grid-cols-2 min-[960px]:gap-6">
           {staff.map((p) => (
             <Card as="li" padding="none" radius="lg" class="flex flex-col gap-4 p-5 min-[960px]:p-7">
