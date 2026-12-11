@@ -170,4 +170,4 @@ Curly apostrophes: 0 lines in 0 files. Romanian text here has no apostrophes; th
 
 ## Built (2026-12-11)
 
-[Brief 07](../briefs/done/07-unslop-the-ui-text-and-look.md) applied the 33 changes and owner call 4. Calls 1, 2, 3 and 5 are open for the owner (they change text the board drew); call 6 stays as is.
+[Brief 07](../briefs/done/07-unslop-the-ui-text-and-look.md) applied the 33 changes and owner call 4. Calls 1, 2 and 3 took option (b) in [brief 09](../briefs/done/09-reword-the-drawn-text-calls-1-2-3-and-5.md), which also settled call 5: the register stays, sentences spell `dumneavoastră` and `dvs.` is only in the form label `Mesajul dvs.`. Call 6 stays as is.

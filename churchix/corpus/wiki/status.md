@@ -4,6 +4,9 @@ updated: 2026-12-01
 ---
 # Status (2026-11-13)
 
+The text the board drew is reworded (brief 09, 2026-12-11, Ready for deploy): `Donează` is the one verb for giving,
+`Transfer bancar (IBAN)` the one name for the transfer, and the home page gives the church's two dates.
+
 The parish template was redesigned on 2026-11-13 (brief 05, "The porch notice", approved by the owner on the estate
 redesign board): the name band with its arch, the program board and giving card rising out of its edge, the Rail retired,
 a fixed bottom bar of five places on phones beside the Drawer, and every inner page on a slim band. Built locally, not

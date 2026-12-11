@@ -413,3 +413,7 @@ Promoted from `todos/unslop-the-ui.md` and built (commit 740d45d): 30 word chang
 ## [2026-12-11] done | Task 08: dependency install scripts run only when approved
 
 9706040. house-style 1.7.0: `npm ci` fails on an install script `package.json` has not reviewed. root: denied `@swc/core`, `core-js`, `esbuild`. See [the brief](briefs/done/08-house-style-1-7-0-install-scripts-run-only-when-approved.md).
+
+## [2026-12-11] done | Task 9: reword the drawn text, calls 1, 2, 3 and 5
+
+5518a65. One verb for giving, one name for the transfer, plain messages, and `dumneavoastră` in sentences. See [the brief](briefs/done/09-reword-the-drawn-text-calls-1-2-3-and-5.md).

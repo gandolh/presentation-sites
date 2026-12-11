@@ -1,6 +1,6 @@
 # Task 09: reword the text the board drew, owner calls 1, 2, 3 and the spelling half of 5
 
-**Depends on:** [brief 07](../done/07-unslop-the-ui-text-and-look.md) (it left these four calls for the owner because the approved board drew the text).
+**Depends on:** [brief 07](07-unslop-the-ui-text-and-look.md) (it left these four calls for the owner because the approved board drew the text).
 
 **Runs before:** nothing.
 
@@ -92,3 +92,15 @@ Call 5, the spelling (in sentences only):
 ## Owner steps
 
 - Deploy: `node cli.ts churchix deploy` from the vps-deploy checkout (static markup only).
+
+## Outcome (2026-12-11)
+
+Built in 5518a65, Ready for deploy. Every row is applied and none was already changed; the grep of the acceptance finds no
+old string in a source. The one other `Sprijină` is the campaign's own summary (`lucrari-biserica.md`), the parish's text.
+
+- `npm run check` exits 0, `format:check` with it: brief 07's five unformatted files are clean now.
+- The full e2e passes on phone and desktop and no literal had to move.
+- The site has no dark theme, so the shots are light at 1280 and 390. At 390 the new home heading takes two lines, broken
+  at its comma.
+- `Donează` on a campaign card and the pomelnic form's failed-send line do not show with the parish's data (no card link,
+  no form address), so those two were checked in the source only.
