@@ -405,3 +405,7 @@ The owner asked for the look as well as the words. The brief now also runs impec
 ## [2026-12-01] done | Task 06: Find the AI tells in Churchix's text and look
 
 Research only. Read the UI text in `packages/ui/src/` and the parish app against the `unslop` patterns, and ran impeccable's detector over the same source. Result: 30 word Change rows, 6 Owner calls, 15 Keeps, and 3 look Change rows. The page is [wiki/ai-tells.md](wiki/ai-tells.md); the Change rows wait for the owner's go in [todos/unslop-the-ui.md](todos/unslop-the-ui.md). See [the outcome](briefs/done/06-find-the-ai-tells-in-the-ui-text.md).
+
+## [2026-12-11] done | Task 07: Unslop Churchix's UI text and look
+
+Promoted from `todos/unslop-the-ui.md` and built (commit 740d45d): 30 word changes, the two alert glyphs (`check`, `warning`, added to `icons.ts`), the footer's Facebook icon dropped, and owner call 4. Owner calls 1, 2, 3 and 5 stay with the owner (drawn text); 6 kept.

@@ -167,3 +167,7 @@ Curly apostrophes: 0 lines in 0 files. Romanian text here has no apostrophes; th
 - **Size.** Sonnet. Three commits: the labels and dashes, the Contact, Despre, Program and 404 text, then the two alert glyphs and the footer icon.
 
 [Brief 06](../briefs/done/06-find-the-ai-tells-in-the-ui-text.md) is the spec.
+
+## Built (2026-12-11)
+
+[Brief 07](../briefs/done/07-unslop-the-ui-text-and-look.md) applied the 33 changes and owner call 4. Calls 1, 2, 3 and 5 are open for the owner (they change text the board drew); call 6 stays as is.

@@ -21,8 +21,8 @@ One church app, `apps/parohia-harlesti-bacau`, builds 10 static pages on the
 shared `@churchix/*` packages, and `astro check` reports 0 errors (2026-11-04).
 The second reference app, `parohia-berinta-maramures`, was removed before
 2026-05-30. Deploy is not in this repo. Brief 01 is done (2026-11-04) and no
-brief is open; brief numbering restarted at 01 on 2026-11-02 (see
-[log.md](../log.md)), and the next free number is 02.
+brief is open (brief 07, the unslop pass, done 2026-12-11); brief numbering restarted at 01 on 2026-11-02 (see
+[log.md](../log.md)), and the next free number is 08.
 
 ## By area
 
@@ -68,4 +68,4 @@ Brief 06 (2026-12-01, research only) found 30 word changes, 3 look changes and 6
   Q10.
 
 New work: capture it in [todos/](../todos/), then promote it to
-`briefs/todo/` with the next free number (02).
+`briefs/todo/` with the next free number (08).

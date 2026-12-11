@@ -44,3 +44,7 @@ All settled, none open.
 
 - Deploy: `node cli.ts churchix deploy` from the vps-deploy checkout (static markup only).
 - Decide owner calls 1, 2, 3 (drawn text) and 5.
+
+## Outcome (2026-12-11)
+
+Built in commit 740d45d. All 30 word rows and the 3 look rows applied (every quoted text still matched; none already changed), plus owner call 4. Owner calls 1, 2, 3 and 5 are left (the board drew them), call 6 kept. Of `npm run check`: typecheck, lint, conventions and build pass; `format:check` fails on five files that were already unformatted at HEAD (`e2e/floor.ts`, `e2e/shapes.ts`, `packages/schemas/src/index.ts`, `PomelnicForm.tsx` by one blank line, `theme.css`), none changed by this brief beyond its strings. The three files this brief touched that Prettier would reflow were reformatted. `Alert` has no caller and the Facebook link shows only when `site.json` has a `facebook` URL (it has none), so the look rows have no visible shot; the contact page's after shot was looked at in light 1280x800 and 390x844. The `check` and `warning` glyphs come from `@material-symbols/svg-400` 0.50.0.
