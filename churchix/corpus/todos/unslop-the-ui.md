@@ -1,8 +1,10 @@
 ---
 title: Unslop Churchix's UI text and look
 created: 2026-12-01
-status: open
+status: promoted
 ---
+
+Promoted to [brief 07](../briefs/todo/07-unslop-the-ui-text-and-look.md) on 2026-12-11.
 
 The findings are on [the AI-tells page](../wiki/ai-tells.md). This todo waits for the owner's go on that page. It holds
 every Change finding: 30 for the words, 3 for the look. The Keeps and the six Owner calls stay on the page. Paths are
