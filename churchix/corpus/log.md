@@ -409,3 +409,7 @@ Research only. Read the UI text in `packages/ui/src/` and the parish app against
 ## [2026-12-11] done | Task 07: Unslop Churchix's UI text and look
 
 Promoted from `todos/unslop-the-ui.md` and built (commit 740d45d): 30 word changes, the two alert glyphs (`check`, `warning`, added to `icons.ts`), the footer's Facebook icon dropped, and owner call 4. Owner calls 1, 2, 3 and 5 stay with the owner (drawn text); 6 kept.
+
+## [2026-12-11] done | Task 08: dependency install scripts run only when approved
+
+9706040. house-style 1.7.0: `npm ci` fails on an install script `package.json` has not reviewed. root: denied `@swc/core`, `core-js`, `esbuild`. See [the brief](briefs/done/08-house-style-1-7-0-install-scripts-run-only-when-approved.md).
