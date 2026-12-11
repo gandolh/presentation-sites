@@ -1,5 +1,7 @@
 # Task 28: auto-service, a drawn speedometer and an M-striped saloon by anidoodle under the hero
 
+**Blocked by:** an image model that draws more than pixel art is available (a Codex or Grok login for sprite-gen, or another tool the owner names). The owner, 2026-12-11: "Don't change the assets for Auto-service 28, tavi 30, sports-app 11-14 yet with anidoodle and sprite-gen"; pixel art doesn't fit every site.
+
 **Depends on:** brief 27 (it edits the same site's copy and `global.css`). The owner's steps below come first.
 
 **Builder:** Opus ([routing.md](../../routing.md)): the first look of a site's art.
