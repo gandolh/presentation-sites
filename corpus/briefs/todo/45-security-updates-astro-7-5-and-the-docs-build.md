@@ -22,7 +22,7 @@ Nothing a visitor gets is affected: the sites are plain files. The faults are in
 |---|---|---|
 | root | 54 (2 critical, 24 high, 28 moderate) | 0 |
 
-The After column was tested on a copy of each lockfile only. No install, test or image build has run with the new versions yet; that is this brief's job.
+The After column was tested on a copy of each lockfile. On 2026-12-12 that lockfile also went through an install, the typecheck, the tests and a build in a container on Node 26.15.0; Task 46 has the result. No lint, no image build and no run on Node 24 yet; that is this brief's job.
 
 | Package | Now | To | Where | Why |
 |---|---|---|---|---|
@@ -50,6 +50,7 @@ These follow inside the ranges the lockfile already allows: `body-parser` 1.20.9
 All settled. None is open.
 
 - **churchix has its own lockfile and its own brief** (churchix 10).
+- **Node 26 comes next, in Task 46.** This one still runs on Node 24.
 - **If one new version breaks something a small change can't fix, leave that one at its old version**, finish the rest, and say so in the outcome and in a todo. Nothing here is worth a rewrite.
 - **Never `npm audit fix --force`.** What it offers here are downgrades.
 
