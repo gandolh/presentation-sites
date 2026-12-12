@@ -1164,3 +1164,7 @@ b2c9c95. The columns are sized around one picture width, and step 03 loses a str
 ## [2026-12-12] todo | Task 44 filed: tavi's footer gets its line
 
 The owner, 2026-12-12: "generate one. It is a site with only presentation reasons." [44](briefs/todo/44-tavi-the-footer-gets-its-line.md) replaces the dashed placeholder with one sentence in the site's own voice, not a quote.
+
+## [2026-12-12] todo | Task 45 filed: security updates: Astro 7.5 and the docs build
+
+The owner asked for an audit of every dependency, not only npm's, with upgrades where there is a known fault, the end of support or a fix we need. Six business sites are built with an Astro that has two known faults, both in features these sites don't use. [Task 45](briefs/todo/45-security-updates-astro-7-5-and-the-docs-build.md) has the versions, the reasons and the checks. The new versions were only resolved in a copy of the lockfile; nothing was installed or changed here.
