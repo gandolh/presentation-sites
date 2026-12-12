@@ -1160,3 +1160,7 @@ dc510e9. house-style 1.7.0: `npm ci` fails on an install script `package.json` h
 ## [2026-12-11] done | Task 43: subcort, the four step pictures get the same width
 
 b2c9c95. The columns are sized around one picture width, and step 03 loses a stray left rule at two columns. See [the brief](briefs/done/43-subcort-the-four-step-pictures-get-the-same-width.md).
+
+## [2026-12-12] todo | Task 44 filed: tavi's footer gets its line
+
+The owner, 2026-12-12: "generate one. It is a site with only presentation reasons." [44](briefs/todo/44-tavi-the-footer-gets-its-line.md) replaces the dashed placeholder with one sentence in the site's own voice, not a quote.
