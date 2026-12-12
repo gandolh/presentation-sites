@@ -421,3 +421,7 @@ Promoted from `todos/unslop-the-ui.md` and built (commit 740d45d): 30 word chang
 ## [2026-12-12] todo | Task 10 filed: security updates: Astro 7.5, zod and the docs build
 
 The owner asked for an audit of every dependency, not only npm's, with upgrades where there is a known fault, the end of support or a fix we need. The parish site is built with an Astro that has two known faults, both in features it doesn't use, and `zod`, which checks its content files, can run out of memory on a large list. [Task 10](briefs/todo/10-security-updates-astro-7-5-zod-and-the-docs-build.md) has the versions, the reasons and the checks. The new versions were only resolved in a copy of the lockfile; nothing was installed or changed here.
+
+## [2026-12-12] todo | Task 11 filed: Node 26.15.0 and npm 11.21.3
+
+The owner asked to move every repo to Node 26, and npm with it. [Task 11](briefs/todo/11-node-26-15-0-and-npm-11-21-3.md) has the files and the versions; it comes after Task 10. npm 11.21.3 comes with Node 26, and npm 12 waits for Node 27. A trial run in a container passed. No code or version changed here.
