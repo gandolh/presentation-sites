@@ -47,7 +47,7 @@ chapter link works.
 
 ## Stack
 
-Astro 7.3.5 (static), React 19 islands for the controls and the 3D movement, Base UI 1.9.0 through
+Astro 7.5.1 (static), React 19 islands for the controls and the 3D movement, Base UI 1.9.0 through
 `src/components/ui/`, Tailwind 4 with one stylesheet. Fonts self-hosted through Fontsource; the site makes no
 third-party request. three.js 0.187.0 inside one island, loaded only where the fallback ladder allows. Served under
 `/tavi` (`PUBLIC_BASE`), on the origin from `PUBLIC_SITE`. One image ships, the social card

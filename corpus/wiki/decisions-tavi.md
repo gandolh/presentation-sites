@@ -45,7 +45,7 @@ vps-deploy before it is live.
 
 ## The stack
 
-**2026-11-24** — Astro 7.3.5 static, Tailwind 4.3.3, React 19.2.8 and Base UI 1.9.0: the repo's pins. Vanilla three.js
+**2026-11-24** — Astro 7.3.5 static (7.5.1 since 2026-12-14), Tailwind 4.3.3, React 19.2.8 and Base UI 1.9.0: the repo's pins. Vanilla three.js
 0.187.0 inside one React island, imported dynamically. Fonts self-hosted through Fontsource (Newsreader variable with
 its optical-size axis, IBM Plex Mono 400), not the sketch's Google Fonts link: the site makes no third-party request.
 
