@@ -87,6 +87,9 @@ per-site docs and is *not* duplicated here.
 - **Phone menus** (2026-11-12). The four sites' menus on Base UI `Drawer` (swipe,
   tap outside, X, Esc), about +30 kB gzip a site over the hand-built ones
   ([decisions-ui.md](decisions-ui.md)). Waits on a deploy of the four sites.
+- **Security updates** (2026-12-14, [brief 45](../briefs/done/45-security-updates-astro-7-5-and-the-docs-build.md)).
+  Astro 7.5.1 in the six sites, house-style 1.9.0 (eslint 10.17.0, typescript-eslint 8.75.0), overrides for `sockjs`
+  (`uuid`, `websocket-driver`) and `css-what`; root `npm audit` 0 (was 54). Not deployed yet.
 - **churchix** got a corpus of its own on 2026-10-07.
 
 Not known to be deployed yet: the copy fix

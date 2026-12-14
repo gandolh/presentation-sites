@@ -1167,7 +1167,7 @@ The owner, 2026-12-12: "generate one. It is a site with only presentation reason
 
 ## [2026-12-12] todo | Task 45 filed: security updates: Astro 7.5 and the docs build
 
-The owner asked for an audit of every dependency, not only npm's, with upgrades where there is a known fault, the end of support or a fix we need. Six business sites are built with an Astro that has two known faults, both in features these sites don't use. [Task 45](briefs/todo/45-security-updates-astro-7-5-and-the-docs-build.md) has the versions, the reasons and the checks. The new versions were only resolved in a copy of the lockfile; nothing was installed or changed here.
+The owner asked for an audit of every dependency, not only npm's, with upgrades where there is a known fault, the end of support or a fix we need. Six business sites are built with an Astro that has two known faults, both in features these sites don't use. [Task 45](briefs/done/45-security-updates-astro-7-5-and-the-docs-build.md) has the versions, the reasons and the checks. The new versions were only resolved in a copy of the lockfile; nothing was installed or changed here.
 
 ## [2026-12-12] todo | Task 46 filed: Node 26.15.0 and npm 11.21.3
 
@@ -1180,3 +1180,7 @@ The owner asked for a marketing page for ImbatranimOS here, and said the page sh
 ## [2026-12-14] done | Task 44: tavi, the footer gets its line
 
 The footer's dashed placeholder became one finished sentence in the site's voice, plain footer text, no quotation marks or name. The docs, the decisions page and the status line follow; the todo `tavi-own-line.md` is closed. [Task 44](briefs/done/44-tavi-the-footer-gets-its-line.md). Deploy `tavi`.
+
+## [2026-12-14] done | Task 45: security updates, Astro 7.5 and the docs build
+
+Astro 7.5.1 in the six sites, house-style 1.9.0, and two new overrides (`sockjs`, `css-what`) take root `npm audit` from 54 findings to 0. The built HTML, CSS and assets are unchanged; only minified JavaScript differs. [Task 45](briefs/done/45-security-updates-astro-7-5-and-the-docs-build.md). Deploy the six sites.

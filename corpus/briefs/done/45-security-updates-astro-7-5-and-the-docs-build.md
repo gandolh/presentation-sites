@@ -79,3 +79,15 @@ All settled. None is open.
 - The check's bot pages and tavi's tests pass. No whole-site screenshot run is needed if the build comparison is clean.
 - The outcome names the owner step: deploy `saloon`, `subcort`, `tractari`, `auto-service`, `design-study` and `tavi` and its docs.
 - `bash corpus/lint.sh` is clean.
+
+## Outcome (2026-12-14)
+
+Built on Node 24.22.1, as the brief says.
+
+- **House-style first** (`73105dc`): `house-style:sync -- house-style-v1.9.0` from the local tag, `eslint` 10.17.0 and `typescript-eslint` 8.75.0. Lint exit 0 (0 errors, 47 warnings); `check:conventions` exit 0, no focus-ring finding. The sync reports `typescript` pins in `sites/saloon` (`^6.0.3`) as reported-only; left alone.
+- **Versions and overrides**: `astro` 7.5.1 in the six sites (saloon keeps its caret, `^7.5.1`); `overrides` gained `sockjs.websocket-driver ^0.8.3` and `css-what ^8.1.0`, with the existing entries kept. `npm install --ignore-scripts`, the named `npm update`, then `npm audit fix --ignore-scripts` (no `--force`).
+- **`npm audit`**: root 0 (was 54). `npm ci --ignore-scripts` and a plain `npm ci` both exit 0, scripts still blocked by `allowScripts`. `npm ls` shows no invalid or missing package; one `astro` 7.5.1.
+- **Checks**: `npm run check` exit 0 after the last change. Tests: saloon bots 70 (8 files), tavi 96 (10 files). The docs build of each of the six `sites/*/docs-site` exits 0 with no broken link.
+- **Build comparison**: the six sites were built before (after brief 44) and after, with `PUBLIC_BASE=/<site>`, the mock images for saloon and auto-service. After normalising hashed file names, the generator version, island `uid` values and inline script bodies: every HTML page and every CSS and other asset is byte-identical; the only differences are JavaScript. Astro 7.5's bundler writes the island scripts and chunks differently (arrow functions to `function`, backtick strings, a new `rolldown-runtime` chunk in auto-service, subcort and tractari), so chunk hashes and file counts of `_astro/` move by one. A headless load of every site (scrolled to the bottom) before and after gave the same hydrated and unhydrated island counts and no console or page errors.
+- No source file needed a change. Nothing was left at an old version.
+- Owner step: deploy `saloon`, `subcort`, `tractari`, `auto-service`, `design-study` and `tavi` (each ships its docs); once for Brief 45 and 46 together.
