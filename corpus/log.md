@@ -1171,7 +1171,7 @@ The owner asked for an audit of every dependency, not only npm's, with upgrades 
 
 ## [2026-12-12] todo | Task 46 filed: Node 26.15.0 and npm 11.21.3
 
-The owner asked to move every repo to Node 26, and npm with it. [Task 46](briefs/todo/46-node-26-15-0-and-npm-11-21-3.md) has the files and the versions; it comes after Task 45. npm 11.21.3 comes with Node 26, and npm 12 waits for Node 27. A trial run in a container passed. No code or version changed here.
+The owner asked to move every repo to Node 26, and npm with it. [Task 46](briefs/done/46-node-26-15-0-and-npm-11-21-3.md) has the files and the versions; it comes after Task 45. npm 11.21.3 comes with Node 26, and npm 12 waits for Node 27. A trial run in a container passed. No code or version changed here.
 
 ## [2026-12-14] todo | Task 47 filed: ImbatranimOS, a page for what it is today
 
@@ -1184,3 +1184,8 @@ The footer's dashed placeholder became one finished sentence in the site's voice
 ## [2026-12-14] done | Task 45: security updates, Astro 7.5 and the docs build
 
 Astro 7.5.1 in the six sites, house-style 1.9.0, and two new overrides (`sockjs`, `css-what`) take root `npm audit` from 54 findings to 0. The built HTML, CSS and assets are unchanged; only minified JavaScript differs. [Task 45](briefs/done/45-security-updates-astro-7-5-and-the-docs-build.md). Deploy the six sites.
+
+## [2026-12-14] done | Task 46: Node 26.15.0 and npm 11.21.3
+
+`.nvmrc` names 26.15.0, `engines` says Node >=26 and npm >=11.21.3 in eight packages, and `@types/node` is 26.6.12 where it was 22. `npm ci` and `npm run check` pass on Node 26 with the same test counts (70 and 96), and the six sites build to the same files as on Node 24. [Task 46](briefs/done/46-node-26-15-0-and-npm-11-21-3.md). Deploy together with Task 45.
+
