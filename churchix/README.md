@@ -46,7 +46,7 @@ Early. The shared packages (`@churchix/ui`, `@churchix/schemas`, `@churchix/conf
 ## Getting started
 
 ```bash
-nvm use                          # Node 22 LTS (Node 20.11+ works)
+nvm use                          # Node 26.15.0, from .nvmrc
 npm install                      # installs all workspaces
 npm run dev -w apps/<church>     # run one church site
 npm run build --workspaces --if-present

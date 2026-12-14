@@ -23,7 +23,7 @@ These shape v1 scope and the central architecture fork. Each notes the recommend
 
 - **Brand name & domain** for the platform itself (working name: *Churchix*).
 - **Hosting/region** choices (EU data residency assumed) — see [architecture](architecture.md).
-- **Node version policy** — repo targets Node 22 LTS (`.nvmrc`), engines `>=20.11.0`; dev environment is Node 24.
+- **Node version policy** — repo targets Node 26.15.0 (`.nvmrc`), npm 11.21.3, engines `>=26` (brief 11, 2026-12-14).
 
 ## Decided (2026-05-29)
 

@@ -6,8 +6,8 @@
   "type": "module",
   "license": "UNLICENSED",
   "engines": {
-    "node": ">=22",
-    "npm": ">=10"
+    "node": ">=26",
+    "npm": ">=11.21.3"
   },
   "workspaces": [
     "packages/*",

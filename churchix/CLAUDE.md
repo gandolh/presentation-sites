@@ -50,7 +50,7 @@ Internal packages are referenced as `"@churchix/ui": "*"` and symlinked by npm w
 ## Common commands
 
 ```bash
-npm install                          # install all workspaces (Node >= 22, npm >= 10)
+npm install                          # install all workspaces (Node >= 26, npm >= 11.21.3)
 npm run dev -w apps/<church>         # run one church site
 npm run dev:bac                      # shortcut for apps/parohia-harlesti-bacau
 npm run build --workspaces --if-present
