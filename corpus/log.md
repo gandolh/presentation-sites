@@ -1172,3 +1172,7 @@ The owner asked for an audit of every dependency, not only npm's, with upgrades 
 ## [2026-12-12] todo | Task 46 filed: Node 26.15.0 and npm 11.21.3
 
 The owner asked to move every repo to Node 26, and npm with it. [Task 46](briefs/todo/46-node-26-15-0-and-npm-11-21-3.md) has the files and the versions; it comes after Task 45. npm 11.21.3 comes with Node 26, and npm 12 waits for Node 27. A trial run in a container passed. No code or version changed here.
+
+## [2026-12-14] todo | Task 47 filed: ImbatranimOS, a page for what it is today
+
+The owner asked for a marketing page for ImbatranimOS here, and said the page should "present what it is for now", since its direction may change. [research-imbatranimos-site.md](wiki/research-imbatranimos-site.md) reads ten comparable projects (Omarchy, Bazzite, Zorin OS, umbrelOS, CasaOS, Home Assistant, Puter, daedalOS, Coolify, Immich), mostly from their GitHub READMEs, and finds two facts the page must get right: there is no public demo, and the compose file publishes on `127.0.0.1`. [Task 47](briefs/todo/47-imbatranimos-a-page-for-what-it-is-today.md) builds one English page at `sites/imbatranimos` after the owner picks one of two sketched directions. The owner's ideas of installing it like a program and streaming games from it stay off the page; they belong to ImbatranimOS. Nothing was built.
