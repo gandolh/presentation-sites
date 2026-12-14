@@ -1,8 +1,12 @@
 ---
 summary: Dated snapshot of churchix as of 2026-11-13, per area. The one church app and its build, the design system (Ecclesia Digitalis integrated 2026-05-29, replaced by the porch notice redesign on 2026-11-13), the docs site on Docusaurus, the phone menu on Base UI, the brand seeds winning over the token defaults, what waits on a deploy, and what is still open. Start here after a break.
-updated: 2026-12-01
+updated: 2026-12-14
 ---
 # Status (2026-11-13)
+
+The dependencies are updated (brief 10, 2026-12-14, Ready for deploy): Astro 7.5.1, zod 4.6.7, house-style 1.9.0 (eslint
+10.17.0, typescript-eslint 8.75.0) and two overrides for the docs build; `npm audit` reports 0 (it was 52). The built
+site is unchanged apart from hashed file names and re-minified inline scripts.
 
 The text the board drew is reworded (brief 09, 2026-12-11, Ready for deploy): `Donează` is the one verb for giving,
 `Transfer bancar (IBAN)` the one name for the transfer, and the home page gives the church's two dates.
@@ -25,7 +29,7 @@ shared `@churchix/*` packages, and `astro check` reports 0 errors (2026-11-04).
 The second reference app, `parohia-berinta-maramures`, was removed before
 2026-05-30. Deploy is not in this repo. Brief 01 is done (2026-11-04) and no
 brief is open (brief 07, the unslop pass, done 2026-12-11); brief numbering restarted at 01 on 2026-11-02 (see
-[log.md](../log.md)), and the next free number is 08.
+[log.md](../log.md)), and the next free number is 12.
 
 ## By area
 
@@ -71,4 +75,4 @@ Brief 06 (2026-12-01, research only) found 30 word changes, 3 look changes and 6
   Q10.
 
 New work: capture it in [todos/](../todos/), then promote it to
-`briefs/todo/` with the next free number (08).
+`briefs/todo/` with the next free number (12).

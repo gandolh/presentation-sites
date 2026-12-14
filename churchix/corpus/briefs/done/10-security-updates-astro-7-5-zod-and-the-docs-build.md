@@ -78,3 +78,25 @@ All settled. None is open.
 - The site built before and after: the two `dist/` folders differ only in hashed file names and the generator's version.
 - The outcome names the owner step: deploy `churchix` and its docs.
 - `bash corpus/lint.sh` is clean.
+
+## Outcome (2026-12-14)
+
+Built on Node 24.22.1 in commits 610acaa (house-style 1.9.0 sync, `eslint` 10.17.0, `typescript-eslint` 8.75.0) and 30200c0
+(`astro` ^7.5.1, `zod` ^4.6.7, the `sockjs` and `css-what` overrides, lockfile). The sync wrote `vendor/house-style/`
+only; the lint found nothing new, so no rule or source file changed. Then `npm install --ignore-scripts`, the `npm
+update` of the named packages and `npm audit fix --ignore-scripts` (no `--force`).
+
+- `npm audit`: 0 findings (the root lockfile; it was 52). `npm ci` with install scripts blocked: exit 0.
+- `npm run check`: exit 0 (typecheck, lint, format:check, check:conventions, build). The docs build (`npm run docs -w
+  docs-site`) exit 0, "Generated static files", no broken-link warning.
+- **Test count: 0 tests in 0 test files.** `npm test` runs every workspace's `test` script and none defines one; the
+  gate has no test step. Task 11 compares against that.
+- Before and after builds of the site: the same 10 pages and the same files outside `_astro/`; the CSS is
+  byte-identical. The HTML differs in the hashed names of the scripts it links, and in the inline Astro island
+  scripts, which the new Astro minifies another way (same code, other variable names and quotes). `_astro/` has 18 JS
+  files against 17 (a new `rolldown-runtime` chunk). No generator tag is built into the pages. The brief expected
+  hashed names and the generator version only, so this goes beyond it, but no visible content changed.
+- Not checked: the site's behaviour in a browser.
+
+Owner step: deploy the site and its docs, `node cli.ts churchix deploy` and `node cli.ts churchix-docs deploy`, from
+the vps-deploy checkout (once for Task 10 and 11 together).
