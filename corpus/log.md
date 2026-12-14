@@ -1163,7 +1163,7 @@ b2c9c95. The columns are sized around one picture width, and step 03 loses a str
 
 ## [2026-12-12] todo | Task 44 filed: tavi's footer gets its line
 
-The owner, 2026-12-12: "generate one. It is a site with only presentation reasons." [44](briefs/todo/44-tavi-the-footer-gets-its-line.md) replaces the dashed placeholder with one sentence in the site's own voice, not a quote.
+The owner, 2026-12-12: "generate one. It is a site with only presentation reasons." [44](briefs/done/44-tavi-the-footer-gets-its-line.md) replaces the dashed placeholder with one sentence in the site's own voice, not a quote.
 
 ## [2026-12-12] todo | Task 45 filed: security updates: Astro 7.5 and the docs build
 
@@ -1176,3 +1176,7 @@ The owner asked to move every repo to Node 26, and npm with it. [Task 46](briefs
 ## [2026-12-14] todo | Task 47 filed: ImbatranimOS, a page for what it is today
 
 The owner asked for a marketing page for ImbatranimOS here, and said the page should "present what it is for now", since its direction may change. [research-imbatranimos-site.md](wiki/research-imbatranimos-site.md) reads ten comparable projects (Omarchy, Bazzite, Zorin OS, umbrelOS, CasaOS, Home Assistant, Puter, daedalOS, Coolify, Immich), mostly from their GitHub READMEs, and finds two facts the page must get right: there is no public demo, and the compose file publishes on `127.0.0.1`. [Task 47](briefs/todo/47-imbatranimos-a-page-for-what-it-is-today.md) builds one English page at `sites/imbatranimos` after the owner picks one of two sketched directions. The owner's ideas of installing it like a program and streaming games from it stay off the page; they belong to ImbatranimOS. Nothing was built.
+
+## [2026-12-14] done | Task 44: tavi, the footer gets its line
+
+The footer's dashed placeholder became one finished sentence in the site's voice, plain footer text, no quotation marks or name. The docs, the decisions page and the status line follow; the todo `tavi-own-line.md` is closed. [Task 44](briefs/done/44-tavi-the-footer-gets-its-line.md). Deploy `tavi`.

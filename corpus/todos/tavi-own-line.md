@@ -1,13 +1,13 @@
 ---
 title: Tavi's own line for the footer, and his favourite calibre
 created: 2026-11-24
-status: promoted
+status: closed
 tags: [tavi, owner]
 ---
 
 # Tavi's own line for the footer, and his favourite calibre
 
-**Promoted on 2026-12-12 to [brief 44](../briefs/todo/44-tavi-the-footer-gets-its-line.md).** The owner asked for a written line instead of waiting; the favourite calibre and the contact line close with it.
+**Promoted on 2026-12-12 to [brief 44](../briefs/done/44-tavi-the-footer-gets-its-line.md), closed 2026-12-14.** The owner asked for a written line instead of waiting; the favourite calibre and the contact line close with it.
 
 An owner step, not a brief. The tavi site's footer holds a dashed placeholder, "[Tavi's line, in his own words]",
 under "Tavi repairs wristwatches". The owner asks Tavi for one or two sentences in his own words and sends them; the

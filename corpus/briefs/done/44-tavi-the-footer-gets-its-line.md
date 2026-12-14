@@ -39,3 +39,11 @@ All settled. None is open.
 ## Owner steps
 
 - Deploy tavi.
+
+## Outcome (2026-12-14)
+
+Built. The footer's dashed box is now a plain paragraph: "A watch that has stopped often needs no more than a clean and fresh oil." It takes the colour and size of the paragraph beside the name (`.foot-repairs p` joined the `.foot-name p` rule); the `.fill` rule, the `fill` class and `data-fill` are gone. README, PRODUCT, DESIGN, the docs site's pages and `decisions-tavi.md` say the same; the todo `tavi-own-line.md` is closed.
+
+- Built at 390 px and 1280 px: the sentence shows with no border (0 px), 15 px, contrast 5.89:1 on the paper.
+- `grep -rn "in his own words\|data-fill" sites/tavi` finds nothing; `npm run check` exit 0.
+- Owner step: deploy tavi (`node cli.ts tavi deploy`).
