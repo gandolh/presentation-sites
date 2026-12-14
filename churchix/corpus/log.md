@@ -424,8 +424,12 @@ The owner asked for an audit of every dependency, not only npm's, with upgrades 
 
 ## [2026-12-12] todo | Task 11 filed: Node 26.15.0 and npm 11.21.3
 
-The owner asked to move every repo to Node 26, and npm with it. [Task 11](briefs/todo/11-node-26-15-0-and-npm-11-21-3.md) has the files and the versions; it comes after Task 10. npm 11.21.3 comes with Node 26, and npm 12 waits for Node 27. A trial run in a container passed. No code or version changed here.
+The owner asked to move every repo to Node 26, and npm with it. [Task 11](briefs/done/11-node-26-15-0-and-npm-11-21-3.md) has the files and the versions; it comes after Task 10. npm 11.21.3 comes with Node 26, and npm 12 waits for Node 27. A trial run in a container passed. No code or version changed here.
 
 ## [2026-12-14] done | Task 10: security updates: Astro 7.5, zod and the docs build
 
 610acaa, 30200c0. house-style 1.9.0 (eslint 10.17.0, typescript-eslint 8.75.0), Astro 7.5.1, zod 4.6.7, and the `sockjs` and `css-what` overrides. `npm audit` went from 52 findings to 0. The site builds the same pages; the docs build passes. See [the brief](briefs/done/10-security-updates-astro-7-5-zod-and-the-docs-build.md).
+
+## [2026-12-14] done | Task 11: Node 26.15.0 and npm 11.21.3
+
+106c27f. `.nvmrc` names 26.15.0, `engines` says node `>=26` and npm `>=11.21.3`, and the lines that say what the repo runs (README, CLAUDE.md, the Node policy in decisions) follow. See [the brief](briefs/done/11-node-26-15-0-and-npm-11-21-3.md).
