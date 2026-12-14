@@ -7,8 +7,8 @@ wind it, slow it down and take it apart, one chapter at a time. English, light o
 
 Astro 7 · React 19 islands · Base UI · Tailwind 4 · three.js for the 3D movement · served under `/tavi`.
 
-**Status:** built, with seven chapters, and not yet announced. The footer's line from Tavi is a dashed placeholder until
-he sends it, and there is no contact line. [PRODUCT.md](PRODUCT.md) says who it is for and [DESIGN.md](DESIGN.md) holds
+**Status:** built, with seven chapters, and not yet announced. The footer carries one line about repairs, in the site's
+voice, and there is no contact line. [PRODUCT.md](PRODUCT.md) says who it is for and [DESIGN.md](DESIGN.md) holds
 the design system. The approved sketch is the repo's [`design/tavi/`](../../design/tavi/README.md).
 
 ## The page

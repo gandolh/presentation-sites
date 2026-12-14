@@ -23,7 +23,7 @@ mainspring to the whole movement apart, and the sixth shows the bench it is mend
 1. **Drawn, not photographed.** The movement, the bench and the tools are drawn or modelled in the site's style, from
    one part table. A real 21,600 vph train, so the ratios and the beat are true.
 2. **The repair line stays quiet.** It lives in the footer and the contents band's chapter 7, never on the first
-   screen. No contact details until the owner gives one, and Tavi's own line waits in a dashed slot until he sends it.
+   screen. No contact details until the owner gives one, and the footer's one line about repairs is the site's own voice, not Tavi's words.
 3. **True about watches, free about Tavi.** Calibres, part names, tooth counts, brands and tool numbers are real and
    checked; anything about Tavi as a person is invented and never a real person's data.
 4. **English.** The only English site in this repo; the others are Romanian.

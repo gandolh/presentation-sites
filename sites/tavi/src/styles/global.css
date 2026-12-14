@@ -901,6 +901,7 @@
     font-size: 1.75rem;
   }
   .foot-name p,
+  .foot-repairs p,
   .foot-small {
     font-size: var(--text-sm);
     color: var(--color-muted);
@@ -917,14 +918,6 @@
   }
   .foot-repairs p {
     max-width: 46ch;
-  }
-  .fill {
-    display: inline-block;
-    padding: var(--space-2xs) var(--space-sm);
-    border: 1px dashed var(--color-rule-strong);
-    border-radius: var(--radius-control);
-    color: var(--color-muted);
-    font-style: italic;
   }
   .foot-small {
     grid-column: 1 / -1;

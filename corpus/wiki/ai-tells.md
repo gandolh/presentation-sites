@@ -183,7 +183,7 @@ No pattern fits these, so they are outside the counts and the todo.
   is read by nothing while `Services.astro:17` says `în câteva minute`.
 - Saloon bots type the hours and prices (`messages.ts:70-72`, `:95-97`; `replies.ts:14-22`); the site's `site.local.ts`
   can change them.
-- Tavi: the footer's `[Tavi’s line, in his own words]` is the open todo `tavi-own-line.md`. Saloon: `Testimonials.astro:19` draws a rating with `ph:quotes` (added in 5c627f6); dormant, `testimonials.ts` is empty.
+- Tavi: the footer's placeholder became a finished line in brief 44. Saloon: `Testimonials.astro:19` draws a rating with `ph:quotes` (added in 5c627f6); dormant, `testimonials.ts` is empty.
 
 ## What the pass would do
 

@@ -118,8 +118,9 @@ o'clock included).
 - **The repair line stays quiet**: in the footer and the contents band's chapter 7, not on the first screen.
 - **The movement stays the generic 21,600 vph NH35-class train**, swappable through the part table if the owner names
   Tavi's favourite calibre.
-- **Tavi's own line** stays a visible placeholder in the footer until the owner sends it (an owner todo,
-  [todos/tavi-own-line.md](../todos/tavi-own-line.md)).
+- **The footer's line** (2026-12-14): "A watch that has stopped often needs no more than a clean and fresh oil." It is
+  the site's voice, not a quote: no quotation marks, no "I", no name beside it. Plain footer text, no dashed box. If
+  Tavi sends words of his own, they replace it. The movement stays generic and the site keeps no contact line.
 - **Small seconds sits over the fourth wheel, where the table puts it**: about 8 o'clock seen from the dial. The
   direction says "at 6 o'clock", which would mean re-laying the whole train and redrawing the approved sketch.
 - **The ticking sound** is synthesised (no recording of a watch exists), off by default, behind a speaker toggle.

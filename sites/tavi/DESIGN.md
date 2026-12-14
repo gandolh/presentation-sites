@@ -114,7 +114,7 @@ name in the prose, hovered or focused, lights its part and ghosts the rest.
 | 4 Balance | the hairspring breathing, the lift window as a thin arc, the amplitude | Pause, Speed |
 | 5 Together | the whole movement, 3D where the ladder allows, taken apart in seven steps | Pause, Speed, Take apart / Put back, Take apart, Turn, Wind |
 | 6 The bench | Tavi's tools at real size on a 240 x 164 mm mat, from above; one step slides the loupe over the balance | none: nothing loops |
-| 7 Repairs | the footer: the name, the repair line, Tavi's line as a dashed placeholder | none |
+| 7 Repairs | the footer: the name, the repair line, one line about repairs in the site's voice | none |
 
 Chapters 3 and 4 are drawn by a frame loop, not by CSS (`lib/clockFigure.ts`): one loop per figure, which asks for
 frames only while the page plays, the figure is on screen and the tab is visible, and clamps a frame's step at 0.25 s.
