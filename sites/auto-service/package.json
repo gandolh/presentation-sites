@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=26",
+    "npm": ">=11.21.3"
   },
   "scripts": {
     "dev": "PUBLIC_IMAGE_SOURCE=real astro dev",

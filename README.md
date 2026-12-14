@@ -35,7 +35,7 @@ The sites share one small package, `@sites/kit`, and nothing else, so you can re
 
 ## Run it locally
 
-Requires Node 22.12 or later. Tested on Node 24.
+Requires Node 26 or later and npm 11.21.3 or later (`.nvmrc` names 26.15.0). Tested on Node 26.15.0.
 
 ```bash
 npm install            # once, at the root; covers every site

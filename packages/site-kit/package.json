@@ -12,7 +12,8 @@
     "src"
   ],
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=26",
+    "npm": ">=11.21.3"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

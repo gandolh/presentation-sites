@@ -5,7 +5,8 @@
   "private": true,
   "description": "Compliant automation service for Ana Saloon (campaigns / responses / scheduling). Plan: marketing/bots/SCAFFOLD_PLAN.md",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=26",
+    "npm": ">=11.21.3"
   },
   "scripts": {
     "dev": "node --env-file=.env --experimental-strip-types --watch src/server.ts",
@@ -16,7 +17,7 @@
     "check": "npm run typecheck && npm test"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
+    "@types/node": "26.6.12",
     "typescript": "^6.0.3"
   }
 }

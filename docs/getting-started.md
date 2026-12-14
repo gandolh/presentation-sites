@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node 22.12 or later, which Astro 7 requires. Tested on Node 24.
+- Node 26 or later and npm 11.21.3 or later; `.nvmrc` names 26.15.0, which is the version the checks run on.
 - npm, which comes with Node.
 
 Nothing else. The sites need no database, no accounts and no env file to build.
