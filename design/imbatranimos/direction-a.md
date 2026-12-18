@@ -49,6 +49,7 @@ because the desktop is the strongest thing the project has.
 
 ## What the site build needs
 
-- Figtree and Solway self-hosted through Fontsource (`@fontsource-variable/figtree`, `@fontsource/solway` 700), with
-  the latin-ext subset so `îmbătrânim` renders in the page's faces.
+- Figtree and Solway self-hosted through Fontsource: `@fontsource-variable/figtree` 5.3.1 with its latin-ext subset,
+  and `@fontsource/solway` 5.3.1 (700), which ships latin only. The footer's `îmbătrânim` has an `ă` Solway lacks: set
+  the word in Figtree, or accept the fallback glyph.
 - The captures retaken in step 7, at the sizes the bento uses, and the repository address once the owner gives it.

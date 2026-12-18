@@ -51,6 +51,7 @@ take Playwright from the repo's own `node_modules`. Opening `sketch-a/index.html
 - **The captures are for the sketches.** They come from `d0ef96a3`, before ImbatranimOS's brief 131 icon pack. The site
   build (brief 47, step 7) retakes them from the same set-up machine, and again after the icon pack if the owner asks.
 - **The Firefox capture** shows Firefox's own welcome page. The site's capture could open a neutral page instead.
-- **The fonts are latin subsets.** The footer's `îmbătrânim` falls back for `ă` and `î`. The site self-hosts the
-  latin-ext subsets through Fontsource.
+- **The fonts are latin subsets**, so the footer's `ă` in `îmbătrânim` comes from a fallback face (`î` and `â` are in
+  the latin files). Figtree and Chivo Mono ship latin-ext subsets on Fontsource; Solway 5.3.1 ships latin only, so in
+  A the Romanian word needs Figtree, or a fallback `ă` inside a Solway line.
 - **Unused here, kept for the site:** `captures/phone-desktop.webp` (the phone's empty desktop).

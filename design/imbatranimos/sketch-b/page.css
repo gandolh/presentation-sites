@@ -123,9 +123,11 @@ a:hover { color: var(--color-accent); }
   .bar ul li:not(:nth-child(2)) { display: none; }
   .board__table thead { display: none; }
   .board__table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-ink-rule); }
-  .board__table th, .board__table td { border: 0; padding: 0; width: auto; }
+  .board__table tbody th, .board__table tbody td { border: 0; padding: 0; width: auto; }
   .board__table td:last-child { grid-column: 1 / -1; font-size: var(--text-sm); }
   .rows thead { display: none; }
   .rows tr { display: grid; gap: var(--space-2xs); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
-  .rows th, .rows td { border: 0; padding: 0; width: auto; }
+  .rows tbody th, .rows tbody td { border: 0; padding: 0; width: auto; }
+  .rows--not tbody tr:first-child { border-top: var(--rule-bar) solid var(--color-ink); }
+  .rows--not tbody tr:first-child th, .rows--not tbody tr:first-child td { border-top: 0; }
 }

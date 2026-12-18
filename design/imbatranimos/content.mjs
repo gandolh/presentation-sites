@@ -16,7 +16,7 @@ export const page = {
   ],
   actions: {
     run: { label: "Run it", href: "#run" },
-    repo: { label: "The repository", href: null, needs: "the repository’s public address (owner question 3)" },
+    repo: { label: "The repository", href: null, needs: "the repository’s public address, an owner question" },
   },
   hero: {
     shot: "desktop",
@@ -72,7 +72,7 @@ export const page = {
       { term: "Runs on", figure: "Docker", note: "with Compose", claims: ["C18"] },
       { term: "Image", figure: "338 MB", note: "built from source, none published", claims: ["C18", "C21"] },
       { term: "At rest", figure: "96 MB", note: "of memory, idle", claims: ["C22"] },
-      { term: "One Linux app", figure: "1.1 GB", note: "of memory with Firefox open, plus 1.9 GB of disk", claims: ["C23"] },
+      { term: "One Linux app", figure: "1.1 GB", note: "of memory with Firefox open, plus 2 GB of disk", claims: ["C23"] },
       { term: "First build", figure: "194 s", note: "16-core laptop, base images pulled", claims: ["C20"] },
     ],
     // C19: verbatim from ImbatranimOS’s README.md at d0ef96a3, character for character.

@@ -35,7 +35,7 @@ Lowest text contrast measured: 5.97:1 (`floor.md`).
 4. **The tab only draws the screen**: the Terminal capture beside three facts.
 5. **What the machine shows**: four framed captures.
 6. **It opens on its own computer first**: a table of three ways, each with the doc that covers it.
-7. **What it isn't**: a table of five rows.
+7. **What it isn't**: a table of five rows. Under 40rem all three tables restack, each row's head over its text.
 8. **Footer**: a colophon block with the name's joke, the status, the licence, the links and the checked-on line.
 
 ## Hallmark stamp, in short
@@ -50,5 +50,3 @@ point: two dense tables in five sections, kept apart by putting the board on ink
 - Chivo Mono self-hosted: `@fontsource-variable/chivo-mono` 5.3.1, with the latin-ext subset so `îmbătrânim` renders in
   the page's face.
 - The captures retaken in step 7, and the repository address once the owner gives it.
-- On a phone the two row tables keep their columns, so the first column (Way, and the board's terms) runs to three
-  short lines. The site restacks each row under 40rem: the head on its own line, the text and the doc under it.
