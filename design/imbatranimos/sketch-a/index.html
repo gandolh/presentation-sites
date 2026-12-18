@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImbatranimOS, a small Linux computer in a browser tab</title>
+<meta name="description" content="One Docker container runs Alpine Linux with a real shell and real files; you use it through a desktop in a browser tab.">
+<meta name="sketch" content="Direction A, Apricot, built from content.mjs">
+<link rel="stylesheet" href="page.css">
+<script>
+  document.documentElement.classList.add("js");
+  addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-copy]");
+    if (!b) return;
+    const text = document.getElementById(b.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(text); b.dataset.state = "done"; b.querySelector("span").textContent = "Copied"; }
+    catch { b.dataset.state = "failed"; b.querySelector("span").textContent = "Select and copy"; }
+  });
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="nav">
+  <div class="container nav__row">
+    <a class="wordmark" href="#top" aria-label="ImbatranimOS, back to the top">Imbatranim<span aria-hidden="true">OS</span></a>
+    <nav aria-label="On this page"><ul><li><a href="#tour">Tour</a></li><li><a href="#run">Run it</a></li><li><a href="#devices">Other devices</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1>ImbatranimOS</h1>
+        <p class="lead">A small Linux computer whose screen is a browser tab.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#run">Run it</a>
+          <span class="btn btn--fill" data-fill="the repository’s public address (owner question 3)">The repository</span>
+        </div>
+      </div>
+      <figure class="hero__shot">
+        <img src="../captures/desktop.webp" width="1280" height="800" alt="The ImbatranimOS desktop at 1280 by 800: app icons on the left, a Terminal showing whoami, the Alpine release and ls, File Manager on the home folder and System Monitor behind it" fetchpriority="high" decoding="async">
+        <figcaption>Terminal, File Manager and System Monitor on the default desktop. whoami prints imbatranim.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="real" aria-labelledby="real-h">
+    <div class="container real__grid">
+      <div class="real__text">
+        <h2 id="real-h">The tab only draws the screen</h2>
+        <p class="lead">Web desktops such as daedalOS run in the tab and keep files in browser storage. Here the files, the shell and the processes belong to a Linux machine.</p>
+        <dl class="facts"><div class="fact"><dt>A real shell</dt><dd>Terminal runs on the machine as the user imbatranim. There is no sudo.</dd></div><div class="fact"><dt>Real files</dt><dd>Your home folder lives in a Docker volume, survives rebuilds, and downloads from Settings as one archive.</dd></div><div class="fact"><dt>One container</dt><dd>Alpine Linux, a server and the desktop, on a computer you choose.</dd></div></dl>
+      </div>
+      <figure class="real__shot"><img src="../captures/terminal.webp" width="700" height="440" alt="Terminal: whoami prints imbatranim, the os-release says Alpine Linux, ls lists the home folder and ps shows only the machine’s own processes" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
+  <section class="tour" id="tour" aria-labelledby="tour-h">
+    <div class="container">
+      <h2 id="tour-h">What the machine shows</h2>
+      <div class="bento"><figure class="tile tile--1">
+        <div class="tile__media"><img src="../captures/files.webp" width="816" height="360" alt="File Manager on the home folder: Desktop, notes, Projects, Sample folder and notes.txt, selected, with its text in the preview pane" loading="lazy" decoding="async"></div>
+        <figcaption><strong>Files</strong> The home folder, with a preview pane.</figcaption>
+      </figure><figure class="tile tile--2">
+        <div class="tile__media"><img src="../captures/marketplace.webp" width="721" height="720" alt="Settings, Marketplace: a field to install from a GitHub address, then Accessories, Developer and Games with two apps each, and Hollow, each with an Install button" loading="lazy" decoding="async"></div>
+        <figcaption><strong>Marketplace</strong> A reviewed catalog that builds on the machine: Office, Games, Accessories, Developer and Hollow.</figcaption>
+      </figure><figure class="tile tile--3">
+        <div class="tile__media"><img src="../captures/firefox-desktop.webp" width="1280" height="800" alt="Firefox 162 in a window on the ImbatranimOS desktop, on its welcome page, with the taskbar below" loading="lazy" decoding="async"></div>
+        <figcaption><strong>A Linux app</strong> Firefox from Nix, installed from Settings without sudo.</figcaption>
+      </figure><figure class="tile tile--4">
+        <div class="tile__media"><img src="../captures/phone-start.webp" width="390" height="844" alt="Start on a phone: a full-screen sheet with search, six pinned apps, the A to Z list, Cover screen and Log off" loading="lazy" decoding="async"></div>
+        <figcaption><strong>On a phone</strong> Below 600 px Start becomes a sheet and windows open full screen.</figcaption>
+      </figure></div>
+    </div>
+  </section>
+
+  <section class="run" id="run" aria-labelledby="run-h">
+    <div class="container run__grid">
+      <div class="run__main">
+        <h2 id="run-h">Run it on your computer</h2>
+        <div class="code">
+          <pre id="install"><code>git clone https://github.com/&lt;owner&gt;/ImbatranimOS.git
+cd ImbatranimOS
+docker compose -f infrastructure/docker-compose.yml up imbatranimos</code></pre>
+          <button class="copy" type="button" data-copy="install"><span>Copy the three lines</span></button>
+        </div>
+        <p class="then">Then open <a href="http://localhost:8080">http://localhost:8080</a>. The first visit sets up the machine; there is no default password.</p>
+      </div>
+      <dl class="needs"><div class="need"><dt>Runs on</dt><dd><strong class="num">Docker</strong> with Compose</dd></div><div class="need"><dt>Image</dt><dd><strong class="num">338 MB</strong> built from source, none published</dd></div><div class="need"><dt>At rest</dt><dd><strong class="num">96 MB</strong> of memory, idle</dd></div><div class="need"><dt>One Linux app</dt><dd><strong class="num">1.1 GB</strong> of memory with Firefox open, plus 1.9 GB of disk</dd></div><div class="need"><dt>First build</dt><dd><strong class="num">194 s</strong> 16-core laptop, base images pulled</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="devices" id="devices" aria-labelledby="devices-h">
+    <div class="container devices__grid">
+      <div>
+        <h2 id="devices-h">It opens on its own computer first</h2>
+        <p class="lead">The compose file publishes it on 127.0.0.1 only.</p>
+      </div>
+      <ul class="ways"><li class="way"><h3>Open it to your network</h3><p>Drop that prefix: your network reaches it over plain HTTP.</p><p class="way__doc"><code>docs/getting-started.md</code></p></li><li class="way"><h3>Put a proxy in front</h3><p>Caddy adds HTTPS in about four lines.</p><p class="way__doc"><code>infrastructure/README.md</code></p></li><li class="way"><h3>Mind the Browser app</h3><p>Off localhost it needs HTTPS; over plain HTTP it says so and stops.</p><p class="way__doc"><code>infrastructure/README.md</code></p></li></ul>
+    </div>
+  </section>
+
+  <section class="not" aria-labelledby="not-h">
+    <div class="container not__grid">
+      <h2 id="not-h">What it isn’t</h2>
+      <dl class="isnts"><div class="isnt"><dt>Shared</dt><dd>One owner, no other accounts.</dd></div><div class="isnt"><dt>Root</dt><dd>There is no sudo.</dd></div><div class="isnt"><dt>Two-factor</dt><dd>The sign-in is a password.</dd></div><div class="isnt"><dt>Your PC, remotely</dt><dd>The shell and the files are the container’s.</dd></div><div class="isnt"><dt>A demo</dt><dd>None: a public one would hand strangers a shell.</dd></div></dl>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="container">
+    <p class="foot__joke" lang="en"><span lang="ro">îmbătrânim</span> is Romanian for “we’re getting old”.</p>
+    <div class="foot__row">
+      <p>v1, a personal project, still changing. AGPL-3.0.</p>
+      <ul class="foot__links">
+        <li><span class="fill" data-fill="the repository’s public address">Repository</span></li>
+        <li><a href="/imbatranim-os/docs/">Docs</a></li>
+      </ul>
+    </div>
+    <p class="foot__checked">Checked against commit d0ef96a3 on 2026-12-18.</p>
+  </div>
+</footer>
+</body>
+</html>
