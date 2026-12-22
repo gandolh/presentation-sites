@@ -21,6 +21,7 @@ Each project keeps its own README, PRODUCT.md and DESIGN.md at its root and its 
 | subcort | Subcort, event tent rental in Gorj. Demo with a made-up firm | `/subcort/` | `/subcort/docs/` | [README](../sites/subcort/README.md) |
 | design-study | Fourteen Renderings, one made-up blog drawn in 14 design styles. A UI study, not a marketing site | `/design-study/` | `/design-study/docs/` | [README](../sites/design-study/README.md), [style dossiers](../sites/design-study/docs/styles/README.md) |
 | tavi | Tavi Ceasornicaru, an interactive watch movement for a friend who mends wristwatches. English | `/tavi/` | `/tavi/docs/` | [README](../sites/tavi/README.md), [PRODUCT](../sites/tavi/PRODUCT.md), [DESIGN](../sites/tavi/DESIGN.md) |
+| imbatranimos | A page for ImbatranimOS, a small Linux computer whose screen is a browser tab. English | not deployed yet; `/imbatranim-os/` | none of its own: the page links to ImbatranimOS's docs, `/imbatranim-os/docs/` | [README](../sites/imbatranimos/README.md), [PRODUCT](../sites/imbatranimos/PRODUCT.md), [DESIGN](../sites/imbatranimos/DESIGN.md) |
 | churchix | Churchix, a white-label platform for Orthodox parish sites, with one parish app so far | `/churchix/` | `/churchix/docs/` | [README](../churchix/README.md), [wiki](../churchix/corpus/index.md) |
 
 Going deeper: the [project wiki](../corpus/index.md) covers the monorepo itself: its layout, the decisions behind it and the current status of each site.
