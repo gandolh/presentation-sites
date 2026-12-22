@@ -1198,7 +1198,7 @@ Astro 7.5.1 in the six sites, house-style 1.9.0, and two new overrides (`sockjs`
 Agents read this repo on 2026-12-22 for faults, dead code and structure, and each finding was read again in the code
 before it became a brief. Nothing was built.
 
-- [Task 48](briefs/todo/48-the-salons-bot-reads-nu-and-da-as-whole-answers.md), The salon's bot reads "nu" and "da" as
+- [Task 48](briefs/done/48-the-salons-bot-reads-nu-and-da-as-whole-answers.md), The salon's bot reads "nu" and "da" as
   whole answers: "Nu pot ajunge mâine" opted the client out.
 - [Task 49](briefs/todo/49-one-failed-message-does-not-stop-the-others.md), One failed message does not stop the
   others: a rejected number blocked every later reminder, and a failed reply lost the rest of a batch.
@@ -1210,3 +1210,9 @@ before it became a brief. Nothing was built.
 ## [2026-12-22] done | Dependencies: faulty packages moved
 
 From a dependency audit, in the root and in `churchix/`. `parse5` 7.3.0 to 8.1.1 (GHSA-wp8c-jm64-5g84, docs builds), with a root override in each because `cheerio` and others still ask for 7; its `entities` goes from 6.0.1 to 9.0.0, and the override goes once they ask for 8. `semver` 6.3.1 to 6.3.2 and 7.8.5 to 7.8.6 (GHSA-rfgr-cjwv-66j6). `npm run check` passes in both, and the site builds and the seven docs builds. Build tools only, so no deploy of its own.
+
+## [2026-12-22] done | Task 48: the salon's bot reads "nu" and "da" as whole answers
+
+"Nu pot ajunge mâine" no longer opts the client out, and a "da" inside a sentence no longer brings back somebody who
+left. The stop words still count anywhere. [Task 48](briefs/done/48-the-salons-bot-reads-nu-and-da-as-whole-answers.md).
+The bots run in mock mode, so there is nothing to deploy.

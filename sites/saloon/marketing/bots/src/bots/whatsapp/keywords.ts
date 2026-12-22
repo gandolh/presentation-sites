@@ -12,22 +12,28 @@ export function normalize(text: string): string {
     .trim();
 }
 
-const STOP_WORDS = ["stop", "nu", "dezabonare", "renunt", "renunta"];
-const START_WORDS = ["start", "da", "abonare", "revin"];
+// These leave wherever they stand: missing somebody who wants out is worse than one opt-out too many.
+const STOP_WORDS = ["stop", "dezabonare", "renunt", "renunta"];
+// These sign up alone or as the first word of a message.
+const START_FIRST_WORDS = ["start", "abonare"];
+// "nu", "da" and "revin" open many ordinary sentences, so they count only as the whole message.
+const STOP_ANSWERS = ["nu"];
+const START_ANSWERS = ["da", "revin"];
 
 export function detectIntent(rawText: string): Intent {
   const t = normalize(rawText);
   if (t.length === 0) return "greeting";
 
   const words = t.split(/[^a-z0-9]+/).filter(Boolean);
-  const hasWord = (list: string[]) => words.some((w) => list.includes(w));
+  const [first = ""] = words;
+  const answer = words.length === 1 ? first : "";
 
-  if (hasWord(STOP_WORDS)) return "stop";
-  if (hasWord(START_WORDS)) return "start";
+  if (words.some((w) => STOP_WORDS.includes(w)) || STOP_ANSWERS.includes(answer)) return "stop";
+  if (START_FIRST_WORDS.includes(first) || START_ANSWERS.includes(answer)) return "start";
 
   if (t === "1" || /\bservic/.test(t)) return "services";
   if (t === "2" || /\bpret/.test(t) || /\btarif/.test(t) || /\bcost/.test(t)) return "prices";
-  if (t === "3" || /\bprogram(are|ari)?\b/.test(t) || /\brezerv/.test(t)) return "booking";
+  if (t === "3" || /\bprogram(are|area|ari|arile|arii)?\b/.test(t) || /\brezerv/.test(t)) return "booking";
   if (t === "4" || /\blocat/.test(t) || /\badres/.test(t) || /\bunde\b/.test(t) || /\bharta/.test(t)) return "location";
 
   if (/\bbun[aă]?\b/.test(t) || /\bsalut\b/.test(t) || /\bbuna ziua\b/.test(t)) return "greeting";

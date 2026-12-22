@@ -47,3 +47,19 @@ All settled. None is open.
 
 - "Nu", "nu.", "NU!" and "stop, vă rog" opt out. The sentences reach the intent they ask for.
 - The repo's check exits 0. Nothing to deploy while the bots are in mock mode.
+
+## Outcome (2026-12-22)
+
+Built in the commit ending "(brief 48)".
+
+- "nu" and "da" count only as the whole message. "stop", "dezabonare", "renunt" and "renunta", with or without
+  diacritics, count anywhere. "start" and "abonare" count alone or as the first word, "revin" alone.
+- "nu mulțumesc", "nu, mulțumesc" and "da, sigur" are not whole answers. They read as "unknown": inside the 24-hour
+  window the client gets the "Nu am înțeles" reply, outside it nothing, and whether they are opted in does not change.
+  A client who meant "no more messages" by "nu, mulțumesc" has to write "Nu" or "stop".
+- One change the brief didn't name: the booking words now include "programarea", "programării" and "programările".
+  Without it "putem muta programarea?" got the "Nu am înțeles" reply and not the booking one.
+- An emoji beside the word is ignored like punctuation: "nu 👍" opts out.
+- Not changed: the responses bot keeps its own rule (`responses/replies.ts`), which already has no "nu" and no "da".
+
+Checks: the bots' typecheck and tests (73 pass); `check:fast`. Nothing to deploy, the bots run in mock mode.

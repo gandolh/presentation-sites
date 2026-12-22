@@ -236,3 +236,61 @@ test("purge job removes appointments past the retention window", async () => {
   assert.equal(await db.getAppointment("old"), undefined);
   assert.ok(await db.getAppointment("fresh"));
 });
+
+test("'nu' and 'da' count only as the whole message; the stop words count anywhere", () => {
+  const cases: [string, ReturnType<typeof detectIntent>][] = [
+    ["Nu", "stop"],
+    ["nu.", "stop"],
+    ["  NU!  ", "stop"],
+    ["stop, vă rog", "stop"],
+    ["Vă rog să mă treceți la dezabonare", "stop"],
+    ["vreau sa renunt la mesaje", "stop"],
+    ["Aș dori să renunță cineva la mesajele astea", "stop"],
+    ["da", "start"],
+    ["Da!", "start"],
+    ["revin", "start"],
+    ["START", "start"],
+    ["start, vă rog", "start"],
+    ["abonare la mesaje", "start"],
+
+    ["Nu pot ajunge mâine, putem muta programarea?", "booking"],
+    ["da, vreau programare", "booking"],
+    ["Revin mâine cu un răspuns", "unknown"],
+    ["Bună ziua, cât costă o manichiură?", "prices"],
+    ["buna, cat e pretul la pedichiura", "prices"],
+    ["Da-mi te rog adresa", "location"],
+    ["nu stiu unde e salonul", "location"],
+    ["Nu mai vreau gel, ce alte servicii aveți?", "services"],
+    ["as vrea sa mut programarea de joi", "booking"],
+    ["Se poate anularea programării de sâmbătă?", "booking"],
+    ["Întârzii zece minute, nu plecați fără mine", "unknown"],
+    ["multumesc frumos, da, e perfect", "unknown"],
+    ["Salut, faceți și nail art?", "greeting"],
+    ["nu mulțumesc", "unknown"],
+    ["nu, mulțumesc", "unknown"],
+    ["da, sigur", "unknown"],
+  ];
+  for (const [text, intent] of cases) assert.equal(detectIntent(text), intent, text);
+});
+
+test("an opted-in client who cannot make it is answered and stays opted in", async () => {
+  const { deps, db, log } = makeDeps();
+  const router = createWebhookRouter();
+  createBot(deps).registerWebhooks?.(router);
+
+  await router.dispatch(inbound("Nu pot ajunge mâine, putem muta programarea?"));
+
+  assert.equal(await db.isOptedOut("whatsapp", "40700000123"), false);
+  assert.equal(log.whatsappMessages.length, 2);
+});
+
+test("a 'da' inside a sentence does not bring back somebody who left", async () => {
+  const { deps, db } = makeDeps();
+  await db.setOptIn("whatsapp", "40700000123", "opted_out");
+  const router = createWebhookRouter();
+  createBot(deps).registerWebhooks?.(router);
+
+  await router.dispatch(inbound("multumesc frumos, da, e perfect"));
+
+  assert.equal(await db.isOptedOut("whatsapp", "40700000123"), true);
+});
