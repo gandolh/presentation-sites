@@ -438,3 +438,8 @@ The owner asked to move every repo to Node 26, and npm with it. [Task 11](briefs
 
 Brief 50 of the monorepo's corpus. `packages/ui/src/lib/next-service.ts` picks it on the parish's clock; without the
 script the box names Sunday's service. `@churchix/ui` now has Vitest tests, and `npm run check` runs them.
+
+## [2026-12-22] done | "Copiat!" shows only when the IBAN was copied
+
+Brief 51 of the monorepo's corpus. When neither way of copying works, `CopyIban` selects the number on the page and
+says so. Tested with `happy-dom`.

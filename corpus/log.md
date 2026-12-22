@@ -1204,7 +1204,7 @@ before it became a brief. Nothing was built.
   others: a rejected number blocked every later reminder, and a failed reply lost the rest of a batch.
 - [Task 50](briefs/done/50-the-parish-page-names-the-next-service-of-today.md), The parish page names the next service
   of today: "next service" was fixed on the day of the last build.
-- [Task 51](briefs/todo/51-copy-iban-says-copied-only-when-it-is.md), Copy IBAN says "copied" only when it is: it said
+- [Task 51](briefs/done/51-copy-iban-says-copied-only-when-it-is.md), Copy IBAN says "copied" only when it is: it said
   "Copiat!" also when nothing was copied.
 
 ## [2026-12-22] done | Dependencies: faulty packages moved
@@ -1227,3 +1227,8 @@ mock mode, so there is nothing to deploy.
 
 The box was fixed on the day of the last build. The visitor's browser now picks the service by Romanian time.
 [Task 50](briefs/done/50-the-parish-page-names-the-next-service-of-today.md). Ready for deploy: `churchix`.
+
+## [2026-12-22] done | Task 51: copy IBAN says "copied" only when it is
+
+A donor whose browser refuses both ways of copying now sees the number selected, not "Copiat!".
+[Task 51](briefs/done/51-copy-iban-says-copied-only-when-it-is.md). Ready for deploy: `churchix`.
