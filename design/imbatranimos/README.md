@@ -1,14 +1,21 @@
-# ImbatranimOS page: two directions, for the owner's pick
+# ImbatranimOS page: two directions, and the owner's pick
 
 The design record for brief 47's page about ImbatranimOS. Two sketches draw the same copy from one fixture, with real
-captures from a run of ImbatranimOS at commit `d0ef96a3`. The owner picks one; the site is built from that one and the
-other stays here as the road not taken. Nothing under `sites/` exists yet.
+captures from a run of ImbatranimOS at commit `d0ef96a3` on 2026-12-18.
+
+**The owner picked direction A, Apricot, on 2026-12-22.** The site in [`sites/imbatranimos/`](../../sites/imbatranimos/)
+is built from it. Its split hero, the weak point `direction-a.md` names, was kept as drawn. Direction B, the install as
+the sign at the door, was rejected and stays here as the road not taken.
+
+The sketches, `content.mjs` and `captures/` are the 2026-12-18 record and don't change. The site has its own copy
+(`sites/imbatranimos/src/content/page.ts`) and its own captures, taken again at `2e39f040`. `claims.md` is the one file
+here that moves with the site.
 
 ## What is here
 
 | Path | What it is |
 | --- | --- |
-| `claims.md` | Every fact the page may state, numbered C01 to C34, each with where it was checked (the run, or the source at the commit), the README's install verbatim, how the run differs from the README, what the README and docs get wrong, and the measured numbers |
+| `claims.md` | Every fact the page may state, numbered C01 to C34, each with where it was checked (the run, or the source at the commit), the README's install verbatim, how the run differs from the README, the measured numbers, and which claims each part of the page uses. Checked again at `2e39f040` on 2026-12-22 |
 | `content.mjs` | The one fixture: every word both sketches show, each entry naming its claims, and the captures with their alt text |
 | `captures/*.webp` | Captures from the run, at 2x: the desktop, Terminal, File Manager, Marketplace, Firefox from Nix, the first-visit setup and three phone screens. Made-up owner, `localhost` only |
 | `fonts/` | The sketches' fonts, latin subsets: Figtree and Solway (copied from ImbatranimOS's own files) and Chivo Mono (Fontsource 5.3.1). All OFL-1.1 |
@@ -27,10 +34,10 @@ take Playwright from the repo's own `node_modules`. Opening `sketch-a/index.html
 
 ## Which file wins
 
-1. The brief and `claims.md`. A fact not in `claims.md` doesn't go on the page.
-2. `content.mjs`, for the words.
-3. The picked sketch's `tokens.css` and `page.css`, with its `direction-*.md`.
-4. The PNGs, which only show the sketches at those sizes.
+1. `claims.md`, for the facts. A fact not in it doesn't go on the page.
+2. The site: its `page.ts` for the words, its `DESIGN.md` and `global.css` for the look. `DESIGN.md` lists where the
+   built page differs from sketch A.
+3. The sketches and the PNGs, which show what the owner saw when they picked.
 
 ## The sweep, at hand-back
 
@@ -41,17 +48,16 @@ take Playwright from the repo's own `node_modules`. Opening `sketch-a/index.html
 - `gen/floor.mjs`: every check passes on both (`floor.md`).
 - Hallmark's fresh-context reviews (hero and finish) did not run: a builder can't start a reviewer here.
 
-## What the sketches don't settle
+## What the sketches left open, and the answers
 
-- **The repository's address.** The README's clone line reads `github.com/<owner>/ImbatranimOS.git`, and repo text here
-  never names the account. Both sketches copy the line as printed and show the repository link as a dashed fill slot
-  (`href: null` in `content.mjs`). The owner gives the public address, or says how the page shows the clone line.
-- **The path.** `/imbatranim-os/` (recommended, once the desktop has its own subdomain) or `/imbatranimos/`. The
-  footer's docs link assumes the first.
-- **The captures are for the sketches.** They come from `d0ef96a3`, before ImbatranimOS's brief 131 icon pack. The site
-  build (brief 47, step 7) retakes them from the same set-up machine, and again after the icon pack if the owner asks.
-- **The Firefox capture** shows Firefox's own welcome page. The site's capture could open a neutral page instead.
-- **The fonts are latin subsets**, so the footer's `ă` in `îmbătrânim` comes from a fallback face (`î` and `â` are in
-  the latin files). Figtree and Chivo Mono ship latin-ext subsets on Fontsource; Solway 5.3.1 ships latin only, so in
-  A the Romanian word needs Figtree, or a fallback `ă` inside a Solway line.
-- **Unused here, kept for the site:** `captures/phone-desktop.webp` (the phone's empty desktop).
+The owner answered on 2026-12-22.
+
+- **The repository's address.** The page shows and links the real one, and the clone line is the README's own. Both
+  sketches show a dashed slot in its place.
+- **The path.** `/imbatranim-os/`. The desktop has its own host now, and the project's docs stay at
+  `/imbatranim-os/docs/`.
+- **The captures.** All taken again at `2e39f040`, after the new app icons
+  (`sites/imbatranimos/docs/shots.md` says how).
+- **The Firefox capture.** It shows a text file from the home folder, not Firefox's welcome page.
+- **The `ă` in `îmbătrânim`.** Solway 5.3.1 ships latin only, so the site sets that one word in Figtree, which has a
+  latin-ext subset.
