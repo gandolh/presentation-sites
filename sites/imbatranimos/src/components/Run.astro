@@ -1,0 +1,62 @@
+---
+import { page } from "../content/page.ts";
+
+const { run } = page;
+---
+
+<section class="run" id="run" aria-labelledby="run-head">
+  <div class="wrap run-grid">
+    <div class="stack">
+      <h2 id="run-head">{run.head}</h2>
+      <div class="code">
+        <pre><code id="install" set:text={run.commands.join("\n")} /></pre>
+        <button
+          class="small-button no-js:hidden"
+          type="button"
+          data-copy="install"
+          data-done={run.copied}
+          data-failed={run.copyFailed}
+          aria-live="polite"
+        >
+          {run.copy}
+        </button>
+      </div>
+      <p>
+        {run.open} <a href={run.address}>{run.address}</a>. {run.firstVisit}
+      </p>
+    </div>
+    <dl class="needs">
+      {run.needs.map((need) => (
+        <div>
+          <dt>{need.term}</dt>
+          <dd>
+            <strong>{need.figure}</strong> {need.note}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+    const label = button.textContent;
+    const source = document.getElementById(button.dataset.copy ?? "");
+    let reset: number | undefined;
+    button.addEventListener("click", () => {
+      const say = (text: string | undefined) => {
+        button.textContent = text ?? label;
+        clearTimeout(reset);
+        reset = window.setTimeout(() => (button.textContent = label), 2500);
+      };
+      navigator.clipboard.writeText(source?.textContent ?? "").then(
+        () => {
+          say(button.dataset.done);
+        },
+        () => {
+          say(button.dataset.failed);
+        },
+      );
+    });
+  }
+</script>

@@ -20,6 +20,7 @@ const workspaces = {
   "sites/subcort/": "subcort",
   "sites/tractari/": "tractari",
   "sites/tavi/": "tavi-ceasornicaru",
+  "sites/imbatranimos/": "imbatranimos-site",
   "sites/design-study/": "design-study",
   "packages/site-kit/": "@sites/kit",
 };

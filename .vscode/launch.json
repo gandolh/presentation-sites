@@ -38,6 +38,13 @@
       "cwd": "${workspaceFolder}"
     },
     {
+      "command": "npm run imbatranimos:dev",
+      "name": "imbatranimos: dev server",
+      "request": "launch",
+      "type": "node-terminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
       "command": "npm run design-study:dev",
       "name": "design-study: dev server",
       "request": "launch",

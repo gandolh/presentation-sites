@@ -1,0 +1,24 @@
+---
+import { page } from "../content/page.ts";
+import Shot from "./Shot.astro";
+
+const { tour } = page;
+---
+
+<section class="tour" id="tour" aria-labelledby="tour-head">
+  <div class="wrap">
+    <h2 id="tour-head">{tour.head}</h2>
+    <div class="bento">
+      {tour.items.map((item) => (
+        <figure class={`tile tile-${item.shot}`}>
+          <div class="framed">
+            <Shot name={item.shot} alt={item.alt} />
+          </div>
+          <figcaption>
+            <strong>{item.title}</strong> {item.text}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

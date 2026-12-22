@@ -1,0 +1,23 @@
+---
+import { page } from "../content/page.ts";
+---
+
+<a class="skip" href="#main">
+  {page.skip}
+</a>
+<header class="site-head">
+  <div class="wrap site-head-row">
+    <a class="wordmark" href="#top" aria-label={`${page.name}, back to the top`}>
+      Imbatranim<span aria-hidden="true">OS</span>
+    </a>
+    <nav aria-label="On this page">
+      <ul>
+        {page.nav.map((link) => (
+          <li class:list={[!link.phone && "wide-only"]}>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

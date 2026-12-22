@@ -1,0 +1,26 @@
+---
+import { page } from "../content/page.ts";
+import Shot from "./Shot.astro";
+
+const { real } = page;
+---
+
+<section class="real" aria-labelledby="real-head">
+  <div class="wrap split">
+    <div class="stack">
+      <h2 id="real-head">{real.head}</h2>
+      <p class="lead">{real.intro}</p>
+      <dl class="rows rows-close">
+        {real.facts.map((fact) => (
+          <div>
+            <dt>{fact.title}</dt>
+            <dd>{fact.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="framed">
+      <Shot name={real.picture.shot} alt={real.picture.alt} />
+    </div>
+  </div>
+</section>

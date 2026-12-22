@@ -1,0 +1,26 @@
+---
+import { absoluteUrl } from "@sites/kit";
+import { page } from "../content/page.ts";
+
+const { footer } = page;
+---
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="joke">
+      <span lang="ro">{footer.word}</span> {footer.joke}
+    </p>
+    <div class="foot-row">
+      <p>{footer.status}</p>
+      <ul>
+        <li>
+          <a href={page.repository.href}>{footer.repository}</a>
+        </li>
+        <li>
+          <a href={absoluteUrl(footer.docs.path)}>{footer.docs.label}</a>
+        </li>
+      </ul>
+    </div>
+    <p class="checked">{footer.checked}</p>
+  </div>
+</footer>

@@ -1,0 +1,22 @@
+---
+import { shot, type ShotName } from "../content/images.ts";
+
+interface Props {
+  name: ShotName;
+  alt: string;
+  first?: boolean;
+}
+
+const { name, alt, first = false } = Astro.props;
+const { src, width, height } = shot(name);
+---
+
+<img
+  {src}
+  {width}
+  {height}
+  {alt}
+  loading={first ? "eager" : "lazy"}
+  fetchpriority={first ? "high" : "auto"}
+  decoding="async"
+/>

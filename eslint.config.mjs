@@ -6,7 +6,14 @@ const bots = "sites/saloon/marketing/bots";
 
 const house = houseStyle({
   root,
-  web: ["sites/auto-service/src", "sites/saloon/src", "sites/subcort/src", "sites/tractari/src", "sites/tavi/src"],
+  web: [
+    "sites/auto-service/src",
+    "sites/saloon/src",
+    "sites/subcort/src",
+    "sites/tractari/src",
+    "sites/tavi/src",
+    "sites/imbatranimos/src",
+  ],
   scripts: ["scripts", "sites/*/scripts"],
   defaultExports: ["sites/*/src/components/**/*.tsx"],
   console: [`${bots}/src/core/logger.ts`, `${bots}/src/server.ts`],

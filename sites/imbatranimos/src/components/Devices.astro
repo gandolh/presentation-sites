@@ -1,0 +1,25 @@
+---
+import { page } from "../content/page.ts";
+
+const { devices } = page;
+---
+
+<section class="devices" id="devices" aria-labelledby="devices-head">
+  <div class="wrap split split-top">
+    <div class="stack">
+      <h2 id="devices-head">{devices.head}</h2>
+      <p class="lead">{devices.intro}</p>
+    </div>
+    <ul class="ways">
+      {devices.ways.map((way) => (
+        <li>
+          <h3>{way.title}</h3>
+          <p>{way.text}</p>
+          <a href={way.doc.href}>
+            <code>{way.doc.label}</code>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+---
+import { withBase } from "@sites/kit";
+import { page } from "../content/page.ts";
+import Shot from "./Shot.astro";
+
+const { hero } = page;
+---
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>{page.name}</h1>
+      <p class="lead">{page.line}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={hero.action.href}>
+          {hero.action.label}
+        </a>
+        <a class="btn btn-quiet" href={page.repository.href}>
+          {page.repository.label}
+        </a>
+      </div>
+    </div>
+    <figure class="hero-shot">
+      <div class="hero-screen" data-film={withBase(hero.film)}>
+        <Shot name={hero.picture.shot} alt={hero.picture.alt} first />
+      </div>
+      <div class="hero-note">
+        <figcaption>{hero.caption}</figcaption>
+        <button class="small-button film-pause" type="button" aria-label={hero.pauseName} aria-pressed="false">
+          {hero.pause}
+        </button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const screen = document.querySelector<HTMLElement>("[data-film]");
+  const pause = document.querySelector<HTMLButtonElement>(".film-pause");
+
+  if (screen?.dataset.film && pause && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const film = document.createElement("video");
+    film.className = "film";
+    film.muted = true;
+    film.loop = true;
+    film.autoplay = true;
+    film.playsInline = true;
+    film.disablePictureInPicture = true;
+    film.setAttribute("aria-hidden", "true");
+    film.addEventListener(
+      "playing",
+      () => {
+        film.classList.add("is-playing");
+        pause.classList.add("is-on");
+      },
+      { once: true },
+    );
+    film.src = screen.dataset.film;
+    screen.append(film);
+
+    pause.addEventListener("click", () => {
+      const paused = pause.getAttribute("aria-pressed") !== "true";
+      pause.setAttribute("aria-pressed", String(paused));
+      if (paused) film.pause();
+      else void film.play();
+    });
+  }
+</script>

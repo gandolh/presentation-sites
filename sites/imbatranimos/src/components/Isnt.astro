@@ -1,0 +1,19 @@
+---
+import { page } from "../content/page.ts";
+
+const { isnt } = page;
+---
+
+<section class="isnt" aria-labelledby="isnt-head">
+  <div class="wrap split split-top">
+    <h2 id="isnt-head">{isnt.head}</h2>
+    <dl class="rows">
+      {isnt.rows.map((row) => (
+        <div>
+          <dt>{row.title}</dt>
+          <dd>{row.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
