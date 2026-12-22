@@ -40,7 +40,6 @@ const weekRows = weekly.map((s) => ({
   highlight: s.weekday === "sun",
 }));
 
-const NOW_WEEKDAY = WEEK_ORDER[(new Date().getDay() + 6) % 7] ?? "mon";
 const WEEKDAY_RO: Record<string, string> = {
   mon: "Luni",
   tue: "Marți",
@@ -50,12 +49,14 @@ const WEEKDAY_RO: Record<string, string> = {
   sat: "Sâmbătă",
   sun: "Duminică",
 };
-const nextSvc =
-  weekly.find((s) => WEEK_ORDER.indexOf(s.weekday as (typeof WEEK_ORDER)[number]) >= WEEK_ORDER.indexOf(NOW_WEEKDAY)) ??
-  weekly[0];
-const next = nextSvc
-  ? { label: nextSvc.label, day: WEEKDAY_RO[nextSvc.weekday as string] ?? "", time: nextSvc.time }
-  : undefined;
+const services = weekly.map((s) => ({
+  weekday: s.weekday as (typeof WEEK_ORDER)[number],
+  time: s.time,
+  label: s.label,
+  day: WEEKDAY_RO[s.weekday as string] ?? "",
+}));
+// The page is built once and read on any day, so without its script the box names Sunday's service, never "today's".
+const next = services.find((s) => s.weekday === "sun") ?? services[0];
 
 const fmtDate = new Intl.DateTimeFormat("ro-RO", { day: "numeric", month: "short", year: "numeric" });
 const anunturi = (await getCollection("announcements"))
@@ -76,6 +77,7 @@ const account = site.giving?.ibans?.[0];
     subtitle="Biserica Ortodoxă Română"
     image={site.brand.ogImage}
     next={next}
+    services={services}
     week={weekRows}
     weekHref="/program"
     giving={site.features.giving}

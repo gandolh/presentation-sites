@@ -56,7 +56,7 @@ npm run dev:bac                      # shortcut for apps/parohia-harlesti-bacau
 npm run build --workspaces --if-present
 npm run typecheck                    # astro check in the app, tsc in both packages
 npm run lint                         # ESLint (house-style) and the max-w guard
-npm run check                        # the whole gate: typecheck, lint, format:check, check:conventions, build
+npm run check                        # the whole gate: typecheck, lint, format:check, check:conventions, test, build
 npm run check:fast                   # typecheck what changed, lint the changed files (about 9 s)
 npm run format                       # prettier --write .
 npm run house-style:sync -- --check  # is vendor/house-style still the pinned copy?

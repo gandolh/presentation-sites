@@ -55,7 +55,7 @@ Cross-cutting rules. If a brief contradicts these, the rule wins. Note the confl
 ## Code quality
 
 - **The gate.** `npm run check` runs the typecheck (`astro check` plus both packages' `tsc`), ESLint, Prettier,
-  `check:conventions` (knip, dependency-cruiser, `check-base-ui`, `check-structure`) and the build. `npm run check:fast`
+  `check:conventions` (knip, dependency-cruiser, `check-base-ui`, `check-structure`), the Vitest tests and the build. `npm run check:fast`
   does only what changed. Both must pass before a brief is done.
 - **House shapes are errors:** no `enum`, `any`, `@ts-*` directive, `// TODO`, parameter property, `console` outside
   `scripts/`, or `!` in source. A default export only in `*.config.*` and in an island.

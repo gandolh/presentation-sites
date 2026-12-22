@@ -433,3 +433,8 @@ The owner asked to move every repo to Node 26, and npm with it. [Task 11](briefs
 ## [2026-12-14] done | Task 11: Node 26.15.0 and npm 11.21.3
 
 106c27f. `.nvmrc` names 26.15.0, `engines` says node `>=26` and npm `>=11.21.3`, and the lines that say what the repo runs (README, CLAUDE.md, the Node policy in decisions) follow. See [the brief](briefs/done/11-node-26-15-0-and-npm-11-21-3.md).
+
+## [2026-12-22] done | The home page's next service is picked in the visitor's browser
+
+Brief 50 of the monorepo's corpus. `packages/ui/src/lib/next-service.ts` picks it on the parish's clock; without the
+script the box names Sunday's service. `@churchix/ui` now has Vitest tests, and `npm run check` runs them.

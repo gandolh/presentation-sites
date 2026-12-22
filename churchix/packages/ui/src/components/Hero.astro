@@ -3,6 +3,7 @@ import Icon from "./Icon.astro";
 import CopyIban from "../islands/CopyIban.tsx";
 import { withBase } from "../lib/base.ts";
 import { isValidIban } from "../lib/iban.ts";
+import type { WeeklyService } from "../lib/next-service.ts";
 
 interface WeekRow {
   day: string;
@@ -17,6 +18,8 @@ interface Props {
   image?: string;
   imageAlt?: string;
   next?: { label: string; day: string; time: string };
+  /** The weekly list. With it, the visitor's browser replaces `next` with the service that is next right now. */
+  services?: (WeeklyService & { label: string; day: string })[];
   nextServiceLabel?: string;
   week?: WeekRow[];
   weekLabel?: string;
@@ -36,6 +39,7 @@ const {
   image,
   imageAlt,
   next,
+  services = [],
   nextServiceLabel = "Următoarea slujbă",
   week = [],
   weekLabel = "Săptămâna aceasta",
@@ -103,14 +107,19 @@ const lnk =
             ]}
           >
             {next && (
-              <div class="min-w-0 px-5 min-[960px]:px-7 max-[380px]:px-4">
+              <div class="min-w-0 px-5 min-[960px]:px-7 max-[380px]:px-4" data-next-service={JSON.stringify(services)}>
                 <p class="m-0 font-body-md text-body-md font-semibold text-on-surface-variant">{nextServiceLabel}</p>
                 <p class="mt-1 font-display-sm text-[30px] font-bold leading-9 text-primary min-[960px]:mt-2 min-[960px]:text-display-sm min-[960px]:leading-[44px]">
-                  {next.label}
+                  <span data-next="label">{next.label}</span>
                 </p>
                 <p class="m-0 mt-1 flex flex-wrap items-baseline gap-x-4 min-[960px]:mt-2">
-                  <span class="font-body-lg text-body-lg text-on-surface">{next.day}</span>
-                  <span class="font-time text-time-mobile tabular-nums text-primary min-[960px]:text-time">
+                  <span class="font-body-lg text-body-lg text-on-surface" data-next="day">
+                    {next.day}
+                  </span>
+                  <span
+                    class="font-time text-time-mobile tabular-nums text-primary min-[960px]:text-time"
+                    data-next="time"
+                  >
                     {next.time}
                   </span>
                 </p>
@@ -201,3 +210,26 @@ const lnk =
     </div>
   )}
 </section>
+
+<script>
+  import { nextService, type WeeklyService } from "../lib/next-service.ts";
+
+  type Service = WeeklyService & { label: string; day: string };
+
+  function showNextService() {
+    for (const box of document.querySelectorAll<HTMLElement>("[data-next-service]")) {
+      const service = nextService(JSON.parse(box.dataset.nextService ?? "[]") as Service[], new Date());
+      if (!service) continue;
+      for (const slot of box.querySelectorAll<HTMLElement>("[data-next]")) {
+        slot.textContent = service[slot.dataset.next as "label" | "day" | "time"];
+      }
+    }
+  }
+
+  showNextService();
+  // A tab left open overnight, or one brought back by the back button, is read at a later hour.
+  window.addEventListener("pageshow", showNextService);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") showNextService();
+  });
+</script>

@@ -1202,7 +1202,7 @@ before it became a brief. Nothing was built.
   whole answers: "Nu pot ajunge mâine" opted the client out.
 - [Task 49](briefs/done/49-one-failed-message-does-not-stop-the-others.md), One failed message does not stop the
   others: a rejected number blocked every later reminder, and a failed reply lost the rest of a batch.
-- [Task 50](briefs/todo/50-the-parish-page-names-the-next-service-of-today.md), The parish page names the next service
+- [Task 50](briefs/done/50-the-parish-page-names-the-next-service-of-today.md), The parish page names the next service
   of today: "next service" was fixed on the day of the last build.
 - [Task 51](briefs/todo/51-copy-iban-says-copied-only-when-it-is.md), Copy IBAN says "copied" only when it is: it said
   "Copiat!" also when nothing was copied.
@@ -1222,3 +1222,8 @@ The bots run in mock mode, so there is nothing to deploy.
 A number WhatsApp refuses no longer blocks the reminders and confirmations behind it, and a failed reply no longer
 loses the rest of a batch. [Task 49](briefs/done/49-one-failed-message-does-not-stop-the-others.md). The bots run in
 mock mode, so there is nothing to deploy.
+
+## [2026-12-22] done | Task 50: the parish page names the next service of today
+
+The box was fixed on the day of the last build. The visitor's browser now picks the service by Romanian time.
+[Task 50](briefs/done/50-the-parish-page-names-the-next-service-of-today.md). Ready for deploy: `churchix`.
