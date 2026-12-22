@@ -11,6 +11,12 @@ export interface Dispatcher {
 
 const MAX_BODY_BYTES = 1024 * 1024;
 
+// A refused send's message carries Meta's whole answer, which can name the recipient: log the status, never the rest.
+export function errorKind(err: unknown): string {
+  if (!(err instanceof Error)) return "unknown";
+  return /^graph \d+/.exec(err.message)?.[0] ?? err.name;
+}
+
 function readBody(req: IncomingMessage, limit: number): Promise<string | null> {
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
@@ -166,8 +172,13 @@ export function startWebhookServer(
         log.warn("webhook body not JSON");
         return;
       }
+      // Meta already has its 200 and will not send these again, so one that fails must not stop the others.
       for (const msg of parseMetaInbound(payload)) {
-        await dispatcher.dispatch(msg);
+        try {
+          await dispatcher.dispatch(msg);
+        } catch (err) {
+          log.error("inbound message failed", { platform: msg.platform, error: errorKind(err) });
+        }
       }
       return;
     }

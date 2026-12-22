@@ -1,5 +1,5 @@
 import type { CoreDeps, Appointment, Logger, Db, Senders, Config } from "../../core/index.ts";
-import { redact } from "../../core/index.ts";
+import { errorKind, redact } from "../../core/index.ts";
 import { TEMPLATES, SERVICE_LABELS } from "./messages.ts";
 
 const PLATFORM = "whatsapp";
@@ -43,28 +43,35 @@ export function makeReminderJob(deps: JobDeps): () => Promise<void> {
     const due = await db.listAppointmentsBetween(from, to);
 
     let sent = 0;
+    let failed = 0;
     for (const appt of due) {
-      if (appt.status !== "confirmed") continue;
-      if (appt.reminderSentAt) {
-        log.debug("reminder skipped (already sent)", { to: redact(appt.phoneE164) });
-        continue;
-      }
-      if (await db.isOptedOut(PLATFORM, appt.phoneE164)) {
-        log.debug("reminder skipped (opted out)", { to: redact(appt.phoneE164) });
-        continue;
-      }
-      const res = await senders.whatsapp.sendTemplate(appt.phoneE164, TEMPLATES.reminder, {
-        nume: appt.clientName,
-        ora: formatRoTime(appt.startsAt),
-      });
-      if (res.ok) {
-        sent++;
-        await db.upsertAppointment({ ...appt, reminderSentAt: now().toISOString() });
-      } else {
-        log.warn("reminder send failed", { to: redact(appt.phoneE164) });
+      try {
+        if (appt.status !== "confirmed") continue;
+        if (appt.reminderSentAt) {
+          log.debug("reminder skipped (already sent)", { to: redact(appt.phoneE164) });
+          continue;
+        }
+        if (await db.isOptedOut(PLATFORM, appt.phoneE164)) {
+          log.debug("reminder skipped (opted out)", { to: redact(appt.phoneE164) });
+          continue;
+        }
+        const res = await senders.whatsapp.sendTemplate(appt.phoneE164, TEMPLATES.reminder, {
+          nume: appt.clientName,
+          ora: formatRoTime(appt.startsAt),
+        });
+        if (res.ok) {
+          sent++;
+          await db.upsertAppointment({ ...appt, reminderSentAt: now().toISOString() });
+        } else {
+          failed++;
+          log.warn("reminder send failed", { appointment: appt.id });
+        }
+      } catch (err) {
+        failed++;
+        log.warn("reminder send failed", { appointment: appt.id, error: errorKind(err) });
       }
     }
-    log.info("reminder job ran", { due: due.length, sent });
+    log.info("reminder job ran", { due: due.length, sent, failed });
   };
 }
 
@@ -76,22 +83,31 @@ export function makeConfirmationJob(deps: JobDeps): () => Promise<void> {
     const upcoming = await db.listAppointmentsBetween(from, to);
 
     let sent = 0;
+    let failed = 0;
     for (const appt of upcoming) {
-      if (appt.status !== "confirmed") continue;
-      if (appt.confirmationSentAt) continue;
-      if (await db.isOptedOut(PLATFORM, appt.phoneE164)) continue;
-      const res = await senders.whatsapp.sendTemplate(appt.phoneE164, TEMPLATES.confirmation, {
-        nume: appt.clientName,
-        serviciu: SERVICE_LABELS[appt.service],
-        data: formatRoDate(appt.startsAt),
-        ora: formatRoTime(appt.startsAt),
-      });
-      if (res.ok) {
-        sent++;
-        await db.upsertAppointment({ ...appt, confirmationSentAt: now().toISOString() });
+      try {
+        if (appt.status !== "confirmed") continue;
+        if (appt.confirmationSentAt) continue;
+        if (await db.isOptedOut(PLATFORM, appt.phoneE164)) continue;
+        const res = await senders.whatsapp.sendTemplate(appt.phoneE164, TEMPLATES.confirmation, {
+          nume: appt.clientName,
+          serviciu: SERVICE_LABELS[appt.service],
+          data: formatRoDate(appt.startsAt),
+          ora: formatRoTime(appt.startsAt),
+        });
+        if (res.ok) {
+          sent++;
+          await db.upsertAppointment({ ...appt, confirmationSentAt: now().toISOString() });
+        } else {
+          failed++;
+          log.warn("confirmation send failed", { appointment: appt.id });
+        }
+      } catch (err) {
+        failed++;
+        log.warn("confirmation send failed", { appointment: appt.id, error: errorKind(err) });
       }
     }
-    log.info("confirmation job ran", { scanned: upcoming.length, sent });
+    log.info("confirmation job ran", { scanned: upcoming.length, sent, failed });
   };
 }
 

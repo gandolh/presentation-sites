@@ -1200,7 +1200,7 @@ before it became a brief. Nothing was built.
 
 - [Task 48](briefs/done/48-the-salons-bot-reads-nu-and-da-as-whole-answers.md), The salon's bot reads "nu" and "da" as
   whole answers: "Nu pot ajunge mâine" opted the client out.
-- [Task 49](briefs/todo/49-one-failed-message-does-not-stop-the-others.md), One failed message does not stop the
+- [Task 49](briefs/done/49-one-failed-message-does-not-stop-the-others.md), One failed message does not stop the
   others: a rejected number blocked every later reminder, and a failed reply lost the rest of a batch.
 - [Task 50](briefs/todo/50-the-parish-page-names-the-next-service-of-today.md), The parish page names the next service
   of today: "next service" was fixed on the day of the last build.
@@ -1216,3 +1216,9 @@ From a dependency audit, in the root and in `churchix/`. `parse5` 7.3.0 to 8.1.1
 "Nu pot ajunge mâine" no longer opts the client out, and a "da" inside a sentence no longer brings back somebody who
 left. The stop words still count anywhere. [Task 48](briefs/done/48-the-salons-bot-reads-nu-and-da-as-whole-answers.md).
 The bots run in mock mode, so there is nothing to deploy.
+
+## [2026-12-22] done | Task 49: one failed message does not stop the others
+
+A number WhatsApp refuses no longer blocks the reminders and confirmations behind it, and a failed reply no longer
+loses the rest of a batch. [Task 49](briefs/done/49-one-failed-message-does-not-stop-the-others.md). The bots run in
+mock mode, so there is nothing to deploy.

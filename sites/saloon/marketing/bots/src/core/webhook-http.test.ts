@@ -76,7 +76,7 @@ import { request } from "node:http";
 import type { AddressInfo } from "node:net";
 
 import { loadConfig } from "./config.ts";
-import { createLogger } from "./logger.ts";
+import { createLogger, type Logger } from "./logger.ts";
 import { startWebhookServer } from "./webhook-http.ts";
 import type { InboundMessage } from "./types.ts";
 
@@ -168,4 +168,53 @@ test("server: a streamed oversized body (no content-length) gets 413 and is not 
     assert.equal(status, 413);
     assert.equal(dispatched.length, 0);
   });
+});
+
+test("server: a message that fails does not stop the others, and the log names neither number nor text", async () => {
+  const config = loadConfig({ PORT: "0", BASE_PATH: "/bots", META_APP_SECRET: SECRET, META_VERIFY_TOKEN: "t" });
+  const body = JSON.stringify({
+    object: "whatsapp_business_account",
+    entry: [
+      {
+        changes: [
+          {
+            value: {
+              messages: ["unu", "doi", "trei"].map((text, i) => ({
+                from: `4070000000${i + 1}`,
+                type: "text",
+                text: { body: text },
+              })),
+            },
+          },
+        ],
+      },
+    ],
+  });
+  const handled: string[] = [];
+  const lines: unknown[] = [];
+  const record = (msg: string, meta?: Record<string, unknown>) => void lines.push({ msg, ...meta });
+  const logger: Logger = { debug: record, info: record, warn: record, error: record, child: () => logger };
+  const server = startWebhookServer(
+    config,
+    {
+      dispatch: async (m) => {
+        if (m.text === "unu") throw new Error(`graph 400: {"to":"${m.fromId}","body":"${m.text}"}`);
+        handled.push(m.text);
+      },
+    },
+    logger,
+  );
+  await new Promise<void>((resolve) => (server.listening ? resolve() : server.once("listening", () => resolve())));
+  try {
+    const status = await post((server.address() as AddressInfo).port, body, { "x-hub-signature-256": sign(body) });
+    assert.equal(status, 200);
+    await new Promise((r) => setTimeout(r, 50));
+  } finally {
+    server.closeAllConnections();
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+
+  assert.deepEqual(handled, ["doi", "trei"]);
+  const failures = lines.filter((l) => (l as { msg: string }).msg === "inbound message failed");
+  assert.deepEqual(failures, [{ msg: "inbound message failed", platform: "whatsapp", error: "graph 400" }]);
 });

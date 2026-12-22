@@ -51,3 +51,18 @@ All settled. None is open.
 
 - The second and third are handled in all three tests, and only the first is still open.
 - The repo's check exits 0. Nothing to deploy while the bots are in mock mode.
+
+## Outcome (2026-12-22)
+
+Built in the commit ending "(brief 49)".
+
+- Reminders, confirmations and incoming messages each have their own try. A failed reminder or confirmation keeps no
+  sent mark, so the next run tries it again while its window is open. Both jobs' last line now counts `failed`.
+- The failure lines hold the appointment's id (jobs) or the platform (incoming), and only the kind of error
+  (`graph 400`, or the error's class). The sender's message carries Meta's whole answer, so it is never written.
+- `errorKind` is one new function in `core/webhook-http.ts`, exported through `core/index.ts`, which the brief didn't list.
+- The server still answers 200 before it handles the batch. A message that fails is logged and not tried again.
+- One test there, "a streamed oversized body", fails about one run in four, also at the commit before this work
+  (3 of 10 runs). It was left as it is.
+
+Checks: the bots' typecheck and tests (76 pass); `check:fast`. The new tests fail without the tries. Nothing to deploy.

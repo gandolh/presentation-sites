@@ -11,6 +11,7 @@ import {
   type CoreDeps,
   type Appointment,
   type InboundMessage,
+  type Logger,
 } from "../../core/index.ts";
 
 import { createBot } from "./index.ts";
@@ -30,6 +31,11 @@ function makeDeps(): {
   const config = loadConfig({ BOT_WHATSAPP_ENABLED: "1" });
   const logger = createLogger("error", "test");
   return { deps: { config, logger, db, senders }, log, db };
+}
+
+function recordingLogger(lines: unknown[]): Logger {
+  const record = (msg: string, meta?: Record<string, unknown>) => void lines.push({ msg, ...meta });
+  return { debug: record, info: record, warn: record, error: record, child: () => recordingLogger(lines) };
 }
 
 function appointment(over: Partial<Appointment> = {}): Appointment {
@@ -294,3 +300,39 @@ test("a 'da' inside a sentence does not bring back somebody who left", async () 
 
   assert.equal(await db.isOptedOut("whatsapp", "40700000123"), true);
 });
+
+for (const [job, stamp, first, hour] of [
+  ["whatsapp:reminders", "reminderSentAt", "reminder", "09"],
+  ["whatsapp:confirmations", "confirmationSentAt", "confirmation", "10"],
+] as const) {
+  test(`one refused number does not stop the other ${first}s, and only it stays unsent`, async () => {
+    const { deps, log, db } = makeDeps();
+    const phones = ["40700000001", "40700000002", "40700000003"];
+    for (const [i, phoneE164] of phones.entries()) {
+      await db.upsertAppointment(appointment({ id: `a${i}`, phoneE164, startsAt: `2026-06-02T${hour}:1${i}:00.000Z` }));
+    }
+    const send = deps.senders.whatsapp.sendTemplate;
+    deps.senders.whatsapp.sendTemplate = async (toId, templateName, params) => {
+      if (toId === phones[0]) throw new Error(`graph 400: {"error":{"message":"${toId} is not allowed"}}`);
+      return send(toId, templateName, params);
+    };
+    const lines: unknown[] = [];
+    deps.logger = recordingLogger(lines);
+    const scheduler = createScheduler();
+    createBot(deps, { now: fixedClock }).registerJobs?.(scheduler);
+
+    await scheduler.runJob(job);
+
+    assert.deepEqual(
+      log.whatsappTemplates.map((t) => t.toId),
+      [phones[1], phones[2]],
+    );
+    assert.equal((await db.getAppointment("a0"))?.[stamp], undefined);
+    assert.ok((await db.getAppointment("a1"))?.[stamp]);
+    assert.ok((await db.getAppointment("a2"))?.[stamp]);
+    const written = JSON.stringify(lines);
+    assert.match(written, /"sent":2,"failed":1/);
+    assert.match(written, /"appointment":"a0","error":"graph 400"/);
+    assert.doesNotMatch(written, /001|Ioana/);
+  });
+}

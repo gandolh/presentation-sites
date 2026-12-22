@@ -32,4 +32,4 @@ export * from "./scheduler.ts";
 
 export { createSqliteDb } from "./db-sqlite.ts";
 export { createLiveSenders } from "./senders-live.ts";
-export { startWebhookServer, parseMetaInbound } from "./webhook-http.ts";
+export { startWebhookServer, parseMetaInbound, errorKind } from "./webhook-http.ts";
