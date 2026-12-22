@@ -1206,3 +1206,7 @@ before it became a brief. Nothing was built.
   of today: "next service" was fixed on the day of the last build.
 - [Task 51](briefs/todo/51-copy-iban-says-copied-only-when-it-is.md), Copy IBAN says "copied" only when it is: it said
   "Copiat!" also when nothing was copied.
+
+## [2026-12-22] done | Dependencies: faulty packages moved
+
+From a dependency audit, in the root and in `churchix/`. `parse5` 7.3.0 to 8.1.1 (GHSA-wp8c-jm64-5g84, docs builds), with a root override in each because `cheerio` and others still ask for 7; its `entities` goes from 6.0.1 to 9.0.0, and the override goes once they ask for 8. `semver` 6.3.1 to 6.3.2 and 7.8.5 to 7.8.6 (GHSA-rfgr-cjwv-66j6). `npm run check` passes in both, and the site builds and the seven docs builds. Build tools only, so no deploy of its own.
