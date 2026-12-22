@@ -1192,3 +1192,17 @@ Astro 7.5.1 in the six sites, house-style 1.9.0, and two new overrides (`sockjs`
 ## [2026-12-22] done | Task 47: the ImbatranimOS page
 
 `sites/imbatranimos` is one English page on what ImbatranimOS does at `2e39f040`: what it is, what makes it real, a tour, the README's three install lines with what they need, how to reach it from other devices, and what it isn't. The owner picked the Apricot sketch, the path `/imbatranim-os/` and the repository's real address. The captures and the hero's recording come from one run with made-up data, and the claims were all checked again. [Task 47](briefs/done/47-imbatranimos-a-page-for-what-it-is-today.md), [decisions-imbatranimos.md](wiki/decisions-imbatranimos.md). Ready for deploy; it needs a vps-deploy stack first.
+
+## [2026-12-22] todo | Tasks 48 to 51 filed: an improvements sweep
+
+Agents read this repo on 2026-12-22 for faults, dead code and structure, and each finding was read again in the code
+before it became a brief. Nothing was built.
+
+- [Task 48](briefs/todo/48-the-salons-bot-reads-nu-and-da-as-whole-answers.md), The salon's bot reads "nu" and "da" as
+  whole answers: "Nu pot ajunge mâine" opted the client out.
+- [Task 49](briefs/todo/49-one-failed-message-does-not-stop-the-others.md), One failed message does not stop the
+  others: a rejected number blocked every later reminder, and a failed reply lost the rest of a batch.
+- [Task 50](briefs/todo/50-the-parish-page-names-the-next-service-of-today.md), The parish page names the next service
+  of today: "next service" was fixed on the day of the last build.
+- [Task 51](briefs/todo/51-copy-iban-says-copied-only-when-it-is.md), Copy IBAN says "copied" only when it is: it said
+  "Copiat!" also when nothing was copied.
