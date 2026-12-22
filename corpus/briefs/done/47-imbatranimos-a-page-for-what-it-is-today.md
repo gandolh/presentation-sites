@@ -178,3 +178,39 @@ Read, in this order:
 - Settled 2026-12-14 (planner, the owner can change them at the stop): English, one page, one look, no live demo, real
   captures, today's install verbatim, the network section as written above, no docs site, `sites/imbatranimos`.
 - Open: the path and the look, at the stop.
+
+## Outcome (2026-12-22)
+
+Built from sketch A in `sites/imbatranimos`, against ImbatranimOS `2e39f040` (version 1.676.0). Ready for deploy. The
+owner's answers and the build's own calls are in
+[decisions-imbatranimos.md](../../wiki/decisions-imbatranimos.md); where the page differs from the sketch is the last
+section of the site's [DESIGN.md](../../../sites/imbatranimos/DESIGN.md).
+
+- **Claims:** all 34 checked again at `2e39f040`. The README errors listed on 2026-12-18 are fixed there. The image is
+  still 338 MB. Memory was read again, four times at rest and five with Firefox open, and the page now says "up to".
+  The first build's 194 s and the disk of a new machine keep their 2026-12-18 date.
+- **Install:** the three lines in the built page equal the README's at `2e39f040`, compared by script.
+- **Captures:** six stills and a 7.8 s recording, all from one run on 2026-12-22 with made-up data
+  ([shots.md](../../../sites/imbatranimos/docs/shots.md)).
+- **Weight:** the first screen is 218 KB before compression: the page 10 KB, its stylesheet 17 KB, three font files
+  52 KB and the desktop still 139 KB. The other five stills add 306 KB as the visitor nears them. The recording is
+  279 KB more, fetched only when motion is allowed.
+- **Checks:** `npm run check` exits 0. `SITES=imbatranimos npx playwright test -c e2e`: 20 passed. The lowest text
+  contrast is 4.87:1. With `PUBLIC_BASE=/imbatranim-os` every file the page loads starts with `/imbatranim-os/`, and the
+  canonical is `https://example.com/imbatranim-os/`.
+- **Two faults the shared specs didn't catch**, found in the screenshots and now covered by the page's own spec: on a
+  phone the clone line pushed the page to 429px wide, and at 1920px "ImbatranimOS" broke before its last letter.
+- **The grep** for a domain, a machine path, a private address and a user name finds only the repository's address, in
+  `page.ts` twice and in `claims.md` once. The owner asked for it (2026-12-22).
+- **Differs from the plan:** no change to `knip.config.js` or `e2e/mobile-menu.spec.ts` was needed (the page has no
+  phone menu), and the root `README.md` gets its row once the page is live.
+
+**Owner steps**
+
+1. A vps-deploy stack for `sites/imbatranimos` at `/imbatranim-os/`: the bare path stops redirecting to the desktop, and
+   `/imbatranim-os/docs/` stays served. Then `node cli.ts imbatranimos deploy` from the vps-deploy checkout.
+2. Once it is live, its first screen in the table at the top of `README.md`, and "not deployed yet" out of the root
+   `CLAUDE.md`, `docs/README.md` and the site's README.
+3. ImbatranimOS's own text still places the desktop under `/imbatranim-os`: its `README.md` (the Status line),
+   `ImbatranimOS/infrastructure/README.md` (line 182) and a comment in
+   `ImbatranimOS/infrastructure/docker-compose.yml`.

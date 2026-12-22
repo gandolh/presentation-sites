@@ -1,6 +1,6 @@
 ---
 summary: Research (2026-12-14) for a product page for ImbatranimOS, the owner's web desktop (a Linux container used through a browser tab), filed as brief 47. Verdict - one English page in this repo, sites/imbatranimos, about what ImbatranimOS does on its main branch today, because the owner expects its direction to change. Ten comparable projects read (Omarchy, Bazzite, Zorin OS, umbrelOS, CasaOS, Home Assistant, Puter, daedalOS, Coolify, Immich), mostly from their GitHub READMEs since their own sites didn't load here, and the seven patterns the page takes from them. Two facts the page must get right - there is no public demo (one owner, a real shell), and the compose file publishes on 127.0.0.1, so it opens only on its own computer until the owner changes that. The owner's two direction ideas (install it like a program; stream an installed game to the browser on the local network) are ImbatranimOS's own work, the first against its locked "No registry image" call, and stay off the page.
-updated: 2026-12-14
+updated: 2026-12-22
 ---
 
 # A product page for ImbatranimOS
@@ -12,8 +12,8 @@ by "omarchy, bassite [Bazzite], zorinOS, etc." Later the same day: "imbatranimOS
 game -> play it in browser with imbatranimOS. Low latency cause you're on local network", and "In the presentation
 sites we should present what it is for now. It might suffer some changes of direction in the future."
 
-This page holds the research. [Brief 47](../briefs/todo/47-imbatranimos-a-page-for-what-it-is-today.md) holds the
-work. Nothing was built.
+This page holds the research. [Brief 47](../briefs/done/47-imbatranimos-a-page-for-what-it-is-today.md) held the
+work; the page was built on 2026-12-22 ([decisions-imbatranimos.md](decisions-imbatranimos.md)).
 
 ## Verdict
 

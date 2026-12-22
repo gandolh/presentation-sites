@@ -1175,7 +1175,7 @@ The owner asked to move every repo to Node 26, and npm with it. [Task 46](briefs
 
 ## [2026-12-14] todo | Task 47 filed: ImbatranimOS, a page for what it is today
 
-The owner asked for a marketing page for ImbatranimOS here, and said the page should "present what it is for now", since its direction may change. [research-imbatranimos-site.md](wiki/research-imbatranimos-site.md) reads ten comparable projects (Omarchy, Bazzite, Zorin OS, umbrelOS, CasaOS, Home Assistant, Puter, daedalOS, Coolify, Immich), mostly from their GitHub READMEs, and finds two facts the page must get right: there is no public demo, and the compose file publishes on `127.0.0.1`. [Task 47](briefs/todo/47-imbatranimos-a-page-for-what-it-is-today.md) builds one English page at `sites/imbatranimos` after the owner picks one of two sketched directions. The owner's ideas of installing it like a program and streaming games from it stay off the page; they belong to ImbatranimOS. Nothing was built.
+The owner asked for a marketing page for ImbatranimOS here, and said the page should "present what it is for now", since its direction may change. [research-imbatranimos-site.md](wiki/research-imbatranimos-site.md) reads ten comparable projects (Omarchy, Bazzite, Zorin OS, umbrelOS, CasaOS, Home Assistant, Puter, daedalOS, Coolify, Immich), mostly from their GitHub READMEs, and finds two facts the page must get right: there is no public demo, and the compose file publishes on `127.0.0.1`. [Task 47](briefs/done/47-imbatranimos-a-page-for-what-it-is-today.md) builds one English page at `sites/imbatranimos` after the owner picks one of two sketched directions. The owner's ideas of installing it like a program and streaming games from it stay off the page; they belong to ImbatranimOS. Nothing was built.
 
 ## [2026-12-14] done | Task 44: tavi, the footer gets its line
 
@@ -1189,3 +1189,6 @@ Astro 7.5.1 in the six sites, house-style 1.9.0, and two new overrides (`sockjs`
 
 `.nvmrc` names 26.15.0, `engines` says Node >=26 and npm >=11.21.3 in eight packages, and `@types/node` is 26.6.12 where it was 22. `npm ci` and `npm run check` pass on Node 26 with the same test counts (70 and 96), and the six sites build to the same files as on Node 24. [Task 46](briefs/done/46-node-26-15-0-and-npm-11-21-3.md). Deploy together with Task 45.
 
+## [2026-12-22] done | Task 47: the ImbatranimOS page
+
+`sites/imbatranimos` is one English page on what ImbatranimOS does at `2e39f040`: what it is, what makes it real, a tour, the README's three install lines with what they need, how to reach it from other devices, and what it isn't. The owner picked the Apricot sketch, the path `/imbatranim-os/` and the repository's real address. The captures and the hero's recording come from one run with made-up data, and the claims were all checked again. [Task 47](briefs/done/47-imbatranimos-a-page-for-what-it-is-today.md), [decisions-imbatranimos.md](wiki/decisions-imbatranimos.md). Ready for deploy; it needs a vps-deploy stack first.
