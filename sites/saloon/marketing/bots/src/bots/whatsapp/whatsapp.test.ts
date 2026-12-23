@@ -272,11 +272,67 @@ test("'nu' and 'da' count only as the whole message; the stop words count anywhe
     ["Întârzii zece minute, nu plecați fără mine", "unknown"],
     ["multumesc frumos, da, e perfect", "unknown"],
     ["Salut, faceți și nail art?", "greeting"],
-    ["nu mulțumesc", "unknown"],
-    ["nu, mulțumesc", "unknown"],
     ["da, sigur", "unknown"],
   ];
   for (const [text, intent] of cases) assert.equal(detectIntent(text), intent, text);
+});
+
+const LEAVING = ["nu", "nu mulțumesc", "nu mersi", "nu vreau", "nu mai vreau"].flatMap((phrase) => [
+  phrase,
+  `${phrase}, vă rog`,
+  `${phrase}, te rog`,
+]);
+const SIGNING_UP = ["da", "da, mulțumesc", "da, vă rog"];
+
+test("each short refusal leaves the list and each short yes signs up", () => {
+  for (const text of LEAVING) assert.equal(detectIntent(text), "stop", text);
+  for (const text of SIGNING_UP) assert.equal(detectIntent(text), "start", text);
+});
+
+test("the same words at the start of a longer sentence change nothing", () => {
+  for (const phrase of [...LEAVING, ...SIGNING_UP]) {
+    const text = `${phrase}, vineri nu pot, dar sâmbătă?`;
+    assert.equal(detectIntent(text), "unknown", text);
+  }
+});
+
+test("capitals, punctuation, emoji and either kind of diacritic don't change a short answer", () => {
+  const leaving = [
+    "NU MULTUMESC.",
+    "Nu, mulțumesc 🙂",
+    "nu,,, mulţumesc...",
+    "Nu, mulțumesc 👍🏽",
+    "nu mersi 🙅‍♀️",
+    "🙏 Nu mai vreau, vă rog!",
+    "NU VREAU, VĂ ROG.",
+    "nu, mulțumesc".normalize("NFD"),
+    "nu, mulţumesc".normalize("NFD"),
+    "Nu mai vreau, te rog 🥲",
+  ];
+  for (const text of leaving) assert.equal(detectIntent(text), "stop", text);
+  for (const text of ["DA, MULȚUMESC.", "Da, mulţumesc 🙂", "da, vă rog 👍🏿"]) {
+    assert.equal(detectIntent(text), "start", text);
+  }
+});
+
+test("a comma-below and a cedilla s and t are read alike", () => {
+  for (const text of ["șters", "şters"]) assert.equal(normalize(text), "sters", text);
+  for (const text of ["țin", "ţin"]) assert.equal(normalize(text), "tin", text);
+});
+
+test("'Nu, mulțumesc' takes the client off the list with the reply for stop, and 'Da, mulțumesc' brings them back", async () => {
+  const { deps, db, log } = makeDeps();
+  const router = createWebhookRouter();
+  createBot(deps).registerWebhooks?.(router);
+
+  await router.dispatch(inbound("Nu, mulțumesc 🙂", { withinServiceWindow: false }));
+  assert.equal(await db.isOptedOut("whatsapp", "40700000123"), true);
+  await router.dispatch(inbound("STOP", { fromId: "40700000456" }));
+  assert.equal(log.whatsappMessages.length, 2);
+  assert.equal(log.whatsappMessages[0]!.text, log.whatsappMessages[1]!.text);
+
+  await router.dispatch(inbound("Da, mulțumesc"));
+  assert.equal(await db.isOptedOut("whatsapp", "40700000123"), false);
 });
 
 test("an opted-in client who cannot make it is answered and stays opted in", async () => {

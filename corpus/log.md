@@ -1235,4 +1235,10 @@ A donor whose browser refuses both ways of copying now sees the number selected,
 
 ## [2026-12-23] todo | Task 52: "nu, mulțumesc" leaves the salon's list
 
-From the owner's answer of the same day. See [the brief](briefs/todo/52-nu-multumesc-leaves-the-list.md).
+From the owner's answer of the same day. See [the brief](briefs/done/52-nu-multumesc-leaves-the-list.md).
+
+## [2026-12-23] done | Task 52: "nu, mulțumesc" leaves the salon's list
+
+A whole message of "nu", "nu mulțumesc", "nu mersi", "nu vreau" or "nu mai vreau", with or without "vă rog" or "te
+rog", now takes the sender off the WhatsApp list; "da, mulțumesc" and "da, vă rog" sign up. See
+[the brief](briefs/done/52-nu-multumesc-leaves-the-list.md). No deploy.

@@ -39,3 +39,18 @@ All settled. None is open.
 - Each phrase above leaves or signs up, and each of them as the start of a longer sentence doesn't.
 - "Nu, mulțumesc 🙂" and "NU MULTUMESC." leave.
 - The salon bots' tests and the root check exit 0. Deploy step: none, the bot isn't live.
+
+## Outcome (2026-12-23)
+
+Built in the commit ending "(brief 52)".
+
+- The five refusals, each alone or with "va rog" or "te rog", leave the list when they are the whole message. "da",
+  "da multumesc", "da va rog" and "revin" sign up. "da mersi" and "da te rog" weren't named, so they still get "didn't
+  understand": a sign-up is consent, and the list holds only what was asked for.
+- Places that read the answer or the keywords: `detectIntent` in the WhatsApp `keywords.ts`, and its one caller,
+  `handler.ts`, which treats every "stop" alike (opts out, sends the reply for stop, also outside the 24h window).
+  `isStop` in `keywords.ts` has no caller. The Instagram and Facebook bot (`responses/replies.ts`) has its own list and
+  normaliser, in which "nu" alone never left; it wasn't in this brief and is unchanged.
+- Two test cases that expected "nu, mulțumesc" to be unknown were removed, as the brief changes that.
+
+Checks: the salon bots' tests and the root `npm run check`. No deploy: the bot isn't live.
