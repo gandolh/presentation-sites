@@ -1,6 +1,7 @@
 # Task 53: The parish's prayer request is sent, or the page says it can't be
 
-**Blocked by:** the owner's yes to its drawing on the design board
+**Drawing:** design/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be/, approved 2026-12-23. Where a number here
+and the drawing differ, the drawing wins.
 
 **Depends on:** none.
 
@@ -74,4 +75,6 @@ All settled. None is open.
   button.
 - With a made-up email in a local change that isn't committed, the address the browser opens holds the subject and the
   whole message, letters and "&" intact.
+- The contact page looks like the drawing at 1280 and at 390. The builder's screenshots lie beside the drawing's
+  pictures in the outcome note.
 - `npm run check` in `churchix/` exits 0, and so do the two e2e specs. Deploy step: `churchix`, the owner's.

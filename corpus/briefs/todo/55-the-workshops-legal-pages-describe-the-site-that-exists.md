@@ -1,7 +1,8 @@
 # Task 55: The workshop's legal pages describe the site that exists
 
-**Blocked by:** the owner's yes to editing the legal pages. Brief 05 left the legal text as the owner's call, and this
-task changes it: it removes sentences about a form, a gallery and a company the site doesn't have.
+**Owner's yes:** 2026-12-23, to editing the legal pages for this task. Brief 05 left the legal text as the owner's
+call, and this task changes it: it removes sentences about a form, a gallery and a company the site doesn't have, and
+nothing else.
 
 **Depends on:** [task 54](54-words-that-lost-the-space-between-them.md). Both edit the same pages.
 

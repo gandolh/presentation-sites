@@ -1249,12 +1249,27 @@ This repo was read and run on made-up data, in a copy, and each finding was chec
 before it became a brief. Nothing was built, and nothing was tried on the live sites. All three wait: 53 for the
 owner's yes to its drawing, 54 and 55 for the owner's yes to editing the legal pages.
 
-- [Task 53](briefs/blocked/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be.md), waits for its drawing, The
+- [Task 53](briefs/todo/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be.md), waits for its drawing, The
   parish's prayer request is sent, or the page says it can't be: the parish's contact form no longer loses a prayer
   request in silence, and the Form 230 button no longer leads to a missing file.
-- [Task 54](briefs/blocked/54-words-that-lost-the-space-between-them.md), waits for the owner's yes, Words that lost
+- [Task 54](briefs/todo/54-words-that-lost-the-space-between-them.md), waits for the owner's yes, Words that lost
   the space between them:
   "primești20% reducere" and 52 other places have their space back, and a test keeps it so.
-- [Task 55](briefs/blocked/55-the-workshops-legal-pages-describe-the-site-that-exists.md), waits for the owner's yes,
+- [Task 55](briefs/todo/55-the-workshops-legal-pages-describe-the-site-that-exists.md), waits for the owner's yes,
   The workshop's legal pages describe the site that exists: the workshop's privacy page no longer names a form and a company that never got
   anyone's data, and the salon's skip link works on its legal pages.
+
+## [2026-12-23] unblocked | Tasks 53, 54 and 55: the owner's yes, all three are free to build
+
+The owner answered the sweep's questions on 2026-12-23 with "go with recommended".
+
+- [Task 53](briefs/todo/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be.md): the drawing is approved as drawn,
+  with the note "Trimiterea mesajelor nu este încă disponibilă pe acest site. Cererile de rugăciune se primesc la
+  biserică." The pictures and their README are in
+  `design/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be/`, and the task names the drawing.
+- [Task 54](briefs/todo/54-words-that-lost-the-space-between-them.md) and
+  [task 55](briefs/todo/55-the-workshops-legal-pages-describe-the-site-that-exists.md): yes to editing the legal pages,
+  for missing spaces and for sentences that are untrue of the site, and for nothing else. Brief 05's rule holds for
+  every other change to legal text.
+
+All three moved from `blocked/` to `todo/`.

@@ -1,7 +1,7 @@
 # Task 54: Words that lost the space between them
 
-**Blocked by:** the owner's yes to editing the legal pages. Brief 05 left the legal text as the owner's call, and this
-task changes it: only spaces, no word.
+**Owner's yes:** 2026-12-23, to editing the legal pages for this task. Brief 05 left the legal text as the owner's
+call, and this task changes it: only spaces, no word.
 
 **Depends on:** none.
 
