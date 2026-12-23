@@ -1273,3 +1273,15 @@ The owner answered the sweep's questions on 2026-12-23 with "go with recommended
   every other change to legal text.
 
 All three moved from `blocked/` to `todo/`.
+
+## [2026-12-23] todo | Tasks 56 and 57 filed: two of the owner's answers to the sweep
+
+Two things the third improvements sweep left as questions, which the owner answered on 2026-12-23. Both were read in
+the code again before filing. Nothing was run and nothing was built.
+
+- [Task 56](briefs/todo/56-the-workshop-says-one-thing-about-its-guarantee.md), The workshop says one thing about its
+  guarantee: a visitor to the workshop's site reads the same guarantee everywhere, 12 months on labour and at least 2
+  years on parts, and the picture of a shared link says it too.
+- [Task 57](briefs/todo/57-the-parish-shows-no-campaign-until-there-is-a-real-one.md), The parish shows no campaign
+  until there is a real one: the parish's giving page shows no fundraising campaign, and no made-up sums, until a real
+  one is added.
