@@ -1285,3 +1285,14 @@ the code again before filing. Nothing was run and nothing was built.
 - [Task 57](briefs/todo/57-the-parish-shows-no-campaign-until-there-is-a-real-one.md), The parish shows no campaign
   until there is a real one: the parish's giving page shows no fundraising campaign, and no made-up sums, until a real
   one is added.
+
+## [2026-12-23] blocked | Task 58 filed: the parish's map asks first, waits for its drawing
+
+One more of the owner's answers to the sweep's questions, 2026-12-23: the parish's contact page asks before it loads
+Google's map, as the workshop's does. It changes a screen, so the task waits in `blocked/` for the owner's yes to its
+drawing on the design board. The panel was built in a copy for that drawing and its behaviour checked there. Nothing
+was built in the repo.
+
+- [Task 58](briefs/blocked/58-the-parish-map-asks-before-it-loads.md), waits for its drawing, The parish's map asks
+  before it loads: the parish's contact page asks Google for nothing until the visitor presses "Încarcă harta". It is
+  built after task 53, which owns the same page.
