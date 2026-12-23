@@ -1,8 +1,9 @@
 # Task 58: The parish's map asks before it loads
 
-**Blocked by:** the owner's yes to its drawing on the design board
+**Drawing:** design/58-the-parish-map-asks-before-it-loads/, approved 2026-12-23. Where a number here and the drawing
+differ, the drawing wins.
 
-**Depends on:** [task 53](../todo/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be.md). It owns
+**Depends on:** [task 53](53-the-parish-prayer-request-is-sent-or-says-it-cannot-be.md). It owns
 `contact.astro`, creates `churchix/e2e/contact.spec.ts` and changes the same paragraph of `design-system.md`. Build this
 one after it.
 
@@ -34,11 +35,11 @@ Google before the visitor has chosen anything.
 
 The owner decided on 2026-12-23: the parish's page asks first, as the workshop's panel does.
 
-**To draw:** the contact page at 1280 and at 390 px, each twice: today with the map, and as proposed with the panel in
+**Drawn:** the contact page at 1280 and at 390 px, each twice: as it was with the map, and as approved with the panel in
 the map's place. The panel is centred in the same white card: a map pin, two sentences, a filled button and an outlined
-link. At 390 px the button and the link stand one under the other. Today's map is a grey stand-in in the pictures,
-because the drawing asks Google for nothing. The part of the page under this row belongs to task 53 and isn't in
-question here.
+link. At 390 px the button and the link stand one under the other. The old map is a grey stand-in in the pictures,
+because the drawing asked Google for nothing. The part of the page under the map belongs to task 53 and is shown as it
+was that day.
 
 ## Decisions
 

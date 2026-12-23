@@ -1293,6 +1293,16 @@ Google's map, as the workshop's does. It changes a screen, so the task waits in 
 drawing on the design board. The panel was built in a copy for that drawing and its behaviour checked there. Nothing
 was built in the repo.
 
-- [Task 58](briefs/blocked/58-the-parish-map-asks-before-it-loads.md), waits for its drawing, The parish's map asks
+- [Task 58](briefs/todo/58-the-parish-map-asks-before-it-loads.md), waits for its drawing, The parish's map asks
   before it loads: the parish's contact page asks Google for nothing until the visitor presses "Încarcă harta". It is
   built after task 53, which owns the same page.
+
+## [2026-12-23] unblocked | Task 58: the owner's yes to the drawing, free to build
+
+The owner answered on 2026-12-23: yes to the drawing as drawn, words included.
+
+- [Task 58](briefs/todo/58-the-parish-map-asks-before-it-loads.md): the parish's map asks before it loads. The
+  pictures and their README are in `design/58-the-parish-map-asks-before-it-loads/`, and the task names the drawing.
+  It is built after task 53, which owns the same page.
+
+Moved from `blocked/` to `todo/`.
