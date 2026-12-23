@@ -1232,3 +1232,7 @@ The box was fixed on the day of the last build. The visitor's browser now picks 
 
 A donor whose browser refuses both ways of copying now sees the number selected, not "Copiat!".
 [Task 51](briefs/done/51-copy-iban-says-copied-only-when-it-is.md). Ready for deploy: `churchix`.
+
+## [2026-12-23] todo | Task 52: "nu, mulțumesc" leaves the salon's list
+
+From the owner's answer of the same day. See [the brief](briefs/todo/52-nu-multumesc-leaves-the-list.md).
