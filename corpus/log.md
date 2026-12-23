@@ -1242,3 +1242,19 @@ From the owner's answer of the same day. See [the brief](briefs/done/52-nu-multu
 A whole message of "nu", "nu mulțumesc", "nu mersi", "nu vreau" or "nu mai vreau", with or without "vă rog" or "te
 rog", now takes the sender off the WhatsApp list; "da, mulțumesc" and "da, vă rog" sign up. See
 [the brief](briefs/done/52-nu-multumesc-leaves-the-list.md). No deploy.
+
+## [2026-12-23] todo | Tasks 53 to 55 filed: the third improvements sweep
+
+This repo was read and run on made-up data, in a copy, and each finding was checked again in the code and run again
+before it became a brief. Nothing was built, and nothing was tried on the live sites. All three wait: 53 for the
+owner's yes to its drawing, 54 and 55 for the owner's yes to editing the legal pages.
+
+- [Task 53](briefs/blocked/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be.md), waits for its drawing, The
+  parish's prayer request is sent, or the page says it can't be: the parish's contact form no longer loses a prayer
+  request in silence, and the Form 230 button no longer leads to a missing file.
+- [Task 54](briefs/blocked/54-words-that-lost-the-space-between-them.md), waits for the owner's yes, Words that lost
+  the space between them:
+  "primești20% reducere" and 52 other places have their space back, and a test keeps it so.
+- [Task 55](briefs/blocked/55-the-workshops-legal-pages-describe-the-site-that-exists.md), waits for the owner's yes,
+  The workshop's legal pages describe the site that exists: the workshop's privacy page no longer names a form and a company that never got
+  anyone's data, and the salon's skip link works on its legal pages.
