@@ -46,7 +46,6 @@
         { "label": "Cont curent", "holder": "Parohia Ortodoxă „Sfinții Trei Ierarhi” Hârlești", "iban": "RO00 XXXX 0000 0000 0000 0000", "bic": "", "currency": "RON" }
       ],
       "form230": true,
-      "form230Url": "/formular-230.pdf",
       "smsKeyword": "",
       "smsNumber": "",
       "pomelniceEndpoint": ""

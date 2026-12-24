@@ -1249,7 +1249,7 @@ This repo was read and run on made-up data, in a copy, and each finding was chec
 before it became a brief. Nothing was built, and nothing was tried on the live sites. All three wait: 53 for the
 owner's yes to its drawing, 54 and 55 for the owner's yes to editing the legal pages.
 
-- [Task 53](briefs/todo/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be.md), waits for its drawing, The
+- [Task 53](briefs/done/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be.md), waits for its drawing, The
   parish's prayer request is sent, or the page says it can't be: the parish's contact form no longer loses a prayer
   request in silence, and the Form 230 button no longer leads to a missing file.
 - [Task 54](briefs/todo/54-words-that-lost-the-space-between-them.md), waits for the owner's yes, Words that lost
@@ -1263,7 +1263,7 @@ owner's yes to its drawing, 54 and 55 for the owner's yes to editing the legal p
 
 The owner answered the sweep's questions on 2026-12-23 with "go with recommended".
 
-- [Task 53](briefs/todo/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be.md): the drawing is approved as drawn,
+- [Task 53](briefs/done/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be.md): the drawing is approved as drawn,
   with the note "Trimiterea mesajelor nu este încă disponibilă pe acest site. Cererile de rugăciune se primesc la
   biserică." The pictures and their README are in
   `design/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be/`, and the task names the drawing.
@@ -1306,3 +1306,9 @@ The owner answered on 2026-12-23: yes to the drawing as drawn, words included.
   It is built after task 53, which owns the same page.
 
 Moved from `blocked/` to `todo/`.
+
+## [2026-12-24] built | Task 53: the parish's prayer request is sent, or the page says it can't be
+
+With no parish email the contact page shows a note instead of a form that lost the message; with one, the mail address
+carries the subject, the name, the email and the whole message. The Form 230 button that led to a missing file is gone.
+[Task 53](briefs/done/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be.md). Waits on a deploy.

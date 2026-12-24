@@ -34,6 +34,19 @@ test.describe("Donații", () => {
     }
   });
 
+  test("every link to a file answers 200", async ({ page, request }) => {
+    await open(page, "/donatii");
+    const files = await page.locator("a[href]").evaluateAll((links) =>
+      links
+        .map((a) => new URL((a as HTMLAnchorElement).href))
+        .filter((u) => u.origin === location.origin && /\.[a-z0-9]{2,5}$/i.test(u.pathname))
+        .map((u) => u.href),
+    );
+    const broken: string[] = [];
+    for (const href of files) if ((await request.get(href)).status() !== 200) broken.push(href);
+    expect(broken).toEqual([]);
+  });
+
   test("the copy control works from the keyboard", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await open(page, "/donatii");

@@ -3,7 +3,7 @@
 **Drawing:** design/58-the-parish-map-asks-before-it-loads/, approved 2026-12-23. Where a number here and the drawing
 differ, the drawing wins.
 
-**Depends on:** [task 53](53-the-parish-prayer-request-is-sent-or-says-it-cannot-be.md). It owns
+**Depends on:** [task 53](../done/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be.md). It owns
 `contact.astro`, creates `churchix/e2e/contact.spec.ts` and changes the same paragraph of `design-system.md`. Build this
 one after it.
 

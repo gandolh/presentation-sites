@@ -9,12 +9,17 @@ import { getSite } from "../lib/site.ts";
 
 const site = await getSite();
 const c = site.contact;
-
-const prayerMailto = c.email ? `mailto:${c.email}?subject=${encodeURIComponent("Cerere de rugăciune")}` : undefined;
 ---
 
 <BaseLayout site={site} title="Contact" path="/contact">
-  <PageShell title="Contact" lede="Adresa parohiei, harta și un formular pentru cereri de rugăciune și mesaje.">
+  <PageShell
+    title="Contact"
+    lede={
+      c.email
+        ? "Adresa parohiei, harta și un formular pentru cereri de rugăciune și mesaje."
+        : "Adresa parohiei și harta."
+    }
+  >
     <div class="grid grid-cols-1 items-stretch gap-4 min-[960px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[960px]:gap-6">
       <Card padding="none" radius="lg" elevation="board" class="p-5 min-[960px]:px-8 min-[960px]:py-7">
         <h2 class="m-0 mb-5 font-headline-md text-headline-md text-primary">Datele parohiei</h2>
@@ -83,64 +88,103 @@ const prayerMailto = c.email ? `mailto:${c.email}?subject=${encodeURIComponent("
         <Icon name="candle" class="text-secondary-strong" size={26} />
         Cerere de rugăciune
       </h2>
-      <p class="m-0 mb-5 font-body-md text-body-md text-on-surface-variant">
-        Ne puteți trimite o cerere de rugăciune sau un mesaj.
-      </p>
-      <Card padding="none" radius="lg" elevation="board" class="p-5 min-[960px]:p-8">
-        {prayerMailto && (
+      {c.email ? (
+        <>
           <p class="m-0 mb-5 font-body-md text-body-md text-on-surface-variant">
-            „Trimite mesajul” deschide aplicația dumneavoastră de email, cu mesajul completat.
+            Ne puteți trimite o cerere de rugăciune sau un mesaj.
           </p>
-        )}
-        <form
-          id="cx-contact-form"
-          class="flex flex-col gap-4"
-          action={prayerMailto}
-          method={prayerMailto ? undefined : "post"}
+          <Card padding="none" radius="lg" elevation="board" class="p-5 min-[960px]:p-8">
+            <p class="m-0 mb-5 font-body-md text-body-md text-on-surface-variant">
+              „Trimite mesajul” deschide aplicația dumneavoastră de email, cu mesajul completat.
+            </p>
+            <form id="cx-contact-form" class="flex flex-col gap-4" action={`mailto:${c.email}`} data-to={c.email}>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <Field label="Nume și prenume" name="nume" autocomplete="name" required />
+                <Field label="Adresă de email" name="email" type="email" autocomplete="email" />
+              </div>
+              <Field
+                as="textarea"
+                label="Mesajul dvs."
+                name="mesaj"
+                rows={5}
+                required
+                hint="Nu includeți date sensibile (CNP, date bancare)."
+              />
+              <div>
+                <Button type="submit" variant="primary" shape="rounded" trailingIcon="send">
+                  Trimite mesajul
+                </Button>
+              </div>
+            </form>
+            <div
+              id="cx-contact-sent"
+              tabindex="-1"
+              class="mt-5 hidden rounded bg-secondary-container p-4 font-body-md text-body-md text-on-secondary-container"
+              role="status"
+              aria-live="polite"
+            >
+              Dacă aplicația de email s-a deschis, verificați mesajul și apăsați „Trimite” acolo. Dacă nu s-a deschis,
+              scrieți-ne la{" "}
+              <a class="break-all font-semibold underline underline-offset-4" href={`mailto:${c.email}`}>
+                {c.email}
+              </a>
+              .
+            </div>
+          </Card>
+        </>
+      ) : (
+        <Card
+          padding="none"
+          radius="lg"
+          elevation="board"
+          class="flex items-start gap-3 px-5 py-4 font-body-md text-body-md text-on-surface min-[960px]:px-7 min-[960px]:py-5"
+          role="note"
         >
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Field label="Nume și prenume" name="nume" autocomplete="name" required />
-            <Field label="Adresă de email" name="email" type="email" autocomplete="email" />
-          </div>
-          <Field
-            as="textarea"
-            label="Mesajul dvs."
-            name="mesaj"
-            rows={5}
-            required
-            hint="Nu includeți date sensibile (CNP, date bancare)."
-          />
-          <div>
-            <Button type="submit" variant="primary" shape="rounded" trailingIcon="send">
-              Trimite mesajul
-            </Button>
-          </div>
-        </form>
-        <div
-          id="cx-contact-sent"
-          tabindex="-1"
-          class="mt-5 hidden rounded bg-secondary-container p-4 font-body-md text-body-md text-on-secondary-container"
-          role="status"
-          aria-live="polite"
-        >
-          Aplicația dumneavoastră de email s-a deschis cu mesajul completat. Verificați mesajul și apăsați „Trimite” în
-          email ca să-l trimiteți.
-        </div>
-      </Card>
-      {prayerMailto && <script is:inline>
-        (function () {
-          const form = document.getElementById("cx-contact-form");
-          const confirmation = document.getElementById("cx-contact-sent");
-          if (!form || !confirmation) return;
-          form.addEventListener("submit", function () {
-            setTimeout(function () {
-              confirmation.classList.remove("hidden");
-              form.setAttribute("aria-hidden", "true");
-              confirmation.focus();
-            }, 500);
-          });
-        })();
-      </script>}
+          <svg
+            class="mt-0.5 shrink-0 text-primary"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.01" />
+          </svg>
+          <p class="m-0">
+            Trimiterea mesajelor nu este încă disponibilă pe acest site. Cererile de rugăciune se primesc la biserică.
+          </p>
+        </Card>
+      )}
     </div>
   </PageShell>
 </BaseLayout>
+
+<script>
+  import { prayerMailto } from "@churchix/ui/lib/prayer-mail.ts";
+
+  // Capture on the document: the page router also listens for submits, and it has to see this one as already handled.
+  // It also keeps working after a client-side visit, which swaps the form for a new one.
+  document.addEventListener(
+    "submit",
+    (event) => {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement) || form.id !== "cx-contact-form") return;
+      event.preventDefault();
+      const data = new FormData(form);
+      const field = (name: string) => String(data.get(name) ?? "");
+      window.location.href = prayerMailto(form.dataset["to"] ?? "", {
+        name: field("nume"),
+        email: field("email"),
+        message: field("mesaj"),
+      });
+      const sent = document.getElementById("cx-contact-sent");
+      sent?.classList.remove("hidden");
+      sent?.focus();
+    },
+    true,
+  );
+</script>
