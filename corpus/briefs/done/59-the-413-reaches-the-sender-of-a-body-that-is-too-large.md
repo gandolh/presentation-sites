@@ -69,3 +69,16 @@ All settled. None is open.
 - A sender that never finishes is cut off after the wait. A test holds that with a wait of a few milliseconds.
 - The dispatch list stays empty for both bodies that are too large, as today.
 - The root `npm run check` exits 0. Nothing to deploy while the bots are in mock mode.
+
+## Outcome (2026-12-24)
+
+Built in the commit ending "(brief 59)".
+
+- Before the change the test file failed 7 times in 50 runs; after it, 0 times in 200.
+- The server sends the 413, reads and drops the rest of the body, and closes when the sender finishes or after
+  `lingerMs` (2000 by default, an option of `startWebhookServer`).
+- Two tests use a raw socket, because Node's client hangs up by itself on a `connection: close` answer. One sends past
+  the limit and stays silent (red with the deadline taken out). One sends the rest after the 413 and compares what the
+  server read with what was sent (red on the old code and with `req.resume()` taken out).
+
+**Owner step:** none. The bots are in mock mode and aren't deployed.

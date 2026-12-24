@@ -73,7 +73,7 @@ test("returns empty for malformed / comment / unrelated payloads", () => {
 
 import { createHmac } from "node:crypto";
 import { request } from "node:http";
-import type { AddressInfo } from "node:net";
+import { connect, type AddressInfo, type Socket } from "node:net";
 
 import { loadConfig } from "./config.ts";
 import { createLogger, type Logger } from "./logger.ts";
@@ -82,13 +82,23 @@ import type { InboundMessage } from "./types.ts";
 
 const SECRET = "test-app-secret";
 
-async function withServer(run: (port: number, dispatched: InboundMessage[]) => Promise<void>) {
+async function withServer(
+  run: (port: number, dispatched: InboundMessage[], accepted: Socket[]) => Promise<void>,
+  options?: Parameters<typeof startWebhookServer>[3],
+) {
   const config = loadConfig({ PORT: "0", BASE_PATH: "/bots", META_APP_SECRET: SECRET, META_VERIFY_TOKEN: "t" });
   const dispatched: InboundMessage[] = [];
-  const server = startWebhookServer(config, { dispatch: async (m) => void dispatched.push(m) }, createLogger("error"));
+  const server = startWebhookServer(
+    config,
+    { dispatch: async (m) => void dispatched.push(m) },
+    createLogger("error"),
+    options,
+  );
+  const accepted: Socket[] = [];
+  server.on("connection", (socket) => accepted.push(socket));
   await new Promise<void>((resolve) => (server.listening ? resolve() : server.once("listening", () => resolve())));
   try {
-    await run((server.address() as AddressInfo).port, dispatched);
+    await run((server.address() as AddressInfo).port, dispatched, accepted);
   } finally {
     server.closeAllConnections();
     await new Promise<void>((resolve) => server.close(() => resolve()));
@@ -116,6 +126,29 @@ function post(port: number, body: string | Buffer[], headers: Record<string, str
     };
     pump();
   });
+}
+
+// A raw socket, because Node's own client hangs up by itself once it has read a "connection: close" answer. It sends
+// more than the limit in one chunk and leaves the request open. The watchdog only runs out when a test is failing.
+function openOversized(port: number) {
+  const size = 1024 * 1024 + 64 * 1024;
+  const socket = connect({ port, allowHalfOpen: true });
+  let answer = "";
+  const answered = new Promise<void>((resolve, reject) => {
+    socket.on("data", (data) => {
+      answer += data.toString("latin1");
+      if (answer.includes("\r\n\r\n")) resolve();
+    });
+    socket.on("error", reject);
+  });
+  const closed = new Promise<void>((resolve, reject) => {
+    socket.on("end", () => resolve());
+    socket.on("close", () => resolve());
+    socket.setTimeout(5000, () => reject(new Error("the server left the connection open")));
+  });
+  const head = "POST /bots/webhook HTTP/1.1\r\nHost: localhost\r\nTransfer-Encoding: chunked\r\n\r\n";
+  socket.write(`${head}${size.toString(16)}\r\n${"x".repeat(size)}\r\n`);
+  return { socket, answered, closed, status: () => answer.split("\r\n")[0] };
 }
 
 const sign = (body: string) => `sha256=${createHmac("sha256", SECRET).update(body).digest("hex")}`;
@@ -168,6 +201,41 @@ test("server: a streamed oversized body (no content-length) gets 413 and is not 
     assert.equal(status, 413);
     assert.equal(dispatched.length, 0);
   });
+});
+
+test("server: a sender that never finishes gets the 413 and is cut off after the wait", async () => {
+  await withServer(
+    async (port, dispatched) => {
+      const sender = openOversized(port);
+      try {
+        await Promise.all([sender.answered, sender.closed]);
+        assert.equal(sender.status(), "HTTP/1.1 413 Payload Too Large");
+        assert.equal(dispatched.length, 0);
+      } finally {
+        sender.socket.destroy();
+      }
+    },
+    { lingerMs: 20 },
+  );
+});
+
+test("server: after the 413 the rest of the body is read before the connection is closed", async () => {
+  await withServer(
+    async (port, _dispatched, accepted) => {
+      const sender = openOversized(port);
+      try {
+        await sender.answered;
+        const rest = "y".repeat(512 * 1024);
+        sender.socket.end(`${rest.length.toString(16)}\r\n${rest}\r\n0\r\n\r\n`);
+        const server = accepted[0]!;
+        await new Promise<void>((resolve) => (server.closed ? resolve() : server.once("close", () => resolve())));
+        assert.equal(server.bytesRead, sender.socket.bytesWritten);
+      } finally {
+        sender.socket.destroy();
+      }
+    },
+    { lingerMs: 60_000 },
+  );
 });
 
 test("server: a message that fails does not stop the others, and the log names neither number nor text", async () => {

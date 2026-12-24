@@ -14,7 +14,7 @@ Seen by the builder of briefs 53, 54 and 55 on 2026-12-24. Nothing here was chan
 - **No automated test covers the prayer form's page script** or the page with an email set. Both were walked in a
   browser from a scratch copy.
 - **The salon bots' test "streamed oversized body gets 413" fails about two times in ten,** and the root check with
-  it. Promoted to [task 59](../briefs/todo/59-the-413-reaches-the-sender-of-a-body-that-is-too-large.md).
+  it. Promoted to [task 59](../briefs/done/59-the-413-reaches-the-sender-of-a-body-that-is-too-large.md).
 - **`e2e/floor-words.spec.ts` catches a word glued to a link or an emphasis,** not two plain `{}` expressions side by
   side.
 - **The wording of the prayer mail's body is the builder's:** "Nume:", "Email:" (left out when empty), a blank line,

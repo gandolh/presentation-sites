@@ -37,9 +37,17 @@ function readBody(req: IncomingMessage, limit: number): Promise<string | null> {
   });
 }
 
-function tooLarge(req: IncomingMessage, res: ServerResponse): void {
-  res.writeHead(413, { connection: "close" });
-  res.end(() => req.destroy());
+// Closing while the sender is still writing resets the connection, and a reset can lose the 413 on its way. So the
+// answer goes out first, the rest of the body is read and dropped, and the connection closes when the sender finishes
+// or the wait runs out (nginx calls this a lingering close).
+function tooLarge(req: IncomingMessage, res: ServerResponse, lingerMs: number): void {
+  // "content-length: 0" makes the headers the whole answer: `res.end()` would close the connection at once.
+  res.writeHead(413, { connection: "close", "content-length": "0" });
+  res.flushHeaders();
+  const deadline = setTimeout(() => req.destroy(), lingerMs);
+  req.on("end", () => res.end());
+  req.on("close", () => clearTimeout(deadline));
+  req.resume();
 }
 
 export function parseMetaInbound(payload: unknown): InboundMessage[] {
@@ -102,6 +110,7 @@ export function startWebhookServer(
   config: Config,
   dispatcher: Dispatcher,
   log: Logger,
+  { lingerMs = 2000 }: { lingerMs?: number } = {},
 ): ReturnType<typeof createServer> {
   const path = `${config.basePath}/webhook`;
   const appSecret = config.secrets.metaAppSecret ?? "";
@@ -146,13 +155,13 @@ export function startWebhookServer(
       const declared = Number(req.headers["content-length"]);
       if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
         log.warn("webhook body too large — rejected", { declared });
-        tooLarge(req, res);
+        tooLarge(req, res, lingerMs);
         return;
       }
       const body = await readBody(req, MAX_BODY_BYTES);
       if (body === null) {
         log.warn("webhook body too large — rejected");
-        tooLarge(req, res);
+        tooLarge(req, res, lingerMs);
         return;
       }
       const sig = req.headers["x-hub-signature-256"];
