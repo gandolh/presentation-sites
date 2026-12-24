@@ -42,3 +42,16 @@ test("every tab stop shows a focus ring of at least 3:1", async ({ page }) => {
     expect(problems, `${path} focus problems`).toEqual([]);
   }
 });
+
+test("the skip link on every page points at something the page has", async ({ page }) => {
+  for (const path of await pagesOf(page)) {
+    await page.goto(path);
+    const missing = await page.evaluate(() =>
+      [...document.querySelectorAll('a[href^="#"]')]
+        .filter((a) => /^\s*(Sari la|Skip to)/.test(a.textContent ?? ""))
+        .filter((a) => !document.getElementById(a.getAttribute("href")!.slice(1)))
+        .map((a) => a.getAttribute("href")),
+    );
+    expect(missing, `${path} has a skip link that goes nowhere`).toEqual([]);
+  }
+});

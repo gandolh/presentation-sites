@@ -2,9 +2,8 @@
 
 > Audit realizat la **5 iunie 2026** pentru site-ul de prezentare al atelierului
 > **BavAuto Gorj** — atelier independent specializat BMW, afacere de familie
-> (Târgu-Jiu, Gorj). Site static (Astro), colectează **nume + telefon + model/an
-> + mesaj** printr-un formular de cerere de ofertă care deschide WhatsApp +
-> backup pe email (Formspree). Entitate presupusă: PFA sau micro-SRL.
+> (Târgu-Jiu, Gorj). Site static (Astro), primește cereri de ofertă prin WhatsApp,
+> telefon sau email; nu are formular (vezi `PRODUCT.md`). Entitate presupusă: PFA sau micro-SRL.
 >
 > Toate datele de identificare a firmei din site sunt **placeholder (mock)** și
 > trebuie înlocuite cu cele reale înainte de publicare (vezi „De completat de
@@ -18,9 +17,9 @@
 | Pictogramă/link ANPC SAL → **`reclamatiisal.anpc.ro`** | **OBLIGATORIU** (Ordin ANPC 449/2022, **mod. 270/2026**) | ✅ footer + termeni, link nou |
 | Link ANPC SOL / platforma ODR UE | **A FOST ELIMINAT** | ✅ niciodată inclus (platforma ODR închisă 20.07.2025) |
 | Politică de confidențialitate (GDPR art. 13) | **OBLIGATORIU** | ✅ `/confidentialitate/` |
-| Temei juridic corect pe formular: art. 6(1)(b), NU consimțământ | **OBLIGATORIU** (GDPR art. 6) | ✅ notă informativă, fără bifă obligatorie |
+| Temei juridic corect pentru cereri: art. 6(1)(b), NU consimțământ | **OBLIGATORIU** (GDPR art. 6) | ✅ în Politica de confidențialitate |
 | Mențiune ANSPDCP (autoritatea de plângere) | **OBLIGATORIU** (art. 13(2)(d)) | ✅ în Politica de confidențialitate |
-| Formspree + WhatsApp/Meta ca destinatari + transfer SUA | **OBLIGATORIU** (art. 13(1)(e)+(f)) | ✅ în Politica de confidențialitate |
+| WhatsApp/Meta ca destinatar + transfer SUA | **OBLIGATORIU** (art. 13(1)(e)+(f)) | ✅ în Politica de confidențialitate |
 | Auto-găzduire fonturi (fără Google Fonts CDN) | **OBLIGATORIU** (GDPR; precedent LG München) | ✅ via @fontsource (latin + latin-ext) |
 | Google Maps cu consimțământ (nu se încarcă automat) | **OBLIGATORIU dacă se încarcă la load** (Legea 506/2004) | ✅ încărcare doar la click |
 | Politică de cookie-uri | Recomandat | ✅ `/cookie-uri/` |
@@ -58,10 +57,8 @@ legale, din `src/content/site.ts › legal`.
   colectate (**nume, telefon, model/an BMW, mesaj**), scop, **temei juridic**,
   destinatari/împuterniciți, transfer SUA, retenție, drepturi, plângere ANSPDCP.
 - **Temei juridic = art. 6(1)(b)** (măsuri precontractuale la cererea persoanei),
-  **NU consimțământ**. Formularul de cerere de ofertă nu are bifă obligatorie de
-  consimțământ; are o **notă informativă** + link la politică, plus o bifă
-  **opțională, nebifată** doar pentru marketing (art. 6(1)(a)).
-- **De făcut offline:** semnarea unui **DPA cu Formspree** (art. 28).
+  **NU consimțământ**. Site-ul nu are formular și nu cere consimțământ pentru
+  marketing.
 
 ### 4. Cookie-uri / ePrivacy (Legea 506/2004)
 Abordare de conformitate minimă, ca să **nu fie nevoie de banner de cookie-uri**:
@@ -104,7 +101,6 @@ skip link) aplicate oricum.
   `legal.form`, **`legal.rarAuth`**
 - contact real: `phone`, `phoneE164`, `whatsappE164`, `email`, `address`, `postalCode`
 - `geo.lat` / `geo.lng` reale pentru hartă
-- endpoint real Formspree (în componenta de formular) + semnarea DPA cu Formspree
 
 ## Surse principale
 - Legea 365/2002 — https://legislatie.just.ro/Public/DetaliiDocument/37075

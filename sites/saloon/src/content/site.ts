@@ -39,7 +39,7 @@ const defaults = {
     regNumber: "J18/000/2024",
     shareCapital: "200 RON",
     dpoEmail: "contact@anasaloon.ro",
-    documentsUpdated: "29 mai 2026",
+    documentsUpdated: "24 decembrie 2026",
     dataRetention: "12 luni de la ultima programare (30 de zile pentru solicitările care nu se finalizează)",
   },
 

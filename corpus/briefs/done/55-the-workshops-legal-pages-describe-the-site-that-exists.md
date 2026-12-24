@@ -74,3 +74,17 @@ All settled. None is open.
 - The built pages of auto-service hold neither "Formspree" nor "formular" nor "galerie".
 - On all of saloon's pages the skip link moves the focus past the header.
 - `npm run check` exits 0. Deploy step: `saloon` and `auto-service`, the owner's.
+
+## Outcome (2026-12-24)
+
+Built in the commit ending "(brief 55)".
+
+- The sentences on the list left the workshop's three legal pages; no sentence was added. On the built pages nothing
+  holds "Formspree", "formular" or "galerie", and the salon's text changed only in the date and the consent line.
+- `documentsUpdated` reads "24 decembrie 2026" on both sites.
+- The salon's skip link points to `#main`. The new test in `e2e/floor-focus.spec.ts` was red on `/termeni/` before the
+  change. On the four salon pages, at 1280 and 390, Enter on the link and then Tab lands inside `<main>`.
+- `sites/auto-service/docs/LEGAL.md` no longer calls the form or Formspree built, and the agreement with Formspree left
+  the owner's list.
+
+**Owner step:** `node cli.ts saloon deploy` and `node cli.ts auto-service deploy`.

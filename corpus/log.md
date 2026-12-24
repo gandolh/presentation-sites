@@ -1255,7 +1255,7 @@ owner's yes to its drawing, 54 and 55 for the owner's yes to editing the legal p
 - [Task 54](briefs/done/54-words-that-lost-the-space-between-them.md), waits for the owner's yes, Words that lost
   the space between them:
   "primești20% reducere" and 52 other places have their space back, and a test keeps it so.
-- [Task 55](briefs/todo/55-the-workshops-legal-pages-describe-the-site-that-exists.md), waits for the owner's yes,
+- [Task 55](briefs/done/55-the-workshops-legal-pages-describe-the-site-that-exists.md), waits for the owner's yes,
   The workshop's legal pages describe the site that exists: the workshop's privacy page no longer names a form and a company that never got
   anyone's data, and the salon's skip link works on its legal pages.
 
@@ -1268,7 +1268,7 @@ The owner answered the sweep's questions on 2026-12-23 with "go with recommended
   biserică." The pictures and their README are in
   `design/53-the-parish-prayer-request-is-sent-or-says-it-cannot-be/`, and the task names the drawing.
 - [Task 54](briefs/done/54-words-that-lost-the-space-between-them.md) and
-  [task 55](briefs/todo/55-the-workshops-legal-pages-describe-the-site-that-exists.md): yes to editing the legal pages,
+  [task 55](briefs/done/55-the-workshops-legal-pages-describe-the-site-that-exists.md): yes to editing the legal pages,
   for missing spaces and for sentences that are untrue of the site, and for nothing else. Brief 05's rule holds for
   every other change to legal text.
 
@@ -1318,3 +1318,8 @@ carries the subject, the name, the email and the whole message. The Form 230 but
 53 missing spaces added on the saloon, auto-service and subcort pages. Astro drops the white space at a line break
 beside a tag, so `{" "}` goes at such a place; a floor spec, `e2e/floor-words.spec.ts`, now catches it.
 [Task 54](briefs/done/54-words-that-lost-the-space-between-them.md). Waits on a deploy.
+
+## [2026-12-24] built | Task 55: the workshop's legal pages describe the site that exists
+
+The auto-service legal pages no longer speak of a form, Formspree, offers consent or a gallery the site doesn't have,
+and the salon's skip link works on its legal pages. [Task 55](briefs/done/55-the-workshops-legal-pages-describe-the-site-that-exists.md). Waits on a deploy.

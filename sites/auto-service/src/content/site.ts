@@ -46,7 +46,7 @@ const defaults = {
     shareCapital: "200 RON",
     rarAuth: "Autorizație RAR nr. 0000/AAAA",
     dpoEmail: "contact@bavauto.ro",
-    documentsUpdated: "5 iunie 2026",
+    documentsUpdated: "24 decembrie 2026",
     dataRetention:
       "pe durata relației de prestare a serviciului + termenele fiscale legale pentru documentele de reparație; 30 de zile pentru solicitările de ofertă care nu se finalizează",
   },
