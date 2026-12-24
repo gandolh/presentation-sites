@@ -1365,3 +1365,9 @@ The contact page asks Google for nothing until the visitor presses "Încarcă ha
 
 Three lines under the 413, guarantee and campaign briefs' list: the real map is still to be looked at after the deploy.
 [Todo](todos/what-the-413-guarantee-and-campaign-briefs-left.md).
+
+## [2026-12-24] todo | Task 60 filed: the docs build takes `domutils` 4.1 through a small layer of our own
+
+Six advisories name `domutils` up to 4.0.2 and no package above it takes the fix. The owner chose to replace it. A
+29-line layer over the fixed 4.1.2, tried in copies of two docs builds, leaves both audits clean and every built file
+the same. [Task 60](briefs/todo/60-the-docs-build-takes-domutils-through-a-layer-of-our-own.md).
