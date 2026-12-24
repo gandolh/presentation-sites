@@ -1400,9 +1400,15 @@ code before it became a brief. Nothing was built.
   words: the parish's browser tests look for glued words too.
 - [Task 65](briefs/todo/65-the-prayer-form-has-a-test-with-an-address-set.md), The prayer form has a test with an
   address set: a browser test runs the parish's contact page with an email address set and reads the mail it opens.
-- [Task 66](briefs/blocked/66-without-scripts-the-parish-gives-its-address-not-a-form.md), waits for its drawing,
+- [Task 66](briefs/todo/66-without-scripts-the-parish-gives-its-address-not-a-form.md), waits for its drawing,
   Without scripts the parish gives its address, not a form: with scripts off the parish's contact page gives the email
   address in place of a form that opens an empty mail.
 - [Task 67](briefs/todo/67-the-decisions-page-gets-room-and-the-readme-its-rows.md), The decisions page gets room and
   the README its rows: the decisions about docs and corpora have a page of their own, and the README names every
   vendored folder and site.
+
+## [2026-12-25] unblocked | Task 66: the owner's yes to the drawing
+
+[Task 66](briefs/todo/66-without-scripts-the-parish-gives-its-address-not-a-form.md) is free to build. The pictures
+and their README are in `design/66-without-scripts-the-parish-gives-its-address-not-a-form/`. Moved from `blocked/` to
+`todo/`.

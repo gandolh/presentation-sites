@@ -1,6 +1,7 @@
 # Task 66: Without scripts the parish gives its address, not a form
 
-**Blocked by:** the owner's yes to its drawing on the design board
+**Drawing:** design/66-without-scripts-the-parish-gives-its-address-not-a-form/, approved 2026-12-25. Where a number
+here and the drawing differ, the drawing wins.
 
 **Depends on:** 65, whose server this one's test uses.
 
@@ -78,6 +79,8 @@ All settled. None is open.
 
 ## Acceptance
 
+- The built page or window is captured beside the pictures in
+  `design/66-without-scripts-the-parish-gives-its-address-not-a-form/`, and the outcome names every difference.
 - With an address set and scripts off the page looks like the drawing at 1280 and at 390 px. The captures lie beside
   the
   drawing's in the outcome.

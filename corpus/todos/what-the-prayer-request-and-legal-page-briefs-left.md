@@ -9,7 +9,7 @@ tags: [churchix, saloon, tests]
 
 Promoted on 2026-12-24 to [task 63](../briefs/todo/63-the-words-check-reads-plain-text-too.md), [task
 65](../briefs/todo/65-the-prayer-form-has-a-test-with-an-address-set.md) and [task
-66](../briefs/blocked/66-without-scripts-the-parish-gives-its-address-not-a-form.md) (waits for its drawing).
+66](../briefs/todo/66-without-scripts-the-parish-gives-its-address-not-a-form.md) (drawing approved).
 
 Seen by the builder of briefs 53, 54 and 55 on 2026-12-24. Nothing here was changed.
 
