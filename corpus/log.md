@@ -1279,7 +1279,7 @@ All three moved from `blocked/` to `todo/`.
 Two things the third improvements sweep left as questions, which the owner answered on 2026-12-23. Both were read in
 the code again before filing. Nothing was run and nothing was built.
 
-- [Task 56](briefs/todo/56-the-workshop-says-one-thing-about-its-guarantee.md), The workshop says one thing about its
+- [Task 56](briefs/done/56-the-workshop-says-one-thing-about-its-guarantee.md), The workshop says one thing about its
   guarantee: a visitor to the workshop's site reads the same guarantee everywhere, 12 months on labour and at least 2
   years on parts, and the picture of a shared link says it too.
 - [Task 57](briefs/todo/57-the-parish-shows-no-campaign-until-there-is-a-real-one.md), The parish shows no campaign
@@ -1339,3 +1339,8 @@ Five things the builder of tasks 53, 54 and 55 saw and did not change, and what 
 
 The salon bots' server now reads and drops the rest of a body over the limit before it closes, for at most 2 seconds,
 so a sender still writing gets the 413 and not a reset. [Task 59](briefs/done/59-the-413-reaches-the-sender-of-a-body-that-is-too-large.md).
+
+## [2026-12-24] built | Task 56: one guarantee on the workshop's site
+
+The home band, the fifth step, the services readout, the FAQ and both social cards say 12 months on labour and at least
+2 years on parts. [Task 56](briefs/done/56-the-workshop-says-one-thing-about-its-guarantee.md). Waits on a deploy.

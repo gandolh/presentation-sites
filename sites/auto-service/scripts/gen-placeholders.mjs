@@ -92,8 +92,8 @@ ${dial(w * 0.79, h * 0.52, 218)}
   <text x="94" y="95" font-family="Archivo, Arial Narrow, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="1" fill="${C.ink}">BAVAUTO<tspan fill="${C.amber}">·</tspan>GORJ</text>
   <text x="72" y="266" font-family="Archivo, Arial Narrow, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-2" fill="${C.ink}">Service BMW</text>
   <text x="72" y="348" font-family="Archivo, Arial Narrow, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-2" fill="${C.ink}">în Târgu-Jiu.</text>
-  <text x="72" y="416" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="${C.ink2}">Atelier independent de familie. Diagnoză dedicată,</text>
-  <text x="72" y="452" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="${C.ink2}">deviz scris înainte de lucrare, garanție 12 luni.</text>
+  <text x="72" y="416" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="${C.ink2}">Atelier independent de familie, deviz scris în avans.</text>
+  <text x="72" y="452" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="${C.ink2}">Garanție 12 luni la manoperă, minim 2 ani la piese.</text>
   <rect x="72" y="504" width="292" height="62" rx="5" fill="${C.amber}"/>
   <text x="218" y="544" text-anchor="middle" font-family="Archivo, Arial Narrow, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="2" fill="#180c00">SUNĂ ACUM</text>
 </svg>

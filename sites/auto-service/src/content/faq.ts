@@ -14,7 +14,7 @@ export const faq: FaqItem[] = [
   },
   {
     q: "Oferiți garanție la lucrări?",
-    a: "Da. Piesele montate au garanție conform legii (minim 2 ani la piesele care nu sunt consumabile), iar manopera este garantată conform politicii atelierului. Primești factură și certificat de garanție la fiecare lucrare.",
+    a: "Da. 12 luni la manoperă, minim 2 ani la piese. Termenul pentru piese este cel legal și se aplică pieselor care nu sunt consumabile. Primești factură și certificat de garanție la fiecare lucrare.",
   },
   {
     q: "Cât durează o revizie?",

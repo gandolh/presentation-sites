@@ -97,3 +97,15 @@ All settled. None is open.
 - Screenshots at 390 px and 1280 px of the band, the fifth step and the `/servicii/` readout show no clipped text.
 - The diff touches no legal page.
 - `npm run check` exits 0. Deploy step: `auto-service`, the owner's.
+
+## Outcome (2026-12-24)
+
+Built in the commit ending "(brief 56)".
+
+- The band, the fifth step, the `/servicii/` readout (two items) and the FAQ answer, with its `FAQPage` data, say the
+  owner's words. Both social cards carry the two new sentences; `favicon.svg` and the legal pages did not change.
+- `e2e/auto-service-guarantee.spec.ts` was red on phone and desktop on `/`, and passes with the change.
+- Before the edit, the card rendered with Hanken Grotesk 5.3.0 looked the same as the committed PNG. After it only the
+  paragraph differs. The font was fetched for the render and removed again.
+
+**Owner step:** `node cli.ts auto-service deploy`.

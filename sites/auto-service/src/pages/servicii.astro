@@ -25,7 +25,12 @@ import { services } from "../content/services";
       <PageHeader
         title="Ce facem pe BMW"
         lead="Revizii, mecanică, electrică și codări, doar pe BMW. Fiecare lucrare pleacă de la o diagnoză."
-        readout={[`${services.length} lucrări`, "deviz în avans", "garanție 12 luni"]}
+        readout={[
+          `${services.length} lucrări`,
+          "deviz în avans",
+          "garanție 12 luni la manoperă",
+          "minim 2 ani la piese",
+        ]}
       />
       <div class="cardcol onlydesk">
         <JobCard />
