@@ -16,7 +16,7 @@ export default {
   ],
   ignoreWorkspaces: ["sites/*/docs-site", "sites/design-study"],
   workspaces: {
-    ".": { entry: ["scripts/*.{js,mjs,ts}", "e2e/playwright.config.ts"] },
+    ".": { entry: ["scripts/*.{js,mjs,ts}", "e2e/playwright.config.ts"], ignoreDependencies: ["domutils"] },
     "sites/saloon": { ignoreDependencies: ["@iconify-json/ph"] },
     "packages/site-kit": { ignoreUnresolved: ["vite/client"] },
   },

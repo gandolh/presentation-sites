@@ -1,6 +1,6 @@
 ---
 summary: The as-built patterns several sites share, from the 2026-09-27 improvements audit fixes (2026-10-01/02) and later rounds. Social cards as screenshotted HTML, opening hours from one HOURS list, the phone menus on Base UI and how a link closes them, pausing a WebGL scene off-screen (tractari, and tavi rendering on demand), design-study's carousel keys, the saloon bots webhook body cap, and the dependency hygiene rules (no dead Vite overrides, audit at the root and in churchix). Read before copying a fix from one site to another.
-updated: 2026-11-25
+updated: 2026-12-24
 ---
 
 # Patterns the sites share
@@ -117,6 +117,9 @@ chunks are decoded once so a split character survives. Headers time out at
 
 - Run `npm audit` at the root **and** in `churchix/`, which has its own
   lockfile.
+- `domutils` is a folder package in both lockfiles, `vendor/domutils-compat/`
+  ([decisions.md](decisions.md)). After a change to the docs build's packages,
+  run `npm ls domutils` too: a broken lockfile can also give a clean audit.
 - No per-site `"vite"` devDependency or override: Astro brings its own Vite,
   and an override breaks a site lifted out of the workspace.
 - Root scripts select a site's workspace by package name (`ana-saloon`,

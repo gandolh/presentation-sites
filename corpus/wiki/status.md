@@ -91,6 +91,9 @@ per-site docs and is *not* duplicated here.
 - **Security updates** (2026-12-14, [brief 45](../briefs/done/45-security-updates-astro-7-5-and-the-docs-build.md)).
   Astro 7.5.1 in the six sites, house-style 1.9.0 (eslint 10.17.0, typescript-eslint 8.75.0), overrides for `sockjs`
   (`uuid`, `websocket-driver`) and `css-what`; root `npm audit` 0 (was 54). Not deployed yet.
+- **`domutils`** (2026-12-24, [task 60](../briefs/done/60-the-docs-build-takes-domutils-through-a-layer-of-our-own.md)).
+  Six new advisories; both lockfiles now take the fixed 4.1.2 through `vendor/domutils-compat/`, and both audits are 0
+  again (36 and 34 before). The built files are the same, so nothing waits on a deploy.
 - **churchix** got a corpus of its own on 2026-10-07.
 
 Not known to be deployed yet: the copy fix

@@ -1370,4 +1370,10 @@ Three lines under the 413, guarantee and campaign briefs' list: the real map is 
 
 Six advisories name `domutils` up to 4.0.2 and no package above it takes the fix. The owner chose to replace it. A
 29-line layer over the fixed 4.1.2, tried in copies of two docs builds, leaves both audits clean and every built file
-the same. [Task 60](briefs/todo/60-the-docs-build-takes-domutils-through-a-layer-of-our-own.md).
+the same. [Task 60](briefs/done/60-the-docs-build-takes-domutils-through-a-layer-of-our-own.md).
+
+## [2026-12-24] built | Task 60: `domutils` 4.1.2 through a layer of our own
+
+Both lockfiles take the fixed `domutils` through `vendor/domutils-compat/`. The audits went from 36 and 34 high to 0,
+and the files of seven docs sites and eight sites are byte for byte the same as before.
+[Task 60](briefs/done/60-the-docs-build-takes-domutils-through-a-layer-of-our-own.md). Nothing waits on a deploy.

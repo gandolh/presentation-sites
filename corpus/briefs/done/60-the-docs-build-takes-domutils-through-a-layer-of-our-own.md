@@ -97,3 +97,38 @@ All settled. None is open.
   differs is named with its reason, and no page's text differs.
 - A search in the built site opens a hit.
 - `npm run check` exits 0. Nothing deploys on its own.
+
+## Outcome (2026-12-24)
+
+Built as written, in the commit that ends in "(brief 60)": the root lockfile first, then `churchix/`. The four files are
+in `vendor/domutils-compat/` and `churchix/vendor/domutils-compat/`, with the checksums the order gave.
+
+| | Before | After |
+|---|---|---|
+| Root: both audits | 36 high | 0 |
+| `churchix/`: both audits | 34 high | 0 |
+| Six docs sites of the root | 275 files | the same, byte for byte |
+| Seven sites of the root (saloon and auto-service with the mock images) | 638 files | the same, byte for byte |
+| `churchix/`: docs, parish site | 65 and 31 files | the same, byte for byte |
+
+- `npm ls domutils` exits 0 in both, with every user on `./vendor/domutils-compat`. A third `npm install` changed
+  nothing.
+- In each lockfile `domutils` became a link; `domutils-upstream` 4.1.2 came with `dom-serializer` 3.2.0,
+  `domelementtype` 3.0.0, `domhandler` 6.0.1 and `entities` 9.0.0; the nested `domutils` 2.8.0 and `dom-serializer`
+  1.4.1 left. No other package moved.
+- **The chain the trial did not have is in the root too:** `ana-saloon` and the other sites bring Astro with `svgo` 4
+  and `css-select` 6. `svgo` 4 hands `css-select` an adapter of its own, so `domutils` is only loaded there. `css-select`
+  6 by itself uses ten of its names; nine are in 4.1.2 and `isTag` is in the layer. No site turns Astro's `svgo` on, so
+  the equal builds say little about it. It was run by hand instead, on the 36 SVG files in git, and `css-select` 6 with
+  16 selectors on a built page: the same results over 3.2.2 and over the layer.
+- A search in the built docs, from a plain static server: "webhook" in saloon's and "pomelnice" in churchix's each
+  opened a page that holds the word. The pages asked for nothing outside the server.
+- knip named `domutils` as unused in both roots, so each `knip.config.js` has it under `ignoreDependencies`. Prettier
+  and ESLint had nothing to say about the folder.
+- There is no Dockerfile here, and the salon bots' own lockfile has no `domutils`.
+- **For the next comparison of docs builds:** both builds start without `.docusaurus/` and without the docs site's
+  `node_modules/.cache/`. A second build of saloon's docs over a warm cache named two variables differently in one
+  script, and its new file name changed all the pages. From an empty cache, after this page was written, the build was
+  again the same as before the change.
+
+**Not run:** a build of saloon and auto-service with the real photos, and any deploy. Nothing waits on one.

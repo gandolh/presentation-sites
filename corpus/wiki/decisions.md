@@ -1,6 +1,6 @@
 ---
 summary: Locked structural choices for this monorepo — self-contained sites, deploy living elsewhere, env-driven base paths, the mock/real image split, and gitignored business data. The islands' icon and Base UI calls are on decisions-ui.md, the house style and its checks on decisions-house-style.md, the tavi site's calls on decisions-tavi.md. Do not relitigate without a log entry.
-updated: 2026-11-24
+updated: 2026-12-24
 ---
 
 # Decisions
@@ -145,6 +145,15 @@ live in [decisions-ui.md](decisions-ui.md).
 **2026-11-11** — Prettier at width 120, the vendored house-style ESLint config
 with a local Astro layer, the tsconfig flags and the `npm run check` gate live
 in [decisions-house-style.md](decisions-house-style.md).
+
+## `domutils` goes through a layer of our own
+
+**2026-12-24** (owner: replace a troublesome package, or write a small one, before accepting it) — `domutils` up to
+4.0.2 has six advisories and nothing above it takes the fix; a plain override breaks the docs build, because the 4 line
+dropped seven names. `vendor/domutils-compat/`, with a copy in `churchix/`, is 4.1.2 with those names put back. Two
+steps, never one: the override `^4.1.2` with `npm install` and `npm update domutils`; then the folder as a dependency,
+the override `$domutils` and `npm install` twice. `npm ls domutils` is the proof. It goes, with knip's entry, when
+`cheerio`, `cheerio-select`, `css-select`, `htmlparser2` and `renderkid` ask for 4.1 themselves.
 
 ## Tavi Ceasornicaru
 
