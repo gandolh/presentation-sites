@@ -4,7 +4,7 @@ summary: "Sprijină lucrările de întreținere și înfrumusețare a bisericii 
 goalAmountMinor: 5000000
 raisedAmountMinor: 1200000
 currency: "RON"
-status: "active"
+status: "archived"
 order: 1
 ---
 

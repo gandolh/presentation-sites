@@ -7,7 +7,10 @@ import { getSite } from "../lib/site.ts";
 
 const site = await getSite();
 
-const campaigns = (await getCollection("campaigns")).map((e) => e.data).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+const campaigns = (await getCollection("campaigns"))
+  .map((e) => e.data)
+  .filter((c) => c.status !== "archived")
+  .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 const featured = campaigns.find((c) => c.status === "active") ?? campaigns[0];
 const showCampaign = site.features.campaigns && Boolean(featured);
 ---

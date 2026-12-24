@@ -99,3 +99,15 @@ Nothing else needs a change for zero visible campaigns. These places were read:
   transfer card fills the width.
 - `bash corpus/lint.sh` in `churchix/` is clean.
 - `npm run check` in `churchix/` exits 0. Deploy step: `churchix`, the owner's.
+
+## Outcome (2026-12-24)
+
+Built in the commit ending "(brief 57)".
+
+- `donatii.astro` drops archived campaigns before it picks one, and the made-up campaign is `status: "archived"`.
+- `churchix/e2e/campaign.spec.ts` was red on phone and desktop before the change and passes after. It is red again with
+  the filter taken out.
+- The built `/donatii` holds no campaign title, `progressbar` or `strâns`. At 390 and 1280 px there is no empty column or
+  box, and the transfer card takes the full width.
+
+**Owner step:** `node cli.ts churchix deploy`.

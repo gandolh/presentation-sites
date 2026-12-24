@@ -1,8 +1,13 @@
 ---
 summary: Dated snapshot of churchix as of 2026-11-13, per area. The one church app and its build, the design system (Ecclesia Digitalis integrated 2026-05-29, replaced by the porch notice redesign on 2026-11-13), the docs site on Docusaurus, the phone menu on Base UI, the brand seeds winning over the token defaults, what waits on a deploy, and what is still open. Start here after a break.
-updated: 2026-12-14
+updated: 2026-12-24
 ---
 # Status (2026-11-13)
+
+The parish's only campaign is a demonstration with made-up sums, so it is archived and `/donatii` shows no campaign
+(2026-12-24, waits on a deploy). A real one is brought back in
+`apps/parohia-harlesti-bacau/src/content/campaigns/lucrari-biserica.md`, with its own title, summary, sums and text,
+without the demonstration sentence, and `status: "active"`. `e2e/campaign.spec.ts` holds it.
 
 The dependencies are updated (brief 10, 2026-12-14, Ready for deploy): Astro 7.5.1, zod 4.6.7, house-style 1.9.0 (eslint
 10.17.0, typescript-eslint 8.75.0) and two overrides for the docs build; `npm audit` reports 0 (it was 52). The built

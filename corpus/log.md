@@ -1282,7 +1282,7 @@ the code again before filing. Nothing was run and nothing was built.
 - [Task 56](briefs/done/56-the-workshop-says-one-thing-about-its-guarantee.md), The workshop says one thing about its
   guarantee: a visitor to the workshop's site reads the same guarantee everywhere, 12 months on labour and at least 2
   years on parts, and the picture of a shared link says it too.
-- [Task 57](briefs/todo/57-the-parish-shows-no-campaign-until-there-is-a-real-one.md), The parish shows no campaign
+- [Task 57](briefs/done/57-the-parish-shows-no-campaign-until-there-is-a-real-one.md), The parish shows no campaign
   until there is a real one: the parish's giving page shows no fundraising campaign, and no made-up sums, until a real
   one is added.
 
@@ -1344,3 +1344,8 @@ so a sender still writing gets the 413 and not a reset. [Task 59](briefs/done/59
 
 The home band, the fifth step, the services readout, the FAQ and both social cards say 12 months on labour and at least
 2 years on parts. [Task 56](briefs/done/56-the-workshop-says-one-thing-about-its-guarantee.md). Waits on a deploy.
+
+## [2026-12-24] built | Task 57: the parish shows no campaign yet
+
+The giving page no longer shows the demonstration campaign and its made-up sums: it is archived until there is a real
+one. [Task 57](briefs/done/57-the-parish-shows-no-campaign-until-there-is-a-real-one.md). Waits on a deploy.
