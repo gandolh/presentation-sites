@@ -1349,3 +1349,9 @@ The home band, the fifth step, the services readout, the FAQ and both social car
 
 The giving page no longer shows the demonstration campaign and its made-up sums: it is archived until there is a real
 one. [Task 57](briefs/done/57-the-parish-shows-no-campaign-until-there-is-a-real-one.md). Waits on a deploy.
+
+## [2026-12-24] todo | What the 413, guarantee and campaign briefs left
+
+Five things seen while tasks 59, 56 and 57 were built and checked, none changed: two sources of the workshop's share
+card, browser tests that know no parish site, a browser run not repeated, a locked parser and two notes for a builder.
+[Todo](todos/what-the-413-guarantee-and-campaign-briefs-left.md).

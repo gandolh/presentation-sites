@@ -1,0 +1,24 @@
+---
+title: What the 413, guarantee and campaign briefs left
+created: 2026-12-24
+status: open
+---
+
+Seen by the builder of briefs 59, 56 and 57 and by the check after them. None of it was changed.
+
+1. **The workshop's share card has two sources that differ.** `sites/auto-service/public/images/og-image.svg` has a
+   dial without numbers and another headline than the PNG card beside it, from before these briefs. Brief 56 changed
+   the same paragraph in both.
+2. **The root browser tests know no parish site.** `e2e/playwright.config.ts:3-10` lists no churchix site, so
+   `floor-words` and the other floor specs never read the parish's pages. churchix has its own specs under
+   `churchix/e2e`.
+3. **Brief 56's browser run was not repeated after Prettier reformatted two files** (`Process.astro`,
+   `servicii.astro`). The full gate passed on the final code; the browser specs are not in the gate.
+4. **`hast-util-raw` is locked at 9.1.0 beside the forced `parse5` 8.** That pair drops the text that ends a raw HTML
+   block in Markdown; 9.2.2 doesn't. No tracked Markdown file here has such a block today. `npm update hast-util-raw`
+   repairs it.
+5. **For a builder:** `res.end()` on an answer with `connection: close` closes the socket at once; to go on reading,
+   send `content-length: 0` with `flushHeaders()` and call `end()` later (`webhook-http.ts`). Run Prettier on the files
+   you edited before the root gate: `check:fast` covers only `astro check` and ESLint.
+
+**Not tried by briefs 59, 56 and 57:** a phone, the share card in a chat, the bots against a real sender (mock mode).
