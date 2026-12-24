@@ -4,7 +4,7 @@
 call, and this task changes it: it removes sentences about a form, a gallery and a company the site doesn't have, and
 nothing else.
 
-**Depends on:** [task 54](54-words-that-lost-the-space-between-them.md). Both edit the same pages.
+**Depends on:** [task 54](../done/54-words-that-lost-the-space-between-them.md). Both edit the same pages.
 
 **Builder:** Sonnet: sentences to remove by a list.
 

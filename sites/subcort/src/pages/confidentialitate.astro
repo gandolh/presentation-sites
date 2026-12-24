@@ -18,9 +18,9 @@ import { site } from "../content/site";
   <h2>1. Ce date colectăm</h2>
   <p>
     Site-ul Subcort este pur informativ: nu conține formulare, nu cere cont și nu colectează date prin completarea
-    vreunui câmp. Datele cu caracter personal pot ajunge la noi doar dacă <strong>ne contactezi direct</strong>
-    prin telefon sau email, și se rezumă la ce alegi tu să ne comunici: nume, număr de telefon sau adresă de email,
-    detaliile evenimentului (data, locul, numărul de invitați).
+    vreunui câmp. Datele cu caracter personal pot ajunge la noi doar dacă <strong>ne contactezi direct</strong> prin
+    telefon sau email, și se rezumă la ce alegi tu să ne comunici: nume, număr de telefon sau adresă de email, detaliile
+    evenimentului (data, locul, numărul de invitați).
   </p>
 
   <h2>2. Scopul și temeiul prelucrării</h2>
@@ -44,18 +44,16 @@ import { site } from "../content/site";
   <h2>5. Drepturile tale</h2>
   <p>
     Ai dreptul de acces, rectificare, ștergere, restricționare, portabilitate și opoziție, precum și dreptul de a depune
-    o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP,
+    o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP,{" "}
     <a href="https://www.dataprotection.ro" target="_blank" rel="noopener">
       dataprotection.ro
     </a>
-    ). Pentru exercitarea lor, ne poți scrie la
-    <a href={`mailto:${site.legal.dpoEmail}`}>{site.legal.dpoEmail}</a>.
+    ). Pentru exercitarea lor, ne poți scrie la <a href={`mailto:${site.legal.dpoEmail}`}>{site.legal.dpoEmail}</a>.
   </p>
 
   <h2>6. Date de contact operator</h2>
   <p>
-    {site.legal.legalName} · CUI: {site.legal.cui} · Reg. Com.:
-    {site.legal.regNumber} · {site.address}, {site.city}, jud. {site.county} · Email:{" "}
-    <a href={`mailto:${site.email}`}>{site.email}</a>.
+    {site.legal.legalName} · CUI: {site.legal.cui} · Reg. Com.: {site.legal.regNumber} · {site.address}, {site.city},
+    jud. {site.county} · Email: <a href={`mailto:${site.email}`}>{site.email}</a>.
   </p>
 </LegalLayout>

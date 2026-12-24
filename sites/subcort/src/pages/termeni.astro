@@ -11,8 +11,7 @@ import { site } from "../content/site";
 
   <p>
     Acești termeni descriu, cu titlu informativ, modul în care ar funcționa serviciul prezentat pe acest site de către{" "}
-    {site.legal.legalName}
-    („Subcort").
+    {site.legal.legalName} („Subcort").
   </p>
 
   <h2>1. Despre site</h2>
@@ -50,7 +49,7 @@ import { site } from "../content/site";
   <h2>6. ANPC</h2>
   <p>
     Eventualele neînțelegeri se pot soluționa pe cale amiabilă sau prin Soluționarea Alternativă a Litigiilor (SAL),
-    prin platforma ANPC:
+    prin platforma ANPC:{" "}
     <a href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener">
       reclamatiisal.anpc.ro
     </a>
@@ -59,7 +58,7 @@ import { site } from "../content/site";
 
   <h2>7. Contact</h2>
   <p>
-    {site.legal.legalName} · {site.address}, {site.city}, jud. {site.county} · Telefon: {site.phone} · Email:
+    {site.legal.legalName} · {site.address}, {site.city}, jud. {site.county} · Telefon: {site.phone} · Email:{" "}
     <a href={`mailto:${site.email}`}>{site.email}</a>.
   </p>
 </LegalLayout>

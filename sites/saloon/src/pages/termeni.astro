@@ -35,8 +35,8 @@ import { withBase } from "@sites/kit";
       <strong>Sediu:</strong> {site.address}, {site.city}, jud. {site.county}
     </li>
     <li>
-      <strong>Contact:</strong>
-      <a href={`tel:+${site.phoneE164}`}>{site.phone}</a> ·<a href={`mailto:${site.email}`}>{site.email}</a>
+      <strong>Contact:</strong> <a href={`tel:+${site.phoneE164}`}>{site.phone}</a> ·{" "}
+      <a href={`mailto:${site.email}`}>{site.email}</a>
     </li>
   </ul>
 
@@ -49,7 +49,7 @@ import { withBase } from "@sites/kit";
 
   <h2>3. Cum funcționează programarea</h2>
   <p>
-    Mesajele trimise prin butoanele de WhatsApp / telefon reprezintă o<strong>cerere de programare</strong>, nu o
+    Mesajele trimise prin butoanele de WhatsApp / telefon reprezintă o <strong>cerere de programare</strong>, nu o
     programare confirmată automat. O programare se consideră <strong>confirmată</strong> doar după ce primești un
     răspuns de confirmare din partea noastră (de regulă prin WhatsApp sau telefon). Ne rezervăm dreptul de a propune o
     altă dată/oră în funcție de disponibilitate.
@@ -97,7 +97,7 @@ import { withBase } from "@sites/kit";
 
   <h2>8. Protecția datelor</h2>
   <p>
-    Prelucrarea datelor cu caracter personal este descrisă în
+    Prelucrarea datelor cu caracter personal este descrisă în{" "}
     <a href={withBase("/confidentialitate/")}>Politica de confidențialitate</a>, iar utilizarea cookie-urilor în{" "}
     <a href={withBase("/cookie-uri/")}>Politica de cookie-uri</a>.
   </p>
@@ -105,9 +105,8 @@ import { withBase } from "@sites/kit";
   <h2>9. Soluționarea litigiilor</h2>
   <p>
     Pentru orice nemulțumire, te rugăm să ne contactezi mai întâi direct; căutăm întotdeauna o soluție amiabilă. De
-    asemenea, te poți adresa
-    <strong>Autorității Naționale pentru Protecția Consumatorilor (ANPC)</strong>
-    și poți folosi procedura de
+    asemenea, te poți adresa <strong>Autorității Naționale pentru Protecția Consumatorilor (ANPC)</strong> și poți
+    folosi procedura de{" "}
     <a href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener">
       Soluționare Alternativă a Litigiilor (SAL)
     </a>

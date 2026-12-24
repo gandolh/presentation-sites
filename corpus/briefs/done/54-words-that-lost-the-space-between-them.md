@@ -62,3 +62,14 @@ All settled. None is open.
 - The spec passes on all six sites, on the phone and the desktop.
 - The text of the built pages differs from before only by added spaces: 53 of them.
 - `npm run check` exits 0. Deploy step: `saloon`, `auto-service` and `subcort`, the owner's.
+
+## Outcome (2026-12-24)
+
+Built in the commit ending "(brief 54)".
+
+- 53 spaces added: saloon 23, auto-service 22, subcort 8. The text of the built pages before and after differs by those
+  53 insertions and nothing else (mock images, the committed site data).
+- `e2e/floor-words.spec.ts` was red on the three sites before the edits and passes on all six, phone and desktop.
+  It counts "·" and closing punctuation before an element, and reports a boundary once when both elements see it.
+
+**Owner step:** `node cli.ts saloon deploy`, `node cli.ts auto-service deploy` and `node cli.ts subcort deploy`.
