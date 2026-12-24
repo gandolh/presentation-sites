@@ -107,6 +107,9 @@ The only breakpoint that matters is **960 px**: the header, the bottom bar, the 
 - **PomelnicForm:** the note that online sending is off comes first, as the first card over the band; then two name cards
   with tinted heads, then the offering chips beside the optional contact card. No submit while no endpoint is set (the dev
   server keeps its demo submit).
+- **MapConsent (Contact):** the map's card opens with a pin, two sentences and two actions, `Încarcă harta` filled and
+  `Deschide în Google Maps` outlined. Google is asked for nothing before the click, the choice isn't kept, and the map
+  fills the same box.
 - **AnnouncementList / Home news:** a tinted tray with white cards, the pinned lead first with the gold bottom edge.
 - **EmptyState, ErrorLayout, Alert, Badge:** a white card with the glyph in `primary`, the 404 on the slim band, tonal
   alerts without borders, a sentence-case badge.

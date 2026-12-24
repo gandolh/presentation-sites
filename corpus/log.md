@@ -1293,7 +1293,7 @@ Google's map, as the workshop's does. It changes a screen, so the task waits in 
 drawing on the design board. The panel was built in a copy for that drawing and its behaviour checked there. Nothing
 was built in the repo.
 
-- [Task 58](briefs/todo/58-the-parish-map-asks-before-it-loads.md), waits for its drawing, The parish's map asks
+- [Task 58](briefs/done/58-the-parish-map-asks-before-it-loads.md), waits for its drawing, The parish's map asks
   before it loads: the parish's contact page asks Google for nothing until the visitor presses "Încarcă harta". It is
   built after task 53, which owns the same page.
 
@@ -1301,7 +1301,7 @@ was built in the repo.
 
 The owner answered on 2026-12-23: yes to the drawing as drawn, words included.
 
-- [Task 58](briefs/todo/58-the-parish-map-asks-before-it-loads.md): the parish's map asks before it loads. The
+- [Task 58](briefs/done/58-the-parish-map-asks-before-it-loads.md): the parish's map asks before it loads. The
   pictures and their README are in `design/58-the-parish-map-asks-before-it-loads/`, and the task names the drawing.
   It is built after task 53, which owns the same page.
 
@@ -1355,3 +1355,8 @@ one. [Task 57](briefs/done/57-the-parish-shows-no-campaign-until-there-is-a-real
 Five things seen while tasks 59, 56 and 57 were built and checked, none changed: two sources of the workshop's share
 card, browser tests that know no parish site, a browser run not repeated, a locked parser and two notes for a builder.
 [Todo](todos/what-the-413-guarantee-and-campaign-briefs-left.md).
+
+## [2026-12-24] built | Task 58: the parish's map asks first
+
+The contact page asks Google for nothing until the visitor presses "Încarcă harta".
+[Task 58](briefs/done/58-the-parish-map-asks-before-it-loads.md). Waits on a deploy.

@@ -1,6 +1,6 @@
 ---
 summary: The parish template's design system, "The porch notice" since 2026-11-13 (before it Ecclesia Digitalis). Tailwind v4 with Material-3 tokens, the seed-versus-derived token contract, how a church re-skins by tokens alone, what the 2026-11-13 redesign shipped (name band, board, bottom bar) and the max-w guard.
-updated: 2026-11-13
+updated: 2026-12-24
 ---
 
 # Design system — "The porch notice" (before 2026-11-13: "Ecclesia Digitalis")
@@ -138,7 +138,7 @@ The one app, `apps/parohia-harlesti-bacau`, is fully on the M3 system; every pag
 
 The fix also makes the parish's other brand fields live, such as its `surface` `#faf6ef`. Its `site.json` also carried a leftover `fontHeading` (Source Serif 4, the heading default before Cardo) that would have changed its headings; the owner kept Cardo on 2026-11-04 ([decisions](decisions.md)), so the field is gone and the parish's headings use the system's Cardo.
 
-**Contact** = `SectionHeading` + a parish-data `Card` (`church` icon, `<dl>` with tel/mailto links) + a `Card`-framed `mapEmbedUrl` iframe + a `candle`-icon prayer-request form (`Field` × Nume/Email/Mesaj + primary `Button`). The form is **server-light** and shows only when the church email is set: a script builds the `mailto:` address (`lib/prayer-mail.ts`) with the subject and the whole message. Without an email a note stands in its place, saying that sending isn't available yet. No backend is assumed (PCI/independence-safe). **Despre** = diacritic-safe `.cx-prose` (line-height 1.75, token-colored `h2`) + an optional **leadership** grid ordered by `staff.order`.
+**Contact** = `SectionHeading` + a parish-data `Card` (`church` icon, `<dl>` with tel/mailto links) + a `Card` with `MapConsent`, which loads the `mapEmbedUrl` iframe only on a click + a `candle`-icon prayer-request form (`Field` × Nume/Email/Mesaj + primary `Button`). The form is **server-light** and shows only when the church email is set: a script builds the `mailto:` address (`lib/prayer-mail.ts`) with the subject and the whole message. Without an email a note stands in its place, saying that sending isn't available yet. No backend is assumed (PCI/independence-safe). **Despre** = diacritic-safe `.cx-prose` (line-height 1.75, token-colored `h2`) + an optional **leadership** grid ordered by `staff.order`.
 
 The **`staff`** collection (shared `staffSchema`) is **optional**: registered in the app's `content.config.ts`, seeded with placeholder Preot paroh / Consiliul entries; empty or absent → despre renders prose only.
 

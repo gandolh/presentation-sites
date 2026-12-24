@@ -68,6 +68,9 @@ The docs site, the Drawer phone menu and the brand-seed fix are not known to be
 deployed. vps-deploy flipped the churchix docs stack to its Docusaurus asset
 check on 2026-10-21, so the docs deploy can go ahead.
 
+The contact page's map loads only after a click, so Google is asked for nothing when the page opens (brief 58 of the
+monorepo's corpus). Waits on a deploy.
+
 ## AI tells
 
 Brief 06 (2026-12-01, research only) found 30 word changes, 3 look changes and 6 owner calls in the UI text and look; they wait for the owner's go in [ai-tells](ai-tells.md) and [todos/unslop-the-ui.md](../todos/unslop-the-ui.md).

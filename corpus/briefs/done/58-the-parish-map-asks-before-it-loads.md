@@ -171,3 +171,23 @@ All settled. None is open.
   new build with none of the four edited.
 - `bash corpus/lint.sh` in `churchix/` is clean.
 - `npm run check` in `churchix/` exits 0. Deploy step: `churchix`, the owner's.
+
+## Outcome (2026-12-24)
+
+Built in the commit ending "(brief 58)".
+
+- `churchix/packages/ui/src/islands/MapConsent.tsx` stands in the map's card. The iframe comes on a click, takes the
+  focus and lies over the panel, which stays in the layout, so the card keeps its height.
+- The link's address comes from `churchix/packages/ui/src/lib/map-link.ts`, a file the task didn't list: the fallback
+  for an embed address without a `q` needed a test, which code in the page's frontmatter can't have.
+- `churchix/e2e/contact.spec.ts` counts every address asked outside the site, not only Google's.
+
+The page was walked from a built copy at 1280 and 390 px, with every outside address answered by a stand-in. Before the
+click nothing outside the site was asked for. The card was 322 px at 1280 and 342 px at 390, before and after. The
+captures match the drawing's card; under it they show the note that stands in place of the form while the parish has no
+email. The captures were not added to git.
+
+**Not run:** Google's real map after the click, and the real page behind the link. Nothing was asked of Google.
+
+**Owner step:** `node cli.ts churchix deploy` from the vps-deploy checkout, then on the parish's contact page press
+"Încarcă harta" and the link, and see that both show the village.

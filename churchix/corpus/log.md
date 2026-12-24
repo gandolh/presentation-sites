@@ -443,3 +443,8 @@ script the box names Sunday's service. `@churchix/ui` now has Vitest tests, and 
 
 Brief 51 of the monorepo's corpus. When neither way of copying works, `CopyIban` selects the number on the page and
 says so. Tested with `happy-dom`.
+
+## [2026-12-24] done | The parish's map asks before it loads
+
+Brief 58 of the monorepo's corpus. `packages/ui/src/islands/MapConsent.tsx` shows two sentences, a button and a link in
+the map's card, and loads Google's iframe only on a click.

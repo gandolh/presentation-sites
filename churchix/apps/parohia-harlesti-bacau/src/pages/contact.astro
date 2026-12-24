@@ -5,6 +5,8 @@ import Card from "@churchix/ui/components/Card.astro";
 import Field from "@churchix/ui/components/Field.astro";
 import Button from "@churchix/ui/components/Button.astro";
 import Icon from "@churchix/ui/components/Icon.astro";
+import MapConsent from "@churchix/ui/islands/MapConsent.tsx";
+import { mapLink } from "@churchix/ui/lib/map-link.ts";
 import { getSite } from "../lib/site.ts";
 
 const site = await getSite();
@@ -72,13 +74,12 @@ const c = site.contact;
 
       {c.mapEmbedUrl && (
         <Card padding="none" radius="lg" elevation="board" class="min-h-[320px]">
-          <iframe
-            class="block h-[320px] min-h-[320px] w-full border-0 min-[960px]:h-full"
+          <MapConsent
+            client:visible
             src={c.mapEmbedUrl}
+            href={mapLink(c.mapEmbedUrl, `${c.address}, ${c.city}, ${c.country}`)}
             title={`Hartă: ${site.name}`}
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
+          />
         </Card>
       )}
     </div>
