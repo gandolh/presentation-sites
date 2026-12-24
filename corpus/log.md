@@ -1360,3 +1360,8 @@ card, browser tests that know no parish site, a browser run not repeated, a lock
 
 The contact page asks Google for nothing until the visitor presses "Încarcă harta".
 [Task 58](briefs/done/58-the-parish-map-asks-before-it-loads.md). Waits on a deploy.
+
+## [2026-12-24] todo | What the parish map brief left
+
+Three lines under the 413, guarantee and campaign briefs' list: the real map is still to be looked at after the deploy.
+[Todo](todos/what-the-413-guarantee-and-campaign-briefs-left.md).

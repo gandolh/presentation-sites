@@ -22,3 +22,12 @@ Seen by the builder of briefs 59, 56 and 57 and by the check after them. None of
    you edited before the root gate: `check:fast` covers only `astro check` and ESLint.
 
 **Not tried by briefs 59, 56 and 57:** a phone, the share card in a chat, the bots against a real sender (mock mode).
+
+**Left by brief 58 (the parish's map asks first):**
+
+- Google's own map and the page the link opens were answered by a stand-in in every test. After the deploy: press
+  "Încarcă harta" and the link on the parish's contact page, and see that both show the village.
+- The drawing has the prayer form under the map's card; the page shows the note that messages can't be sent yet,
+  because today's content has no address to send them to.
+- For a builder: the floor and layout specs under `churchix/e2e` run on the Astro dev server their config starts, so
+  "passes on the new build" means the new source, not `dist/`.
