@@ -1323,3 +1323,14 @@ beside a tag, so `{" "}` goes at such a place; a floor spec, `e2e/floor-words.sp
 
 The auto-service legal pages no longer speak of a form, Formspree, offers consent or a gallery the site doesn't have,
 and the salon's skip link works on its legal pages. [Task 55](briefs/done/55-the-workshops-legal-pages-describe-the-site-that-exists.md). Waits on a deploy.
+
+## [2026-12-24] filed | Task 59: the 413 reaches the sender of a body that is too large
+
+The salon bots' test for a streamed body over the limit fails about two times in ten with a reset connection, and the
+root check with it. The server closes before the sender has read the 413.
+[Task 59](briefs/todo/59-the-413-reaches-the-sender-of-a-body-that-is-too-large.md) makes it wait for the sender.
+
+## [2026-12-24] todo | What the prayer-request and legal-page briefs left
+
+Five things the builder of tasks 53, 54 and 55 saw and did not change, and what those tasks did not try.
+[Todo](todos/what-the-prayer-request-and-legal-page-briefs-left.md).
