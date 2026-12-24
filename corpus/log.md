@@ -1383,3 +1383,26 @@ and the files of seven docs sites and eight sites are byte for byte the same as 
 Five things the builder of task 60 noticed: the decisions page is at the lint's limit, a docs build over a warm cache
 differs from the first, two stray folders, the README's table has no row for the new folder, and `churchix/`'s log
 has no entry. [The todo](todos/what-the-domutils-brief-left.md).
+
+## [2026-12-24] todo | Tasks 61 to 67 filed: the open todos become briefs
+
+The owner had the Backlog's open todos read on 2026-12-24 and asked for every item to be built, with two rules: stored
+data stays as it is, and a person sees no difference without an approved drawing. Each item was checked again in the
+code before it became a brief. Nothing was built.
+
+- [Task 61](briefs/todo/61-the-workshops-share-card-has-one-source.md), The workshop's share card has one source: the
+  workshop's share card is drawn from one page only; the old SVG beside it is gone.
+- [Task 62](briefs/todo/62-the-raw-html-parser-moves-to-9-2-2.md), The raw HTML parser moves to 9.2.2: hast-util-raw
+  moves to 9.2.2, which reads raw HTML with the forced parse5 8.
+- [Task 63](briefs/todo/63-the-words-check-reads-plain-text-too.md), The words check reads plain text too: the browser
+  check for glued words also reads plain text, where two values stand side by side.
+- [Task 64](briefs/todo/64-the-parishs-pages-are-read-for-glued-words.md), The parish's pages are read for glued
+  words: the parish's browser tests look for glued words too.
+- [Task 65](briefs/todo/65-the-prayer-form-has-a-test-with-an-address-set.md), The prayer form has a test with an
+  address set: a browser test runs the parish's contact page with an email address set and reads the mail it opens.
+- [Task 66](briefs/blocked/66-without-scripts-the-parish-gives-its-address-not-a-form.md), waits for its drawing,
+  Without scripts the parish gives its address, not a form: with scripts off the parish's contact page gives the email
+  address in place of a form that opens an empty mail.
+- [Task 67](briefs/todo/67-the-decisions-page-gets-room-and-the-readme-its-rows.md), The decisions page gets room and
+  the README its rows: the decisions about docs and corpora have a page of their own, and the README names every
+  vendored folder and site.

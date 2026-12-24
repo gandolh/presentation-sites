@@ -45,6 +45,11 @@ first.
 - Images resolve by logical name through each site's `src/content/images.ts`,
   so a grep for a file name reports a used image as unused.
 - `vendor/house-style/` is a generated copy. Never edit it.
+- `check:fast` runs only the type check and ESLint. Run Prettier on the files
+  you edited before the root gate.
+- To compare a docs build before and after, delete `.docusaurus/` and the docs
+  site's `node_modules/.cache` before both builds: over a warm cache one
+  script gets other variable names.
 
 ## Hard rules
 

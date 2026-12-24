@@ -71,6 +71,8 @@ PUBLIC_SITE_WIP=1 npm run build -w apps/<church>   # build with the "Site în lu
 > that is served by Caddy on the VPS; the build+upload tooling and the server
 > config live outside this repo.
 
+> The browser specs (`npm run test:e2e`) run on the Astro dev server that their config starts, not on `dist/`.
+
 > npm workspaces has no built-in "build only changed packages" filter. If CI build time becomes a problem as churches multiply, introduce Turborepo (deferred for now).
 
 ## Romania-specific things not to forget

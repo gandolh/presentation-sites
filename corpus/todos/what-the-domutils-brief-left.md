@@ -1,11 +1,13 @@
 ---
 title: What the domutils brief left
 created: 2026-12-24
-status: open
+status: promoted
 tags: [docs, corpus]
 ---
 
 # What the domutils brief left
+
+Promoted on 2026-12-24 to [task 67](../briefs/todo/67-the-decisions-page-gets-room-and-the-readme-its-rows.md).
 
 Seen by the builder of task 60. None of it was changed.
 
