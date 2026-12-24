@@ -1377,3 +1377,9 @@ the same. [Task 60](briefs/done/60-the-docs-build-takes-domutils-through-a-layer
 Both lockfiles take the fixed `domutils` through `vendor/domutils-compat/`. The audits went from 36 and 34 high to 0,
 and the files of seven docs sites and eight sites are byte for byte the same as before.
 [Task 60](briefs/done/60-the-docs-build-takes-domutils-through-a-layer-of-our-own.md). Nothing waits on a deploy.
+
+## [2026-12-24] todo | What the domutils brief left
+
+Five things the builder of task 60 noticed: the decisions page is at the lint's limit, a docs build over a warm cache
+differs from the first, two stray folders, the README's table has no row for the new folder, and `churchix/`'s log
+has no entry. [The todo](todos/what-the-domutils-brief-left.md).
