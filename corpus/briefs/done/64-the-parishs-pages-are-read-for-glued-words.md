@@ -73,3 +73,21 @@ All settled. None is open.
   step 3.
 - The built pages with today's content are the same before and after, byte for byte.
 - `npm run check` exits 0 in `churchix/`.
+
+## Outcome (2026-12-25)
+
+Built in the commit ending "(brief 64)".
+
+- `churchix/e2e/floor-words.spec.ts` is the root's spec with `open` and `pagesOf` of its neighbours and an empty list of
+  names. It passed at once on every page, on the phone and the desktop.
+- **Step 2.** With the space between the town and the country out of the footer, the plain-text test failed on all 11
+  pages it reads: `/`, `/despre`, `/program`, `/anunturi`, its two announcements, `/pomelnice`, `/contact`, `/donatii`,
+  `/termeni` and `/confidentialitate`, each with `jud. Bacău,|România`. With the comma out too it said
+  `jud. Bacău|România`, which is the third shape.
+- **Step 3.** With a made-up word, number and sum, `/donatii` read "Trimite BISERICAla numărul 8800 pentru a dona 2 euro."
+  and reads "Trimite BISERICA la numărul 8800 pentru a dona 2 euro." now, at 1280 and 390 px. That content isn't in git.
+- `GivingChannels.astro` gained one space. Prettier then moved the line break after "la numărul".
+- With today's content the 31 built files are the same before and after, byte for byte.
+- `npm run test:e2e` in `churchix/`: 105 passed, 53 skipped by design, none failed. That run held task 65's spec too.
+
+**Owner step:** `node cli.ts churchix deploy`, with the next change to the parish's site. No page changed.

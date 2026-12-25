@@ -1396,7 +1396,7 @@ code before it became a brief. Nothing was built.
   moves to 9.2.2, which reads raw HTML with the forced parse5 8.
 - [Task 63](briefs/done/63-the-words-check-reads-plain-text-too.md), The words check reads plain text too: the browser
   check for glued words also reads plain text, where two values stand side by side.
-- [Task 64](briefs/todo/64-the-parishs-pages-are-read-for-glued-words.md), The parish's pages are read for glued
+- [Task 64](briefs/done/64-the-parishs-pages-are-read-for-glued-words.md), The parish's pages are read for glued
   words: the parish's browser tests look for glued words too.
 - [Task 65](briefs/todo/65-the-prayer-form-has-a-test-with-an-address-set.md), The prayer form has a test with an
   address set: a browser test runs the parish's contact page with an email address set and reads the mail it opens.
@@ -1444,3 +1444,9 @@ its text now; the docs build dropped it before. The seven docs sites read the sa
 A second test in `e2e/floor-words.spec.ts` reads the plain text of every page on the six sites and fails on a word glued
 to a bracket, to a comma or a closing mark before it, or run together at a capital. No page had one.
 [Task 63](briefs/done/63-the-words-check-reads-plain-text-too.md).
+
+## [2026-12-25] built | Task 64: the parish's pages are read for glued words
+
+`churchix/e2e/floor-words.spec.ts` reads every page of the parish for words that lost their space, and found none. The
+SMS sentence, which no page shows yet, has the space it lacked.
+[Task 64](briefs/done/64-the-parishs-pages-are-read-for-glued-words.md).

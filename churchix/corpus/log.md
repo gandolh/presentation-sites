@@ -448,3 +448,8 @@ says so. Tested with `happy-dom`.
 
 Brief 58 of the monorepo's corpus. `packages/ui/src/islands/MapConsent.tsx` shows two sentences, a button and a link in
 the map's card, and loads Google's iframe only on a click.
+
+## [2026-12-25] done | The pages are read for glued words
+
+Brief 64 of the monorepo's corpus. `e2e/floor-words.spec.ts` fails on a word that lost the space beside it. The SMS
+sentence in `GivingChannels.astro` got the one it lacked.
