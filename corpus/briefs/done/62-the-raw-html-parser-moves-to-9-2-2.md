@@ -60,3 +60,22 @@ All settled. None is open.
   committed.
 - The built pages are the same before and after, apart from hashed file names.
 - `npm run check` exits 0, at the root and in `churchix/`.
+
+## Outcome (2026-12-25)
+
+Built in the commit ending "(brief 62)".
+
+- No page or decision in either corpus pins `hast-util-raw` or `parse5`. The `parse5` 8 override is there because
+  `cheerio` still asks for 7 (2026-12-22 in `corpus/log.md`).
+- `npm update hast-util-raw` moved one entry in each lockfile, 9.1.0 to 9.2.2: the version, its address and hash, and its
+  own `parse5` range, `^7.0.0` to `^8.1.0`. No other package moved and no `package.json` changed.
+- `npm ls hast-util-raw` shows 9.2.2 and exits 0 at the root and in `churchix/`; `npm ls domutils` exits 0 in both.
+- A scratch page that ends in `<div>y`, built through the docs sites of tavi and of `churchix/`: `<div>` and nothing in
+  it before, `<div>y` after. The page isn't in git.
+- **The built pages read the same, and 43 of 84 differ in blank lines.** Seven docs sites were built before and after
+  from clean caches, 343 files each time. The old pair pushed the line breaks inside a Markdown table out in front of it,
+  13 to 125 empty lines in 58 places. The new one leaves them out. With the blank lines collapsed and the hashes in file
+  names set aside, all 84 pages are the same byte for byte. In the scripts only the minifier's one-letter names differ.
+- `npm run check` exits 0 in `churchix/`.
+
+Nothing waits on a deploy.

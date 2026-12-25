@@ -1392,7 +1392,7 @@ code before it became a brief. Nothing was built.
 
 - [Task 61](briefs/done/61-the-workshops-share-card-has-one-source.md), The workshop's share card has one source: the
   workshop's share card is drawn from one page only; the old SVG beside it is gone.
-- [Task 62](briefs/todo/62-the-raw-html-parser-moves-to-9-2-2.md), The raw HTML parser moves to 9.2.2: hast-util-raw
+- [Task 62](briefs/done/62-the-raw-html-parser-moves-to-9-2-2.md), The raw HTML parser moves to 9.2.2: hast-util-raw
   moves to 9.2.2, which reads raw HTML with the forced parse5 8.
 - [Task 63](briefs/todo/63-the-words-check-reads-plain-text-too.md), The words check reads plain text too: the browser
   check for glued words also reads plain text, where two values stand side by side.
@@ -1432,3 +1432,9 @@ says the code enforces it. The bots have never been live, so nothing was spent. 
 `og-image.svg` and the code that drew it are gone from `sites/auto-service`; the PNG, captured from
 `scripts/og-card.html`, is the only card. The built site is otherwise the same, byte for byte.
 [Task 61](briefs/done/61-the-workshops-share-card-has-one-source.md).
+
+## [2026-12-25] built | Task 62: the raw HTML parser moves to 9.2.2
+
+`hast-util-raw` 9.1.0 to 9.2.2 in both lockfiles, and nothing else. A raw HTML block in Markdown that ends in text keeps
+its text now; the docs build dropped it before. The seven docs sites read the same.
+[Task 62](briefs/done/62-the-raw-html-parser-moves-to-9-2-2.md).
