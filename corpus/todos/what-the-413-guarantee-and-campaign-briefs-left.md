@@ -4,7 +4,7 @@ created: 2026-12-24
 status: promoted
 ---
 
-Promoted on 2026-12-24 to [task 61](../briefs/todo/61-the-workshops-share-card-has-one-source.md), [task
+Promoted on 2026-12-24 to [task 61](../briefs/done/61-the-workshops-share-card-has-one-source.md), [task
 62](../briefs/todo/62-the-raw-html-parser-moves-to-9-2-2.md) and [task
 64](../briefs/todo/64-the-parishs-pages-are-read-for-glued-words.md).
 

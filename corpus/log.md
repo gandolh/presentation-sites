@@ -1390,7 +1390,7 @@ The owner had the Backlog's open todos read on 2026-12-24 and asked for every it
 data stays as it is, and a person sees no difference without an approved drawing. Each item was checked again in the
 code before it became a brief. Nothing was built.
 
-- [Task 61](briefs/todo/61-the-workshops-share-card-has-one-source.md), The workshop's share card has one source: the
+- [Task 61](briefs/done/61-the-workshops-share-card-has-one-source.md), The workshop's share card has one source: the
   workshop's share card is drawn from one page only; the old SVG beside it is gone.
 - [Task 62](briefs/todo/62-the-raw-html-parser-moves-to-9-2-2.md), The raw HTML parser moves to 9.2.2: hast-util-raw
   moves to 9.2.2, which reads raw HTML with the forced parse5 8.
@@ -1426,3 +1426,9 @@ subcort's Plex Sans, churchix's shared `astro.config` and `theme.css`, 47 bot te
 
 Found while checking: the saloon bots' `ADS_LIFETIME_CAP_MINOR` is read and never used, though `COMPLIANCE.md` rule 7
 says the code enforces it. The bots have never been live, so nothing was spent. The README says so; the code is as it was.
+
+## [2026-12-25] built | Task 61: the workshop's share card has one source
+
+`og-image.svg` and the code that drew it are gone from `sites/auto-service`; the PNG, captured from
+`scripts/og-card.html`, is the only card. The built site is otherwise the same, byte for byte.
+[Task 61](briefs/done/61-the-workshops-share-card-has-one-source.md).

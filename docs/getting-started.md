@@ -55,7 +55,7 @@ Real photos live in `public/images/real/`, also gitignored. Each site addresses 
 - **auto-service** asks for real photos too, but lists none, so it looks the same either way. It draws its workshop instead. Its mock variants match the salon's: `npm run auto-service -- dev:mock`, `npm run auto-service:build:mock`.
 - **subcort**, **tractari** and **design-study** use placeholders or drawings by default.
 
-`npm run saloon:placeholders` regenerates the salon's SVG placeholders, and the same script exists for `auto-service` and `design-study`. `npm run subcort:og` redraws subcort's social card.
+`npm run saloon:placeholders` regenerates the salon's SVG placeholders, and `design-study` has the same script. `npm run auto-service:placeholders` writes the workshop's favicon. `npm run subcort:og` redraws subcort's social card.
 
 ## Build
 

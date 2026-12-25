@@ -70,3 +70,18 @@ All settled. None is open.
 - `git status` after the script's run shows no change in the favicon and no new file.
 - The site built with the mock images before and after has the same files, byte for byte, apart from the SVG card.
 - `npm run check` exits 0. Deploy step: `auto-service`, with the next one that goes out.
+
+## Outcome (2026-12-25)
+
+Built in the commit ending "(brief 61)".
+
+- No page, style, script or test asks for the SVG, in the source or in the built files of the seven sites.
+- `gen-placeholders.mjs` writes the favicon only, 41 lines where there were 121. Gone with the card: `ogCard`, `dial`,
+  `mSegments`, six colours and the images folder's line. After a run `git status` shows no change in
+  `public/favicon.svg` and no new file.
+- The site built with the mock images: 23 files before, 22 after. The SVG is the only difference; the other 22 are the
+  same byte for byte.
+- `docs/getting-started.md` says the script writes the workshop's favicon. The site's README had no line about it any
+  more: it was written again earlier the same day.
+
+**Owner step:** `node cli.ts auto-service deploy`, with the next change to that site. No page changed.
