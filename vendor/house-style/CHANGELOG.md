@@ -4,6 +4,87 @@ house-style's versions, newest first. Each section is the upgrade note for a
 repo moving to that version: what changed, and what to fix before syncing it.
 Tags are `house-style-v<version>`.
 
+## 1.11.2 (2026-12-22)
+
+Fixes `check-models`, where two runs of TLC at once could write the same file in the system's temporary folder and one
+ended in "did not finish". Each run has a temporary folder of its own now. No rule, preset, pin or `houseStyle()`
+default changed.
+
+To move a repo from 1.11.1:
+
+1. `npm run house-style:sync -- house-style-v1.11.2`.
+2. Drop a `JAVA_TOOL_OPTIONS=-Djava.io.tmpdir=...` put in front of a model run for this.
+
+## 1.11.1 (2026-12-22)
+
+Fixes rule 11 in `check-base-ui`, which missed three kinds of native dialog. No rule, preset, pin or `houseStyle()` default
+changed.
+
+- `a ? confirm("Delete?") : false` was read as a definition, because a colon follows the call.
+- After `useState({ alert: false })` every `alert("x")` in the file passed: any object argument counted as a parameter.
+- A prop renamed away (`{ confirm: sure }`) still counted as a local `confirm`.
+
+A plain parameter and a prop with a default, `(confirm) =>` and `{ alert = log }`, are the file's own names now, so they
+no longer report.
+
+To move a repo from 1.11.0:
+
+1. `npm run house-style:sync -- house-style-v1.11.1`.
+2. `npm run check:conventions`. A new rule 11 finding is a native dialog that was always there.
+
+## 1.11.0 (2026-12-22)
+
+Ships `bin/check-models.mjs`, for a repo with a TLA+ model of its own code in `.claude/skills/verify-<subsystem>/`. No
+rule, preset, pin or `houseStyle()` default changed, and in a repo without a model the script says so and exits 0.
+
+- With no argument it fails when a file a model covers, or the model, changed since someone confirmed it. No Java.
+- `run [<skill>]` checks every config with TLC 1.7.4 and compares the result with the one `model.json` records.
+  `sync <skill>` does that and records the covered files' contents. Both need Java 11 or later.
+
+The rules for writing a model are in the house-style skill's `references/state-machines.md`.
+
+To move a repo from 1.10.0 or 1.10.1:
+
+1. `npm run house-style:sync -- house-style-v1.11.0`. From 1.10.0, do 1.10.1's step 2 too.
+2. With its first model, a repo adds `&& node vendor/house-style/bin/check-models.mjs` to `check:conventions`.
+
+## 1.10.1 (2026-12-22)
+
+Fixes the scanner both checkers read source through (`maskSource`). It took an apostrophe in JSX text (`don't`,
+`{name}'s`, `</b>'s`) for the start of a string, which hid the rest of that line. So `check-base-ui` missed what came
+after it: rule 18 did not report `outline-none` and `focus-visible:outline-2` split over a `cn()`, for one. A quote that
+touches a word, a `}` or a closing tag is now read as text. No rule, preset, pin or `houseStyle()` default changed.
+
+To move a repo from 1.10.0:
+
+1. `npm run house-style:sync -- house-style-v1.10.1`.
+2. `npm run check:conventions`. A new finding sits on a line with an apostrophe in its text, and was always there.
+
+## 1.10.0 (2026-12-21)
+
+Ships `bin/check-fast.mjs`, the ESLint half of `check:fast`, so a repo stops carrying its own copy. No rule, preset, pin
+or `houseStyle()` default changed, so a sync adds no findings.
+
+On 2026-12-21 there were 23 copies of that script in two shared forms (15 without `--relative`, 5 with it) and three of
+a repo's own (imbatranimOS adds a turbo typecheck, presentation-sites picks workspaces, Lectern skips `vendor/`). The
+vendored script is the `--relative` form: ESLint on the JS and TS files (`.js`, `.jsx`, `.ts`, `.tsx` and their `c` and
+`m` variants) that `git diff --name-only --relative HEAD` and the untracked files name, skipping any that no longer
+exist. It exits 0 when none is left, otherwise with ESLint's exit code. At a repo's root it does what the other form
+does, and from a folder inside the repo it sees that folder's own paths. It runs no typecheck: the repo's `check:fast`
+keeps `npm run typecheck && ` in front, because each repo's typecheck differs.
+
+To move a repo from 1.9.0:
+
+1. `npm run house-style:sync -- house-style-v1.10.0`.
+2. `check` calls `node vendor/house-style/bin/check.mjs` with the repo's own steps, and the repo's own
+   `scripts/check.mjs` goes (1.4.0's steps 2 and 3, which most repos skipped).
+3. `check:fast` is `npm run typecheck && node vendor/house-style/bin/check-fast.mjs`, and the repo's own
+   `scripts/check-fast.mjs` goes, when it is one of the two shared forms. A repo whose copy does more (imbatranimOS,
+   presentation-sites, Lectern) keeps its own.
+4. knip: a repo whose `entry` lists `scripts/*.{js,mjs,ts}` only to keep `check-fast.mjs` used can drop that line
+   when the folder has nothing else.
+5. `npm run check`, then `npm run check:fast` with one file changed.
+
 ## 1.9.0 (2026-12-14)
 
 Two pins move, for known faults in what they bring. No rule, preset, `houseStyle()` default or `tsconfig.base.json` flag

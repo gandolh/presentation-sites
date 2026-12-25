@@ -31,9 +31,13 @@ const DESCRIPTIONS = {
   ".dependency-cruiser.cjs": "The dependency-cruiser preset: cycles, unresolvable imports, feature boundaries",
   "bin/check.mjs":
     "The one-pass gate runner: each repo's `check` script calls it (`node vendor/house-style/bin/check.mjs <steps>`)",
+  "bin/check-fast.mjs":
+    "The ESLint half of `check:fast`: each repo's script calls it after its typecheck (`node vendor/house-style/bin/check-fast.mjs`)",
   "bin/sync.mjs": "This sync (`npm run house-style:sync`)",
   "bin/check-base-ui.mjs": "The Base UI and Tailwind checker, run by `check:conventions`",
   "bin/check-structure.mjs": "The code-structure checker, run by `check:conventions`",
+  "bin/check-models.mjs":
+    "The model checker's runner, run by `check:conventions`: fails when code a TLA+ model describes has changed",
   "bin/conventions.mjs": "What the two checkers share: reading `conventions.json`, walking the roots, the report",
   "conventions.schema.json": "The JSON Schema of `conventions.json`, for editors",
   "CHANGELOG.md": "The upgrade notes, one section per version",
