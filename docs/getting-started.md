@@ -121,7 +121,7 @@ bash corpus/lint.sh      # health check for the project wiki
 
 `npm run check:fast` is the quick subset, and Claude Code's Stop hook runs it. The setup and its exceptions are on [decisions-house-style.md](../corpus/wiki/decisions-house-style.md).
 
-`npm run test:e2e` starts one dev server per site on ports 4701 to 4704 and runs every spec at phone and desktop size. Build the sites first, because the contrast spec reads `dist/` (`npm run saloon:build:mock` and `npm run auto-service:build:mock` where the real photos are missing). `SITES=tractari npm run test:e2e` runs one site. What each spec covers: [architecture.md](architecture.md).
+`npm run test:e2e` starts one dev server per site on ports 4701 to 4706 and runs every spec at phone and desktop size. Build the sites first, because the contrast spec reads `dist/` (`npm run saloon:build:mock` and `npm run auto-service:build:mock` where the real photos are missing). `SITES=tractari npm run test:e2e` runs one site. What each spec covers: [architecture.md](architecture.md).
 
 ## Deploy
 

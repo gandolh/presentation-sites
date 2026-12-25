@@ -7,7 +7,7 @@ tags: [docs, corpus]
 
 # What the domutils brief left
 
-Promoted on 2026-12-24 to [task 67](../briefs/todo/67-the-decisions-page-gets-room-and-the-readme-its-rows.md).
+Promoted on 2026-12-24 to [task 67](../briefs/done/67-the-decisions-page-gets-room-and-the-readme-its-rows.md).
 
 Seen by the builder of task 60. None of it was changed.
 

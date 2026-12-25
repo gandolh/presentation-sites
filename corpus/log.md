@@ -1403,7 +1403,7 @@ code before it became a brief. Nothing was built.
 - [Task 66](briefs/done/66-without-scripts-the-parish-gives-its-address-not-a-form.md), waits for its drawing,
   Without scripts the parish gives its address, not a form: with scripts off the parish's contact page gives the email
   address in place of a form that opens an empty mail.
-- [Task 67](briefs/todo/67-the-decisions-page-gets-room-and-the-readme-its-rows.md), The decisions page gets room and
+- [Task 67](briefs/done/67-the-decisions-page-gets-room-and-the-readme-its-rows.md), The decisions page gets room and
   the README its rows: the decisions about docs and corpora have a page of their own, and the README names every
   vendored folder and site.
 
@@ -1462,3 +1462,10 @@ browser is asked to open. The page didn't change.
 On the parish's contact page, with an address set and no scripts, one sentence with the address stands where the prayer
 form was: its own submit opened an empty mail. It looks as drawn, and nothing changes with scripts on.
 [Task 66](briefs/done/66-without-scripts-the-parish-gives-its-address-not-a-form.md). Waits on a deploy of churchix.
+
+## [2026-12-25] built | Task 67: the decisions page gets room and the README its rows
+
+Four sections about where docs live moved whole from `decisions.md` to
+[decisions-docs.md](wiki/decisions-docs.md). The README and `docs/` name every vendored folder, seven sites and the six
+under `e2e/`. Two stray cache folders are gone.
+[Task 67](briefs/done/67-the-decisions-page-gets-room-and-the-readme-its-rows.md).

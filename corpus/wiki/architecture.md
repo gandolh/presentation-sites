@@ -1,6 +1,6 @@
 ---
 summary: How this workspace is put together — the sites/ + packages/ layout, the per-site docs-sites, what @sites/kit shares, the shared Astro/Tailwind shape, the mock-vs-real image pipeline, the gitignored real-data split, and where deploy lives.
-updated: 2026-11-24
+updated: 2026-12-25
 ---
 
 # Architecture
@@ -135,7 +135,7 @@ One shape per project, so a fresh reader never has to guess:
 `corpus/` at the root is this workspace. churchix runs a second one with the
 same shape at [`churchix/corpus/`](../../churchix/corpus/index.md), scoped to
 churchix. Per-site knowledge for the marketing sites is `docs/`. See
-[decisions.md](decisions.md).
+[decisions-docs.md](decisions-docs.md).
 
 ## churchix — the exception
 

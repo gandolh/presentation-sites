@@ -69,7 +69,9 @@ npm run churchix -- dev:bac
 | `sites/` | One folder per site, each with its own README, PRODUCT.md and DESIGN.md |
 | `packages/site-kit/` | The code the sites share |
 | `churchix/` | The parish platform |
-| `e2e/` | The browser tests |
+| `e2e/` | The browser tests of six sites; the design study has none and churchix keeps its own |
+| `vendor/house-style/` | The shared format and lint rules, a generated copy |
+| `vendor/domutils-compat/`, `churchix/vendor/domutils-compat/` | A small layer that lets the docs builds use the fixed `domutils` |
 | `design/` | The sketches the designs were picked from |
 | `docs/` | Setup, architecture, how to add a site, and the images used here |
 | `corpus/` | The repo's wiki: decisions, status and the briefs that built it |

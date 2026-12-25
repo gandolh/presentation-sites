@@ -1,6 +1,6 @@
 ---
 summary: Where each site stands (updated 2026-11-28: saloon, auto-service, subcort and tractari are redesigned and live since the 2026-11-28 rollout; tavi, a new English watch site, is built (briefs 09-21; the README, PRODUCT.md, DESIGN.md, social card and docs site are done): its workspace, page frame, checks, part table, the hero, the contents band and the footer exist, the rollout put them live, chapter 1 runs on the chapter engine with its Wind and Take apart, chapters 3 and 4 are drawn by a clock-driven frame loop, the 3D movement replaces the drawing on the hero and in chapter 5, chapter 5 takes it apart in seven steps with labels, a parts list on phones and turning, chapter 6 draws Tavi's bench and tools from a tool table, and a Sound toggle ticks a synthesised beat while chapter 5's Wind runs the spring down); design-study's mockup library and five new styles are researched (brief 29, 2026-12-04) and filed as briefs 31-39, every style has its library page since brief 35 (2026-12-04), briefs 36 to 38 added Painterly Anime, Bento Grid, Material 3 Expressive, Y2K Chrome and Pixel Art, and brief 39 renamed the study "Nineteen Renderings" (2026-12-05, Ready for deploy), the recent work per area, and what this root corpus does versus the per-site docs. The living dashboard: start here after a break. imbatranimos, an English page for ImbatranimOS, the owner's web desktop, was built on 2026-12-22 (brief 47) and waits on a deploy.
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Status — 2026-11-02
@@ -110,4 +110,4 @@ numbering restarted at 01 on 2026-11-02 (see
 Every project now uses one shape: `README.md` + `PRODUCT.md` + `DESIGN.md` at its
 root, everything else under `docs/`. This corpus owns the *monorepo* layer and
 links down; it does not duplicate per-site content. See
-[decisions.md](decisions.md) for why `corpus` names only this workspace.
+[decisions-docs.md](decisions-docs.md) for why `corpus` names only this workspace.

@@ -86,3 +86,25 @@ them.
   `scripts/`.
 - `git status --ignored` differs from before only by the two folders.
 - `npm run check` exits 0.
+
+## Outcome (2026-12-25)
+
+Built in the commit ending "(brief 67)".
+
+- `corpus/wiki/decisions-docs.md` holds the four sections whole. The lines taken out of `decisions.md` and the lines
+  under the new page's first paragraph are the same set, shown with `sort` and `diff`. No line is lost. `decisions.md`
+  has 151 body lines, where it had 199, with a short section that links to the new page.
+- The links in "Where the docs live" of `architecture.md` and at the end of `status.md` go to the new page.
+- **The README had been written again on 2026-12-25,** after this brief was filed. Its row of `sites/` names no site any
+  more, so nothing was missing there. It got a row for `vendor/house-style/`, one for the two `domutils-compat` folders,
+  and the row of `e2e/` says six sites.
+- `docs/architecture.md` says seven sites, with imbatranimos, and six in `e2e/` on the ports 4701 to 4706. It names the
+  words check and `vendor/domutils-compat/`. `docs/getting-started.md` has the ports.
+- `churchix/corpus/log.md` has its entry for brief 60, dated 2026-12-24, before those of 2026-12-25.
+- The two folders held 32 files each, all in `.astro` or `node_modules`, and are gone. `git status --ignored` differs by
+  them and by `churchix/packages/ui/node_modules/`, a cache that the test step of `churchix/`'s own check writes.
+- Every folder in the README's table exists. The table leaves out `scripts/` and the two dot folders, `.claude/` and
+  `.vscode/`.
+- `npm run check` exits 0 at the root, and both corpus lints pass.
+
+Nothing waits on a deploy.

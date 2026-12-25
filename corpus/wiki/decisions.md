@@ -1,6 +1,6 @@
 ---
-summary: Locked structural choices for this monorepo — self-contained sites, deploy living elsewhere, env-driven base paths, the mock/real image split, and gitignored business data. The islands' icon and Base UI calls are on decisions-ui.md, the house style and its checks on decisions-house-style.md, the tavi site's calls on decisions-tavi.md. Do not relitigate without a log entry.
-updated: 2026-12-24
+summary: Locked structural choices for this monorepo — self-contained sites, deploy living elsewhere, env-driven base paths, the mock/real image split, and gitignored business data. The islands' icon and Base UI calls are on decisions-ui.md, the house style and its checks on decisions-house-style.md, the tavi site's calls on decisions-tavi.md, where docs live and who owns them on decisions-docs.md. Do not relitigate without a log entry.
+updated: 2026-12-25
 ---
 
 # Decisions
@@ -89,22 +89,10 @@ committed and documents every field.
 addresses, phone numbers and IBANs shouldn't be in a public repo. The example
 file keeps the shape reviewable without exposing the values.
 
-## One doc shape per project; "corpus" names only this workspace
+## Where docs live, and who owns them
 
-**2026-08-23** — Every project carries `README.md` + `PRODUCT.md` + `DESIGN.md`
-at its root and everything else under `docs/`. The per-site `corpus/` directories
-became `docs/`, and `churchix/docs/corpus/` became `churchix/docs/wiki/`.
-
-*Rejected:* leaving each project's docs in the shape it grew into; renaming the
-root workspace instead.
-*Why:* "corpus" had come to mean three different things — the skill workspace at
-the root, the Romanian business docs in two sites, and churchix's wiki. The
-tooling reads `corpus/` as one specific shape, so the collision actively misled
-it. Freeing the word cost only renames. Files whose names collided were renamed
-for the job they actually do (`sites/saloon/docs/DESIGN.md` → `docs/tokens.md`, a
-token export, not the impeccable design doc; `sites/auto-service/docs/PRODUCT.md` →
-`docs/brief.md`). `PRODUCT.md` and `DESIGN.md` keep their exact names at each
-project root because impeccable reads them there.
+One doc shape per project, churchix's own rules and corpus, and the docs sites
+inside the sites live in [decisions-docs.md](decisions-docs.md).
 
 ## Shared code lives in `@sites/kit`, and the bar is "identical, not similar"
 
@@ -160,44 +148,8 @@ the override `$domutils` and `npm install` twice. `npm ls domutils` is the proof
 **2026-11-24** — The watch site's calls (English and light only, the stack, the one part table, the fallback ladder,
 the owner's defaults) live in [decisions-tavi.md](decisions-tavi.md).
 
-## churchix governs itself
-
-**2026-06** — `churchix/` keeps its own `CLAUDE.md`, its own `docs/corpus/`, and
-its own npm-workspaces monorepo.
-
-*Rejected:* folding churchix's docs into this corpus.
-*Why:* it is a *product* with its own decision surface (giving, i18n, Orthodox
-domain rules), not a marketing site. Its docs are far larger than every other
-site's combined; merging them would blow this corpus's retrieval budget.
-
-## churchix runs its own corpus; the finished sites keep checklists
-
-**2026-10-06** (owner) — churchix adopts the corpus-flow lifecycle *inside*
-`churchix/` (built 2026-10-07): its
-numbered `docs/todo/` items become briefs with done/superseded folders, a log
-and a lint. This extends "churchix governs itself" rather than revising it; the
-corpus is churchix's own, not this one. It narrows "corpus names only this
-workspace": `churchix/corpus/` is a second corpus with the same shape, so the
-tooling reads it correctly. saloon and auto-service keep plain
-`docs/` checklists. *Rejected:* the same machinery for finished marketing sites.
-
 ## subcort and tractari stay
 
 **2026-10-06** (owner) — The two finished demos stay in this repo and stay
 deployed. *Rejected:* moving each to its own repo the way the showcase went, and
 taking them down. *Why:* they cost nothing to keep.
-
-## Each site's docs site lives inside the site
-
-**2026-09-06** (`eda07a0`) — The docs for a site (Docusaurus since 2026-10-19,
-Starlight before) are at
-`sites/<site>/docs-site/`, a workspace of their own (`sites/*/docs-site`), built
-from the site's own `README.md` / `PRODUCT.md` / `DESIGN.md` / `docs/`.
-*Rejected:* a separate docs tree (e.g. `docs-sites/<site>/`) or a docs repo — both
-put a site's documentation somewhere a lifted-out site would leave behind, and
-"a site is still a directory you can lift out" is a property this repo keeps.
-*The cost, and how it is paid:* a project nested inside another project. npm's
-path-based `-w` selected both (root scripts now select by package name), and
-each site's `tsconfig.json` must exclude `docs-site`. Moving them out is a
-larger, separate decision.
-
