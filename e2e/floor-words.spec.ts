@@ -38,3 +38,37 @@ test("no inline link or emphasis is glued to the words beside it", async ({ page
     expect.soft(glued, `${path} has glued words`).toEqual([]);
   }
 });
+
+const NAMES = ["BavAuto", "WhatsApp", "ImbatranimOS", "daedalOS"];
+
+test("no plain text runs into a bracket, or on from a closing mark or a small letter", async ({ page }) => {
+  for (const path of await pagesOf(page)) {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const glued = await page.evaluate((names) => {
+      // A figure beside a letter is left out: prices, engine codes and phone placeholders have it.
+      const shapes = /[\p{L}\p{N}.](?=[([])|[,;:!?)\]”»](?=\p{L})|\p{Ll}(?=\p{Lu})/gu;
+      const found: string[] = [];
+      const read = (text: string) => {
+        const plain = names.reduce((t, name) => t.replaceAll(name, name.toLowerCase()), text);
+        for (const { index } of plain.matchAll(shapes))
+          found.push(`${text.slice(Math.max(0, index - 19), index + 1)}|${text.slice(index + 1, index + 21)}`);
+      };
+      for (const el of document.querySelectorAll("body, body *")) {
+        if (el.closest("script, style, code, pre")) continue;
+        let run = "";
+        for (const n of el.childNodes) {
+          if (n instanceof Text) run += n.data;
+          // React writes a comment between two values.
+          else if (!(n instanceof Comment)) {
+            read(run);
+            run = "";
+          }
+        }
+        read(run);
+      }
+      return found;
+    }, NAMES);
+    expect.soft(glued, `${path} has glued words`).toEqual([]);
+  }
+});

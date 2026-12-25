@@ -72,3 +72,30 @@ All settled. None is open.
 - The outcome quotes the four failures of step 2, one line each.
 - `git diff` shows no page changed, or only added spaces, listed in the outcome.
 - `npm run check` exits 0.
+
+## Outcome (2026-12-25)
+
+Built in the commit ending "(brief 63)". No page changed: no page had a missing space.
+
+The second test passes on the six sites, on the phone and the desktop, 24 runs with the first one. The first test is as
+it was. With each of the four spaces taken out, one at a time, the first test stayed green and the new one failed on both
+screens:
+
+- saloon, `/confidentialitate`: `ârgu-Jiu, jud. Gorj,|România`
+- auto-service, `/confidentialitate`: `ârgu-Jiu, jud. Gorj,|România`
+- subcort, `/termeni`: `către Subcort S.R.L.|(„Subcort").`
+- subcort, `/confidentialitate`: `0000000 · Reg. Com.:|J18/000/2024 · Str. `
+
+The third shape, a small letter before a capital one, was seen to fail in the parish's copy of the spec, in
+task 64.
+
+**What it doesn't see:** a straight closing quote before a letter, because the same mark opens a quote; an apostrophe
+before a letter; and words on the two sides of a `span`, which are not neighbouring pieces of text.
+
+**The rest of `npm run test:e2e`:** every spec of the five other sites passes. On tavi three tests fail, and none of
+them reads a file this brief changed:
+
+- "the footer holds the name, the repair line and Tavi's line as a dashed placeholder" waits for a box that
+  [task 44](44-tavi-the-footer-gets-its-line.md) took off the page on 2026-12-14.
+- "the view asks for no frame over 2 s" and "ticks six times a second at 1×" count 3 where they want more than 5. The
+  test browser draws the 3D view in software, and the laptop was busy with other work.

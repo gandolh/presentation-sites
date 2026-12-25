@@ -1394,7 +1394,7 @@ code before it became a brief. Nothing was built.
   workshop's share card is drawn from one page only; the old SVG beside it is gone.
 - [Task 62](briefs/done/62-the-raw-html-parser-moves-to-9-2-2.md), The raw HTML parser moves to 9.2.2: hast-util-raw
   moves to 9.2.2, which reads raw HTML with the forced parse5 8.
-- [Task 63](briefs/todo/63-the-words-check-reads-plain-text-too.md), The words check reads plain text too: the browser
+- [Task 63](briefs/done/63-the-words-check-reads-plain-text-too.md), The words check reads plain text too: the browser
   check for glued words also reads plain text, where two values stand side by side.
 - [Task 64](briefs/todo/64-the-parishs-pages-are-read-for-glued-words.md), The parish's pages are read for glued
   words: the parish's browser tests look for glued words too.
@@ -1438,3 +1438,9 @@ says the code enforces it. The bots have never been live, so nothing was spent. 
 `hast-util-raw` 9.1.0 to 9.2.2 in both lockfiles, and nothing else. A raw HTML block in Markdown that ends in text keeps
 its text now; the docs build dropped it before. The seven docs sites read the same.
 [Task 62](briefs/done/62-the-raw-html-parser-moves-to-9-2-2.md).
+
+## [2026-12-25] built | Task 63: the words check reads plain text too
+
+A second test in `e2e/floor-words.spec.ts` reads the plain text of every page on the six sites and fails on a word glued
+to a bracket, to a comma or a closing mark before it, or run together at a capital. No page had one.
+[Task 63](briefs/done/63-the-words-check-reads-plain-text-too.md).

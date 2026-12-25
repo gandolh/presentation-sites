@@ -7,7 +7,7 @@ tags: [churchix, saloon, tests]
 
 # What the prayer-request and legal-page briefs left
 
-Promoted on 2026-12-24 to [task 63](../briefs/todo/63-the-words-check-reads-plain-text-too.md), [task
+Promoted on 2026-12-24 to [task 63](../briefs/done/63-the-words-check-reads-plain-text-too.md), [task
 65](../briefs/todo/65-the-prayer-form-has-a-test-with-an-address-set.md) and [task
 66](../briefs/todo/66-without-scripts-the-parish-gives-its-address-not-a-form.md) (drawing approved).
 
