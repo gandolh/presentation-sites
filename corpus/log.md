@@ -1469,3 +1469,12 @@ Four sections about where docs live moved whole from `decisions.md` to
 [decisions-docs.md](wiki/decisions-docs.md). The README and `docs/` name every vendored folder, seven sites and the six
 under `e2e/`. Two stray cache folders are gone.
 [Task 67](briefs/done/67-the-decisions-page-gets-room-and-the-readme-its-rows.md).
+
+## [2026-12-25] fix | The footer test reads the sentence that is there
+
+tavi's footer has a sentence in place of the dashed box since task 44, and the test still looked for the box. `docs/architecture.md`
+counts the nineteen dossiers that are there.
+
+## [2026-12-25] todo | Two tavi tests count too few frames on the laptop
+
+[The todo](todos/two-tavi-tests-count-frames-too-low-here.md) has the numbers.

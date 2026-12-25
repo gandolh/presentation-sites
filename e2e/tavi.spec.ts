@@ -304,17 +304,13 @@ test.describe("the contents band", () => {
 });
 
 test.describe("the footer", () => {
-  test("holds the name, the repair line and Tavi's line as a dashed placeholder, and no contact line", async ({
-    page,
-  }) => {
+  test("holds the name, the repair line and a sentence under it, and no contact line", async ({ page }) => {
     await page.goto("/");
     const footer = page.locator("footer#repairs");
     await expect(footer.getByRole("heading", { level: 2, name: "Tavi repairs wristwatches" })).toBeVisible();
     await expect(footer).toContainText("In Romanian, the name means Tavi the watchmaker.");
     await expect(footer).toContainText("Every part on this page is drawn, not photographed.");
-    const slot = footer.locator('[data-fill="tavi-line"]');
-    await expect(slot).toHaveText("[Tavi’s line, in his own words]");
-    await expect(slot).toHaveCSS("border-top-style", "dashed");
+    await expect(footer).toContainText("A watch that has stopped often needs no more than a clean and fresh oil.");
     await expect(page.locator('a[href^="mailto:"], a[href^="tel:"], form')).toHaveCount(0);
     await expect(footer).not.toContainText(/contact|e-?mail|phone|reach|write to/i);
   });

@@ -47,6 +47,6 @@ Every project uses the same layout:
 
 - [corpus/wiki/architecture.md](../corpus/wiki/architecture.md): the full as-built description, including the image pipeline and the docs-site scripts
 - [corpus/wiki/decisions.md](../corpus/wiki/decisions.md): why the sites share so little, why deploy lives elsewhere, why real data is gitignored
-- [corpus/wiki/design-styles.md](../corpus/wiki/design-styles.md): the 14 design-style dossiers from design-study and how to reuse them
+- [corpus/wiki/design-styles.md](../corpus/wiki/design-styles.md): the 19 design-style dossiers from design-study and how to reuse them
 - [corpus/wiki/decisions-ui.md](../corpus/wiki/decisions-ui.md): what the React islands depend on, and the visual calls reopened by the 2026-11-13 redesigns
 - [corpus/wiki/decisions-house-style.md](../corpus/wiki/decisions-house-style.md): the format, lint and typecheck setup, what `npm run check` runs and what stays outside it
