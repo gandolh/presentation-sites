@@ -1,17 +1,17 @@
-# packages/ — the shared core library
+# What parishes share
 
-Reusable, church-agnostic code shared across every site and service. **Nothing here may contain per-church values** (no church names, colors, content). Branding enters only as design tokens consumed at runtime.
+Nothing in here may name a church. A parish's colours and texts arrive from its own folder.
 
-Planned packages:
+| Package | What it holds |
+|---|---|
+| `ui/` (`@churchix/ui`) | Components and page layouts in Astro, four interactive parts in React (copy the IBAN, the prayer list, the map that asks first, the phone menu), and the theme's colours and type |
+| `schemas/` (`@churchix/schemas`) | The shape of every content file: site settings, schedule, announcements, campaigns, staff. A build stops when a file doesn't fit |
+| `config/` (`@churchix/config`) | The base `tsconfig.json` |
 
-| Package | Name | Purpose |
-| --- | --- | --- |
-| `ui/` | `@churchix/ui` | Astro components (static) + React islands (interactive), shared layouts, the design-token CSS, the donation widget. |
-| `schemas/` | `@churchix/schemas` | Zod schemas for Astro Content Collections (Sermon, Event, Staff, Ministry, Page, Announcement, ServiceSchedule, site config) + shared API types. **One source of truth** imported by every church and the API. |
-| `config/` | `@churchix/config` | Base `astro.config`, base `tsconfig`, shared lint/format config, the `mergeConfig` helper for per-site composition. |
+A parish takes them in as `"@churchix/ui": "*"`, through npm workspaces. There's no build step: Astro compiles them with
+the site.
 
-Consumed from apps via `"@churchix/ui": "*"` (npm workspaces symlink).
+`react` and `react-dom` stay peer dependencies of `@churchix/ui`. With two copies of React in a page, the interactive parts
+stop working. For the same reason each parish adds `@astrojs/react` in its own `astro.config.mjs`.
 
-**Key constraint:** keep `react` / `react-dom` as **peerDependencies** in `@churchix/ui` — duplicate React copies break island hydration and hooks. Each consuming app registers `@astrojs/react` itself (Astro integrations are per-app, not inherited).
-
-See [../corpus/wiki/architecture.md](../corpus/wiki/architecture.md).
+More in the wiki: [architecture](../corpus/wiki/architecture.md) and [the design system](../corpus/wiki/design-system.md).

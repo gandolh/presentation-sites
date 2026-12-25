@@ -1,54 +1,70 @@
 # Churchix
 
-A **white-label church website platform**: presentation websites plus a **giving** surface (donations + fundraising campaigns). Many churches share one **codebase and component/theme library** — but each church is an **independent, separately-deployed static site** with its own branding, content, and funds. **No central backend, no multi-tenant database, no shared runtime.**
+A starting point for Romanian Orthodox parishes that want a website: service times, announcements, prayer lists and ways to
+give. Each parish gets its own copy, with its own colours and texts, and shares nothing with the others but code.
 
-Built for the **Romanian church market**, in Romania and the diaspora. **v1 targets the Orthodox tradition** (liturgical tone, IBAN-first giving, Form 230, pomelnice).
+![A parish page: its name on burgundy, the next service, the week's schedule and a card for donations](../docs/images/churchix-home.webp)
 
-## Stack
+**Status:** Early. One example parish is built and live at `/churchix/`. Its name and history are real and public; the
+phone, email, bank account and priest's name are blanks for the parish to fill in.
 
-| Layer | Choice |
-| --- | --- |
-| Frontend | **Astro** (static-first) with **React** islands |
-| Shared UI / theme | `@churchix/ui` package (Astro + React components, design tokens) |
-| Content | Astro **Content Collections** with shared **Zod** schemas |
-| Deploy | **Static-per-build** — each church is its own CDN-hosted site |
-| Giving (v1) | Server-light: **IBAN** + **Form 230** + **SMS** + **pomelnice** form + optional hosted card link (Stripe Payment Link / Netopia) |
-| Backend | *Optional, per-church only* — a single-tenant **Fastify** API a church can add later for recurring/webhooks/live totals |
-| Monorepo | **npm workspaces** |
+## What it does
 
-## Repository layout
+- Puts the next service and the week's schedule on the first screen, worked out from one list.
+- Shows the parish's bank account with a copy button, and explains how to redirect 3.5% of income tax to it.
+- Lets people write a *pomelnic*, the names to be prayed for, for the living and the dead. The form needs somewhere to
+  send it; until a parish sets that, the page says so and asks people to bring the list to church.
+- Changes its look from a handful of values: two colours, a background, a font, a logo.
 
-```
-packages/   # the shared "core library" — UI, theme tokens, schemas, config
-apps/       # one independent Astro site per church (content + branding only)
-services/   # optional, per-church backend template (not used in v1)
-corpus/     # the wiki, the work briefs and the log (start here)
-docs/       # design source (design/) and architecture decision records (adr/)
-```
+There's no central server, no accounts and no shared database. If one parish leaves, nothing happens to the rest. It never
+handles card payments: a parish can link to a payment page of its own.
 
-## Documentation
+## Screenshots
 
-Docs live in an LLM-maintained corpus under [corpus/](corpus/index.md). Start at the [index](corpus/index.md). A good reading order:
+| The service times | Ways to give |
+|---|---|
+| ![The schedule page: Saturday vespers at 17:00, the Sunday liturgy at 09:30, and feast days](docs/images/program.webp) | ![The giving page: a bank transfer card with a placeholder IBAN and a copy button, and a card about the 3.5% tax redirection](docs/images/giving.webp) |
 
-1. [overview](corpus/wiki/overview.md) — what Churchix is.
-2. [architecture](corpus/wiki/architecture.md) — monorepo, frontend, static-per-build; and [independence-model](corpus/wiki/independence-model.md).
-3. [content-model](corpus/wiki/content-model.md) — page inventory + content schemas; with [traditions](corpus/wiki/traditions.md) and [i18n-and-glossary](corpus/wiki/i18n-and-glossary.md).
-4. [donations](corpus/wiki/donations.md) — the v1 giving stack; [optional-backend](corpus/wiki/optional-backend.md) for the future API.
-5. [design-system](corpus/wiki/design-system.md) — the Tailwind + Material-3 design system.
-6. [decisions](corpus/wiki/decisions.md) — settled + open questions; [research-brief](corpus/wiki/research-brief.md) for the full rationale.
+![The parish on a phone: the next service, the week, a donate button, and a bar of five places at the bottom](docs/images/phone-home.webp)
 
-Decisions are recorded as ADRs in [docs/adr/](docs/adr/). Work is specced as numbered briefs in `corpus/briefs/`; where things stand is in [status](corpus/wiki/status.md). [CLAUDE.md](CLAUDE.md) is the working brief for AI assistants and new contributors.
+## How it works
 
-## Status
+A parish is a thin Astro site in `apps/`: its texts, its schedule and one `site.json`. The pages it shows come from shared
+components, and shared schemas stop a build when a date or a field is wrong. The result is plain files that any web host
+can serve. More in the wiki: [architecture](corpus/wiki/architecture.md) and
+[why each parish stands alone](corpus/wiki/independence-model.md).
 
-Early. The shared packages (`@churchix/ui`, `@churchix/schemas`, `@churchix/config`) and one reference church app (`apps/parohia-harlesti-bacau`) exist and build. The design system ("The porch notice", since 2026-11-13; [DESIGN.md](DESIGN.md)) is integrated; the audit follow-ups are still open. See [status](corpus/wiki/status.md).
+## Run it locally
 
-## Getting started
+You need Node 26 and npm 11.21.3 or later. This folder has its own install, separate from the sites around it:
 
 ```bash
-nvm use                          # Node 26.15.0, from .nvmrc
-npm install                      # installs all workspaces
-npm run dev -w apps/<church>     # run one church site
-npm run build --workspaces --if-present
-npm run typecheck --workspaces --if-present
+cd churchix
+npm install
+npm run dev:bac          # http://localhost:4321/
+npm run build            # static files in apps/parohia-harlesti-bacau/dist/
 ```
+
+`npm run check` runs everything a change has to pass.
+
+## Project layout
+
+| Path | What lives there |
+|---|---|
+| [`apps/`](apps/README.md) | One folder per parish, and how to add one |
+| [`packages/`](packages/README.md) | What parishes share: components, schemas, base config |
+| [`services/`](services/README.md) | Empty. The plan for a parish that one day needs a server |
+| `e2e/` | The browser tests |
+| `docs/` | Design decisions, and the images used here |
+| `corpus/` | The wiki: decisions, status and the briefs that built it |
+
+## Docs
+
+- [corpus/](corpus/index.md): start with the [overview](corpus/wiki/overview.md) and the [status](corpus/wiki/status.md)
+- [How giving works](corpus/wiki/donations.md), and [what each page holds](corpus/wiki/content-model.md)
+- [DESIGN.md](DESIGN.md): how it looks, and [PRODUCT.md](PRODUCT.md): who it's for
+- [docs/images/shots.md](docs/images/shots.md): how the pictures were made
+
+## License
+
+No license yet; all rights reserved.

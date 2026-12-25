@@ -1,15 +1,13 @@
-# shared-tests — Phase 2 · Agent E
+# Shared tests
 
-Owned by Agent E (test harness). This folder holds the shared test surface that
-bots A–D assert against:
+What the four bots' tests have in common. Nothing here talks to a real service.
 
-- `mocks.ts` — re-export / extend `createMockSenders` + `createInMemoryDb` with
-  any shared fixtures (sample `Appointment`, `Lead`, `ScheduledPost`, events).
-- `fake-events.ts` — a generator for `InboundMessage` webhook events per platform.
-- `fake-clock.ts` — a deterministic clock for scheduler/retention tests.
-- `smoke.test.ts` — boots the whole app via `buildApp()` in mock mode with all
-  bots registered, runs `scheduler.runAll()`, asserts no throw + no real I/O.
+| File | What it does |
+|---|---|
+| `mocks.ts` | In-memory storage and senders, with sample appointments, leads and posts |
+| `fake-events.ts` | Makes the incoming messages each platform would send |
+| `fake-clock.ts` | A clock the test moves by hand |
+| `smoke.test.ts` | Starts the whole service in mock mode with every bot on, and runs every job once |
+| `integration.test.ts` | Follows messages and posts through more than one bot |
 
-Agent E touches ONLY this folder. Everything it needs is in `../../core/`
-(frozen) — `createMockSenders`, `createInMemoryDb`, `createScheduler`,
-`createWebhookRouter`, and `buildApp` from `../../server.ts`.
+They run with the rest: `npm run check` in [the service's folder](../../../README.md).

@@ -1,102 +1,49 @@
-# design-study — Nineteen Renderings
+# Nineteen Renderings
 
-A UI/UX study built as a working site: **one blog, nineteen design languages**.
-The same twelve posts, the same words, the same photographs, rendered in
-Minimalism, Swiss, Bento Grid, Brutalism, NeoBrutalism, Pixel Art, Maximalism,
-Surrealism, Bohemian, Painterly Anime, Ethereal, Y2K Chrome, Skeuomorphism,
-Neumorphism, Claymorphism, Material 3 Expressive, Glassmorphism, Liquid Glass
-and Spatial UI.
+One made-up blog, drawn in nineteen design styles. The posts, the words and the pictures stay the same, so whatever
+changes between two pages is the design.
 
-The content is the control variable. Everything that changes between pages is
-design.
+![The index: a dark page of design styles from Minimalism to Painterly Anime](../../docs/images/design-study-home.webp)
 
-Deploy sub-path: **`/design-study`**.
+**Status:** Finished and live at `/design-study/`.
 
-## Run it
+## What it does
+
+- Draws the same twelve posts in each style, from Minimalism and Swiss to Pixel Art, Skeuomorphism and Liquid Glass.
+- Keeps your place. From a post in Swiss, the next style opens on the same post.
+- Gives each style a library page with the same twelve components and five screens, for comparing a button with a button.
+
+The site shows and doesn't explain. The writing is in [docs/styles/](docs/styles/README.md), one page per style.
+
+## Screenshots
+
+| Swiss | Brutalism |
+|---|---|
+| ![Swiss: a white page on a strict grid, the first post's grey sphere on the left and its title on the right](docs/images/swiss.webp) | ![Brutalism: the same post in browser-default type, blue links and thin black boxes](docs/images/brutalism.webp) |
+
+| Pixel Art | Skeuomorphism, the library page |
+|---|---|
+| ![Pixel Art: the same post in a blue pixel frame, the sphere drawn in sixteen colours](docs/images/pixel.webp) | ![Skeuomorphism: stitched leather and wood, with every button shown at rest, hovered, focused, pressed and disabled](docs/images/skeuomorphism-library.webp) |
+
+The bar at the bottom steps between styles, and so do <kbd>←</kbd> and <kbd>→</kbd>. <kbd>G</kbd> opens the list.
+
+## Run it locally
+
+You need Node 26 and npm 11.21.3 or later. From the repo root:
 
 ```bash
-# from the repo root
-npm run design-study:dev
-npm run design-study:build
-npm run design-study:preview
-npm run design-study:placeholders   # regenerate the 18 image placeholders
+npm install
+npm run design-study:dev         # http://localhost:4321/
+npm run design-study:build       # 267 static pages in sites/design-study/dist/
 ```
 
-Astro 7 + React islands, static output, **no Tailwind** — unlike its sibling
-sites. Nineteen hand-authored visual systems share no utility vocabulary, and
-Tailwind's preflight actively fights the Brutalism theme, whose entire position
-is "browser defaults, untouched".
+## Docs
 
-## How it is put together
+- [docs/architecture.md](docs/architecture.md): how a style is put together, and three choices to know before you edit
+- [docs/styles/](docs/styles/README.md): what each style is, how to build it, and how to describe it to an image model
+- [PRODUCT.md](PRODUCT.md): what the study is for, and [DESIGN.md](DESIGN.md): the parts every style shares
+- [docs/images/shots.md](docs/images/shots.md): how the pictures were made
 
-```
-src/
-  content/
-    styles.ts     the 19 styles — single source of truth for routing
-    posts.ts      the 12 posts, as structured blocks (not markdown strings)
-    library.ts    every word and value a library page shows
-    images.ts     the repo-standard mock/real image pipeline
-    site.ts       the fictional publication
-  themes/<slug>/
-    Shell.astro   page chrome; imports this theme's fonts + CSS
-    Feed.astro    the paginated index
-    Post.astro    carousel first, then the body
-    Library.astro the mockup library
-    theme.css     everything visual, scoped under .ds-page
-    meta.ts       swatch + scheme for the neutral gallery
-    Carousel.tsx  OPTIONAL — only spatial/ ships one
-  pages/<slug>/   thin route files per theme (see below)
-  components/     the shared carousel island, pager and neutral switcher
-```
+## License
 
-### Three decisions worth knowing before you edit
-
-**1. Route files are deliberately repetitive.** The files under
-`src/pages/<slug>/` are near-identical four-line files. A single `[theme]` route
-resolving components from a registry was tried first and measured: every page
-ended up linking every theme's stylesheet, because Astro collects CSS from a
-page's whole module graph whether or not a component renders. Static imports
-are what keep a visitor to `/swiss/` from downloading Maximalism's fonts.
-`scripts/check-routes.mjs` runs on `prebuild` and fails if a style in
-`styles.ts` has no theme directory, route files, `Library.astro` or
-`library.astro`.
-
-**2. Themes scope everything under `.ds-page`.** The neutral switcher lives
-outside it, as a direct child of `<body>`, so no theme rule can reach it. Break
-that and the chrome starts wearing the theme it is supposed to be measuring.
-
-**3. Post pages are carousel-first, everywhere.** That is the control variable.
-A theme may change the carousel's size, bleed and framing; it may not move it
-below the text.
-
-### Post body is structured blocks
-
-`posts.ts` stores `{ type: "p" | "h2" | "quote" | "list" | "aside" }`, not
-markdown. Full per-theme rendering means Brutalism can slam a pull-quote across
-the full bleed while Ethereal lets the same quote float in thin serif — which
-is impossible if the body arrives as pre-rendered HTML.
-
-### Images
-
-Eighteen shared placeholders under `public/images/`, generated by
-`scripts/gen-placeholders.mjs` and built to survive being filtered nineteen
-different ways — full tonal range, a legible subject shape, and grain. Drop
-real photography into `public/images/real/`, list the names in
-`src/content/images.ts`, and build with `PUBLIC_IMAGE_SOURCE=real`.
-
-## The written study
-
-The site carries no commentary, on purpose. It is a skin gallery and a mockup
-library. A library page labels what it shows ("Buttons", "Pricing") and explains
-nothing. The analysis lives in **[docs/styles/](docs/styles/)**, one dossier per
-language, each with a copy-pasteable **image treatment** recipe and a bag of
-**prompt descriptors** for generating imagery in that style. See
-[docs/styles/README.md](docs/styles/README.md).
-
-## Navigation
-
-A neutral bar on every page: prev / current / next, a grid button for the full
-picker, and <kbd>←</kbd> <kbd>→</kbd> (or <kbd>[</kbd> <kbd>]</kbd>) to step,
-<kbd>G</kbd> for the list. **Switching preserves position** — from
-`/swiss/borrowed-light/` the next theme is `/brutalism/borrowed-light/`, so the
-same post can be compared across all nineteen.
+No license yet; all rights reserved.

@@ -1,14 +1,8 @@
-# Real photos (git-ignored)
+# Real photos
 
-This is a **demo / concept** site, so it ships the committed illustrative SVG
-mockups in `public/images/` by default. There are no real photos.
+Empty: Subcort is a demo about a made-up firm, and it shows drawings instead of photos. Git ignores everything in this
+folder except this file and `.gitkeep`.
 
-If real photography ever becomes available, drop the files here using the same
-logical base names referenced in `src/content/images.ts` (e.g. `hero.jpeg`,
-`gallery-01.jpeg`), register each name in the `HAS_REAL` set, and build with:
-
-    PUBLIC_IMAGE_SOURCE=real npm run build
-
-Everything in this directory except `.gitkeep` and this README is git-ignored,
-so real files never reach the repo — but note they WOULD be published in the
-static output if you deploy a `real` build.
+To use a photo later, save it here as `<name>.jpeg`, add the name to `hasReal` in
+[src/content/images.ts](../../../src/content/images.ts), show it with `img("<name>")`, and build with
+`PUBLIC_IMAGE_SOURCE=real`. It would then be public on the live site.

@@ -1412,3 +1412,17 @@ code before it became a brief. Nothing was built.
 [Task 66](briefs/todo/66-without-scripts-the-parish-gives-its-address-not-a-form.md) is free to build. The pictures
 and their README are in `design/66-without-scripts-the-parish-gives-its-address-not-a-form/`. Moved from `blocked/` to
 `todo/`.
+
+## [2026-12-25] docs | The sites' own READMEs, written from zero
+
+The eight project READMEs (seven sites and churchix), churchix's `apps/`, `packages/` and `services/`, the saloon's
+`marketing/` and `bots/`, and the three `public/images/real/` notes are new. Each site has pictures taken today from
+dev servers of `main`, in its own `docs/images/` with a `shots.md`. Longer parts moved to
+`sites/subcort/docs/architecture.md`, `sites/tractari/docs/architecture.md`, `sites/design-study/docs/architecture.md`,
+`sites/tavi/docs/maintaining.md` and `sites/imbatranimos/docs/maintaining.md`.
+
+What the old ones said and the code doesn't: the saloon's Formspree backup, the garage's `docs/todo/` and photos,
+subcort's Plex Sans, churchix's shared `astro.config` and `theme.css`, 47 bot tests (there are 83).
+
+Found while checking: the saloon bots' `ADS_LIFETIME_CAP_MINOR` is read and never used, though `COMPLIANCE.md` rule 7
+says the code enforces it. The bots have never been live, so nothing was spent. The README says so; the code is as it was.

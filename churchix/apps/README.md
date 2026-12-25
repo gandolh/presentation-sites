@@ -1,30 +1,40 @@
-# apps/ — one Astro site per church
+# Parishes
 
-Each church (tenant) gets a directory here. A church app should be **thin**: branding tokens, content (Content Collections), site config, and a `content.config.ts` that imports the shared schemas from `@churchix/schemas`. All real UI comes from `@churchix/ui`.
+One folder per parish. Each is a small Astro site of its own: it builds alone, is hosted alone, and never imports from
+another parish. What they share comes from [`packages/`](../packages/README.md).
 
-Each app is **fully independent** — its own build, deploy, domain, env, and content. Apps share *code* (`@churchix/*`) but never depend on each other and never share a runtime or database. Adding a church = copy an existing app directory; removing one = delete it.
+| Folder | Parish |
+|---|---|
+| `parohia-harlesti-bacau/` | „Sfinții Trei Ierarhi”, Hârlești, Bacău county |
+
+It's a real parish that had no website, used here as a realistic example. The name, the village, the feast day and the
+history are public facts from protoieriabacau.ro. The contact details, the bank account and the priest's name are
+placeholders, marked as such.
+
+## What's in a parish's folder
 
 ```
-apps/
-  parohia-harlesti-bacau/       Parohia „Sfinții Trei Ierarhi”, Hârlești (com. Filipești, jud. Bacău)
+astro.config.mjs            the site's address, React and Tailwind
+public/                     logo and favicon
+src/
+  content/
+    site.json               name, colours, menu, contact, bank accounts, which features are on
+    schedule.json           the week's services and the special ones
+    announcements/*.md      one file per announcement
+    campaigns/*.md          one file per fundraiser; archived ones don't show
+    staff/*.md              the priest and the parish council
+  content.config.ts         checks all of it against the shared schemas
+  pages/                    this parish's pages, built from shared components
+  styles/app.css            loads the shared theme
 ```
 
-This is a **real Romanian Orthodox parish that currently has no website** — used as a realistic example. Contact details, IBANs, and amounts are clearly-marked placeholders for the parish to complete; the parish name, locality, hram, and history are factual (source: protoieriabacau.ro).
+A parish owns its page files. It can change one without asking anyone, and the others don't notice.
 
-A typical church app contains roughly:
+## Add a parish
 
-```
-<church>/
-  astro.config.ts            mergeConfig(base, { site, integrations: [react(), ...], adapter })
-  content.config.ts          imports collections from @churchix/schemas
-  src/
-    content/                 markdown/MDX + data per collection (the church's content)
-    theme.css                ~12 design-token overrides (CSS custom properties)
-    pages/                   mostly re-exports of shared layouts/templates from @churchix/ui
-  public/                    logo, favicon, og image, downloadable program PDF
-  package.json               depends on @churchix/ui, @churchix/schemas, @churchix/config
-```
+1. Copy `parohia-harlesti-bacau/` and change `name` in its `package.json`.
+2. Rewrite `src/content/`: `site.json` first, then the schedule and the rest.
+3. Put its logo and favicon in `public/`, and its address in `astro.config.mjs`.
+4. Run `npm install`, then `npm run dev -w apps/<folder>`.
 
-What varies per church: **branding tokens, content, languages, enabled features, funds/campaigns, giving links**. What comes from `@churchix/ui`: layouts, components, and islands — but each church **owns its own page files**, so it can diverge freely (independence over DRY).
-
-See [../corpus/wiki/architecture.md](../corpus/wiki/architecture.md) and [../corpus/wiki/content-model.md](../corpus/wiki/content-model.md).
+To remove one, delete its folder.

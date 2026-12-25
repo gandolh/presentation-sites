@@ -1,57 +1,45 @@
-# imbatranimos: the ImbatranimOS page
+# The ImbatranimOS page
 
-One page that tells a stranger what ImbatranimOS is today and how to run it. ImbatranimOS is a small Linux computer
-whose screen is a browser tab: one Docker container with a real shell and real files. English, light only, with real
-captures.
+One page that tells a stranger what [ImbatranimOS](https://github.com/gandolh/ImbatranimOS) is and how to run it:
+a small Linux computer whose screen is a browser tab.
 
-![The ImbatranimOS desktop, as the page's first screen shows it: app icons, a Terminal, File Manager and System Monitor](public/images/desktop.webp)
+![The first screen: A small Linux computer whose screen is a browser tab, beside a recording of the desktop](../../docs/images/imbatranimos-home.webp)
 
-Astro 7 · Tailwind 4 · no React and no Base UI · served under `/imbatranim-os`.
+**Status:** Built, not deployed yet. Every sentence was checked against ImbatranimOS `2e39f040` (version 1.676.0) on
+2026-12-22, and the footer says so.
 
-**Status:** built on 2026-12-22 against ImbatranimOS `2e39f040` (version 1.676.0), not deployed yet.
-[PRODUCT.md](PRODUCT.md) says who it is for and [DESIGN.md](DESIGN.md) holds the design system. The sketches the owner
-picked from are in [`design/imbatranimos/`](../../design/imbatranimos/README.md).
+## What it does
 
-## Run it
+- Shows the desktop working before it explains anything: a recording, then pictures from a running machine.
+- Gives the three lines that start it, with what they need: Docker, how much memory, how long the first build takes.
+- Says what it isn't. One owner, no root, no two-factor sign-in, no public demo.
 
-This site is an npm workspace: install once at the repo root (`npm install`). From the root:
+Nothing on the page imitates the desktop in HTML. If a picture of it can't be taken, it isn't shown.
 
-```bash
-npm run imbatranimos:dev       # the dev server
-npm run imbatranimos:build     # the static build into sites/imbatranimos/dist/
-npm run imbatranimos:preview   # serve the build
-```
+## Two more screens
 
-Build it for the path it is served from:
+| How to run it | On a phone |
+|---|---|
+| ![The section Run it on your computer: three commands with a copy button, beside the image size, memory and build time](docs/images/run-it.webp) | ![The first screen on a phone: the name, two buttons and the recording of the desktop](docs/images/phone-home.webp) |
 
-```bash
-PUBLIC_BASE=/imbatranim-os npm run imbatranimos:build
-```
+## Run it locally
 
-`PUBLIC_SITE` sets the origin for the canonical link, `og:url`, the card's `og:image` and the footer's docs link.
-Without it they fall back to `https://example.com`. A deploy is an owner step.
-
-The footer links to `/imbatranim-os/docs/`. Those docs belong to ImbatranimOS, not to this site, so the deploy has to
-keep serving them beside the page.
-
-## When ImbatranimOS changes
-
-Every sentence on the page is a claim about ImbatranimOS at one commit, which the footer names. To bring the page up to
-date:
-
-1. Check the claims you touch against the new commit in
-   [`claims.md`](../../design/imbatranimos/claims.md), and write down the commit and the date there.
-2. Change the words in [`src/content/page.ts`](src/content/page.ts). All the copy is in that file.
-3. Compare the three install lines with ImbatranimOS's README. They are copied from it character for character.
-4. Take again any capture that no longer matches, the way [docs/shots.md](docs/shots.md) says.
-5. Change the footer's commit and date.
-
-## Checks
+You need Node 26 and npm 11.21.3 or later. From the repo root:
 
 ```bash
-npm run check          # at the root: typecheck, lint, format, conventions
-npm run imbatranimos:build && SITES=imbatranimos npx playwright test -c e2e
+npm install
+npm run imbatranimos:dev         # http://localhost:4321/
+npm run imbatranimos:build       # static files in sites/imbatranimos/dist/
 ```
 
-The Playwright run covers the shared Floor checks and `e2e/imbatranimos.spec.ts`. The contrast check reads the built
-site, so build first, without `PUBLIC_BASE`.
+## Docs
+
+- [docs/maintaining.md](docs/maintaining.md): what to do when ImbatranimOS changes, the tests, and building for the server
+- [docs/shots.md](docs/shots.md): how the pictures on the page were taken, and
+  [docs/images/shots.md](docs/images/shots.md): the ones in this README
+- [PRODUCT.md](PRODUCT.md): who it's for, and [DESIGN.md](DESIGN.md): how it looks
+- [design/imbatranimos/](../../design/imbatranimos/README.md): the sketches it was picked from
+
+## License
+
+No license yet; all rights reserved.

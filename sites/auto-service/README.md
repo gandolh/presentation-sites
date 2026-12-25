@@ -1,66 +1,50 @@
-# auto-service — BavAuto Gorj
+# BavAuto Gorj
 
-Presentation site for an **independent BMW-specialist workshop** (family
-business, Târgu-Jiu / Gorj). Romanian, multi-page, static.
+The website of a family garage in Târgu-Jiu, Romania, that works only on BMWs. It gets a driver with a warning light on
+to call, or to send a photo of the dashboard on WhatsApp.
 
-Astro 7 · React 19 islands · Tailwind v4 · deployed under the sub-path
-`/auto-service`.
+![The first screen: the headline BMW-ul tău, pe mâini care îl citesc beside a light card with a red call button and three common problems](../../docs/images/auto-service-home.webp)
 
-## Run it
+**Status:** Finished and live at `/auto-service/`, under a *Site în lucru* banner. It waits for the garage's real phone
+number and company details.
 
-> This site is an **npm workspace**. Install once from the repo root
-> (`npm install` there) — dependencies hoist to the root `node_modules/`, and
-> the commands below work from this directory or via the root passthroughs
-> (`npm run auto-service:dev`).
+## What it does
+
+- Keeps one light card in view with the phone number and the opening hours. Its three common problems each open a WhatsApp
+  chat with the problem already named.
+- Lists the nine kinds of work the garage does, what each covers, and the five steps from the call to the keys.
+- Says it's independent. It isn't a BMW dealer, it says so on every page, and it uses no BMW logo.
+- Loads Google's map only after you ask for it.
+
+There is no quote form and no photo gallery, both the owner's decision. The workshop is a drawing.
+
+## Two more screens
+
+| The services page | On a phone |
+|---|---|
+| ![The services page: the heading Ce facem pe BMW, the first two of nine jobs, and the light contact card on the right](docs/images/services.webp) | ![The home page on a phone: the headline, then the card with opening hours, a red call button and a WhatsApp button](docs/images/phone-home.webp) |
+
+## Run it locally
+
+You need Node 26 and npm 11.21.3 or later. From the repo root:
 
 ```bash
-npm run dev              # real photos (public/images/real/, git-ignored)
-npm run dev:mock         # SVG placeholders instead
-npm run build            # production build — real photos
-npm run build:mock       # production build — placeholders
-npm run placeholders     # regenerate the SVG placeholders
+npm install
+npm run auto-service -- dev:mock     # http://localhost:4321/
+npm run auto-service:build:mock      # static files in sites/auto-service/dist/
 ```
 
-Build for the sub-path the way the VPS serves it:
+The real phone, address and company numbers go in `src/content/site.local.ts`, which git ignores. Copy
+[site.local.example.ts](src/content/site.local.example.ts) and fill in what you have; the build lays it over the
+placeholders.
 
-```bash
-PUBLIC_BASE=/auto-service npm run build
-```
+## Docs
 
-## Before publishing
+- [PRODUCT.md](PRODUCT.md): who it's for, and [DESIGN.md](DESIGN.md): how it looks
+- In Romanian: [where it stands](docs/STATUS.md), [the brief](docs/brief.md), [legal](docs/LEGAL.md) and
+  [marketing](docs/MARKETING.md)
+- [docs/images/shots.md](docs/images/shots.md): how the pictures were made
 
-Real contact details, the company identifiers and the map coordinates live in
-`src/content/site.local.ts`, which is **git-ignored**. Copy
-[`src/content/site.local.example.ts`](src/content/site.local.example.ts) and
-fill it in — `src/content/site.ts` holds only placeholder defaults.
+## License
 
-Real photos go in `public/images/real/` (also git-ignored); see
-[`public/images/real/README.md`](public/images/real/README.md). Images are
-addressed by *logical name* through
-[`src/content/images.ts`](src/content/images.ts), so dropping a file in is all
-it takes — no code edit.
-
-## Project structure
-
-```
-.
-├── PRODUCT.md              # product truth (impeccable)
-├── DESIGN.md               # visual system (impeccable)
-├── .impeccable/            # impeccable sidecar (design.json)
-├── docs/                   # project docs, in Romanian
-│   ├── STATUS.md           # where the project stands
-│   ├── brief.md            # the product brief
-│   ├── LEGAL.md            # GDPR / ANPC / consumer-law audit
-│   ├── MARKETING.md
-│   └── todo/
-├── public/images/          # generated SVG placeholders + real/ (ignored)
-├── scripts/                # gen-placeholders.mjs
-└── src/                    # components, content, layouts, pages, styles
-```
-
-Start at [`docs/STATUS.md`](docs/STATUS.md).
-
-## Deploy
-
-Not in this repo — the site builds a static `dist/` that Caddy serves under
-`/auto-service` on the VPS. See the root [README](../../README.md).
+No license yet; all rights reserved.

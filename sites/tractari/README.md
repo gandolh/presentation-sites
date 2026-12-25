@@ -1,78 +1,48 @@
-# tractari — AXA Tractări
+# AXA Tractări
 
-**Demo** single-page site for a vehicle towing + roadside-assistance service
-covering Oltenia (Gorj, Dolj, Vâlcea, Olt, Mehedinți). Romanian, static.
+A demo website for a car-towing firm in Oltenia, Romania. The firm is made up. The page does one thing: a driver stuck on
+the side of the road reaches a phone number with one tap.
 
-One job, per [`PRODUCT.md`](PRODUCT.md): make a stranded driver **call
-instantly**, from any scroll position, at any hour. The opening screen is type
-and the board of three named phone lines; the 3D scene is enrichment further
-down and never gates that.
+![The first screen: the headline Tractări auto pe platformă above a board of three phone lines, the first in orange](../../docs/images/tractari-home.webp)
 
-Astro 7 · React 19 islands · Tailwind v4 · **Three.js** for the night-road scene
-in "Cum funcționează" · deployed under the sub-path `/tractari`.
+**Status:** A finished demo, live at `/tractari/`. The names, numbers and company details are placeholders, and the banner
+at the top says so.
 
-## Run it
+## What it does
 
-> This site is an **npm workspace**. Install once from the repo root
-> (`npm install` there) — dependencies hoist to the root `node_modules/`, and
-> the commands below work from this directory or via the root passthroughs
-> (`npm run tractari:dev`).
+- Puts three phone lines on the first screen, with the name of who answers each.
+- Keeps a call button within reach all the way down: in the header on a computer, docked at the bottom on a phone.
+- Says what they do, where they go and what happens after you call, on one page.
+
+The 3D truck further down is decoration. Nothing waits for it to load.
+
+## Screenshots
+
+![The part that explains what happens after the call: a tow truck on a dark road, above three steps](docs/images/night-road.webp)
+
+| First screen on a phone | Further down, with the call bar |
+|---|---|
+| ![The headline and the board of three phone lines on a phone](docs/images/phone-home.webp) | ![The services on a phone, with an orange bar at the bottom that calls the first line](docs/images/phone-dock.webp) |
+
+## Run it locally
+
+You need Node 26 and npm 11.21.3 or later. From the repo root:
 
 ```bash
-npm run dev
-npm run build
-npm run preview
+npm install
+npm run tractari:dev         # http://localhost:4321/
+npm run tractari:build       # static files in sites/tractari/dist/
 ```
 
-Build for the sub-path the way the VPS serves it:
+The text of the board and the footer is in [src/content/site.ts](src/content/site.ts). A `site.local.ts` next to it, which
+git ignores, can replace any of it.
 
-```bash
-PUBLIC_BASE=/tractari npm run build
-```
+## Docs
 
-## Notes
+- [docs/architecture.md](docs/architecture.md): the 3D road, the call bar, and one font that must not be updated
+- [PRODUCT.md](PRODUCT.md): who it's for, and [DESIGN.md](DESIGN.md): how it looks
+- [docs/images/shots.md](docs/images/shots.md): how the pictures were made
 
-The company, phone numbers and legal identifiers are deliberate placeholders —
-there is no real business behind it. Values live in
-[`src/content/site.ts`](src/content/site.ts); a git-ignored
-`src/content/site.local.ts` can override them (see
-[`site.local.example.ts`](src/content/site.local.example.ts)).
+## License
 
-This site has **no image pipeline** — no `public/images/`, no placeholder
-generator. The hero is rendered, not photographed:
-[`src/components/hero/scene.ts`](src/components/hero/scene.ts) and
-[`HeroCanvas.tsx`](src/components/hero/HeroCanvas.tsx).
-
-## A pinned dependency
-
-`@fontsource-variable/big-shoulders-display` is held at **5.2.5** while
-everything else tracks latest. Version 5.3.0 dropped the `"./*.css"` entry from
-its package `exports`, so `import ".../wght.css"` no longer resolves and the
-build fails. The extensionless form resolves but then TypeScript cannot see it
-as CSS, so that is not a fix either.
-
-Upstream renamed the font: the maintained package is
-`@fontsource-variable/big-shoulders`, which still ships the export. Switching to
-it means changing the family name in
-[`src/styles/global.css`](src/styles/global.css) from
-`"Big Shoulders Display Variable"` to the new one — a visual change, so it was
-left alone. Do that swap deliberately, not as part of a dependency bump.
-
-## Project structure
-
-```
-.
-├── PRODUCT.md              # product truth (impeccable)
-├── DESIGN.md               # visual system (impeccable)
-└── src/
-    ├── components/hero/    # Three.js scene + React canvas island
-    ├── content/            # site.ts, url.ts
-    ├── layouts/Base.astro
-    ├── pages/index.astro
-    └── styles/global.css
-```
-
-## Deploy
-
-Not in this repo — the site builds a static `dist/` that Caddy serves under
-`/tractari` on the VPS. See the root [README](../../README.md).
+No license yet; all rights reserved.

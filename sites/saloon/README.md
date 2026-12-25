@@ -1,82 +1,56 @@
-# Ana Saloon
+# Unghii by Ana
 
-Presentation site for **Ana Saloon** — a boutique nail salon in Târgu-Jiu, Gorj, România.
+The website of a one-woman nail salon in Târgu-Jiu, Romania. A visitor sees the work and the prices, then writes to Ana
+on WhatsApp with the message already typed.
 
-Built with **Astro + React + Tailwind v4**. Pure static output, hostable on any web server (nginx, Caddy, etc.).
+![The first screen: the headline Unghii care vorbesc despre tine, a green WhatsApp button, a slot for the photo and a card of services with prices from 80 lei](../../docs/images/saloon-home.webp)
 
-## Stack
+**Status:** Finished and live at `/saloon/`, under a *Site în lucru* banner. It waits for Ana's photos, phone number and
+company details. The pictures here show the placeholders a clone builds with.
 
-- **Astro 7** — static site generator
-- **React 19** — interactive islands (mobile menu, mobile booking bar)
-- **Tailwind CSS v4** — design tokens defined in `src/styles/global.css` via `@theme`
-- **Fraunces** (variable display) + **Manrope** — self-hosted via `@fontsource` (no Google Fonts CDN, for GDPR)
-- **WhatsApp deep-link** + **Formspree** backup — appointment booking
+## What it does
 
-## Project structure
+- Shows services and prices on the first screen, on a phone too.
+- Turns every *Programează-te* into a WhatsApp chat with a message ready to send. On a phone the button stays docked at
+  the bottom.
+- Answers what people ask before booking: hygiene, how long it lasts, how to cancel.
+- Carries the pages Romanian law asks for: privacy, terms and cookies.
 
-```
-.
-├── docs/                     # Project docs (RO business docs + specs)
-│   ├── ADR.md                # Architecture decisions & spec
-│   ├── tokens.md             # Design system (color, typography, tokens)
-│   ├── STATUS.md             # Where the project stands
-│   └── LEGAL.md  MARKETING.md
-├── public/
-│   ├── favicon.svg
-│   └── images/               # SVG placeholders (to be replaced by photos)
-├── scripts/
-│   └── gen-placeholders.mjs  # Re-generate SVG placeholders
-└── src/
-    ├── components/           # Section components (.astro) + React islands (.tsx)
-    ├── content/              # Hardcoded data (services, testimonials, site config)
-    ├── layouts/Base.astro    # Document shell, fonts, SEO, JSON-LD
-    ├── pages/index.astro     # Single-page site
-    └── styles/global.css     # Tailwind import + design tokens + components
-```
+There is no booking calendar and no form. Ana confirms each appointment herself.
 
-## Commands
+## On a phone
 
-| Command            | Action                                           |
-| ------------------ | ------------------------------------------------ |
-| `npm install`      | Install — run it at the **repo root** (workspaces) |
-| `npm run dev`      | Dev server at http://localhost:4321              |
-| `npm run build`    | Build to `./dist/`                               |
-| `npm run preview`  | Preview the production build locally             |
+| First screen | Booking |
+|---|---|
+| ![The salon on a phone: the headline, the photo slot, the price card, and a docked bar with a WhatsApp button and a call button](docs/images/phone-home.webp) | ![The booking section on a phone: the 24-hour cancellation note, a green WhatsApp button and a call button](docs/images/phone-booking.webp) |
 
-## Deploy
+## Run it locally
 
-The build produces a fully static `dist/` directory, served by **Caddy** under
-the `/saloon` sub-path on a Hetzner VPS. There is no Node process on the server.
-The build + upload tooling lives outside this repo.
-
-## Real personal/business data (kept out of Git)
-
-The real phone, address, CUI, social handles, Formspree ID, and salon
-coordinates live in a **git-ignored** file so they never reach GitHub.
-`src/content/site.ts` holds only public placeholders; the local file is
-deep-merged on top of them at build time.
+You need Node 26 and npm 11.21.3 or later. From the repo root:
 
 ```bash
-cp src/content/site.local.example.ts src/content/site.local.ts
-# then edit src/content/site.local.ts with the real values
+npm install
+npm run saloon -- dev:mock       # http://localhost:4321/
+npm run saloon:build:mock        # static files in sites/saloon/dist/
 ```
 
-- `site.local.ts` is git-ignored — every field is optional, only override what you need.
-- If it's absent (fresh clone / CI), the build still succeeds using the placeholders.
-- `formspreeEndpoint` — create a free form at https://formspree.io and paste the URL.
+`saloon:dev` and `saloon:build` ask for the real photos, which aren't in git.
 
-> Note: these values are still baked into the published HTML — that's expected
-> for a contact page. This setup keeps them out of the repo, not off the live site.
+## Real photos and details
 
-### Real photos (kept out of Git)
+Ana's phone, address and company number go in `src/content/site.local.ts`, and her photos in `public/images/real/`. Git
+ignores both, and the build puts them over the placeholders when they exist.
+[site.local.example.ts](src/content/site.local.example.ts) shows the shape, and
+[public/images/real/README.md](public/images/real/README.md) lists the file names.
 
-Real photos live in the **git-ignored** `public/images/real/` directory and are
-never committed; the SVG placeholders in `public/images/` stay tracked as a
-fallback. Which directory the site loads from is controlled by a single
-constant — see [`src/content/images.ts`](src/content/images.ts). Default is the
-mockups; set `IMAGE_SOURCE = "real"` (or the `PUBLIC_IMAGE_SOURCE` env var) once
-real photos are in place. See [`public/images/real/README.md`](public/images/real/README.md).
+## Docs
 
-## Design system
+- [DESIGN.md](DESIGN.md) and [docs/tokens.md](docs/tokens.md): how it looks, and [PRODUCT.md](PRODUCT.md): who it's for
+- In Romanian: [where it stands](docs/STATUS.md), [decisions](docs/ADR.md), [legal](docs/LEGAL.md) and
+  [marketing](docs/MARKETING.md)
+- [marketing/](marketing/README.md): four bots for messages, posts and ads, which have only ever run in mock mode
+- [docs/images/shots.md](docs/images/shots.md): how the pictures were made
 
-See [docs/tokens.md](docs/tokens.md) for tokens and [docs/ADR.md](docs/ADR.md) for decisions.
+## License
+
+No license yet; all rights reserved.
