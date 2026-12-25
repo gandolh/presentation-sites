@@ -20,7 +20,7 @@ const hasActions = Astro.slots.has && Astro.slots.has("actions");
         </Tag>
         {lede && (
           <p class="mt-2 max-w-2xl text-pretty font-body-md text-body-md text-on-primary-variant min-[960px]:text-body-lg">
-            {lede}
+            <slot name="lede">{lede}</slot>
           </p>
         )}
       </div>

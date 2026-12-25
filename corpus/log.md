@@ -1400,7 +1400,7 @@ code before it became a brief. Nothing was built.
   words: the parish's browser tests look for glued words too.
 - [Task 65](briefs/done/65-the-prayer-form-has-a-test-with-an-address-set.md), The prayer form has a test with an
   address set: a browser test runs the parish's contact page with an email address set and reads the mail it opens.
-- [Task 66](briefs/todo/66-without-scripts-the-parish-gives-its-address-not-a-form.md), waits for its drawing,
+- [Task 66](briefs/done/66-without-scripts-the-parish-gives-its-address-not-a-form.md), waits for its drawing,
   Without scripts the parish gives its address, not a form: with scripts off the parish's contact page gives the email
   address in place of a form that opens an empty mail.
 - [Task 67](briefs/todo/67-the-decisions-page-gets-room-and-the-readme-its-rows.md), The decisions page gets room and
@@ -1409,7 +1409,7 @@ code before it became a brief. Nothing was built.
 
 ## [2026-12-25] unblocked | Task 66: the owner's yes to the drawing
 
-[Task 66](briefs/todo/66-without-scripts-the-parish-gives-its-address-not-a-form.md) is free to build. The pictures
+[Task 66](briefs/done/66-without-scripts-the-parish-gives-its-address-not-a-form.md) is free to build. The pictures
 and their README are in `design/66-without-scripts-the-parish-gives-its-address-not-a-form/`. Moved from `blocked/` to
 `todo/`.
 
@@ -1456,3 +1456,9 @@ SMS sentence, which no page shows yet, has the space it lacked.
 The parish's browser tests start a second server with a made-up address, fill in the prayer form and read the mail the
 browser is asked to open. The page didn't change.
 [Task 65](briefs/done/65-the-prayer-form-has-a-test-with-an-address-set.md).
+
+## [2026-12-25] built | Task 66: without scripts the parish gives its address, not a form
+
+On the parish's contact page, with an address set and no scripts, one sentence with the address stands where the prayer
+form was: its own submit opened an empty mail. It looks as drawn, and nothing changes with scripts on.
+[Task 66](briefs/done/66-without-scripts-the-parish-gives-its-address-not-a-form.md). Waits on a deploy of churchix.

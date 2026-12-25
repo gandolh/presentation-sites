@@ -14,14 +14,19 @@ const c = site.contact;
 ---
 
 <BaseLayout site={site} title="Contact" path="/contact">
-  <PageShell
-    title="Contact"
-    lede={
-      c.email
-        ? "Adresa parohiei, harta și un formular pentru cereri de rugăciune și mesaje."
-        : "Adresa parohiei și harta."
-    }
-  >
+  <PageShell title="Contact" lede="Adresa parohiei și harta.">
+    <Fragment slot="lede">
+      {c.email ? (
+        <>
+          <span class="noscript:hidden">
+            Adresa parohiei, harta și un formular pentru cereri de rugăciune și mesaje.
+          </span>
+          <span class="hidden noscript:inline">Adresa parohiei și harta.</span>
+        </>
+      ) : (
+        "Adresa parohiei și harta."
+      )}
+    </Fragment>
     <div class="grid grid-cols-1 items-stretch gap-4 min-[960px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[960px]:gap-6">
       <Card padding="none" radius="lg" elevation="board" class="p-5 min-[960px]:px-8 min-[960px]:py-7">
         <h2 class="m-0 mb-5 font-headline-md text-headline-md text-primary">Datele parohiei</h2>
@@ -95,10 +100,25 @@ const c = site.contact;
             Ne puteți trimite o cerere de rugăciune sau un mesaj.
           </p>
           <Card padding="none" radius="lg" elevation="board" class="p-5 min-[960px]:p-8">
-            <p class="m-0 mb-5 font-body-md text-body-md text-on-surface-variant">
+            <p class="m-0 hidden font-body-md text-body-md text-on-surface noscript:block">
+              Scrieți-ne la{" "}
+              <a
+                class="break-all rounded font-semibold text-primary underline decoration-1 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-lowest"
+                href={`mailto:${c.email}`}
+              >
+                {c.email}
+              </a>
+              .
+            </p>
+            <p class="m-0 mb-5 font-body-md text-body-md text-on-surface-variant noscript:hidden">
               „Trimite mesajul” deschide aplicația dumneavoastră de email, cu mesajul completat.
             </p>
-            <form id="cx-contact-form" class="flex flex-col gap-4" action={`mailto:${c.email}`} data-to={c.email}>
+            <form
+              id="cx-contact-form"
+              class="flex flex-col gap-4 noscript:hidden"
+              action={`mailto:${c.email}`}
+              data-to={c.email}
+            >
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field label="Nume și prenume" name="nume" autocomplete="name" required />
                 <Field label="Adresă de email" name="email" type="email" autocomplete="email" />

@@ -458,3 +458,8 @@ sentence in `GivingChannels.astro` got the one it lacked.
 
 Brief 65 of the monorepo's corpus. `e2e/astro.with-address.config.mjs` serves the parish's site with a made-up address on
 port 4732, and `e2e/prayer-form.spec.ts` reads the mail the form asks for. The content file still has no address.
+
+## [2026-12-25] done | Without scripts the contact page gives the address
+
+Brief 66 of the monorepo's corpus. `contact.astro` hides the prayer form with `noscript:hidden` and shows "Scrieți-ne la"
+with the address. `PageShell` has a `lede` slot, for a line that changes with it.

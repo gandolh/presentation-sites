@@ -87,3 +87,28 @@ All settled. None is open.
 - With scripts on, captures of the page before and after are the same, with an address and without.
 - `npm run test:e2e` in `churchix/` passes with `churchix/e2e/contact.spec.ts` unchanged.
 - `npm run check` exits 0 in `churchix/`. Deploy step: `churchix`, the owner's.
+
+## Outcome (2026-12-25)
+
+Built in the commit ending "(brief 66)".
+
+- **The fault first.** With an address set and scripts off, the button asked the browser for
+  `mailto:parohia@exemplu.test?nume=Ana&email=&mesaj=Pentru+s%C4%83n%C4%83tate.`: no `subject` and no `body`, so a mail
+  app opens an empty mail.
+- The new test, "without JavaScript, gives way to the parish's address", was red before the change. It was red again with
+  the form's class out and with the title line's class out. With the new sentence shown to everybody, the test of the
+  form with scripts on was red.
+- **Against the drawing:** at 1280 px and on the phone the built page, with the drawing's address, is the same picture.
+  The largest difference of one pixel is 18 of 255, from the drawing's compression. One difference in size: the wide
+  drawing stops 10 rows, 5 px, before the page's end.
+- **With scripts on** the page is the same pixel for pixel before and after, with an address and without one, at 1280 and
+  390 px. Without an address it is the same with scripts off too, and every built page has the same HTML apart from the
+  style sheet's name.
+- **One file more than the list above.** The line under the title is a text the page hands to
+  `churchix/packages/ui/src/components/PageShell.astro`, which could hold only one wording. It has a `lede` slot now; the
+  six other pages that hand it a text are unchanged.
+- `npm run test:e2e` in `churchix/`: 106 passed, 53 skipped by design, `contact.spec.ts` unchanged. `npm run check` exits
+  0 there.
+- The captures were compared outside the repo and aren't in git.
+
+**Owner step:** `node cli.ts churchix deploy`. Nobody sees a difference until the parish has an email address.
