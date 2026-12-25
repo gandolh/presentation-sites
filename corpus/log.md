@@ -1398,7 +1398,7 @@ code before it became a brief. Nothing was built.
   check for glued words also reads plain text, where two values stand side by side.
 - [Task 64](briefs/done/64-the-parishs-pages-are-read-for-glued-words.md), The parish's pages are read for glued
   words: the parish's browser tests look for glued words too.
-- [Task 65](briefs/todo/65-the-prayer-form-has-a-test-with-an-address-set.md), The prayer form has a test with an
+- [Task 65](briefs/done/65-the-prayer-form-has-a-test-with-an-address-set.md), The prayer form has a test with an
   address set: a browser test runs the parish's contact page with an email address set and reads the mail it opens.
 - [Task 66](briefs/todo/66-without-scripts-the-parish-gives-its-address-not-a-form.md), waits for its drawing,
   Without scripts the parish gives its address, not a form: with scripts off the parish's contact page gives the email
@@ -1450,3 +1450,9 @@ to a bracket, to a comma or a closing mark before it, or run together at a capit
 `churchix/e2e/floor-words.spec.ts` reads every page of the parish for words that lost their space, and found none. The
 SMS sentence, which no page shows yet, has the space it lacked.
 [Task 64](briefs/done/64-the-parishs-pages-are-read-for-glued-words.md).
+
+## [2026-12-25] built | Task 65: the prayer form has a test with an address set
+
+The parish's browser tests start a second server with a made-up address, fill in the prayer form and read the mail the
+browser is asked to open. The page didn't change.
+[Task 65](briefs/done/65-the-prayer-form-has-a-test-with-an-address-set.md).

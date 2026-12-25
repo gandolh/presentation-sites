@@ -77,3 +77,25 @@ focus.
 - The outcome says how the spec failed in step 4.
 - `git status` after a run shows no file changed or added by it.
 - `npm run check` exits 0 in `churchix/`.
+
+## Outcome (2026-12-25)
+
+Built in the commit ending "(brief 65)". The page and its script didn't change, and the tests found no fault in them.
+
+- `churchix/e2e/astro.with-address.config.mjs` holds the app's config and one Vite plugin, which puts a `getSite()` in
+  front of the real one and gives it the address `parohia@exemplu.test`. Its Vite cache is
+  `node_modules/.vite-with-address`. It is an `.mjs` file because the app's own config is one, and `tsc` has no types for
+  that.
+- `churchix/e2e/playwright.config.ts` starts that server on port 4732, and the project `churchix-with-address`, at phone
+  size, runs only `prayer-form.spec.ts`. The two older projects leave it out.
+- The spec types "Ștefan Brândușă & Ana", an email and a message of two lines. The mail's address is compared whole with
+  one written by hand. The box below the form is visible and has the focus. The second test goes from the home page
+  through the phone's menu, checks that the browser didn't load a new page, and finds one address asked.
+- **Step 4.** Without `event.preventDefault()` both tests failed: after the script's address the browser asked for a
+  second one, the form's own, `mailto:parohia@exemplu.test?nume=%C8%98tefan+…&email=…&mesaj=…`.
+- `npm run test:e2e` in `churchix/`: 105 passed, 53 skipped by design. `contact.spec.ts` is unchanged and still finds the
+  note and no form on the first server.
+- A run leaves no file git would show: the two caches, `.astro/` and `test-results/` are ignored.
+- knip asked for the new config as an entry in `churchix/knip.config.js`.
+
+Nothing waits on a deploy.

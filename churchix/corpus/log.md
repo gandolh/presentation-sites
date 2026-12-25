@@ -453,3 +453,8 @@ the map's card, and loads Google's iframe only on a click.
 
 Brief 64 of the monorepo's corpus. `e2e/floor-words.spec.ts` fails on a word that lost the space beside it. The SMS
 sentence in `GivingChannels.astro` got the one it lacked.
+
+## [2026-12-25] done | The prayer form is tested with an address set
+
+Brief 65 of the monorepo's corpus. `e2e/astro.with-address.config.mjs` serves the parish's site with a made-up address on
+port 4732, and `e2e/prayer-form.spec.ts` reads the mail the form asks for. The content file still has no address.
