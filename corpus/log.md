@@ -1478,3 +1478,13 @@ counts the nineteen dossiers that are there.
 ## [2026-12-25] todo | Two tavi tests count too few frames on the laptop
 
 [The todo](todos/two-tavi-tests-count-frames-too-low-here.md) has the numbers.
+
+## [2026-12-27] todo | Task 68 filed: the open todos become briefs
+
+The owner had the Backlog's open todos read on 2026-12-27 and asked for every item to be built, with two rules: stored
+data stays as it is, and a person sees no difference without an approved drawing. Each item was checked again in the
+code before it became a brief. Nothing was built.
+
+- [Task 68](briefs/todo/68-tavis-frame-and-tick-tests-ask-what-the-page-decides.md), Tavi's tests of frames and ticks
+  ask for what the page decides, not for what the machine manages: tavi's frame and tick tests no longer depend on how
+  fast the machine draws.
