@@ -1,13 +1,13 @@
 ---
 title: Two tavi tests count too few frames on the laptop
 created: 2026-12-25
-status: promoted
+status: closed
 tags: [tavi, e2e]
 ---
 
 # Two tavi tests count too few frames on the laptop
 
-Promoted on 2026-12-27 to [task 68](../briefs/todo/68-tavis-frame-and-tick-tests-ask-what-the-page-decides.md).
+Promoted on 2026-12-27 to [task 68](../briefs/done/68-tavis-frame-and-tick-tests-ask-what-the-page-decides.md), closed the same day.
 
 Seen during task 63, twice, the second time at a load of about 5. Neither the site nor the tests changed since they last passed.
 

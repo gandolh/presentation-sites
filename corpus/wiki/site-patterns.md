@@ -1,6 +1,6 @@
 ---
 summary: The as-built patterns several sites share, from the 2026-09-27 improvements audit fixes (2026-10-01/02) and later rounds. Social cards as screenshotted HTML, opening hours from one HOURS list, the phone menus on Base UI and how a link closes them, pausing a WebGL scene off-screen (tractari, and tavi rendering on demand), design-study's carousel keys, the saloon bots webhook body cap, and the dependency hygiene rules (no dead Vite overrides, audit at the root and in churchix). Read before copying a fix from one site to another.
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 
 # Patterns the sites share
@@ -88,7 +88,11 @@ skip the scene there: the page starts paused, so the scene loads and stands
 still until a Pause is released. Its frame step is clamped to 0 to 0.25 s: a
 frame's timestamp can come before the moment the loop was woken, which would
 step the clock back. Measured: zero frames over 2 s paused, scrolled away and
-hidden (`e2e/tavi.spec.ts`).
+hidden (`e2e/tavi.spec.ts`). The test browser draws WebGL with the
+processor, which can hold the page's thread for half a second a frame. So the
+tests of frames, ticks and the reserve paint no 3D (`paintNo3D`) and turn the
+frames by hand (`holdFrames`, `turnFrame`) instead of counting them in a fixed
+time.
 
 A positioned canvas over a figure paints above a `position: static` header that
 holds its own popup (tavi's Chapters drawer, mounted in a header with

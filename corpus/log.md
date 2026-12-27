@@ -1485,6 +1485,13 @@ The owner had the Backlog's open todos read on 2026-12-27 and asked for every it
 data stays as it is, and a person sees no difference without an approved drawing. Each item was checked again in the
 code before it became a brief. Nothing was built.
 
-- [Task 68](briefs/todo/68-tavis-frame-and-tick-tests-ask-what-the-page-decides.md), Tavi's tests of frames and ticks
+- [Task 68](briefs/done/68-tavis-frame-and-tick-tests-ask-what-the-page-decides.md), Tavi's tests of frames and ticks
   ask for what the page decides, not for what the machine manages: tavi's frame and tick tests no longer depend on how
   fast the machine draws.
+
+## [2026-12-27] built | Task 68: Tavi's frame and tick tests ask for what the page decides
+
+The browser tests of the watch site turn the frames by hand, read each tick by the time it is planned for, and compare
+the reserve with the figure's own clock. Three of them leave out the 3D painting, which held the page's thread for up to
+0.7 s on a busy laptop. The site didn't change.
+[Task 68](briefs/done/68-tavis-frame-and-tick-tests-ask-what-the-page-decides.md).

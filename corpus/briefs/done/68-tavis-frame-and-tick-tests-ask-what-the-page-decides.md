@@ -75,3 +75,70 @@ All settled. None is open.
   pass three times in a row at a load of 5 or more.
 - `git diff --stat` names no file under `sites`.
 - `npm run check` exits 0.
+
+## Outcome (2026-12-27)
+
+Built in the commit ending "(brief 68)". `e2e/tavi.spec.ts` is the only file of code that changed.
+
+**Step 1, the old tests' counts.** The machine wasn't quiet: other work ran beside them, at a load of 3 before and 12
+after.
+
+| Test | Phone | Desktop |
+|---|---|---|
+| The loop: changes in 500 ms (more than 5) | 210 | 210 |
+| The view: frames in 500 ms (more than 5) | 3, fails | 3, fails |
+| Ticks a second at 1× (5 to 7.2) | 5.6 | 1.8, fails |
+| Ticks a second at 1/10 (0.4 to 0.9) | desktop only | 0.6 |
+| The reserve: seconds used in three (1.5 to 4.5) | desktop only | 4.1 |
+
+The page isn't at fault. Its own code takes 2 ms of a frame of the 3D view, and the next frame comes 165 to 190 ms
+later, because the test browser draws WebGL with the processor. The balance, an SVG drawing, gets 236 frames in 4 s in
+the same browser. Beside a busy loop, a 30 ms timer next to the hero's 3D view came every 360 ms, once after 709 ms.
+
+**What the tests ask now**
+
+- `countFrames` can hold the page's frames back. Ten are turned by hand, each with a time of its own. After each one the
+  page has asked for exactly one more, and the figure has moved by exactly the frame's length: 20 ms in the view, and
+  half a tooth of the escape wheel for a beat of the clock figure.
+- Each tick is noted with the time it is planned for and the time the page planned it at. Every gap over three seconds
+  of sound is a whole number of beats, within 10 ms, and a gap of one beat is among them.
+- The reserve uses as many seconds as the figure's clock ran, and ten frames of 100 ms are one second on that clock.
+
+**Where the tests go further than the brief**
+
+- **Three tests paint no 3D.** With the new questions alone, the tick test failed once in three runs at a load of 20:
+  the thread was held up for over a second, and the page then drops the figure's clock and picks the beat up anew. At a
+  load of 18 to 35 the two tests of the 3D view ran out of their 30 seconds. `paintNo3D` leaves out WebGL's draw calls
+  and nothing else, so the page's own code runs whole. None of the three looks at a picture.
+- **A beat may be left out only once it has gone by,** and a tick is planned less than half a second ahead. Without the
+  first, a page that drops every third beat would have passed, which the old count caught.
+- **Seven checks of "it starts again" wait, not four:** three in each of the two frame tests, and the one in "chapter 4
+  starts on a still frame until its Pause is released", which counted changes in 500 ms.
+
+**The breaks.** Each was made in a copy of the site, and each turned its test red on the desktop.
+
+| Break | Red line |
+|---|---|
+| The view asks for a frame every second turn | frames asked for in turn 2: expected 1, received 0 |
+| The clock figure stops after one frame | the frames that wait while one figure plays: expected 1, received 0 |
+| The ticks come at half the pace | a beat is left out only once it has gone by: expected < 0.290, received 0.371 |
+| The speed is ignored | beats in a gap of 0.167 s: expected >= 1, received 0 |
+| The reserve falls twice as fast | seconds of power used: expected 2.246, received 4.491 |
+
+Thirteen more were caught too. In the view: time and reserve both at twice the speed, time that stands every second
+frame, two frames asked for a turn, no start after Pause, frames asked for while paused. In the clock figure: half the
+speed, no start after Pause, drawing in a hidden tab. In the sound: twice the pace, every third beat left out, every
+second tick 30 ms late, ticks planned a second ahead, ticks while paused.
+
+**Checks**
+
+- The five tests, and the one with reduced motion, pass three times in a row beside a busy loop, at a load of 17 to 21.
+- The whole suite of the site ran once, at a load of 15 to 25: 153 passed and nine ran out of their 30 seconds. None of
+  the nine is one of the changed tests. Run again without the others, within the same 30 seconds, all nine pass. A run
+  on a quiet machine is still to do: other work ran beside this one all the time.
+- `npm run check` exits 0. `git diff --stat` names no file under `sites`.
+
+Left as they are: the other tests of the 3D view paint with the processor, so a load over about 20 still takes them to
+their 30 seconds.
+
+Nothing waits on a deploy: only tests changed.

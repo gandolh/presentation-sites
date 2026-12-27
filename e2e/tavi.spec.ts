@@ -165,6 +165,13 @@ async function withoutWebGL(page: Page) {
   });
 }
 
+async function paintNo3D(page: Page) {
+  await page.addInitScript(() => {
+    const gl = WebGL2RenderingContext.prototype;
+    gl.drawArrays = gl.drawElements = gl.drawArraysInstanced = gl.drawElementsInstanced = () => undefined;
+  });
+}
+
 test.describe("the hero's drawing", () => {
   test.beforeEach(async ({ page }) => {
     await withoutWebGL(page);
@@ -1143,16 +1150,58 @@ async function clockTrayReady(page: Page, chapter: string, phone: boolean, step 
   await expect(page.locator(`#${chapter}-figure`)).toHaveAttribute("data-step", step);
 }
 
+interface FrameSpy {
+  taviFrames: number;
+  taviHold: boolean;
+  taviWaiting: Map<number, FrameRequestCallback>;
+}
+
 async function countFrames(page: Page) {
   await page.addInitScript(() => {
     const ask = window.requestAnimationFrame.bind(window);
-    const w = window as unknown as { taviFrames: number };
+    const cancel = window.cancelAnimationFrame.bind(window);
+    const w = window as unknown as FrameSpy;
     w.taviFrames = 0;
+    w.taviHold = false;
+    w.taviWaiting = new Map();
     window.requestAnimationFrame = (callback) => {
       w.taviFrames += 1;
-      return ask(callback);
+      if (!w.taviHold) return ask(callback);
+      w.taviWaiting.set(-w.taviFrames, callback);
+      return -w.taviFrames;
+    };
+    window.cancelAnimationFrame = (id) => {
+      if (!w.taviWaiting.delete(id)) cancel(id);
     };
   });
+}
+
+async function turnFrame(page: Page, at?: number) {
+  return page.evaluate((at) => {
+    const w = window as unknown as FrameSpy;
+    const now = at ?? performance.now();
+    const before = w.taviFrames;
+    const due = [...w.taviWaiting.values()];
+    w.taviWaiting.clear();
+    for (const callback of due) callback(now);
+    return { now, asked: w.taviFrames - before };
+  }, at);
+}
+
+async function holdFrames(page: Page) {
+  await page.evaluate(() => {
+    (window as unknown as FrameSpy).taviHold = true;
+  });
+  const waiting = () => page.evaluate(() => (window as unknown as FrameSpy).taviWaiting.size);
+  await expect.poll(waiting, "the frames that wait while one figure plays").toBe(1);
+  return (await turnFrame(page)).now;
+}
+
+async function letFramesGo(page: Page) {
+  await page.evaluate(() => {
+    (window as unknown as FrameSpy).taviHold = false;
+  });
+  await turnFrame(page);
 }
 
 async function activity(page: Page, figure: string, ms: number) {
@@ -1179,6 +1228,10 @@ async function activity(page: Page, figure: string, ms: number) {
       }),
     { figure, ms },
   );
+}
+
+async function drawsAgain(page: Page, figure: string) {
+  await expect.poll(async () => (await activity(page, figure, 300)).writes, "it draws again").toBeGreaterThan(0);
 }
 
 async function setHidden(page: Page, hidden: boolean) {
@@ -1403,9 +1456,17 @@ test.describe("chapter 4, the balance, drawn by the clock", () => {
   test("the loop asks for no frame and draws nothing while paused, scrolled away or hidden", async ({ page }, info) => {
     const phone = isPhone(info);
     await clockTrayReady(page, "balance", phone, "1");
-    await page.waitForTimeout(300);
-    const running = await activity(page, "balance-figure", 500);
-    expect(running.writes).toBeGreaterThan(5);
+    const from = await holdFrames(page);
+    let escape = await drawn(page, "balance-drawing", "escape");
+    for (let i = 1; i <= 10; i++) {
+      const { asked } = await turnFrame(page, from + i * BEAT * 1000);
+      expect(asked, `frames asked for in turn ${i}`).toBe(1);
+      const next = await drawn(page, "balance-drawing", "escape");
+      expect((next - escape + 360) % 360, `half a tooth of 15 in turn ${i}, a beat long`).toBeCloseTo(12, 2);
+      escape = next;
+    }
+    await letFramesGo(page);
+    await drawsAgain(page, "balance-figure");
 
     const pause = page.locator("#balance-figure").getByRole("button", { name: "Pause", exact: true });
     await pause.click();
@@ -1413,7 +1474,7 @@ test.describe("chapter 4, the balance, drawn by the clock", () => {
     await page.waitForTimeout(100);
     expect(await activity(page, "balance-figure", 1000), "paused").toEqual({ frames: 0, writes: 0 });
     await pause.click();
-    expect((await activity(page, "balance-figure", 300)).writes).toBeGreaterThan(0);
+    await drawsAgain(page, "balance-figure");
 
     await page.evaluate(() => {
       document.getElementById("wheels")?.scrollIntoView();
@@ -1421,13 +1482,13 @@ test.describe("chapter 4, the balance, drawn by the clock", () => {
     await page.waitForTimeout(200);
     expect(await activity(page, "balance-figure", 1000), "scrolled away").toEqual({ frames: 0, writes: 0 });
     await readStepOf(page, "balance", "2", phone);
-    expect((await activity(page, "balance-figure", 300)).writes).toBeGreaterThan(0);
+    await drawsAgain(page, "balance-figure");
 
     await setHidden(page, true);
     await page.waitForTimeout(100);
     expect(await activity(page, "balance-figure", 1000), "hidden").toEqual({ frames: 0, writes: 0 });
     await setHidden(page, false);
-    expect((await activity(page, "balance-figure", 300)).writes).toBeGreaterThan(0);
+    await drawsAgain(page, "balance-figure");
   });
 
   test.describe("with reduced motion", () => {
@@ -1441,7 +1502,7 @@ test.describe("chapter 4, the balance, drawn by the clock", () => {
       await expect(pause).toHaveAttribute("aria-pressed", "true");
       await pause.click();
       await expect(page.locator("html")).toHaveAttribute("data-playing", "true");
-      expect((await activity(page, "balance-figure", 500)).writes).toBeGreaterThan(0);
+      await drawsAgain(page, "balance-figure");
     });
   });
 });
@@ -1731,6 +1792,7 @@ test.describe("the 3D movement, on the fallback ladder", () => {
 
   test("the view asks for no frame over 2 s while paused, scrolled away or in a hidden tab", async ({ page }, info) => {
     const phone = isPhone(info);
+    await paintNo3D(page);
     await countFrames(page);
     await page.goto("/");
     await toTogether(page);
@@ -1744,14 +1806,25 @@ test.describe("the 3D movement, on the fallback ladder", () => {
       await page.waitForTimeout(ms);
       return (await page.evaluate(() => (window as unknown as { taviFrames: number }).taviFrames)) - before;
     };
-    expect(await frames(500), "playing").toBeGreaterThan(5);
+    const asksAgain = () => expect.poll(() => frames(300), "it asks for frames again").toBeGreaterThan(0);
+    const from = await holdFrames(page);
+    let { t } = await glStats(page, "together");
+    for (let i = 1; i <= 10; i++) {
+      const { asked } = await turnFrame(page, from + i * 20);
+      expect(asked, `frames asked for in turn ${i}`).toBe(1);
+      const next = (await glStats(page, "together")).t;
+      expect(next - t, `seconds the figure moved in turn ${i}, 20 ms long`).toBeCloseTo(0.02, 6);
+      t = next;
+    }
+    await letFramesGo(page);
+    await asksAgain();
 
     const pause = page.locator("#together-figure").getByRole("button", { name: "Pause", exact: true });
     await pause.click();
     await page.waitForTimeout(100);
     expect(await frames(2000), "paused").toBe(0);
     await pause.click();
-    expect(await frames(300)).toBeGreaterThan(0);
+    await asksAgain();
 
     await page.evaluate(() => {
       document.getElementById("wheels")?.scrollIntoView();
@@ -1759,13 +1832,13 @@ test.describe("the 3D movement, on the fallback ladder", () => {
     await page.waitForTimeout(200);
     expect(await frames(2000), "scrolled away").toBe(0);
     await toTogether(page);
-    expect(await frames(300)).toBeGreaterThan(0);
+    await asksAgain();
 
     await setHidden(page, true);
     await page.waitForTimeout(100);
     expect(await frames(2000), "hidden").toBe(0);
     await setHidden(page, false);
-    expect(await frames(300)).toBeGreaterThan(0);
+    await asksAgain();
   });
 
   test.describe("with reduced motion", () => {
@@ -2512,6 +2585,11 @@ test("every request stays on the origin, and the only fonts are Newsreader and I
   ).toBe(true);
 });
 
+interface Tick {
+  when: number;
+  now: number;
+}
+
 test.describe("the ticking sound", () => {
   async function spyOnAudio(page: Page) {
     await page.addInitScript(() => {
@@ -2530,6 +2608,39 @@ test.describe("the ticking sound", () => {
   const ticks = (page: Page) =>
     page.evaluate(() => (window as unknown as { taviSound?: { ticks: number } }).taviSound?.ticks ?? 0);
   const toggle = (page: Page) => page.locator("[data-toggle-sound]");
+
+  async function noteTicks(page: Page) {
+    await page.addInitScript(() => {
+      const w = window as unknown as { taviTicks: Tick[] };
+      w.taviTicks = [];
+      const start = AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start = function (when = 0, ...rest) {
+        w.taviTicks.push({ when, now: this.context.currentTime });
+        start.call(this, when, ...rest);
+      };
+    });
+  }
+  async function ticksOver(page: Page, seconds: number) {
+    const noted = () => page.evaluate(() => (window as unknown as { taviTicks: Tick[] }).taviTicks);
+    const span = async () => {
+      const all = await noted();
+      return (all.at(-1)?.when ?? 0) - (all[0]?.when ?? 0);
+    };
+    await expect.poll(span, { message: "seconds of ticks", timeout: 15_000 }).toBeGreaterThanOrEqual(seconds);
+    return noted();
+  }
+  function expectTicksEvery(beat: number, noted: Tick[]) {
+    const gaps = noted.slice(1).map((tick, i) => ({ ...tick, gap: tick.when - (noted[i]?.when ?? NaN) }));
+    for (const { when, now, gap } of gaps) {
+      const beats = Math.round(gap / beat);
+      expect(beats, `beats in a gap of ${gap} s`).toBeGreaterThanOrEqual(1);
+      expect(Math.abs(gap - beats * beat), `a gap of ${gap} s, off the beat by`).toBeLessThanOrEqual(0.01);
+      if (beats > 1) expect(when - beat, "a beat is left out only once it has gone by").toBeLessThan(now);
+      expect(when - now, "seconds a tick is planned ahead").toBeLessThan(0.5);
+    }
+    const single = gaps.filter(({ gap }) => Math.abs(gap - beat) <= 0.01);
+    expect(single.length, "gaps of exactly one beat").toBeGreaterThan(0);
+  }
 
   test("is off on every visit: no audio object and no sound module until the toggle is pressed", async ({ page }) => {
     await spyOnAudio(page);
@@ -2556,21 +2667,12 @@ test.describe("the ticking sound", () => {
   });
 
   test("ticks six times a second at 1×, none while paused, and a second press stops it", async ({ page }) => {
+    await paintNo3D(page);
+    await noteTicks(page);
     await page.goto("/");
-    await page.waitForTimeout(3000);
+    await glLive(page, "hero");
     await toggle(page).click();
-    await expect.poll(() => ticks(page)).toBeGreaterThan(0);
-    const sample = () =>
-      page.evaluate(() => ({
-        n: (window as unknown as { taviSound?: { ticks: number } }).taviSound?.ticks ?? 0,
-        at: performance.now(),
-      }));
-    const from = await sample();
-    await page.waitForTimeout(3000);
-    const to = await sample();
-    const rate = ((to.n - from.n) / (to.at - from.at)) * 1000;
-    expect(rate, "ticks a second").toBeGreaterThan(5);
-    expect(rate, "ticks a second").toBeLessThan(7.2);
+    expectTicksEvery(BEAT, await ticksOver(page, 3));
 
     await page.locator("[data-toggle-play]").click();
     await page.waitForTimeout(400);
@@ -2590,6 +2692,7 @@ test.describe("the ticking sound", () => {
 
   test("follows the speed: about 0.6 a second at 1/10", async ({ page }, info) => {
     test.skip(isPhone(info), "the tray's speed is read on the desktop layout");
+    await noteTicks(page);
     await page.goto("/#escapement");
     await page.locator("#balance").scrollIntoViewIfNeeded();
     await page.evaluate(() => {
@@ -2599,13 +2702,9 @@ test.describe("the ticking sound", () => {
     await expect.poll(() => ticks(page), { timeout: 10_000 }).toBeGreaterThan(0);
     await page.evaluate(() => {
       document.getElementById("balance-figure")?.style.setProperty("--slow", "10");
+      (window as unknown as { taviTicks: Tick[] }).taviTicks = [];
     });
-    await page.waitForTimeout(500);
-    const from = await ticks(page);
-    await page.waitForTimeout(5000);
-    const rate = ((await ticks(page)) - from) / 5;
-    expect(rate, "ticks a second at 1/10").toBeGreaterThan(0.4);
-    expect(rate, "ticks a second at 1/10").toBeLessThan(0.9);
+    expectTicksEvery(10 * BEAT, await ticksOver(page, 4.9));
   });
 
   test("the toggle is not offered without scripting", async ({ browser }, info) => {
@@ -2655,21 +2754,25 @@ test.describe("chapter 5's Wind", () => {
   });
 
   test("the reserve falls in real time at 1×, and a spring let down stills the balance", async ({ page }) => {
+    await paintNo3D(page);
+    await countFrames(page);
     await page.goto("/");
     await toTogether(page);
     await glLive(page, "together");
     await page.evaluate(() => {
       document.getElementById("together-figure")?.removeAttribute("data-hold");
     });
-    await glPose(page, "together", { reserve: 10 });
+    const wound = await glPose(page, "together", { reserve: 10 });
     await page.locator("[data-toggle-play]").evaluate((el) => {
       if (el.getAttribute("aria-pressed") === "true") (el as HTMLButtonElement).click();
     });
-    await page.waitForTimeout(3000);
+    const from = await holdFrames(page);
+    const before = await glStats(page, "together");
+    for (let i = 1; i <= 10; i++) await turnFrame(page, from + i * 100);
     const after = await glStats(page, "together");
-    const used = 10 - after.reserve;
-    expect(used, "hours used in about three seconds").toBeGreaterThan(1.5 / 3600);
-    expect(used, "hours used in about three seconds").toBeLessThan(4.5 / 3600);
+    expect(after.t - before.t, "seconds the figure moved in ten frames of 100 ms").toBeCloseTo(1, 6);
+    expect((10 - after.reserve) * 3600, "seconds of power used").toBeCloseTo(after.t - wound.t, 3);
+    await letFramesGo(page);
     const swing = async (reserve: number) => {
       let widest = 0;
       for (const t of [0, 0.5 / 6]) {
