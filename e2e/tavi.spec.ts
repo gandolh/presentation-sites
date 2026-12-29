@@ -2625,14 +2625,23 @@ test.describe("the ticking sound", () => {
       };
     });
   }
+  const secondsOf = (noted: Tick[]) => (noted.at(-1)?.when ?? 0) - (noted[0]?.when ?? 0);
   async function ticksOver(page: Page, seconds: number) {
     const noted = () => page.evaluate(() => (window as unknown as { taviTicks: Tick[] }).taviTicks);
-    const span = async () => {
-      const all = await noted();
-      return (all.at(-1)?.when ?? 0) - (all[0]?.when ?? 0);
-    };
+    const span = async () => secondsOf(await noted());
     await expect.poll(span, { message: "seconds of ticks", timeout: 15_000 }).toBeGreaterThanOrEqual(seconds);
     return noted();
+  }
+  async function ticksAroundAHoldUp(page: Page) {
+    await ticksOver(page, 1);
+    await holdFrames(page);
+    await page.evaluate(() => {
+      const until = performance.now() + 1200;
+      while (performance.now() < until);
+    });
+    await page.waitForTimeout(100);
+    await letFramesGo(page);
+    return ticksOver(page, secondsOf(await ticksOver(page, 0)) + 3);
   }
   function expectTicksEvery(beat: number, noted: Tick[]) {
     const gaps = noted.slice(1).map((tick, i) => ({ ...tick, gap: tick.when - (noted[i]?.when ?? NaN) }));
@@ -2709,6 +2718,47 @@ test.describe("the ticking sound", () => {
       (window as unknown as { taviTicks: Tick[] }).taviTicks = [];
     });
     expectTicksEvery(10 * BEAT, await ticksOver(page, 4.9));
+  });
+
+  test("the hero's ticks stay on their beat after the page was held up", async ({ page }) => {
+    await noteTicks(page);
+    await countFrames(page);
+    await page.goto("/");
+    await glLive(page, "hero");
+    await toggle(page).click();
+    expectTicksEvery(BEAT, await ticksAroundAHoldUp(page));
+  });
+
+  test("the balance's ticks stay on their beat after the page was held up", async ({ page }, info) => {
+    test.skip(isPhone(info), "the same sound on a phone");
+    await noteTicks(page);
+    await countFrames(page);
+    await page.goto("/#balance");
+    await page.evaluate(() => {
+      document.getElementById("balance")?.scrollIntoView({ block: "center" });
+    });
+    await toggle(page).click();
+    expectTicksEvery(BEAT, await ticksAroundAHoldUp(page));
+  });
+
+  test("a clock that stopped while the page was held up ends the ticks", async ({ page }, info) => {
+    test.skip(isPhone(info), "the 3D view is a desktop's here");
+    await page.goto("/");
+    await toTogether(page);
+    await glLive(page, "together");
+    await toggle(page).click();
+    await expect.poll(() => ticks(page)).toBeGreaterThan(0);
+    await page.locator("#together canvas").evaluate((canvas) => {
+      const gl = (canvas as HTMLCanvasElement).getContext("webgl2");
+      gl?.getExtension("WEBGL_lose_context")?.loseContext();
+      const until = performance.now() + 1200;
+      while (performance.now() < until);
+    });
+    await expect(island(page, "together")).toHaveAttribute("data-gl", "lost");
+    await page.waitForTimeout(2000);
+    const stopped = await ticks(page);
+    await page.waitForTimeout(1000);
+    expect(await ticks(page), "no tick once the clock has stopped").toBe(stopped);
   });
 
   test("the toggle is not offered without scripting", async ({ browser }, info) => {

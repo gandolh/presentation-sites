@@ -21,6 +21,7 @@ const CLOCKED = new Set(["escapement-figure", "balance-figure", "together-figure
 const BEATS_PER_SECOND = MOVEMENT.spec.vph / 3600;
 const LOOK_AHEAD = 0.25;
 const LOOK_EVERY = 0.03;
+const NOTE_COUNTS = 1;
 const LEVEL = 0.22;
 const BURST = 0.004;
 const PITCH = [2700, 2250] as const;
@@ -31,7 +32,7 @@ export interface Sound {
   stop(): void;
 }
 
-function nearestMoving(): HTMLElement | null {
+function nearestMoving(trusted: HTMLElement | null): HTMLElement | null {
   const line = window.innerHeight * 0.5;
   let best: HTMLElement | null = null;
   let near = Infinity;
@@ -41,7 +42,7 @@ function nearestMoving(): HTMLElement | null {
     const box = el.getBoundingClientRect();
     if (box.height === 0 || box.bottom <= 0 || box.top >= window.innerHeight) continue;
     if (heldAt(el) !== null || reserveOf(el) <= 0) continue;
-    if (CLOCKED.has(id) && !clockOf(el)) continue;
+    if (CLOCKED.has(id) && el !== trusted && !clockOf(el)) continue;
     const away = line < box.top ? box.top - line : line > box.bottom ? line - box.bottom : 0;
     if (away < near) {
       near = away;
@@ -51,6 +52,20 @@ function nearestMoving(): HTMLElement | null {
   return best;
 }
 
+interface Following {
+  readonly figure: HTMLElement;
+  readonly slow: number;
+  readonly clocked: boolean;
+  beat: number;
+  when: number;
+  trustedUntil: number;
+}
+
+function trustedFigure(following: Following | null, at: number): HTMLElement | null {
+  if (!following?.clocked || at > following.trustedUntil) return null;
+  return following.slow === 1 && speedOf(following.figure) === 1 ? following.figure : null;
+}
+
 export function createSound(context: AudioContext): Sound {
   const noise = context.createBuffer(1, Math.ceil(context.sampleRate * 0.03), context.sampleRate);
   const samples = noise.getChannelData(0);
@@ -58,7 +73,8 @@ export function createSound(context: AudioContext): Sound {
 
   let master: GainNode | null = null;
   let timer = 0;
-  let following: { figure: HTMLElement; slow: number; clocked: boolean; beat: number; when: number } | null = null;
+  let following: Following | null = null;
+  let lookedAt = 0;
   let ticks = 0;
 
   const tick = (when: number, beat: number) => {
@@ -88,7 +104,11 @@ export function createSound(context: AudioContext): Sound {
   };
 
   const look = () => {
-    const figure = isPlaying() && document.visibilityState === "visible" ? nearestMoving() : null;
+    const at = performance.now() / 1000;
+    if (following && at - lookedAt > LOOK_AHEAD) following.trustedUntil = at + NOTE_COUNTS;
+    lookedAt = at;
+    const trusted = trustedFigure(following, at);
+    const figure = isPlaying() && document.visibilityState === "visible" ? nearestMoving(trusted) : null;
     if (!figure) {
       if (following) cut();
       following = null;
@@ -96,14 +116,16 @@ export function createSound(context: AudioContext): Sound {
     }
     const slow = speedOf(figure);
     const stamp = clockOf(figure);
+    const clocked = figure === trusted || stamp !== null;
     const now = context.currentTime;
-    if (!following || following.figure !== figure || following.slow !== slow || following.clocked !== !!stamp) {
+    if (!following || following.figure !== figure || following.slow !== slow || following.clocked !== clocked) {
       if (stamp) {
         const phase = (stamp.t + (performance.now() - stamp.at) / 1000 / slow) * BEATS_PER_SECOND;
         const beat = Math.ceil(phase - 0.5);
-        following = { figure, slow, clocked: true, beat, when: now + ((beat + 0.5 - phase) / BEATS_PER_SECOND) * slow };
+        const when = now + ((beat + 0.5 - phase) / BEATS_PER_SECOND) * slow;
+        following = { figure, slow, clocked: true, beat, when, trustedUntil: 0 };
       } else {
-        following = { figure, slow, clocked: false, beat: 0, when: now + 0.02 };
+        following = { figure, slow, clocked: false, beat: 0, when: now + 0.02, trustedUntil: 0 };
       }
     }
     const every = slow / BEATS_PER_SECOND;

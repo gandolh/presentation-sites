@@ -86,3 +86,37 @@ All settled. None is open.
 - "ticks six times a second at 1× ..." and "follows the speed: about 0.6 a second at 1/10" pass unchanged.
 - At 1/10 and 1/100 `look` takes the same way through the code as before. The outcome says where that is seen.
 - `npm run check` exits 0. Deploy step: the watch site (`tavi`), the owner's.
+
+## Outcome (2026-12-29)
+
+Built in the commit ending "(brief 70)". Of the site only `sites/tavi/src/lib/sound.ts` changed.
+
+- **The rule.** When a look comes more than 250 ms after the one before, the figure that the sound follows is trusted for
+  one second more. In that second an old note doesn't take it off the moving figures and doesn't begin a new beat. The
+  second belongs to the beat, so another figure never gets it.
+- **At 1/10 and 1/100 nothing changed.** `trustedFigure` gives nothing unless both the beat and the figure are at 1×. With
+  nothing given, the two conditions in `nearestMoving` and `look` come out as the old ones. Read, not run, at 1/100.
+- **A page that is held up again and again** gets a new second each time, as the decision says. A clock that stopped on
+  such a page would tick on until the page has run for a second in one go.
+
+**The tests, against the old code and the two breaks**
+
+| Code | The hero, phone and desktop | The balance | A clock that stopped |
+|---|---|---|---|
+| The old code | red: 54 and 58 ms off the beat | red: 48 ms off | green |
+| No second after a hold-up | red | red | green |
+| A second that never ends | green | green | red: 6 more ticks in a second |
+| The rule | green | green | green |
+
+**Checks**
+
+- Every test of the ticking sound three times in a row, on the phone and the desktop: 11 passed each time, 3 skipped by
+  design. "ticks six times a second at 1× ..." and "follows the speed: about 0.6 a second at 1/10" are among them and
+  unchanged.
+- The whole suite of the site once: 166 passed, 178 skipped because they are for another site or the other device.
+- `npm run check:fast`, Prettier, ESLint and `tsc -p e2e` exit 0. The full `npm run check` was left to the check before
+  the push.
+- **Nobody listened.** The ticks were read from the page by the time each is planned for.
+
+**Owner step:** `node cli.ts tavi deploy` from the vps-deploy checkout. Then press Sound on the watch site and listen for
+a few seconds.

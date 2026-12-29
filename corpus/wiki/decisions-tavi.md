@@ -1,6 +1,6 @@
 ---
 summary: The calls behind Tavi Ceasornicaru (sites/tavi, planned 2026-11-24, built by 2026-11-25) - an interactive watch movement on warm paper, English and light only, drawn not photographed; the stack (Astro, Base UI controls, vanilla three.js in one island), the one part table and its two renderers, the fallback ladder, the islands' shared play contract, and the defaults the owner can change. Read before any tavi brief.
-updated: 2026-11-25
+updated: 2026-12-29
 ---
 
 # Decisions: Tavi Ceasornicaru
@@ -124,6 +124,9 @@ o'clock included).
 - **Small seconds sits over the fourth wheel, where the table puts it**: about 8 o'clock seen from the dial. The
   direction says "at 6 o'clock", which would mean re-laying the whole train and redrawing the approved sketch.
 - **The ticking sound** is synthesised (no recording of a watch exists), off by default, behind a speaker toggle.
+  At 1× it keeps its beat when the page was held up (2026-12-29): the figure it follows then has a second to note its
+  clock again, and only a clock that stays silent ends the ticks. At 1/10 and 1/100 it takes the figure's clock anew
+  after a hold-up, because there a tick beside a wheel that stands still is easy to notice.
 
 ## Copy: invented people, real watches
 

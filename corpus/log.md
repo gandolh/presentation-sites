@@ -1503,7 +1503,7 @@ stays, and the rest became these briefs. Nothing was built.
 
 - [Task 69](briefs/done/69-watch-site-tests-pass-on-a-busy-laptop.md), The watch site's browser tests pass on a busy
   laptop: tavi's browser tests get 120 seconds each and paint 3D only where a test looks at it.
-- [Task 70](briefs/todo/70-ticks-keep-their-beat-after-a-hold-up.md), The ticks stay on the beat after the page was
+- [Task 70](briefs/done/70-ticks-keep-their-beat-after-a-hold-up.md), The ticks stay on the beat after the page was
   held up: at 1× the watch site's ticking keeps its beat when the page was held up for over a second.
 
 ## [2026-12-29] built | Task 69: The watch site's browser tests pass on a busy laptop
@@ -1512,3 +1512,10 @@ A test of the watch site has 120 seconds, and only the five tests that look at t
 leaned on the slow painting and wait for what they read now. The whole suite of the site is green in one run, for the
 first time since task 68. The site didn't change.
 [Task 69](briefs/done/69-watch-site-tests-pass-on-a-busy-laptop.md).
+
+## [2026-12-29] built | Task 70: The ticks stay on the beat after the page was held up
+
+At 1× the ticking of the watch site goes on where the old beat says when the page was held up for over a second. The
+figure that the sound follows then has a second to note its clock again. A clock that has stopped still ends the ticks,
+and 1/10 and 1/100 work as before. Deploy step: tavi.
+[Task 70](briefs/done/70-ticks-keep-their-beat-after-a-hold-up.md).
