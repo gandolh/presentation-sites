@@ -2054,6 +2054,7 @@ test.describe("chapter 5, together, apart and back", () => {
     await expect(page.locator('#together .labels [data-label="balance-cock"]')).toHaveAttribute("aria-pressed", "true");
     await page.mouse.move(0, 0);
     const lit = await colouredPixels(page);
+    expect(lit, "coloured pixels while the clicked part is lit").toBeGreaterThan(10);
     await canvas.click({ position: { x: 4, y: 4 } });
     await expect(page.locator("#together-figure")).not.toHaveAttribute("data-pick", /./);
     expect((await glStats(page, "together")).lit).toBeNull();

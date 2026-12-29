@@ -115,6 +115,10 @@ The second break is the one this task asked for, and the pixel test can't see it
 pixels of its own, and the test never asks for them. The third break shows that it does see real drawing. Asking for
 the clicked part's own colour needs a new assertion, which this task rules out.
 
+**Closed the same day, in a commit of its own.** The click test now asks for more than 10 coloured pixels while the
+clicked part is lit. The page has 51, and the second break has 0, so it is red with "expected > 10, received 0". The page
+without the break passes. No other assertion changed.
+
 **Checks**
 
 - The whole suite once, with task 70's three tests in it: 166 passed, 178 skipped because they are for another site or the

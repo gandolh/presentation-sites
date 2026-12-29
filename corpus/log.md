@@ -1510,7 +1510,7 @@ stays, and the rest became these briefs. Nothing was built.
 
 A test of the watch site has 120 seconds, and only the five tests that look at the 3D view paint it. Two tests had
 leaned on the slow painting and wait for what they read now. The whole suite of the site is green in one run, for the
-first time since task 68. The site didn't change.
+first time since task 68. The click test now also asks that the clicked part keeps its colour. The site didn't change.
 [Task 69](briefs/done/69-watch-site-tests-pass-on-a-busy-laptop.md).
 
 ## [2026-12-29] built | Task 70: The ticks stay on the beat after the page was held up
