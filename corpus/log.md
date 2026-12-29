@@ -1495,3 +1495,13 @@ The browser tests of the watch site turn the frames by hand, read each tick by t
 the reserve with the figure's own clock. Three of them leave out the 3D painting, which held the page's thread for up to
 0.7 s on a busy laptop. The site didn't change.
 [Task 68](briefs/done/68-tavis-frame-and-tick-tests-ask-what-the-page-decides.md).
+
+## [2026-12-29] todo | Tasks 69 to 70 filed: the open todos, sorted
+
+Every open todo was read against today's code. What was already repaired is closed, what waits on something outside
+stays, and the rest became these briefs. Nothing was built.
+
+- [Task 69](briefs/todo/69-watch-site-tests-pass-on-a-busy-laptop.md), The watch site's browser tests pass on a busy
+  laptop: tavi's browser tests get 120 seconds each and paint 3D only where a test looks at it.
+- [Task 70](briefs/todo/70-ticks-keep-their-beat-after-a-hold-up.md), The ticks stay on the beat after the page was
+  held up: at 1× the watch site's ticking keeps its beat when the page was held up for over a second.
