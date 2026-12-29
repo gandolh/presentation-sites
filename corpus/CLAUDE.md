@@ -69,7 +69,8 @@ drift.
   entry, fold durable findings into `wiki/`.
 - **Lint** → `bash corpus/lint.sh`, then sweep by hand for contradictions and
   stale claims.
-- **Never commit corpus changes unless the user asks.**
+- **Never commit corpus changes unless the user asks**, except during a brief
+  run, where each brief is committed with its corpus record.
 
 ## Repo-wide rules
 

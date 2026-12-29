@@ -61,7 +61,7 @@ first.
   (`sites/imbatranimos`): their copy is English, and English prose skills may
   run over it.
 - **No CI.** Don't add GitHub Actions, runners or other GitHub automation.
-- **No pushes.** Commit locally; the owner pushes.
+- **Builders commit locally.** Pushing is the controller's job, after a secret scan.
 - **Deploys and git settings are owner steps.** A site deploys with
   `node cli.ts <site> deploy` from the vps-deploy checkout.
 

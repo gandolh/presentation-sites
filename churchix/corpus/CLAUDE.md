@@ -105,7 +105,8 @@ drift.
 - **Lint** → `bash corpus/lint.sh` (frontmatter, links, page size, abandoned
   paths, brief placement), then sweep by hand for contradictions and stale
   claims against the code. Log what you fixed as a `lint` entry.
-- **Never commit corpus changes unless the user asks.**
+- **Never commit corpus changes unless the user asks**, except during a brief
+  run, where each brief is committed with its corpus record.
 
 ## Churchix gotchas
 
