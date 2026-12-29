@@ -1,6 +1,6 @@
 ---
 summary: The as-built patterns several sites share, from the 2026-09-27 improvements audit fixes (2026-10-01/02) and later rounds. Social cards as screenshotted HTML, opening hours from one HOURS list, the phone menus on Base UI and how a link closes them, pausing a WebGL scene off-screen (tractari, and tavi rendering on demand), design-study's carousel keys, the saloon bots webhook body cap, and the dependency hygiene rules (no dead Vite overrides, audit at the root and in churchix). Read before copying a fix from one site to another.
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 
 # Patterns the sites share
@@ -88,9 +88,16 @@ skip the scene there: the page starts paused, so the scene loads and stands
 still until a Pause is released. Its frame step is clamped to 0 to 0.25 s: a
 frame's timestamp can come before the moment the loop was woken, which would
 step the clock back. Measured: zero frames over 2 s paused, scrolled away and
-hidden (`e2e/tavi.spec.ts`). The test browser draws WebGL with the
-processor, which can hold the page's thread for half a second a frame. So the
-tests of frames, ticks and the reserve paint no 3D (`paintNo3D`) and turn the
+hidden (`e2e/tavi.spec.ts`).
+
+The test browser draws WebGL with the processor, which can hold the page's
+thread for half a second a frame. So tavi's own tests leave out WebGL's draw
+calls (`paintNo3D`, in the `beforeEach` at the top of `e2e/tavi.spec.ts`), and
+the page's code runs whole. A test that looks at the 3D view needs the tag
+`@paints` in its title, or it sees an empty canvas; five have it. The specs
+that every site shares paint as a visitor's browser does. A test of the two
+`tavi` projects has 120 seconds (`e2e/playwright.config.ts`), and the other
+sites keep Playwright's 30. The tests of frames, ticks and the reserve turn the
 frames by hand (`holdFrames`, `turnFrame`) instead of counting them in a fixed
 time.
 

@@ -76,3 +76,52 @@ All settled. None is open.
 - `git diff` shows no changed `expect`, and `--list` names as many tests as before.
 - The other sites' projects have no new limit.
 - `npm run check` exits 0. Deploy step: none.
+
+## Outcome (2026-12-29)
+
+Built in the commit ending "(brief 69)". Only `e2e/playwright.config.ts` and `e2e/tavi.spec.ts` changed. The tag stands
+in the title of the five tests, so no line of an assertion moved.
+
+**Two tests leaned on the slow painting.** Without it they failed every time, on a quiet machine too. The page is not at
+fault in either. Each got one line that is not an assertion:
+
+- "apart 100% at 1280 x 800 ..." read the labels while the camera still eased over from step 2, for 420 ms, and found 18
+  of 19. It poses the view once before its three turns, and the second pose ends the ease.
+- "keyboard only: Take apart ..." pressed Tab before the parts had come apart, so there was no label to land on. It waits
+  until they have.
+
+**The tests of step 1 beside the busy loops** (35 run, 17 are for the other device)
+
+| Run | Loops | Load at the start, highest, at the end | Result |
+|---|---|---|---|
+| Before | 9 | 8.7, 21.3, 18.9 | 35 passed, none ran out of its 30 seconds; the slowest took 20.9 s |
+| After, without the two lines | 5 | 8.6, 17.4, 15.0 | 33 passed, the two above failed |
+| After | 10, then 5 | 9.8, 23.7, 18.0 | 35 passed |
+
+No test ran out of time before the change, so there is none to name: the fault that the todo describes didn't show at
+that load. It showed after the change, in the run with the highest load. Beside ten loops "every tab stop shows a focus
+ring" took 33.8 s on the phone and 34.4 s on the desktop, which the old limit would have stopped. Other work on the
+machine took the load over 15, so five loops were stopped half way.
+
+**The breaks**, each made in a copy of the site and put back
+
+| Break | Result |
+|---|---|
+| The 3D camera shifted by 5 px | both plate tests red, the hero's on the phone too: the plate's left edge is 5 px off, 2 are allowed |
+| The clicked part as grey as the others | **green**: 0 coloured pixels, and the test asks only for less than 0.4 of all 11,157 |
+| The other parts left in colour, the clicked one too | red: 11,332 coloured pixels, fewer than 4,484 wanted |
+
+The second break is the one this task asked for, and the pixel test can't see it. The clicked part has 51 coloured
+pixels of its own, and the test never asks for them. The third break shows that it does see real drawing. Asking for
+the clicked part's own colour needs a new assertion, which this task rules out.
+
+**Checks**
+
+- The whole suite once, with task 70's three tests in it: 166 passed, 178 skipped because they are for another site or the
+  other device, at a load of 5.6 at the start, 8.8 at the highest and 5.5 at the end.
+- `--list` names 338 tests, as before. `git diff` has no line with an `expect`.
+- Only the two `tavi` projects have a limit of their own.
+- `npm run check:fast`, Prettier, ESLint and `tsc -p e2e` exit 0. The full `npm run check` was left to the check before
+  the push.
+
+Nothing waits on a deploy: only tests changed.

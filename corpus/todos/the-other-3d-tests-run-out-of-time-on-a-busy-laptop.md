@@ -5,7 +5,7 @@ status: promoted
 tags: [tavi, e2e]
 ---
 
-Promoted on 2026-12-29 to [task 69](../briefs/todo/69-watch-site-tests-pass-on-a-busy-laptop.md) (items 1 and 2) and
+Promoted on 2026-12-29 to [task 69](../briefs/done/69-watch-site-tests-pass-on-a-busy-laptop.md) (items 1 and 2) and
 [task 70](../briefs/todo/70-ticks-keep-their-beat-after-a-hold-up.md) (item 4). Item 3 needs no repair: real drawing is still
 looked at by `expectPlateAligned` and `colouredPixels` in `e2e/tavi.spec.ts`, and task 69 marks the five tests that must
 keep painting.

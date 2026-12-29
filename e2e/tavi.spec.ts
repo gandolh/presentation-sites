@@ -1,8 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 import { isPhone, siteOf } from "./floor.js";
 
-test.beforeEach(({ browserName: _browser }, info) => {
+test.beforeEach(async ({ page }, info) => {
   test.skip(siteOf(info) !== "tavi", "tavi's own spec");
+  if (!info.tags.includes("@paints")) await paintNo3D(page);
 });
 
 const CHAPTERS = ["energy", "wheels", "escapement", "balance", "together", "bench", "repairs"];
@@ -1633,7 +1634,7 @@ async function shiftSinceSwap(page: Page) {
 }
 
 test.describe("the 3D movement, on the fallback ladder", () => {
-  test("the hero paints the drawing first, then the 3D view takes its box, flat, plate on plate, nothing shifting", async ({
+  test("the hero paints the drawing first, then the 3D view takes its box, flat, plate on plate, nothing shifting @paints", async ({
     page,
   }) => {
     await watchShifts(page);
@@ -1661,7 +1662,7 @@ test.describe("the 3D movement, on the fallback ladder", () => {
     await expectPlateAligned(page, "hero");
   });
 
-  test("chapter 5's view lines up with its poster, and stays flat until the first drag tilts it", async ({
+  test("chapter 5's view lines up with its poster, and stays flat until the first drag tilts it @paints", async ({
     page,
   }, info) => {
     test.skip(isPhone(info), "a phone turns chapter 5 on its button; the drag is a mouse's here");
@@ -1698,7 +1699,7 @@ test.describe("the 3D movement, on the fallback ladder", () => {
     await expect(page.locator("#hero-movement .callout").first()).toHaveCSS("opacity", "0");
   });
 
-  test("at device pixel ratio 3 the view draws at 2, in under 150 calls", async ({ browser }, info) => {
+  test("at device pixel ratio 3 the view draws at 2, in under 150 calls @paints", async ({ browser }, info) => {
     test.skip(isPhone(info), "one size is enough");
     const context = await browser.newContext({
       baseURL: info.project.use.baseURL,
@@ -1762,7 +1763,7 @@ test.describe("the 3D movement, on the fallback ladder", () => {
     });
   });
 
-  test("a lost context brings the poster back, keeping the clock and the play state, until it returns", async ({
+  test("a lost context brings the poster back, keeping the clock and the play state, until it returns @paints", async ({
     page,
   }, info) => {
     test.skip(isPhone(info), "the same island on a phone");
@@ -1792,7 +1793,6 @@ test.describe("the 3D movement, on the fallback ladder", () => {
 
   test("the view asks for no frame over 2 s while paused, scrolled away or in a hidden tab", async ({ page }, info) => {
     const phone = isPhone(info);
-    await paintNo3D(page);
     await countFrames(page);
     await page.goto("/");
     await toTogether(page);
@@ -2006,6 +2006,7 @@ test.describe("chapter 5, together, apart and back", () => {
   }, info) => {
     test.skip(isPhone(info), "a phone labels the lit part alone");
     await togetherReady(page, false);
+    await glPose(page, "together", { apart: 1 });
     for (const turn of [0, 30, -30]) {
       const stats = await glPose(page, "together", { apart: 1, turn });
       expect(stats.turn).toBe(turn);
@@ -2035,7 +2036,7 @@ test.describe("chapter 5, together, apart and back", () => {
     }
   });
 
-  test("a click on a part lights it, its name in the prose and its label; a click on the paper lets it go", async ({
+  test("a click on a part lights it, its name in the prose and its label; a click on the paper lets it go @paints", async ({
     page,
   }, info) => {
     test.skip(isPhone(info), "a mouse's click; a phone's tap is the parts list's test");
@@ -2122,6 +2123,10 @@ test.describe("chapter 5, together, apart and back", () => {
     await page.keyboard.press("PageDown");
     await expect.poll(async () => (await glStats(page, "together")).turn).toBe(-12);
 
+    await page.waitForFunction(() => {
+      const w = window as unknown as { taviPose: (id: string, pose: object) => GlStats };
+      return w.taviPose("together", {}).apart === 1;
+    });
     await page.locator("#together canvas").focus();
     await page.keyboard.press("Tab");
     const first = phone
@@ -2667,7 +2672,6 @@ test.describe("the ticking sound", () => {
   });
 
   test("ticks six times a second at 1×, none while paused, and a second press stops it", async ({ page }) => {
-    await paintNo3D(page);
     await noteTicks(page);
     await page.goto("/");
     await glLive(page, "hero");
@@ -2754,7 +2758,6 @@ test.describe("chapter 5's Wind", () => {
   });
 
   test("the reserve falls in real time at 1×, and a spring let down stills the balance", async ({ page }) => {
-    await paintNo3D(page);
     await countFrames(page);
     await page.goto("/");
     await toTogether(page);
