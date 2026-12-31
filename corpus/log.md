@@ -1519,3 +1519,9 @@ At 1× the ticking of the watch site goes on where the old beat says when the pa
 figure that the sound follows then has a second to note its clock again. A clock that has stopped still ends the ticks,
 and 1/10 and 1/100 work as before. Deploy step: tavi.
 [Task 70](briefs/done/70-ticks-keep-their-beat-after-a-hold-up.md).
+
+## [2026-12-31] maintenance | mise.toml beside .nvmrc
+
+`mise.toml` names Node 26.15.0 beside `.nvmrc`, because mise doesn't read that file by itself. `mise install` and
+`nvm install` now give the same Node, and a change of the version changes both files.
+The same pair is in `churchix/`.
